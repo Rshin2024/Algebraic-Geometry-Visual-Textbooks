@@ -1,0 +1,881 @@
+# Application: A glimpse of intersection theory  (pages 543-560)
+
+[[page 543]]
+CHAPTER 20
+Application: A glimpse of intersection theory
+The only reason this chapter appears after Chapter 19 is because we will use
+Exercise 19.2.E in the double-starred proof of the Nakai-Moishezon criterion for
+ampleness (see §20.4.5).
+20.1 Intersecting n line bundles with an n-dimensional variety
+Throughout this chapter, X will be a k-variety; in most applications, X will be
+projective. The central tool in this chapter is the following.
+20.1.1. Deﬁnition: intersection product, or intersection number (L1, . . . , Ln), (L1, . . . , F),
+(L1, . . . , Y). Suppose F is a coherent sheaf on X with proper support (automatic
+if X is proper) of dimension at most n, and L1, ..., Ln are invertible sheaves on X.
+Let (L1 · L2 · · · Ln · F) be the signed sum over the 2n subsets of {1, . . . , n}
+(20.1.1.1)
+.
+{i1,...,im}⊂{1,...,n}
+(−1)mχ(X, L ∨
+i1 ⊗· · · ⊗L ∨
+im ⊗F).
+We call this the intersection of L1, ... , Ln with F. (Never forget that whenever
+we write (L1 · · · Ln · F), we are implicitly assuming that dim Supp F ≤n.) The
+case we will ﬁnd most useful is if F is the structure sheaf of a closed subscheme
+Y (of dimension at most n). In this case, we may write it (L1 · L2 · · · Ln · Y). If
+the Li are all the same, say L , one often writes (L n · F) or (L n · Y). (Be careful
+with this confusing notation: L n does not mean L ⊗n.) In some circumstances
+the convention is to omit the parentheses.
+We will prove many things about the intersection product in this chapter. One
+fact will be left until we study ﬂatness (Exercise 24.7.D): that it is “deformation-
+invariant” — that it is constant in “nice” families.
+20.1.A. EXERCISE (REALITY CHECK). Show that if L1 ∼= OX then (L1 · L2 · · · Ln ·
+F) = 0.
+The following exercise suggests that the intersection product might be inter-
+esting, as it “interpolates” between two useful notions: the degree of a line bundle
+on a curve, and B´ezout’s Theorem.
+20.1.B. EXERCISE.
+(a) If X is a projective curve, and L is an invertible sheaf on X, show that (L ·X) =
+degX L .
+(b) Suppose k is an inﬁnite ﬁeld, X = PN, and Y is a dimension n subvariety of X. If
+H1, .. . , Hn are generally chosen hypersurfaces of degrees d1, ..., dn respectively
+543
+
+
+[[page 544]]
+544
+The Rising Sea: Foundations of Algebraic Geometry
+(so dim(H1 ∩· · · ∩Hn ∩Y) = 0 by Exercise 11.3.C(d)), then by B´ezout’s Theorem
+(Exercise 18.6.K),
+deg(H1 ∩· · · ∩Hn ∩Y) = d1 · · · dn deg(Y).
+Show that
+(OX(H1) · · · OX(Hn) · Y) = d1 · · · dn deg(Y).
+We now describe some of the properties of the intersection product. In the
+course of proving Exercise 20.1.B(b) you may in effect solve the following exercise.
+20.1.C. EXERCISE.
+Suppose D is an effective Cartier divisor on X that restricts to
+an effective Cartier divisor D|Y = D∩Y on Y (i.e., remains locally not a zerodivisor
+on Y). Show that
+(L1 · · · Ln−1 · O(D) · Y) = (L1 · · · Ln−1 · D|Y).
+More generally, if D is an effective Cartier divisor on X that does not contain any
+associated point of F, show that
+(L1 · · · Ln−1 · O(D) · F) = (L1 · · · Ln−1 · F|D).
+(A similar idea came up in the proof that the Hilbert polynomial is actually poly-
+nomial; see the discussion around (18.6.2.1).)
+20.1.2. Deﬁnition. For this reason, if D is an effective Cartier divisor, in the symbol
+for the intersection product, we often write D instead of O(D). We interchange-
+ably think of intersecting effective Cartier divisors rather than line bundles. For
+example, we will discuss the special case of intersection theory on a surface in
+§20.2, and when we intersect two curves C and D, we will write the intersection as
+(C · D) or even C · D.
+20.1.D. EXERCISE.
+Show that the intersection product (20.1.1.1) is preserved by
+ﬁeld extension of k.
+20.1.3. Proposition. — Assume X is projective. For ﬁxed F, the intersection product
+(L1 · · · Ln · F) is a symmetric multilinear function of the L1, ..., Ln.
+Proposition 20.1.3 is actually true with “projective” replaced by “proper”, see
+[Kl1, Prop. 2] or [Ko1, Prop. VI.2.7]. Unlike most extensions to the proper case,
+this is not just an application of Chow’s Lemma. It involves a different approach,
+involving a beautiful trick called d´evissage.
+Proof. Symmetry is clear. By Exercise 20.1.D, we may assume that k is inﬁnite (e.g.,
+algebraically closed). We now prove the result by induction on n.
+20.1.E. EXERCISE (BASE CASE). Prove the result when n = 1. Hint: Exercise 18.4.S.
+(In fact, you can take the base case to be n = 0, if this doesn’t confuse you.)
+We now assume the result for smaller values of n. We use a trick. We wish to
+show that (for arbitrary L1, L ′
+1, L2, .. ., Ln),
+(20.1.3.1) (L1 ·L2 · · · Ln ·F)+(L ′
+1 ·L2 · · · Ln ·F)−((L1 ⊗L ′
+1)·L2 · · · Ln ·F)
+is 0.
+
+
+[[page 545]]
+November 18, 2017 draft
+545
+20.1.F. EXERCISE. Rewrite (20.1.3.1) as
+(20.1.3.2)
+(L1 · L ′
+1 · L2 · · · Ln · F).
+(There are now n + 1 line bundles appearing in the product, but this does not
+contradict the deﬁnition of the intersection product, as dim Supp F ≤n < n + 1.)
+20.1.G. EXERCISE.
+Use the inductive hypothesis to show that (20.1.3.1) is 0 if
+Ln ∼= O(D) for D an effective Cartier divisor missing the associated points of F.
+In particular, if Ln is very ample, then (20.1.3.1) is 0, as Exercise 18.6.A shows
+that there exists a section of Ln missing the associated points of F.
+By the symmetry of its incarnation as (20.1.3.2), expression (20.1.3.1) vanishes
+if L1 is very ample. Let A and B be any two very ample line bundles on X. Then
+by substituting L1 = B and L ′
+1 = A ⊗B∨, using the vanishing of (20.1.3.1), we
+have
+(20.1.3.3) (A ⊗B∨· L2 · · · Ln · F) = (A · L2 · · · Ln · F) −(B · L2 · · · Ln · F)
+Both summands on the right side of (20.1.3.3) are linear in Ln, so the same is true
+of the left side. But by Exercise 16.6.F, any invertible sheaf on X may be written in
+the form A ⊗B∨(“as the difference of two very amples”), so (L1·L2 · · · Ln·F) is
+linear in Ln, and thus (by symmetry) in each of the Li. (An interesting feature of
+this argument is that we intended to show linearity in L1, and ended up showing
+linearity in Ln.)
+□
+We have an added bonus arising from the proof.
+20.1.H. EXERCISE. Suppose X is projective. Show that if dim Supp F < n +1, and
+L1, L ′
+1, L2, ..., Ln are invertible sheaves on X, then (20.1.3.2) vanishes. In other
+words, the intersection product of n + 1 invertible sheaves with a coherent sheaf
+F vanishes if the dim Supp F < n + 1. (In fact, the result holds with “projective”
+replaced by “proper”, as the results it relies on hold in this greater generality.)
+20.1.4. Proposition. — Suppose X is projective. The intersection product depends only
+on the numerical equivalence classes of the Li.
+(Numerical equivalence was deﬁned in §18.4.10.) Again, the result remains
+true with “projective” replaced by “proper”. But in the proof here, we use the fact
+that every line bundles is the difference two very ample line bundles in both the
+proof of Proposition 20.1.3 and in the proof of Proposition 20.1.4 itself. For the
+proof of the Proposition in the proper case, see [FGIKNV, Prop. B.20].
+Proof. Suppose L1 is numerically equivalent to L ′
+1, and L2, ..., Ln, and F are
+arbitrary. We wish to show that (L1 · L2 · · · Ln · F) = (L ′
+1 · L2 · · · Ln · F).
+By Exercise 20.1.D, we may assume that k is inﬁnite (e.g., algebraically closed).
+We proceed by induction on n. The case n = 1 follows from Exercise 18.4.S. We
+assume that n > 1, and assume the result for “smaller n”. By multilinearity of the
+intersection product, and the fact that each Ln maybe written as the “difference”
+of two very ample invertible sheaves (Exercise 16.6.F), it sufﬁces to prove the result
+in the case when Ln is very ample. We may then write Ln = O(D), where D is an
+
+
+[[page 546]]
+546
+The Rising Sea: Foundations of Algebraic Geometry
+effective Cartier divisor missing the associated points of F (Exercise 18.6.A). Then
+(L1 · L2 · · · Ln · F)
+=
+(L1 · L2 · · · Ln−1 · F|D)
+(Exercise 20.1.C)
+=
+(L ′
+1 · L2 · · · Ln−1 · F|D)
+(inductive hyp.)
+=
+(L ′
+1 · L2 · · · Ln · F)
+(Exercise 20.1.C).
+□
+20.1.5. Asymptotic Riemann-Roch.
+If Y is a proper curve, χ(Y, L ⊗m) = m degY L + χ(Y, OY) (see (18.4.4.1)) is
+a linear polynomial in m, whose leading term is an intersection product. This
+generalizes as follows.
+20.1.I. EXERCISE (ASYMPTOTIC RIEMANN-ROCH).
+Suppose X is projective. (As
+usual, the result will remain true with “projective” replaced by “proper”.) Sup-
+pose F is a coherent sheaf on X with dim Supp F ≤n, and L is a line bundle on
+X. Show that χ(X, L ⊗m ⊗F) is a polynomial in m of degree at most n. Show that
+the coefﬁcient of mn in this polynomial (the “leading term”) is (L n · F)/n!. Hint:
+Exercise 20.1.H implies that (L n+1 · (L ⊗i ⊗F)) = 0. (Careful with this notation:
+L n+1 doesn’t mean L ⊗(n+1), it means L · L · · · L with n + 1 factors.) Expand
+this out using (20.1.1.1) to get a recursion for χ(X, L ⊗m ⊗F). Your argument may
+resemble the proof of polynomiality of the Hilbert polynomial, Theorem 18.6.1, so
+you may ﬁnd further hints there. Exercise 18.6.C in particular might help.
+We know all the coefﬁcients of this polynomial if X is a curve, by Riemann-
+Roch (see (18.4.4.1)), or basically by deﬁnition. We will know/interpret all the
+coefﬁcients if X is a regular projective surface and F is an invertible sheaf when we
+prove Riemann-Roch for surfaces (Exercise 20.2.B(b)). To understand the general
+case, we need the theory of Chern classes. The result is the Hirzebruch-Riemann-
+Roch Theorem, which can be further generalized to the celebrated Grothendieck-
+Riemann-Roch Theorem (see [F, §15.2]).
+20.1.J. EXERCISE (THE PROJECTION FORMULA). Suppose π: X1 →X2 is a (projec-
+tive) morphism of integral projective schemes (over a ﬁeld k) of the same dimen-
+sion n, and L1, ..., Ln are invertible sheaves on X2. Show that
+(π∗L1 · · · π∗Ln) = deg(X1/X2)(L1 · · · Ln).
+(The ﬁrst intersection is on X1, and the second is on X2.) Hint: Let d = deg π, and
+assume d > 0. (Deal with the case where π is not dominant separately, so d = 0
+by convention, using Chevalley’s Theorem 7.4.2.) Argue that by the multilinearity
+of the intersection product, it sufﬁces to deal with the case where the Li are very
+ample. Then choose sections of each Li, all of whose intersections lie in an open
+subset U where π has “genuine degree d”. To ﬁnd U: ﬁrst use Exercise 9.3.G to ﬁnd
+a dense open subset U′ ⊂X2 over which π is ﬁnite. Then use Useful Exercise 13.7.F
+to show that there exists a dense open subset U ⊂U′ on which π∗O is a locally
+free sheaf of rank d. In the “ﬂatness” language of Chapter 24, you are showing that
+there is a dense open subset U of X2 over which π is ﬁnite and ﬂat (and hence has
+“constant degree”, see Remark 24.4.8). (As usual, the result holds with “projective”
+replaced with “proper”; see [Ko1, Prop. VI.2.11].)
+
+
+[[page 547]]
+November 18, 2017 draft
+547
+20.1.6. Remark: A more general projection formula. Suppose π: X1 →X2 is a proper
+morphism of proper varieties, and F is a coherent sheaf on X1 with dim Supp F ≤
+n (so dim Supp π∗F ≤n, using Exercise 11.2.C). Suppose also that L1, ..., Ln are
+invertible sheaves on X2. Then
+(π∗L1 · · · π∗Ln · F) = (L1 · · · Ln · π∗F).
+This is also called the projection formula (and generalizes, in a nonobvious way,
+Exercise 20.1.J). Proofs are given in [FGIKNV, B.15] and [Ko1, Prop. VI.2.11]. Be-
+cause we won’t use this version of the projection formula, we do not give a proof
+here.
+20.1.K. EXERCISE (INTERSECTING WITH AMPLE LINE BUNDLES).
+Suppose X is
+a projective k-variety, and L is an ample line bundle on X. Show that for any
+subvariety Y of X of dimension n, (L n · Y) > 0. (Hint: use Proposition 20.1.3
+and Theorem 16.6.2 to reduce to the case where L is very ample. Then show that
+(L n · Y) = deg Y in the embedding into projective space induced by the linear
+series |L |.)
+The Nakai-Moishezon criterion (Theorem 20.4.1) states that this characterizes
+ampleness.
+20.1.7. ⋆⋆Cohomological interpretation in the complex projective case, generalizing Ex-
+ercise 18.4.G and §18.6.4.
+If k = C, we can interpret (L1 · · · Ln · Y) as the degree
+of
+(20.1.7.1)
+c1((L1)an) ∪· · · ∪c1((Ln)an) ∩[Yan]
+in H0(Yan, Z). (Recall c1((Li)an) ∈H2(Xan, Z), as discussed in Exercise 18.4.G.)
+One way of proving this is to use multilinearity of both the intersection product
+and (20.1.7.1) to reduce to the case where the Ln is very ample, so Ln ∼= O(D),
+where D restricts to an effective Cartier divisor E on Y. Then show that if L is an
+analytic line bundle on Yan with nonzero section Ean, then c1(L ) ∩[Yan] = [Ean].
+Finally, use induction on n and Exercise 20.1.C.
+20.1.8. Important remark: additive notation for line bundles.
+There is a stan-
+dard, useful, but confusing convention suggested by the multilinearity of the in-
+tersection product: we write tensor product of invertible sheaves additively. This is
+convenient for working with multilinearity. (Some people try to avoid confusion
+by using divisors rather than line bundles, as we add divisors when we “multi-
+ply” the corresponding line bundles. This is psychologically helpful, but may add
+more confusion, as one then has to worry about the whether and why and how
+and when line bundles correspond to divisors.) We will use this, for example, in
+Exercises 20.2.B–20.2.G, §20.2.10, and §20.4.
+20.2 Intersection theory on a surface
+We now apply the general machinery of §20.1 to the case of a regular projective
+surface X. (What matters is that X is Noetherian and factorial, so Pic X →Cl X is
+an isomorphism, Proposition 14.2.10. Recall that regular schemes are factorial by
+the Auslander-Buchsbaum Theorem 12.8.5.)
+
+
+[[page 548]]
+548
+The Rising Sea: Foundations of Algebraic Geometry
+20.2.A. EXERCISE/DEFINITION.
+Suppose C and D are effective divisors (i.e.,
+curves) on X.
+(a) Show that
+degC OX(D)|C
+(20.2.0.1)
+=
+(O(C) · O(D) · X)
+(20.2.0.2)
+=
+degD OX(C)|D.
+(20.2.0.3)
+We call this the intersection number of C and D, and denote it C · D.
+(b) If C does not contain any associated point of D (so in particular, if C and D
+have no components in common), show that
+(20.2.0.4)
+C · D = h0(C ∩D, OC∩D)
+where C ∩D is the scheme-theoretic intersection of C and D on X.
+20.2.1. Remark.
+In particular, if C and D have no irreducible component in com-
+mon, then C · D ≥0. This means that we cannot hope to understand intersection
+numbers using moving lemmas as in topology — if we have some irreducible
+curve E with E2 < 0, we cannot “move” E to something (call if F) “equivalent” to
+E, to compute E · E as E · F.
+20.2.2. Important aside. The hypothesis in Exercise 20.2.A(b), that C not contain any
+associated point of D, is somewhat of a red herring. In fact, D can never have any
+embedded points, as we will see in §26.2.5 when discussing Cohen-Macaulay rings.
+(More generally, we will see that local complete intersections have no embedded
+points — this should help motivate you to learn about Cohen-Macaulayness.) The
+case of A2 (and hence P2) can be done by hand (Exercise 5.5.I).
+Thus the hypothesis in Exercise 20.2.A(b) can be replaced by the more simple
+“C and D have no common components”.
+20.2.3. Advantages and disadvantages.
+We thus have four descriptions of the in-
+tersection number (20.2.0.1)–(20.2.0.4), each with advantages and disadvantages.
+The Euler characteristic description (20.2.0.2) is remarkably useful (for example, in
+the exercises below), but the geometry is obscured. The deﬁnition degC OX(D)|C,
+(20.2.0.1), is not obviously symmetric in C and D. The deﬁnition h0(C ∩D, OC∩D),
+(20.2.0.4), is clearly local — to each point of C ∩D, we have a vector space. For
+example, we know that in A2
+k, y −x2 = 0 meets the x-axis with multiplicity 2, be-
+cause h0 of the scheme-theoretic intersection (k[x, y]/(y −x2, y)) has dimension 2.
+(This h0 is also the length of the dimension 0 scheme, whose deﬁnition you may be
+able to ﬁgure out given Deﬁnition 18.4.7 of the length of a module. But we won’t
+use this terminology.)
+By Proposition 20.1.3, the intersection number induces a bilinear “intersection
+form”
+(20.2.3.1)
+Pic X × Pic X →Z.
+By Asymptotic Riemann-Roch (Exercise 20.1.I), χ(X, O(nD)) is a quadratic polyno-
+mial in n.
+
+
+[[page 549]]
+November 18, 2017 draft
+549
+20.2.4. You can verify that Exercise 20.2.A recovers B´ezout’s Theorem for plane
+curves (see Exercise 18.6.K), using χ(P2, O(n)) = (n + 2)(n + 1)/2 (from Theo-
+rem 18.1.3), and the fact that effective Cartier divisors on P2
+k have no embedded
+points (Exercise 5.5.I).
+Before getting to a number of interesting explicit examples, we derive a couple
+of fundamental theoretical facts.
+20.2.B. EXERCISE.
+Assuming Serre duality for X (Theorem 18.5.1), prove the fol-
+lowing for a smooth projective surface X. (We are mixing divisor and invertible
+sheaf notation, as described in Remark 20.1.8, so be careful. Here KX is a divisor
+corresponding to ωX.)
+(a) (sometimes called the adjunction formula) C · (KX + C) = 2pa(C) −2 for any curve
+C ⊂X. Hint: compute (C · (−KX −C) instead. (See Exercise 21.5.B and §30.4 for
+other versions of the adjunction formula.)
+(b) (Riemann-Roch for surfaces)
+χ(X, OX(D)) = D · (D −KX)/2 + χ(X, OX)
+for any Weil divisor D (cf. Riemann-Roch for curves, Exercise 18.4.B).
+20.2.5. Two explicit examples: P1 × P1 and Blp P2.
+20.2.C. EXERCISE: X = P1 × P1.
+Recall from Exercise 14.2.O that Pic(P1 × P1) =
+Zℓ× Zm, where ℓis the curve P1 × {0} and m is the curve {0} × P1. Show that the
+intersection form (20.2.3.1) is given by ℓ· ℓ= m · m = 0, ℓ· m = 1. (Hint: You can
+compute the cohomology groups of line bundles on P1 × P1 using Exercise 18.3.3,
+but it is much faster to use Exercise 20.2.A(b).) What is the class of the diagonal in
+P1 × P1 in terms of these generators?
+20.2.D. EXERCISE: THE BLOWN UP PROJECTIVE PLANE.
+(You needn’t have read
+Chapter 22 to do this exercise!) Let X = Blp P2 be the blow-up of P2
+k at a k-valued
+point (the origin, say) p — see Exercise 9.3.F, which describes the blow-up of A2
+k,
+and “compactify”. Interpret Pic X as generated (as an abelian group) by ℓand e,
+where ℓis a line not passing through the origin, and e is the exceptional divisor.
+Show that the intersection form (20.2.3.1) is given by ℓ·ℓ= 1, e·e = −1, and ℓ·e = 0.
+Hence show that Pic X ∼= Zℓ× Ze (as promised in the aside in Exercise 14.2.P). In
+particular, the exceptional divisor has negative self-intersection. (This exercise will
+be generalized in §22.4.13.)
+20.2.6. Hint. Here is a possible hint to get the intersection form in Exercise 20.2.D.
+The scheme-theoretic preimage in Blp P2 of a line through the origin is the scheme-
+theoretic union of the exceptional divisor e and the “proper transform” m of the
+line through the origin. Show that ℓ= e + m in Pic(Blp P2) (writing the Picard
+group operation additively, cf. Remark 20.1.8). Show that ℓ· m = e · m = 1 and
+m · m = 0.
+20.2.7.
+Deﬁnition: (−1)-curve.
+Notice that the exceptional divisor e has self-
+intersection −1. We will see more generally in Exercise 22.4.O that this is the case
+for all exceptional divisors of blow-ups of smooth surfaces (over k) blown up at a
+k-valued point. We give such curves a name. If X is a surface over k, and C ⊂X is
+a curve in X consisting of smooth points, with C ∼= P1
+k, and C · C = −1, we say that
+
+
+[[page 550]]
+550
+The Rising Sea: Foundations of Algebraic Geometry
+C is a (−1)-curve. (Once we know more, we will be able to restate “C · C = −1” as
+“C has normal bundle O(−1)”: combine Exercise 21.2.H with Exercise 20.2.A(a).)
+20.2.E. EXERCISE. Show that the blown up projective plane Blp P2 in Exercise 20.2.D
+is not isomorphic to P1×P1, perhaps considering their (isomorphic) Picard groups,
+and identifying which classes are effective (represented by effective divisors). (This
+is an example of a pair of smooth projective birational surfaces that have isomor-
+phic Picard groups, but which are not isomorphic. This exercise shows that F0 is
+not isomorphic to F1. (The method and result are generalized in Exercise 20.2.Q.)
+20.2.F. EXERCISE (CF. EXERCISE 18.4.X). Show that the nef cone (Exercise 18.4.W)
+of Blp P2 is generated by ℓand m. Hint: show that ℓand m are nef. By intersecting
+line bundles with the curves e and ℓ, show that nothing outside the cone spanned
+by ℓand m is nef. (Side Remark: note that as in Exercise 18.4.X, linear series
+corresponding to the boundaries of the cone give “interesting contractions”.)
+20.2.G. EXERCISE: A PROPER NONPROJECTIVE SURFACE.
+Show the existence of
+a proper nonprojective surface over a ﬁeld as follows, paralleling the construction
+of a proper nonprojective threefold in §16.4.10. Take two copies of the blown up
+projective plane Blp P2, gluing ℓon the ﬁrst to e on the second, and e on the second
+to ℓon the ﬁrst. Hint: show that if L is a line bundle having positive degree on
+each effective curve, then L · ℓ> L · e, using ℓ= e + m from Hint 20.2.6. (See
+§19.11.11 for another example of a proper nonprojective surface.)
+20.2.8. Fibrations.
+Suppose π: X →B is a morphism from a regular projective surface to a regular
+curve and b ∈B is a closed point. Let F = π∗b. Then OX(F) = π∗OB(b), which is
+isomorphic to O on F. Thus F · F = degF OX(F) = 0: “the self-intersection of a ﬁber
+is 0”. The same argument works without X being regular, so long as you phrase it
+properly: (π∗OX(b))2 = 0.
+20.2.H. EXERCISE. Suppose E is an elliptic curve, with origin p. On E × E, let ∆be
+the diagonal. By considering the “difference” map E×E →E, for which π∗(p) = ∆,
+show that ∆2 = 0. Show that N1
+Q(E × E) has rank at least 3. Show that in general
+for schemes X and Y, Pic X × Pic Y →Pic(X × Y) (deﬁned by pulling back and
+tensoring) need not be isomorphism; the case of X = Y = P1 is misleading.
+Remark: dimQ N1
+Q(E × E) is always 3 or 4. It is 4 if there is a nontrivial en-
+domorphism from E to itself (i.e., not just multiplication [n] by some n, §19.11.5,
+followed by a translation); the additional class comes from the graph of this en-
+domorphism. (See [Mu3, §21, App. III] for an introduction to the tools needed to
+show this.)
+Our next goal is to describe the self-intersection of a curve on a ruled surface
+(Exercise 20.2.J). To set this up, we have a useful preliminary result.
+20.2.I. EXERCISE (THE NORMAL BUNDLE TO A SECTION OF Proj OF A RANK 2 VEC-
+TOR BUNDLE). Suppose X is a scheme, and and V is a rank 2 locally free sheaf on
+X. Explain how the short exact sequences
+(20.2.8.1)
+0 →S →V →Q →0
+
+
+[[page 551]]
+November 18, 2017 draft
+551
+on X, where S and Q have rank 1, correspond to the sections σ: X →PV to the
+projection PV →X. Show that the normal bundle to σ(X) in PV is Q⊗S ∨. (A gen-
+eralization is stated in §21.4.10.) Hint: (i) For simplicity, it is convenient to assume
+S = OX, by replacing V by V ⊗S ∨, as the statement of the problem respects ten-
+soring by an invertible sheaf (see Exercise 17.2.G). (ii) Assume now (with loss of
+generality) that Q ∼= OX, and the exact sequence splits. Then describe the section
+as σ: X →P1×X, with X mapping to the 0 section. Describe an isomorphism of OX
+with the normal bundle to σ(X) →P1 × X. (Do not just say that the normal bundle
+“is trivial”.) (iii) Now consider the case where Q is general. Choose trivializing
+open neighborhoods Ui of Q, and let gij be the the transition function for Q. On
+the overlap between two trivializing open neighborhoods Ui ∩Uj, determine how
+your two isomorphisms of OX with Nσ(X)/P1
+X from (ii) (one for Ui, one for Uj) are
+related. In particular, show that they differ by gij.
+20.2.J. EXERCISE (SELF-INTERSECTIONS OF SECTIONS OF RULED SURFACES). Sup-
+pose C is a regular curve, and V is a rank 2 locally free sheaf on C. Then PV is a
+ruled surface (Example 17.2.4). Fix a section σ of PV corresponding to a ﬁltration
+(20.2.8.1). Show that σ(C) · σ(C) = degC(Q ⊗S ∨).
+20.2.9. The Hirzebruch surfaces Fn = Proj P1(OP1 ⊕OP1(n)).
+Recall the deﬁnition of the Hirzebruch surface Fn = Proj P1(OP1 ⊕OP1(n))
+in Example 17.2.4. It is a P1-bundle over P1; let π: Fn →P1 be the structure
+morphism. Using Exercise 20.2.J, corresponding to
+0 →O(n) →O ⊕O(n) →O →0,
+we have a section of π of self-intersection −n; call it E ⊂Fn. Similarly, correspond-
+ing to
+0 →O →O ⊕O(n) →O(n) →0,
+we have a section C ⊂Fn of self-intersection n. Let p be any k-valued point of P1,
+and let F = π∗(p).
+20.2.K. EXERCISE. Show that the line bundle O(F) is independent of the choice of
+p.
+20.2.L. EXERCISE.
+Show that Pic Fn is generated by E and F. In the course of
+doing this, you will develop “local charts” for Fn, which will help you solve later
+exercises.
+20.2.M. EXERCISE. Compute the intersection matrix on Pic Fn. Show that E and F
+are independent, and thus Pic Fn ∼= ZE ⊕ZF. Calculate C in terms of E and F.
+20.2.N. EXERCISE.
+Show how to identify Fn \ E, along with the structure map
+π, with the total space of the line bundle O(n) on P1, with C as the 0-section.
+Similarly show how to identify Fn\C with the total space of the line bundle O(−n)
+on P1; with E as the 0-section.
+20.2.O. EXERCISE. Show that h0(Fn, OFn(C)) > 1. Hint: As OFn(C) has a section
+— namely C — we have that h0(Fn, OFn(C)) ≥1. One way to proceed is to write
+down another section using local charts for Fn.
+
+
+[[page 552]]
+552
+The Rising Sea: Foundations of Algebraic Geometry
+20.2.P. EXERCISE.
+Show that every effective curve on Fn is a non-negative linear
+combination of E and F. (Conversely, it is clear that for every nonnegative a and
+b, O(aE + bF) has a section, corresponding to the effective curve “aE + bF”. The
+extension of this to N1
+Q is called the effective cone, and this notion, extended to
+proper varieties more general, can be very useful. This exercise shows that E and
+F generate the effective cone of Fn.) Hint: show that because “F moves”, any
+effective curve must intersect F nonnegatively, and similarly because “C moves”
+(Exercise 20.2.O), any effective curve must intersect C nonnegatively. If O(aE+bF)
+has a section corresponding to an effective curve D, what does this say about a and
+b?
+20.2.Q. EXERCISE.
+By comparing effective cones, and the intersection pairing,
+show that the Fn are pairwise nonisomorphic. (This result was promised in Exam-
+ple 17.2.4. Exercise 20.2.E is a special case.)
+Exercise 20.2.Q is difﬁcult to do otherwise, and foreshadows the fact that nef
+and effective cones are useful tools in classifying and understanding varieties gen-
+eral. In particular, they are central to the minimal model program.
+20.2.R. EXERCISE.
+If n = 0, show that there are no curves on Fn of negative self-
+intersection. If n ≥0, show that E is the unique curve on Fn with self-intersection
+−n, and there are no reduced curves on Fn of smaller self-intersection. This again
+gives another (related) means of showing that the Fn are pairwise nonisomorphic.
+20.2.S. EXERCISE. Show that the nef cone of Fn is generated by C and F. (We will
+soon see that by Kleiman’s criterion for ampleness, Theorem 20.4.7, that the ample
+cone is the interior of this cone, so we have now identiﬁed the ample line bundles
+on Fn.)
+20.2.T. EXERCISE.
+We have seen earlier (Exercises 20.2.F and 18.4.X) that the
+boundary of the nef cone give “interesting contractions”. What are the maps given
+by the two linear series corresponding to O(F) and O(C)?
+After this series of exercises, you may wish to revisit Exercises 20.2.C-20.2.F,
+and interpret them as special cases: F0 ∼= P1 × P1 and F1 ∼= Blp P2.
+20.2.10. The Hodge Index Theorem.
+We use what we have learned to prove the following celebrated result.
+20.2.11. The Hodge Index Theorem. — Suppose X is an irreducible smooth projective
+surface (over a ﬁeld k) with L , H ∈Pic X, with H · H > 0 and L · H = 0. Then (a)
+L · L ≤0, and (b) equality holds if and only if L is numerically trivial.
+Before reading on, you should review the deﬁnitions of N1(X) and ρ(X) in
+§18.4.10.
+20.2.U. EXERCISE (REASON FOR THE NAME). (We will not use this.) By arguments
+similar to the classiﬁcation of quadratic forms over algebraically closed ﬁelds (Ex-
+ercise 5.4.J), one can show that given a symmetric bilinear form on a real vector
+space of (ﬁnite) dimension n, there are integers a+, a0, a−such that then given
+any orthogonal basis v1, . . . , vn, the number of vi · vi that are positive (resp. zero,
+negative) is a+ (resp. a0, a−). The ordered pair (a+, a−) is often called the index,
+
+
+[[page 553]]
+November 18, 2017 draft
+553
+and is sometimes called the signature. (This result is sometimes called Sylvester’s
+law of inertia. See, for example, [Lan, §XV.4] for a proof.) Show that the Hodge
+Index Theorem implies that N1
+R(X) := N1(X) ⊗Z R, along with the bilinear form
+coming from the intersection product, has index (1, ρ(X) −1). You should think of
+the positive “term” as coming from the existence of an ample class; the “rest” is
+negative.
+Proof.
+20.2.12. We begin with the following fact. If H is an ample invertible sheaf, M
+is any invertible sheaf, and M · H > ωX · H , then h2(X, M ) = 0. (Translation:
+for all invertible sheaves “more positive than ωX”, there is no top cohomology;
+compare this to §19.2.5, the corresponding statement in dimension 1.) Reason: by
+Serre duality (Theorem 18.5.1), we wish to show that h0(X, ωX ⊗M ∨) = 0. But
+if otherwise ωX ⊗M ∨had a nonzero section, then its (effective nonzero) divisor
+would intersect H nonnegatively (Exercise 20.1.K), so (using additive notation,
+see Remark 20.1.8) (ωX −M ) · H ≥0, contradicting M · H > ωX · H .
+20.2.13. We next show that if H is ample, and L is any invertible sheaf with
+L · L > 0 and L · H > 0, then for n ≫0, L ⊗n has a section. Here is why. For
+n ≫0,
+L ⊗n · H = nL · H > ωX · H ,
+so h2(X, L ⊗n) = 0 by §20.2.12 (taking M = L ⊗n). Then for n ≫0, by Riemann-
+Roch for surfaces (Exercise 20.2.B(b)),
+h0(X, L ⊗n) −h1(X, L ⊗n)
+=
+χ(X, L ⊗n)
+=
+(n2/2)L · L −nL · ωX/2 + χ(X, OX).
+As L · L > 0, the right side is positive for n ≫0, so
+h0(X, L ⊗n) ≥h0(X, L ⊗n) −h1(X, L ⊗n) > 0
+as desired.
+20.2.14. We are now ready to prove the Hodge Index Theorem. Assume ﬁrst that
+L · L > 0 (and L · H = 0). Then for n ≫0, H ′ := L ⊗H ⊗n is ample (indeed
+very ample) by Exercise 16.6.E. Then L · H ′ = L · L > 0, so by §20.2.13, L ⊗n
+is effective, which implies that L · H = (L ⊗n · H )/n > 0 (using Exercise 20.1.K
+again), contradicting our hypothesis.
+20.2.15. Assume ﬁnally that L · H = 0, and (i) L · L = 0, but that (ii) L is not
+numerically trivial. By (ii), we can ﬁnd an invertible sheaf Q such that Q · L ̸= 0.
+Then we can ﬁnd an invertible sheaf R such that R · L ̸= 0 and R · H = 0: take
+R = (H · H )Q −(Q · H )H .
+Then take L ′ = L ⊗n ⊗R, so L ′ · H = 0, but because R · L ̸= 0, we can ﬁnd
+some n ∈Z so that
+L ′ · L ′ = nL · R + R · R > 0.
+Then the argument of §20.2.14 applies, with L ′ in the place of L .
+□
+20.2.16. Generalizations and variations. The hypotheses can be weakened consider-
+ably. We used smoothness only because we need Serre duality, with an invertible
+
+
+[[page 554]]
+554
+The Rising Sea: Foundations of Algebraic Geometry
+sheaf ωX. We will see in §30.4 that we need less than smoothness for this. But we
+can do much better, and a proof where X is merely required to be geometrically
+irreducible and proper requires only a minor modiﬁcation of our argument, see
+[FGIKNV, Thm. B.27].
+20.3 The Grothendieck group of coherent sheaves, and an
+algebraic version of homology
+The construction of the intersection product (20.1.1.1) may leave you hun-
+gry for something more, especially in light of the cohomological interpretation
+of §20.1.7. You may want some sort of homology-like theory which is a repository
+for cycles of different directions, on which (Chern classes of) line bundles can act.
+We can actually do this easily, given what we know.
+20.3.1. Deﬁnition.
+If X is a k-variety, we deﬁne the Grothendieck group of co-
+herent sheaves, which we denote K(X) (and which is often denoted K0(X)), as the
+abelian group generated symbols of the form [F] where F is a coherent sheaf on
+X, subject to the relations that [F] = [F ′] if F ∼= F ′, and [F ′] + [F ′′] = [F] if
+there is a short exact sequence
+0 →F ′ →F →F ′′ →0.
+(Caution: the notation K(X) is now used for two concepts, the Grothendieck group
+and the function ﬁeld. The meaning of the symbol should be clear from the con-
+text.) By construction, the Grothendieck group is the universal construction of
+an operator on the category of coherent sheaves that “behaves well in exact se-
+quences”. For example, if X is proper, then:
+(i) We have a map χ: CohX →Z, as the Euler characteristic of a coherent
+sheaf is ﬁnite by Theorem 18.1.4(i) in the projective case, and more gener-
+ally by Grothendieck’s Coherence Theorem 18.9.1 in the proper case. This
+map descends to χ: K(X) →Z by Exercise 18.4.A (which extends without
+change to the proper case).
+(ii) If X is integral, then the rank function
+rank: CohX →Z
+descends to rank: K(X) →Z. (The argument of Exercise 18.4.H applies.)
+20.3.2. Deﬁnition and nonstandard notation.
+The Grothendieck group is ﬁltered by
+dimension: let K(X)≤d be the subgroup of K(X) generated by coherent sheaves
+supported in dimension at most d. Let A′
+d(X) be the dth graded piece of K(X), i.e.,
+A′
+d(X) := K(X)≤d/K(X)≤d−1.
+If L is an invertible sheaf on X, deﬁne L ·: K(X) →K(X) by L · [F] = [F] −
+[L ∨⊗F]. (Do you see why this operator is well-deﬁned?)
+20.3.A. EXERCISE. If X is projective and k is inﬁnite, show that L · sends K(X)≤d to
+K(X)≤d−1. (Hint: for each ﬁxed F supported on a subset of dimension at most d,
+write L is a difference of two very ample invertible sheaves, and choose sections
+of those two, missing the associated points of F.)
+
+
+[[page 555]]
+November 18, 2017 draft
+555
+20.3.3. Remark.
+The previous exercise holds true without k being inﬁnite or X
+being proper; see [Ko1, Prop. VI.2.5].
+20.3.4. For the rest of this section, we assume X is projective and k is inﬁnite. (But
+in light of Remark 20.3.3, these hypotheses can be removed.) By Exercise 20.3.A,
+L · descends to a map A′
+d(X) →A′
+d−1(X); we denote this operator c1(L )∩. (It is
+the action of the ﬁrst Chern class.)
+20.3.B. EXERCISE (“c1 IS ADDITIVE”).
+Show that c1(L ⊗L ′)∩= (c1(L )∩) +
+(c1(L ′)∩). Hint: show that ((L ⊗L ′)·) −(L ·) −(L ′·) = −(L ·) ◦(L ′·), and
+thus sends K(X)≤d to K(X)≤d−2. (This will remind you of the trick in the proof of
+Proposition 20.1.3, and indeed is the motivation for that trick. Caution: the action
+of Pic(X) is not additive on K(X); it only becomes additive once we pass to the
+associated graded ring A′
+•(X).)
+If F has support of dimension at most n, and L1, ..., Ln are n invertible
+sheaves, we can now reinterpret the intersection product (L1 · L2 · · · Ln · F) as
+c1(L1) ∩· · · ∩c1(Ln) ∩[F]
+where [F] is interpreted as lying in either K(X) or A′
+n(X). You can now go back and
+read §20.1, and reprove all the results with this starting point, sometimes obtaining
+interesting generalizations.
+These A′
+d(X) behave like homology groups in a number of ways. If Y ⊂X is a
+closed subvariety of pure dimension d, we have a class [Y] := [OY] ∈A′
+d(X). The
+groups A′
+d(X) have appropriate functorial properties. For example, if π: X1 →X2
+is a proper morphism (even if the Xi are not themselves proper), we have a map
+π∗: K(X1) →K(X2) given by
+(20.3.4.1)
+π∗[F] = [π∗F] −[R1π∗F] + · · ·
+(using the long exact sequence for higher pushforwards, Theorem 18.8.1 (c)) which
+descends to a map A′
+d(X1) →A′
+d(X2), where the “later terms” on the right side of
+(20.3.4.1) disappear, so π∗[F] = [π∗F]. This pushforward interacts well with the
+ﬁrst Chern class of line bundles, yielding the projection formula of Remark 20.1.6.
+If π is instead a ﬂat morphism (Remark 16.3.8, soon to be discussed at length
+in Chapter 24), then π∗is exact, so we have a map π∗: K(X2) →K(X1). If the
+“relative dimension” of this map is r (to be properly deﬁned in Deﬁnition 24.5.7),
+this yields a map π∗A′
+d(X2) →A′
+d+r(X1). This interacts well with ﬁrst Chern
+classes and proper pushforwards.
+If k = C and X is proper, there is a map A′
+d(X) →H2d(X, Q), which behaves as
+you might hope (for example, in its interaction with Chern classes of line bundles).
+If X is not proper (but k = C), then the map is to Borel-Moore homology rather
+than usual homology.
+Our groups A′
+d(X) are a good approximation of the theory of Chow groups
+Ad(X), as developed in [F]. In fact, there is a surjective map
+(20.3.4.2)
+Ad(X) →A′
+d(X)
+[F, Examp. 15.1.5], and this map is an isomorphism once tensored with Q [F,
+Thms. 18.2 and 18.3]. This is the beginning of a long and rich story in algebraic
+geometry.
+
+
+[[page 556]]
+556
+The Rising Sea: Foundations of Algebraic Geometry
+20.3.5. Side Remark.
+The surjection map (20.3.4.2) need not be an isomorphism,
+see [SGA6, Exp. XIV, §4.5-4.7] (although its kernel must be torsion, as described
+above). As a tantalizing example, if X is the group E8, the kernel has 2-torsion,
+3-torsion, and 5-torsion, see [KN, DZ].
+20.4 ⋆⋆The Nakai-Moishezon and Kleiman criteria for ampleness
+Exercise 20.1.K stated that if X is projective k-variety, and L is an ample line
+bundle on X, then for any subvariety Y of X of dimension n, (L n · Y) > 0. The
+Nakai-Moishezon criterion states that this is a characterization:
+20.4.1. Theorem (Nakai-Moishezon criterion for ampleness). — If L is an in-
+vertible sheaf on a projective k-scheme X, and for every subvariety Y of X of dimension n,
+(L n · Y) > 0, then L is ample.
+20.4.2. Remarks.
+We note that X need only be proper for this result to hold ([Kl1,
+Thm. III.1.1]).
+Before proving the Nakai-Moishezon criterion, we point out some consequences
+related to our discussion of numerical equivalence in §18.4.9. By Proposition 20.1.4,
+(L n · Y) depends only on the numerical equivalence class of L , so ampleness is
+a numerical property. As a result, the notion of ampleness makes sense on N1
+Q(X).
+As the tensor product of two ample invertible sheaves is ample (Exercise 16.6.H),
+the ample Q-line bundles in N1
+Q(X) form a cone, called the ample cone of X.
+20.4.3. Proposition. — If X is a projective k-scheme, the ample cone is open.
+20.4.4. In the rest of this section, we often use additive notation for the tensor
+product of invertible sheaves, as described in Remark 20.1.8. This is because we
+want to deal with intersections on the Q-vector space N1
+Q(X). For example by
+((aL1 + bL ′
+1) · L2 · · · Ln · F) (where a, b ∈Q), we mean a(L1 · L2 · · · Ln ·
+F) + b(L ′
+1 · L2 · · · Ln · F).
+Proof. Suppose A is an ample invertible sheaf on X. We will describe a small
+open neighborhood of [A ] in N1
+Q(X) consisting of ample Q-line bundles. Choose
+invertible sheaves L1, ..., Ln on X whose classes form a basis of N1
+Q(X). By Ex-
+ercise 16.6.E, there is some m such that A ⊗m ⊗Li and A ⊗m ⊗L ∨
+i
+are both
+very ample for all n. Thus (in the additive notation of § 20.4.4), A +
+1
+mLi and
+A −
+1
+mLi are both ample. As the ample Q-line bundles form a cone, it follows
+that A + ϵ1L1 + · · · + ϵnLn is ample for ,
+i |ϵi| ≤1/m.
+□
+20.4.5. Proof of the Nakai-Moishezon criterion, Theorem 20.4.1.
+We prove the Nakai-
+Moishezon criterion in several steps.
+20.4.A. UNIMPORTANT EXERCISE. Prove the case where dim X = 0.
+Step 1: initial reductions. Suppose L satisﬁes the hypotheses of the Theorem;
+we wish to show that L is ample. By Exercises 18.7.A and 18.7.B, we may assume
+
+
+[[page 557]]
+November 18, 2017 draft
+557
+that X is integral. Moreover, we can work by induction on dimension, so we can
+assume that L is ample on any closed subvariety. The base case is dimension 1,
+which was done in Exercise 19.2.E.
+Step 2: sufﬁciently high powers of L have sections. We show that H0(X, L ⊗m) ̸= 0
+for m ≫0.
+Our plan is as follows. By Asymptotic Riemann-Roch (Exercise 20.1.I), χ(X, L ⊗m) =
+mn(L n)/n! + · · · grows (as a function of m) without bound. A plausible means
+of attack is to show that hi(X, L ⊗m) = 0 for i > 0 and m ≫0. We won’t do that,
+but will do something similar.
+By Exercise 16.6.C, L is the difference of two very ample line bundles, say
+L ∼= A ⊗B−1 with A = O(A) and B = O(B). From 0 →O(−A) →O →OA →0
+we have
+(20.4.5.1)
+0 →L ⊗m(−B) →L ⊗(m+1) →L ⊗(m+1)|A →0.
+From 0 →O(−B) →O →OB →0, we have
+(20.4.5.2)
+0 →L ⊗m(−B) →L ⊗m →L ⊗m|B →0.
+Choose m large enough so that both L ⊗(m+1)|A and L ⊗m|B have vanishing
+higher cohomology (i.e., h>0 = 0 for both; use the inductive hypothesis that L is
+ample on all proper closed subvarieties, and Serre vanishing, Theorem 18.1.4(ii)).
+This implies that for i ≥2,
+Hi(X, L ⊗m)
+∼=
+Hi(X, L ⊗m(−B))
+(long exact sequence for (20.4.5.2))
+∼=
+Hi(X, L ⊗m+1)
+(long exact sequence for (20.4.5.1))
+so the higher cohomology stabilizes (is constant) for large m. From
+χ(X, L ⊗m) = h0(X, L ⊗m) −h1(X, L ⊗m) + constant,
+H0(L ⊗m) ̸= 0 for m ≫0, completing Step 2.
+So by replacing L by a suitably large multiple (ampleness is independent of
+taking tensor powers, Theorem 16.6.2), we may assume L has a section D. We
+now use D as a crutch.
+Step 3: L ⊗m is globally generated for m ≫0.
+As D is effective, L ⊗m is globally generated on the complement of D: we
+have a section nonvanishing on that big open set. Thus any base locus must be
+contained in D. Consider the short exact sequence
+(20.4.5.3)
+0 →L ⊗(m−1) →L ⊗m →L ⊗m|D →0
+Now L |D is ample by our inductive hypothesis. Choose m so large that H1(X, L ⊗m|D) =
+0 (Serre vanishing, Theorem 18.1.4(ii)). From the exact sequence associated to
+(20.4.5.3),
+φm : H1(X, L ⊗(m−1)) →H1(X, L ⊗m)
+is surjective for m ≫0. Using the fact that the H1(X, L ⊗m) are ﬁnite-dimensional
+vector spaces, as m grows, H1(X, L ⊗m) must eventually stabilize, so the φm are
+isomorphisms for m ≫0.
+Thus for large m, from the long exact sequence in cohomology for (20.4.5.3),
+H0(X, L ⊗m) →H0(X, L ⊗m|D) is surjective for m ≫0. But H0(X, L ⊗m|D) has no
+base points by our inductive hypothesis (applied to D), i.e., for any point p of D
+there is a section of L ⊗m|D not vanishing at p, so H0(X, L ⊗m) has no base points
+on D either, completing Step 3.
+
+
+[[page 558]]
+558
+The Rising Sea: Foundations of Algebraic Geometry
+Step 4. Thus L is a base-point-free line bundle with positive degree on each
+curve (by hypothesis of Theorem 20.4.1), so by Exercise 18.4.L we are done.
+□
+The following result is the key to proving Kleiman’s numerical criterion of
+ampleness, Theorem 20.4.7.
+20.4.6. Kleiman’s Theorem. — Suppose X is a projective k-scheme. If L is a nef
+invertible sheaf on X, then (L k · V) ≥0 for every irreducible subvariety V ⊂X of
+dimension k.
+As usual, this extends to the proper case, see [Kl1, Thm. IV.2.1]. And as usual,
+we postpone the proof until after we appreciate the consequences.
+20.4.B. EXERCISE.
+(a) (limit of amples is nef) If L and H are any two invertible sheaves such that
+L + ϵH is ample for all sufﬁciently small ϵ > 0, show that L is nef. (Hint:
+limϵ→0. This doesn’t require Kleiman’s Theorem.)
+(b) (nef + ample = ample) Suppose X is a projective k-scheme, H is ample, and
+L is nef. Show that L + ϵH is ample for all ϵ ∈Q≥0. (Hint: use the Nakai-
+Moishezon criterion: ((L + ϵH )k · V) > 0. This may help you appreciate the
+additive notation.)
+20.4.7. Theorem (Kleiman’s numerical criterion for ampleness). — Suppose X is
+a projective k-scheme.
+(a) The nef cone is the closure of the ample cone.
+(b) The ample cone is the interior of the nef cone.
+Side remark: of course (a) is false if “projective” is relaxed to “proper” (as
+the ample cone of a proper nonprojective variety is empty, but 0 is nef so the nef
+cone is nonempty). However, part (b) is true if X is proper and factorial (see [Kl1,
+Thm. IV.2.2] for a proof and a more general statement). Hence if X is smooth,
+proper, and nonprojective, then the interior of the nef cone is empty.
+20.4.C. EXERCISE.
+See [Kl1, p. 326, Ex. 2] for Mumford’s example of a non-
+ample line bundle on a smooth projective surface that meets every curve positively.
+Doesn’t this contradict Theorem 20.4.7?
+Proof. (a) Ample invertible sheaves are nef (Exercise 18.4.V(e)), and the nef cone
+is closed (Exercise 18.4.W), so the closure of the ample cone is contained in the
+cone. Conversely, each nef element of N1
+Q(X) is the limit of ample classes by Exer-
+cise 20.4.B(a), so the nef cone is contained in the closure of the ample cone.
+(b) As the ample cone is open (Proposition 20.4.3), the ample cone is contained
+in the interior of the nef cone. Conversely, suppose L is in the interior of the nef
+cone, and H is any ample class. Then L −ϵH is nef for all small enough positive
+ϵ. Then by Exercise 20.4.B(b), L = (L −ϵH ) + ϵH is ample.
+□
+Suitably motivated, we prove Kleiman’s Theorem 20.4.6.
+Proof. We may immediately reduce to the case where X is irreducible and reduced.
+We work by induction on n := dim X. The base case n = 1 is obvious. So we
+assume that (L dim V · V) ≥0 for all irreducible V not equal to X. We need only
+show that (L n · X) ≥0.
+
+
+[[page 559]]
+November 18, 2017 draft
+559
+Fix some very ample invertible sheaf H on X.
+20.4.D. EXERCISE.
+Show that (L k · H n−k · X) ≥0 for all k < n. (Hint: use the
+inductive hypothesis).
+Consider P(t) := ((L + tH )n · X) ∈Q[t]. We wish to show that P(0) ≥0.
+Assume otherwise that P(0) < 0. Now for t ≫0, L + tH is ample, so P(t) is
+positive for large t. Thus P(t) has positive real roots. Let t0 be the largest positive
+real root of t. (In fact there is only one positive root, as Exercise 20.4.D shows that
+all the nonconstant coefﬁcients of P(t) are nonnegative.
+20.4.E. EXERCISE. Show that for (rational) t > t0, L + tH is ample. Hint: use the
+Nakai-Moishezon criterion (Theorem 20.4.1); if V ̸= X is an irreducible subvariety,
+show that ((L + tH )dim V · V) > 0 by expanding (L + tH )dim V.
+Let Q(t) := (L · (L + tH )n−1 · X) and R(t) := (tH · (L + tH )n−1 · X), so
+P(t) = Q(t) + R(t).
+20.4.F. EXERCISE. Show that Q(t) ≥0 for all rational t > t0. Hint (which you will
+have to make sense of): (L +tH ) is ample by Exercise 20.4.E, so for N sufﬁciently
+large, N(L + tH ) is very ample. Use the idea of the proof of Proposition 20.1.4
+to intersect X with n −1 divisors in the class of N(L + tH ) so that “((N(L +
+tH ))n−1 · X) is an effective curve C”. Then (L · C) ≥0 as L is nef.
+Thus
+Q(t0) ≥0.
+20.4.G. EXERCISE. Show that R(t0) > 0. (Hint: Exercise 20.4.D.)
+Thus P(t0) > 0 as desired.
+□
+
+
+[[page 560]]

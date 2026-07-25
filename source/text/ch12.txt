@@ -1,0 +1,1828 @@
+# Regularity and smoothness  (pages 331-366)
+
+[[page 331]]
+CHAPTER 12
+Regularity and smoothness
+One natural notion we expect to see for geometric spaces is the notion of when
+an object is “smooth”. In algebraic geometry, this notion, called regularity, is easy
+to deﬁne (Deﬁnition 12.2.3) but a bit subtle in practice. This will lead us to a differ-
+ent related notion of when a variety is smooth (Deﬁnition 12.2.6).
+This chapter has many moving parts, of which §12.1–12.6 are the important
+ones. In §12.1, the Zariski tangent space is motivated and deﬁned. In §12.2, we de-
+ﬁne regularity and smoothness over a ﬁeld, the central topics of this chapter, and dis-
+cuss some of their important properties. In §12.3, we give a number of important
+examples, mostly in the form of exercises. In §12.4, we discuss Bertini’s Theorem,
+a fundamental classical result. In §12.5, we give many characterizations of discrete
+valuation rings, which play a central role in algebraic geometry. Having seen clues
+that “smoothness” is a “relative” notion rather than an “absolute” one, in §12.6 we
+deﬁne smooth morphisms (and in particular, ´etale morphisms), and give some of their
+properties. (We will revisit this deﬁnition in §21.3.1, once we know more.)
+The remaining sections are less central. In §12.7, we discuss the valuative cri-
+teria for separatedness and properness. In §12.8, we mention some more sophis-
+ticated facts about regular local rings. In §12.9, we prove the Artin-Rees Lemma,
+because it will have been invoked in §12.5 (and will be used later as well).
+12.1 The Zariski tangent space
+We begin by deﬁning the tangent space of a scheme at a point. It behaves like
+the tangent space you know and love at “smooth” points, but also makes sense at
+other points. In other words, geometric intuition at the “smooth” points guides
+the deﬁnition, and then the deﬁnition guides the algebra at all points, which in
+turn lets us reﬁne our geometric intuition.
+The deﬁnition is short but surprising. The main difﬁculty is convincing your-
+self that it deserves to be called the tangent space. This is tricky to explain, because
+we want to show that it agrees with our intuition, but our intuition is worse than
+we realize. So you should just accept this deﬁnition for now, and later convince
+yourself that it is reasonable.
+12.1.1. Deﬁnition. The Zariski cotangent space of a local ring (A, m) is deﬁned to
+be m/m2; it is a vector space over the residue ﬁeld A/m. The dual vector space is
+the Zariski tangent space. If X is a scheme, the Zariski cotangent space T ∨
+X,p at a
+point p ∈X is deﬁned to be the Zariski cotangent space of the local ring OX,p (and
+similarly for the Zariski tangent space TX,p). Elements of the Zariski cotangent
+331
+
+
+[[page 332]]
+332
+The Rising Sea: Foundations of Algebraic Geometry
+space are called cotangent vectors or differentials; elements of the tangent space
+are called tangent vectors.
+The cotangent space is more algebraically natural than the tangent space, in
+that the deﬁnition is shorter. There is a moral reason for this: the cotangent space
+is more naturally determined in terms of functions on a space, and we are very
+much thinking about schemes in terms of “functions on them”. This will come up
+later.
+Here are two plausibility arguments that this is a reasonable deﬁnition. Hope-
+fully one will catch your fancy.
+In differential geometry, the tangent space at a point is sometimes deﬁned as
+the vector space of derivations at that point. A derivation at a point p of a manifold
+is an R-linear operation that takes in functions f near p (i.e., elements of Op), and
+outputs elements f′(p) of R, and satisﬁes the Leibniz rule
+(fg)′ = f′g + g′f.
+(We will later deﬁne derivations in a more general setting, §21.2.17.) A derivation
+is the same as a map m →R, where m is the maximal ideal of Op. (The map
+Op →R extends this, via the map Op →m given by f −f(p).) But m2 maps to 0, as
+if f(p) = g(p) = 0, then
+(fg)′(p) = f′(p)g(p) + g′(p)f(p) = 0.
+Thus a derivation induces a map m/m2 →R, i.e., an element of (m/m2)∨.
+12.1.A. EXERCISE. Check that this is reversible, i.e., that any linear map m/m2 →R
+gives a derivation. In other words, verify that the Leibniz rule holds.
+Here is a second, vaguer, motivation that this deﬁnition is plausible for the
+cotangent space of the origin of An. (I prefer this one, as it is more primitive and
+elementary.) Functions on An should restrict to a linear function on the tangent
+space. What (linear) function does x2 + xy + x + y restrict to “near the origin”?
+You will naturally answer: x+y. Thus we “pick off the linear terms”. Hence m/m2
+are the linear functionals on the tangent space, so m/m2 is the cotangent space. In
+particular, you should picture functions vanishing at a point (i.e., lying in m) as
+giving functions on the tangent space in this obvious way.
+12.1.2. Old-fashioned example.
+Computing the Zariski tangent space is actually
+quite hands-on, because you can compute it just as you did when you learned
+multivariable calculus. In A3, we have a curve cut out by x + y + z2 + xyz = 0
+and x −2y + z + x2y2z3 = 0. (You can use Krull’s Principal Ideal Theorem 11.3.3
+to check that this is a curve, but it is not important to do so.) What is the tangent
+line near the origin? (Is it even smooth there?) Answer: the ﬁrst surface looks like
+x + y = 0 and the second surface looks like x −2y + z = 0. The curve has tangent
+line cut out by x + y = 0 and x −2y + z = 0. It is smooth (in the traditional sense).
+In multivariable calculus, the students work hard to get the answer, because we
+aren’t allowed to tell them to just pick out the linear terms.
+Let’s make explicit the fact that we are using. If A is a ring, m is a maximal
+ideal, and f ∈m is a function vanishing at the point [m] ∈Spec A, then the Zariski
+tangent space of Spec A/(f) at m is cut out in the Zariski tangent space of Spec A
+(at m) by the single linear equation f (mod m2). The next exercise will force you
+to think this through.
+
+
+[[page 333]]
+November 18, 2017 draft
+333
+12.1.B. IMPORTANT EXERCISE (“KRULL’S PRINCIPAL IDEAL THEOREM FOR TAN-
+GENT SPACES” — BUT MUCH EASIER THAN KRULL’S PRINCIPAL IDEAL THEO-
+REM 11.3.3!).
+Suppose A is a ring, and m a maximal ideal. If f ∈m, show
+that the Zariski tangent space of A/f is cut out in the Zariski tangent space of A
+by f (mod m2). (Note: we can quotient by f and localize at m in either order, as
+quotient and localization commute, (4.3.6.1).) Hence the dimension of the Zariski
+tangent space of Spec A/(f) at [m] is the dimension of the Zariski tangent space of
+Spec A at [m], or one less. (That last sentence should be suitably interpreted if the
+dimension is inﬁnite, although it is less interesting in this case.)
+Here is another example to see this principle in action, extending Example 12.1.2:
+x + y + z2 = 0 and x + y + x2 + y4 + z5 = 0 cuts out a curve, which obviously
+passes through the origin. If I asked my multivariable calculus students to calcu-
+late the tangent line to the curve at the origin, they would do calculations which
+would boil down (without them realizing it) to picking off the linear terms. They
+would end up with the equations x + y = 0 and x + y = 0, which cut out a plane,
+not a line. They would be disturbed, and I would explain that this is because the
+curve isn’t smooth at a point, and their techniques don’t work. We on the other
+hand bravely declare that the tangent space is cut out by x + y = 0, and (will soon)
+use this pathology as deﬁnition of what makes a point singular (or non-regular).
+(Intuitively, the curve near the origin is very close to lying in the plane x + y = 0.)
+Notice: the cotangent space jumped up in dimension from what it was “supposed
+to be”, not down. We will see that this is not a coincidence, in Theorem 12.2.1.
+12.1.C. EXERCISE. Suppose Y and Z are closed subschemes of X, both containing
+the point p ∈X.
+(a) Show that TZ,p is naturally a sub-κ(p)-vector space of TX,p.
+(b) Show that TY∩Z,p = TY,p ∩TZ,p, where ∩as usual in this context is scheme-
+theoretic intersection.
+(c) Show that TY∪Z,p contains the span of TY,p and TZ,p, where ∪as usual in this
+context is scheme-theoretic union.
+(d) Show that TY∪Z,p can be strictly larger than the span of TY,p and TZ,p. (Hint:
+Figure 4.5.)
+Here is a pleasant consequence of the notion of Zariski tangent space.
+12.1.3. Problem. Consider the ring A = k[x, y, z]/(xy −z2). Show that (x, z) is not
+a principal ideal.
+As dim A = 2 (why?), and A/(x, z) ∼= k[y] has dimension 1, we see that this
+ideal is codimension 1 (as codimension is the difference of dimensions for irre-
+ducible varieties, Theorem 11.2.9). Our geometric picture is that Spec A is a cone
+(we can diagonalize the quadric as xy −z2 = ((x + y)/2)2 −((x −y)/2)2 −z2, at
+least if char k ̸= 2 — see Exercise 5.4.J), and that (x, z) is a line on the cone. (See
+Figure 12.1 for a sketch.) This suggests that we look at the cone point.
+12.1.4. Solution.
+Let m = (x, y, z) be the maximal ideal corresponding to the
+origin. Then Spec A has Zariski tangent space of dimension 3 at the origin, and
+Spec A/(x, z) has Zariski tangent space of dimension 1 at the origin. But Spec A/(f)
+must have Zariski tangent space of dimension at least 2 at the origin by Exer-
+cise 12.1.B.
+
+
+[[page 334]]
+334
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 12.1. V(x, z) ⊂Spec k[x, y, z]/(xy −z2) is a line on a cone
+12.1.5. ⋆Remark.
+Another approach to solving the problem, not requiring the
+deﬁnition of the Zariski tangent space, is to use the fact that the ring is graded
+(where x, y, and z each have degree 1), and the ideal (x, z) is a homogeneous ideal.
+(You may enjoy thinking this through.) The advantage of using the tangent space
+is that it applies to more general situations where there is no grading. For example,
+(a) (x, z) is not a principal ideal of k[x, y, z]/(xy −z2 −z3). As a different example,
+(b) (x, z) is not a principal ideal of the local ring (k[x, y, z]/(xy −z2))(x,y,z) (the
+“germ of the cone”). However, we remark that the graded case is still very useful.
+The construction of replacing a ﬁltered ring by its “associated graded” ring can
+turn more general rings into graded rings (and can be used to turn example (a)
+into the graded case). The construction of completion can turn local rings into
+graded local rings (and can be used to turn example (b) into, essentially, the graded
+case). Filtered rings will come up in §12.9, the associated graded construction will
+implicitly come up in our discussions of the blow-up in §22.3, and many aspects
+of completions will be described in Chapter 29.
+12.1.D. EXERCISE.
+Show that (x, z) ⊂k[w, x, y, z]/(wz −xy) is a codimension 1
+ideal that is not principal, using the method of Solution 12.1.4. (See Figure 12.2
+for the projectivization of this situation — a line on a smooth quadric surface.)
+This example was promised just after Exercise 5.4.D. An improvement is given in
+Exercise 14.2.R.
+12.1.E. EXERCISE. Let A = k[w, x, y, z]/(wz−xy). Show that Spec A is not factorial.
+(Exercise 5.4.L shows that A is not a unique factorization domain, but this is not
+enough — why is the localization of A at the prime (w, x, y, z) not factorial? One
+possibility is to do this “directly”, by trying to imitate the solution to Exercise 5.4.L,
+but this is hard. Instead, use the intermediate result that in a unique factorization
+domain, any codimension 1 prime is principal, Lemma 11.1.6, and considering
+Exercise 12.1.D.) As A is integrally closed if char k ̸= 2 (Exercise 5.4.I(c)), this
+yields an example of a scheme that is normal but not factorial, as promised in
+Exercise 5.4.F. A slight generalization will be given in 22.4.N.
+12.1.F. LESS IMPORTANT EXERCISE (“HIGHER-ORDER DATA”).
+(This exercise is
+fun, but won’t be used.)
+(a) In Exercise 3.7.B, you computed the equations cutting out the (union of the)
+three coordinate axes of A3
+k. (Call this scheme X.) Your ideal should have had
+three generators. Show that the ideal cannot be generated by fewer than three
+
+
+[[page 335]]
+November 18, 2017 draft
+335
+FIGURE 12.2. The line V(x, z) on the smooth quadric surface
+V(wz −xy) ⊂P3.
+elements. (Hint: working modulo m = (x, y, z) won’t give any useful information,
+so work modulo a higher power of m.)
+(b) Show that the coordinate axes in A3
+k are not a regular embedding in A3
+k. (This
+was promised at the end of §8.4.)
+12.1.6. Morphisms and tangent spaces. Suppose π: X →Y, and π(p) = q. Then
+if we were in the category of differentiable manifolds, we would expect a tangent
+map, from the tangent space of p to the tangent space at q. Indeed that is the
+case; we have a map of stalks OY,q →OX,p, which sends the maximal ideal of
+the former n to the maximal ideal of the latter m (we have checked that this is
+a “local morphism” when we brieﬂy discussed locally ringed spaces, see §6.3.1).
+Thus n2 maps to m2, from which we see that n/n2 maps to m/m2. If (OX,p, m)
+and (OY,q, n) have the same residue ﬁeld κ, so n/n2 →m/m2 is a linear map of
+κ-vector spaces, we have a natural map (m/m2)∨→(n/n2)∨. This is the map
+from the tangent space of p to the tangent space at q that we sought. (Aside: note
+that the cotangent map always exists, without requiring p and q to have the same
+residue ﬁeld — a sign that cotangent spaces are more natural than tangent spaces
+in algebraic geometry.)
+Here are some exercises to give you practice with the Zariski tangent space. If
+you have some differential geometric background, the ﬁrst will further convince
+you that this deﬁnition correctly captures the idea of (co)tangent space.
+12.1.G. IMPORTANT EXERCISE (THE JACOBIAN COMPUTES THE ZARISKI COTAN-
+GENT SPACE).
+Suppose X is a ﬁnite type k-scheme. Then locally it is of the form
+Spec k[x1, . . . , xn]/(f1, . . . , fr). Show that the Zariski cotangent space at a k-valued
+point (a closed point with residue ﬁeld k) is given by the cokernel of the Jacobian
+
+
+[[page 336]]
+336
+The Rising Sea: Foundations of Algebraic Geometry
+map kr →kn given by the Jacobian matrix
+(12.1.6.1)
+J =
+⎛
+⎜
+⎝
+∂f1
+∂x1 (p)
+· · ·
+∂fr
+∂x1 (p)
+...
+...
+...
+∂f1
+∂xn (p)
+· · ·
+∂fr
+∂xn (p)
+⎞
+⎟
+⎠.
+(This makes precise our example of a curve in A3 cut out by a couple of equations,
+where we picked off the linear terms, see Example 12.1.2.) You might be alarmed:
+what does
+∂f
+∂x1 mean? Do you need deltas and epsilons? No! Just deﬁne deriva-
+tives formally, e.g.,
+∂
+∂x1
+(x2
+1 + x1x2 + x2
+2) = 2x1 + x2.
+Hint: Do this ﬁrst when p is the origin, and consider linear terms, just as in Exam-
+ple 12.1.2 and Exercise 12.1.B. For the general case, “translate p to the origin”.
+12.1.7. Remark.
+This result can be extended to closed points of X whose residue
+ﬁeld is separable over k (and in particular, to all closed points if char k = 0 or if
+k is ﬁnite), see Remark 21.3.10. The fact that we wait until Chapter 21 to show
+this does not mean that it needs to be so complicated; a more elementary proof is
+possible.
+12.1.8. Warning. It is more common in mathematics (but not universal) to deﬁne
+the Jacobian matrix as the transpose of this. But it will be more convenient for us
+to follow this minority convention.
+12.1.H. EXERCISE (THE CORANK OF THE JACOBIAN IS INDEPENDENT OF THE PRE-
+SENTATION).
+Suppose A is a ﬁnitely-generated k-algebra, generated by x1, ...,
+xn, with ideal of relations I generated by f1, ..., fr. Let p be a point of Spec A.
+(a) Suppose g ∈I. Show that appending the column of partials of g to the Jacobian
+matrix (12.1.6.1) does not change the corank at p. Hence show that the corank of
+the Jacobian matrix at p does not depend on the choice of generators of I.
+(b) Suppose q(x1, . . . , xn) ∈k[x1, . . . , xn]. Let h be the polynomial y−q(x1, . . . , xn) ∈
+k[x1, . . . , xn, y]. Show that the Jacobian matrix of (f1, . . . , fr, h) with respect to
+the variables (x1, . . . , xn, y) has the same corank at p as the Jacobian matrix of
+(f1, . . . , fr) with respect to (x1, . . . , xn). Hence show that the corank of the Jaco-
+bian matrix at p is independent of the choice of generators for A.
+12.1.I. EXERCISE.
+Suppose X is a k-scheme. Describe a natural bijection from
+Mork(Spec k[ϵ]/(ϵ2), X) to the data of a point p with residue ﬁeld k (necessarily a
+closed point) and a tangent vector at p. (This is important, for example in defor-
+mation theory.)
+12.1.J. EXERCISE.
+Find the dimension of the Zariski tangent space at the point
+[(2, 2i)] of Z[2i] ∼= Z[x]/(x2 + 4). Find the dimension of the Zariski tangent space
+at the point [(2, x)] of Z[
+√
+−2] ∼= Z[x]/(x2 + 2). (If you prefer geometric versions
+of the same examples, replace Z by C, and 2 by y: consider C[x, y]/(x2 + y2) and
+C[x, y]/(x2 + y).)
+
+
+[[page 337]]
+November 18, 2017 draft
+337
+12.2 Regularity, and smoothness over a ﬁeld
+The key idea in the deﬁnition of regularity is contained in the following result,
+that “the dimension of the Zariski tangent space is at least the dimension of the
+local ring”.
+12.2.1. Theorem. — Suppose (A, m, k) is a Noetherian local ring. Then dim A ≤
+dimk m/m2.
+12.2.2. Proof of Theorem 12.2.1.
+Note that m is ﬁnitely generated (as A is Noether-
+ian), so m/m2 is a ﬁnitely generated (A/m = k)-module, hence ﬁnite-dimensional.
+Say dimk m/m2 = n. Choose a basis of m/m2, and lift it to elements f1, ..., fn of m.
+Then by Nakayama’s Lemma (version 4, Exercise 7.2.H), (f1, . . . , fn) = m.
+Then by Exercise 11.3.I (a consequence of Krull’s Height Theorem 11.3.7), dim A ≤
+n.
+□
+12.2.3. Deﬁnition.
+If equality holds in Theorem 12.2.1, we say that A is a regular
+local ring. In particular, regular local rings are Noetherian by deﬁnition. (If a Noe-
+therian ring A is regular at all of its prime ideals, i.e., if Ap is a regular local ring
+for all prime ideals p of A, then A is said to be a regular ring. We basically won’t
+use this terminology. Fact 12.8.2 reassuringly implies that regular local rings are
+indeed regular rings.) A locally Noetherian scheme X is regular at a point p if the
+local ring OX,p is regular. (The word nonsingular is often used as well, notably in
+the case when X is ﬁnite type over a ﬁeld, but for the sake of consistency we will
+use “regular” throughout.) It is singular at the point otherwise, and we say that
+the point is a singularity. (The word nonregular is also used, but for the sake of
+consistency, we will use “singular”, despite the fact that this choice is inconsistent
+with our choice of “regular” over “nonsingular”. Possible motivation for the in-
+consistency: “regular local ring” and “singularity” are both standard terminology,
+so at some point we are forced to make a choice.) A scheme is regular (or nonsin-
+gular) if it is regular at all points. It is singular (or nonregular) otherwise (i.e., if it
+is singular at at least one point — if it has a singularity).
+12.2.A. EXERCISE. Show that a dimension 0 Noetherian local ring is regular if and
+only if it is a ﬁeld.
+You will hopefully gradually become convinced that this is the right notion of
+“smoothness” of schemes. Remarkably, Krull introduced the notion of a regular
+local ring for purely algebraic reasons, some time before Zariski realized that it
+was a fundamental notion in geometry in 1947.
+12.2.B. EXERCISE. Suppose X is a ﬁnite type k-scheme (such as a variety) of pure
+dimension n, and p is a nonsingular closed point of X, so OX,p is a regular local
+ring of dimension n. Suppose f ∈OX,p. Show that OX,p/(f) is a regular local ring
+of dimension n−1 if and only if f ∈m\m2. (Hint: Krull’s Principal Ideal Theorem
+for tangent spaces, Exercise 12.1.B.)
+12.2.C. EXERCISE (THE SLICING CRITERION FOR REGULARITY).
+Suppose X is a
+ﬁnite type k-scheme (such as a variety), D is an effective Cartier divisor on X
+(Deﬁnition 8.4.1), and p ∈D. Show that if p is a regular point of D then p is
+
+
+[[page 338]]
+338
+The Rising Sea: Foundations of Algebraic Geometry
+a regular point of X. (Hint: Krull’s Principal Ideal Theorem for tangent spaces,
+Exercise 12.1.B.)
+12.2.4. The Jacobian criterion.
+A ﬁnite type k-scheme is locally of the form Spec k[x1, . . . , xn]/(f1, . . . , fr). The
+Jacobian criterion for regularity (Exercise 12.2.D) gives a hands-on method for
+checking for singularity at closed points, using the equations f1, ..., fr, if k = k.
+12.2.D. IMPORTANT EXERCISE (THE JACOBIAN CRITERION — EASY, GIVEN EXER-
+CISE 12.1.G). Suppose X = Spec k[x1, . . . , xn]/(f1, . . . , fr) has pure dimension d.
+Show that a k-valued point p ∈X is regular if and only if the corank of the Jacobian
+matrix (12.1.6.1) (the dimension of the cokernel) at p is d.
+12.2.E. EASY EXERCISE.
+Suppose k = k. Show that the singular closed points of
+the hypersurface f(x1, . . . , xn) = 0 in An
+k are given by the equations
+f = ∂f
+∂x1
+= · · · = ∂f
+∂xn
+= 0.
+(Translation: the singular points of f = 0 are where the gradient of f vanishes. This
+is not shocking.)
+12.2.5. Smoothness over a ﬁeld. There seem to be two serious drawbacks with the
+Jacobian criterion. For ﬁnite type schemes over k, the criterion gives a necessary
+condition for regularity, but it is not obviously sufﬁcient, as we need to check reg-
+ularity at non-closed points as well. We can prove sufﬁciency by working hard to
+show Fact 12.8.2, which implies that the non-closed points must be regular as well.
+A second failing is that the criterion requires k to be algebraically closed. These
+problems suggest that old-fashioned ideas of using derivatives and Jacobians are
+ill-suited to the fancy modern notion of regularity. But that is wrong — the fault
+is with the concept of regularity. There is a better notion of smoothness over a ﬁeld.
+Better yet, this idea generalizes to the notion of a smooth morphism of schemes (to
+be discussed in §12.6, and again in Chapter 25), which behaves well in all possible
+ways (including in the sense of §7.1.1). This is another sign that some properties
+we think of as of objects (“absolute notions”) should really be thought of as prop-
+erties of morphisms (“relative notions”). We know enough to imperfectly (but
+correctly) deﬁne what it means for a scheme to be k-smooth, or smooth over k.
+12.2.6. Deﬁnition. A k-scheme is k-smooth of dimension d, or smooth of dimen-
+sion d over k, if it is of pure dimension d, and there exists a cover by afﬁne open
+sets Spec k[x1, . . . , xn]/(f1, . . . , fr) where the Jacobian matrix has corank d at all
+points. (In particular, it is locally of ﬁnite type.) A k-scheme is smooth over k if it
+is smooth of some dimension. The k is often omitted when it is clear from context.
+12.2.F. EXERCISE (FIRST EXAMPLES).
+(a) Show that An
+k is smooth for any n and k. For which characteristics is the curve
+y2z = x3 −xz2 in P2
+k smooth (cf. Exercise 12.3.C)?
+(b) Suppose f ∈k[x1, . . . , xn] is a polynomial such that the system of equations
+f = ∂f
+∂x1
+= · · · = ∂f
+∂xn
+= 0
+
+
+[[page 339]]
+November 18, 2017 draft
+339
+has no solutions in k. Show that the hypersurface f = 0 in An
+k is smooth. (Compare
+this to Exercise 12.2.E, which has the additional hypothesis k = k.)
+12.2.G. EXERCISE (SMOOTHNESS OF VARIETIES IS PRESERVED BY EXTENSION OF
+BASE FIELD).
+Suppose X is a ﬁnite type k-scheme, and k ⊂ℓis a ﬁeld extension.
+Show that if X is smooth over k then X×Spec kSpec ℓis smooth over ℓ. (The converse
+will be proved in Exercise 21.3.C.)
+The next exercise shows that we need only check closed points, thereby mak-
+ing a connection to classical geometry.
+12.2.H. EXERCISE. Show that if the Jacobian matrix for X = Spec k[x1, . . . , xn]/(f1, . . . fr)
+has corank d at all closed points, then it has corank d at all points. (Hint: the locus
+where the Jacobian matrix has corank d can be described in terms of vanishing and
+nonvanishing of determinants of certain explicit matrices.)
+12.2.7. You can check that any open subset of a smooth k-variety is also a smooth k-
+variety. With what we know now, we could show that this implies that k-smoothness
+is equivalent to the Jacobian being corank d everywhere for every afﬁne open cover
+(and by any choice of generators of the ring corresponding to such an open set).
+Indeed, you should feel free to do this if you cannot restrain yourself. But the
+cokernel of the Jacobian matrix is secretly the space of differentials (which might
+not be surprising if you have experience with differentials in differential geome-
+try), so this will come for free when we give a better version of this deﬁnition in
+Deﬁnition 21.3.1. The current imperfect deﬁnition will sufﬁce for us to work out
+examples. And if you don’t want to wait until Deﬁnition 21.3.1, you can use Ex-
+ercise 12.2.I below to show that if k algebraically closed, then smoothness can be
+checked on any open cover.
+12.2.8. In defense of regularity.
+Having made a spirited case for smoothness, we
+should be clear that regularity is still very useful. For example, it is the only con-
+cept which makes sense in mixed characteristic. In particular, Z is regular at its
+points (it is a regular ring), and more generally, discrete valuation rings are incred-
+ibly useful examples of regular rings.
+12.2.9. Regularity vs. smoothness.
+12.2.I. EXERCISE. Suppose X is a ﬁnite type scheme of pure dimension d over an
+algebraically closed ﬁeld k = k. Show that X is regular at its closed points if and
+only if it is smooth. (We will soon learn that for ﬁnite type k-schemes, regularity at
+closed points is the same as regularity everywhere, Theorem 12.8.3.) Hint to show
+regularity implies smoothness: use the Jacobian criterion to show that the corank
+of the Jacobian is d at the closed points of X. Then use Exercise 12.2.H.
+More generally, if k is perfect (e.g., if char k = 0 or k is a ﬁnite ﬁeld), then
+smoothness is the same as regularity at closed points (see Exercise 21.3.D). More
+generally still, we will later prove the following fact. We mention it now because
+it will make a number of statements cleaner long before we ﬁnally prove it. (There
+will be no circularity.)
+
+
+[[page 340]]
+340
+The Rising Sea: Foundations of Algebraic Geometry
+12.2.10. Smoothness-Regularity Comparison Theorem. —
+(a) If k is perfect, every regular ﬁnite type k-scheme is smooth over k.
+(b) Every smooth k-scheme is regular (with no hypotheses on perfection).
+Part (a) will be proved in Exercise 21.3.D. Part (b) will be proved in §25.2.3.
+The fact that Theorem 12.2.10 will be proved so far in the future does not mean
+that we truly need to wait that long. We could prove both parts by the end of this
+chapter, with some work. We instead postpone the proof until we have machinery
+that will do much of the work for us. But if you wish some insight right away, here
+is the outline of the argument for (b), which you can even try to implement after
+reading this chapter. We will soon show (in Exercise 12.3.O) that An
+k is regular for
+all ﬁelds k. Once we know the deﬁnition of ´etale morphism, we will realize that
+every smooth variety locally admits an ´etale morphism to An
+k (Exercise 12.6.E).
+You can then show that an if π: X →Y is an ´etale morphism of locally Noetherian
+schemes, and p ∈X, then p is regular if π(p) is regular. This will be shown in
+Exercise 25.2.D, but you could reasonably do this after reading the deﬁnition of
+´etaleness.
+12.2.11. Caution: Regularity does not imply smoothness.
+If k is not perfect, then
+regularity does not imply smoothness, as demonstrated by the following exam-
+ple. Let k = Fp(u), and consider the hypersurface X = Spec k[x]/(xp −u). Now
+k[x]/(xp −u) is a ﬁeld, hence regular.
+But if f(x) = xp −u, then f(u1/p) =
+df
+dx(u1/p) = 0, so the Jacobian criterion fails — X is not smooth over k. (Never
+forget that smoothness requires a choice of ﬁeld — it is a “relative” notion, and we
+will later deﬁne smoothness over an arbitrary scheme, in §12.6.) Technically, this
+argument is not yet complete: as noted in §12.2.7, we have not shown that it suf-
+ﬁces to check the Jacobian on any afﬁne cover. But as mentioned in §12.2.7, this will
+be rectiﬁed when we give a better deﬁnition of smoothness in Deﬁnition 21.3.1.
+In case the previous example is too “small” to be enlightening (because the
+scheme in question is smooth over a different ﬁeld, namely k[x]/(xp−u)), here is an-
+other. Let k = Fp(u) as before, with p > 2, and consider the curve Spec k[x, y]/(y2−
+xp + u). Then the closed point (y, xp −u) is regular but not smooth.
+Thus you should not use “regular” and “smooth” interchangeably.
+12.2.12. Regular local rings are integral domains.
+You might expect from geometric intuition that a scheme is “locally irreducible”
+at a “smooth” point. Put algebraically:
+12.2.13. Theorem. — Suppose (A, m, k) is a regular local ring of dimension n. Then A
+is an integral domain.
+Before proving it, we give some consequences.
+12.2.J. EXERCISE.
+Suppose p is a regular point of a Noetherian scheme X. Show
+that only one irreducible component of X passes through p.
+12.2.K. EASY EXERCISE.
+Show that a nonempty regular Noetherian scheme is
+irreducible if and only if it is connected.
+12.2.L. IMPORTANT EXERCISE (REGULAR SCHEMES IN REGULAR SCHEMES ARE
+REGULAR EMBEDDINGS).
+
+
+[[page 341]]
+November 18, 2017 draft
+341
+(a) Suppose (A, m, k) is a regular local ring of dimension n, and I ⊂A is an ideal
+of A cutting out a regular local ring of dimension d. Let r = n −d. Show that
+Spec A/I is a regular embedding in Spec A. Hint: show that there are elements
+f1, . . . , fr of I spanning the k-vector space I/(I ∩m2). Show that the quotient of
+A by both (f1, . . . , fr) and I yields dimension d regular local rings. Show that a
+surjection of integral domains of the same dimension must be an isomorphism.
+(b) Suppose π : X →Y is a closed embedding of regular schemes. Show that π is a
+regular embedding.
+Exercise 12.2.L has the following striking geometric consequence.
+12.2.M. EXERCISE (GENERALIZING EXERCISE 11.3.E). Suppose dimension d, and
+X and Y are equidimensional subvarieties (possibly singular) of Ad
+k codimension
+m and n respectively. Show that every component of X ∩Y has codimension at
+most m + n in Ad
+k as follows. Show that the diagonal Ad
+k ∼= ∆⊂Ad
+k ×k Ad
+k ∼=
+A2d
+k
+is a regular embedding of codimension d. Then follow the rest of the hint to
+Exercise 11.3.E.
+12.2.14. Remark.
+The following example shows that the regularity hypotheses in
+Exercise 12.2.M cannot be (completely) dropped. Let W = Spec k[w, x, y, z]/(wz −
+xy) be the cone over the smooth quadric surface, which is an integral threefold.
+Let X be the surface w = x = 0 and Y the surface y = z = 0; both lie in W. Then
+X ∩Y is just the origin, so we have two codimension 1 subvarieties meeting in a
+codimension 3 subvariety. (It is no coincidence that X and Y are the afﬁne cones
+over two lines in the same ruling, see Exercise 8.2.M. This example will arise again
+in Exercise 22.4.N.)
+12.2.15. Proof of Theorem 12.2.13 (following [Liu, Prop. 2.11]). We prove the result by
+induction on n. The case n = 0 follows from Exercise 12.2.A (dimension 0 regular
+local rings are ﬁelds, which are certainly integral domains). We now assume n > 0,
+and that we have proved the result for smaller dimension. Fix any f ∈m \ m2. By
+Exercise 12.1.B, the Zariski tangent space of the local ring A/(f) (at its maximal
+ideal m) has dimension n −1. By Exercise 11.3.B, dim A/(f) ≥n −1. Thus by
+Theorem 12.2.1, dim A/(f) = n −1, and A/(f) is a regular local ring. By our
+inductive hypothesis, A/(f) is an integral domain (of dimension n −1).
+Now choose any minimal prime ideal p of A with dim A/p = n. We wish to
+show that p = (0). The Zariski cotangent space of A/p is a quotient of that of A,
+and thus has dimension at most n. But dim A/p = n, so by Theorem 12.2.1, A/p
+is a regular local ring of dimension n. By the argument of the previous paragraph
+with A replaced by A/p, we see that A/(p+(f)) is an integral domain of dimension
+n −1. But it is a quotient of A/(f). The only way one integral domain can be the
+quotient of another of the same dimension is if the quotient is an isomorphism (as
+discussed in the hint to Exercise 12.2.L(a)).
+Thus p + (f) = (f), i.e., p ⊂fA. Hence each element u of p can be written as fv
+for some v ∈A. As f /∈p (as dim A/(p + (f)) = n −1 < n = dim A/p), we have
+v ∈p, and so p ⊂fp.
+Clearly fp ⊂p, so p = fp. Then by the second version of Nakayama’s Lemma 7.2.9,
+p = (0) as desired.
+□
+
+
+[[page 342]]
+342
+The Rising Sea: Foundations of Algebraic Geometry
+12.2.16. ⋆⋆Checking regularity of k-schemes at closed points by base changing
+to k.
+(We revisit these ideas using a different approach in 21.3.E, so you should read
+this only if you are particularly curious.) The Jacobian criterion is a great criterion
+for checking regularity of ﬁnite type k-schemes at k-valued points. The following
+result extends its applicability to more general closed points.
+Suppose X is a ﬁnite type k-scheme of pure dimension n, and p ∈X is a closed
+point with residue ﬁeld k′. By the Nullstellensatz 3.2.5, k′/k is a ﬁnite extension
+of ﬁelds; suppose that it is separable. Deﬁne π: Xk := X ×k k →X by base change
+from Spec k →Spec k.
+12.2.N. EXERCISE.
+(a) Suppose f(x) ∈k[x] is a separable polynomial (i.e., f has distinct roots in k),
+and irreducible, so k′′ := k[x]/(f(x)) is a ﬁeld extension of k. Show that k′′ ⊗k k is,
+as a ring, k × · · · × k, where there are deg f = deg k′′/k factors.
+(b) Show that π−1(p) consists of deg(k′/k) reduced points.
+12.2.O. EXERCISE.
+Suppose p is a closed point of X, with residue ﬁeld k′ that is
+separable over k of degree d. Show that Xk is regular at all the preimages p1, ...,
+pd of p if and only if X is regular at p as follows.
+(a) Reduce to the case X = Spec A.
+(b) Let m ⊂A be the maximal ideal corresponding to p. By tensoring the
+exact sequence 0 →m →A →k′ →0 with k (ﬁeld extensions preserve
+exactness of sequences of vector spaces), we have the exact sequence
+0 →m ⊗k k →A ⊗k k →k′ ⊗k k →0.
+Show that m ⊗k k ⊂A ⊗k k is the ideal corresponding to the pullback of
+p to Spec A ⊗k k. Verify that (m ⊗k k)2 = m2 ⊗k k.
+(c) By tensoring the short exact sequence of k-vector spaces 0 →m2 →m →
+m/m2 →0 with k, show that
+d
+.
+i=1
+dimk TXk,pi = d dimk ′ TX,p.
+(d) Use Exercise 11.1.G(a) and the inequalities dimk TXk,pi ≥dim Xk and
+dimk ′ TX,p ≥dim X (Theorem 12.2.1) to conclude.
+12.2.17. Remark. In fact, regularity at a single pi is enough to conclude regularity
+at p. You can show this by following up on Exercise 12.2.O; ﬁrst deal with the
+case when k′/k is Galois, and obtain some transitive group action of Gal(k′/k) on
+{p1, . . . , pd}. Another approach is given in Exercise 21.3.E.
+12.2.18. Remark.
+In Exercise 21.3.D, we will use this to prove that a variety over
+a perfect ﬁeld is smooth if and only if it is regular at all closed points (cf. the
+Smoothness-Regularity Comparison Theorem 12.2.10).
+12.3 Examples
+
+
+[[page 343]]
+November 18, 2017 draft
+343
+We now explore regularity in practice through a series of examples and exer-
+cises. Much of this discussion is secretly about smoothness rather than regularity.
+In particular, in order to use the Jacobian criterion, we will usually work over an
+algebraically closed ﬁeld.
+12.3.1. Geometric examples.
+12.3.A. EASY EXERCISE. Suppose k is a ﬁeld. Show that A1
+k and A2
+k are regular, by
+directly checking the regularity of all points. Show that P1
+k and P2
+k are regular. (The
+generalization to arbitrary dimension is harder, so we leave it to Exercise 12.3.O.)
+12.3.B. EXERCISE (THE EULER OR JACOBIAN TEST FOR PROJECTIVE HYPERSUR-
+FACES). Suppose k = k. Show that the singular closed points of the hypersurface
+f = 0 in Pn
+k correspond to the locus
+f = ∂f
+∂x0
+= · · · = ∂f
+∂xn
+= 0.
+If the degree of the hypersurface is not divisible by char k (e.g., if char k = 0), show
+that it sufﬁces to check
+∂f
+∂x0 = · · · =
+∂f
+∂xn = 0. Hint: show that (deg f)f = ,
+i xi ∂f
+∂xi .
+(In fact, this will give the singular points in general, not just the singular closed
+points, cf. §12.2.5. We won’t use this, so we won’t prove it.)
+12.3.C. EXERCISE.
+Suppose that k = k does not have characteristic 2. Show that
+y2z = x3 −xz2 in P2
+k is an irreducible regular curve. (Eisenstein’s Criterion gives
+one way of showing irreducibility. Warning: we didn’t specify char k ̸= 3, so be
+careful when using the Euler test.)
+12.3.D. EXERCISE.
+Suppose k = k has characteristic not 2. Show that a quadric
+hypersurface in Pn is regular if and only if it is maximal rank. (“Maximal rank”
+was deﬁned in Exercise 5.4.J.)
+12.3.E. EXERCISE.
+Suppose k = k has characteristic 0. Show that there exists a
+regular (projective) plane curve of degree d. Hint: try a “Fermat curve” xd + yd +
+zd = 0. (Feel free to weaken the hypotheses. Bertini’s Theorem 12.4.2 will give
+another means of showing existence.)
+12.3.F. EXERCISE (SEE FIGURE 12.3).
+Find all the singular closed points of the
+following plane curves. Here we work over k = k of characteristic 0 to avoid
+distractions.
+(a) y2 = x2 + x3. This is an example of a node.
+(b) y2 = x3. This is called a cusp; we met it earlier in Exercise 9.7.F.
+(c) y2 = x4. This is called a tacnode; we met it earlier in Exercise 9.7.G.
+(A precise deﬁnition of a node etc. will be given in Deﬁnition 29.3.1.)
+12.3.G. EXERCISE.
+Suppose k = k. Use the Jacobian criterion appropriately to
+show that the twisted cubic Proj k[w, x, y, z]/(wz −xy, wy −x2, xz −y2) is regular.
+(You can do this, without any hypotheses on k, using the fact that it is isomorphic
+to P1. But do this with the explicit equations, for the sake of practice. The twisted
+cubic was deﬁned in Exercise 8.2.A.)
+
+
+[[page 344]]
+344
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 12.3. Plane curve singularities
+12.3.2. Tangent planes and tangent lines.
+Suppose a scheme X ⊂An is cut out by equations f1, ..., fr, and X is regular
+of dimension d at the k-valued point a = (a1, . . . , an). Then the tangent d-plane
+to X at p (sometimes denoted TpX) is given by the r equations
+" ∂fi
+∂x1
+(a)
+#
+(x1 −a1) + · · · +
+" ∂fi
+∂xn
+(a)
+#
+(xn −an) = 0,
+where (as in (12.1.6.1)) ∂fi
+∂x1 (a) is the evaluation of ∂fi
+∂x1 at a = (a1, . . . , an).
+12.3.H. EXERCISE. Why is this independent of the choice of deﬁning equations f1,
+..., fr of X?
+The Jacobian criterion (Exercise 12.2.D) ensures that these r equations indeed
+cut out a d-plane. (If d = 1, this is called the tangent line.) This can be readily
+shown to be notion of tangent plane that we see in multivariable calculus, but
+note that here this is the deﬁnition, and thus don’t have to worry about δ’s and ϵ’s.
+Instead we will have to just be careful that it behaves the way we want it to.
+12.3.I. EXERCISE.
+Compute the tangent line to the curve of Exercise 12.3.F(b) at
+(1, 1).
+12.3.J. EXERCISE. Suppose X ⊂Pn
+k (k as usual a ﬁeld) is cut out by homogeneous
+equations f1, ..., fr, and p ∈X is a k-valued point that is regular of dimension
+d. Deﬁne the (projective) tangent d-plane to X at p. (Deﬁnition 8.2.3 gives the
+deﬁnition of a d-plane in Pn
+k, but you shouldn’t need to refer there.)
+12.3.3. Side Remark to help you think cleanly.
+We would want the deﬁnition of
+tangent k-plane to be natural in the sense that for any automorphism σ of An
+k (or,
+in the case of the previous Exercise, Pn
+k), σ(TpX) = Tσ(p)σ(X). You could verify this
+by hand, but you can also say this in a cleaner way, by interpreting the equations
+cutting out the tangent space in a coordinate free manner. Informally speaking, we
+are using the canonical identiﬁcation of n-space with the tangent space to n-space
+at p, and using the fact that the Jacobian “linear transformation” cuts out TpX in
+TpAn in a way independent of choice of coordinates on An or deﬁning equations
+of X. Your solution to Exercise 12.3.H will help you start to think in this way.
+12.3.K. EXERCISE.
+Suppose X ⊂Pn
+k is a degree d hypersurface cut out by f = 0,
+and L is a line not contained in X. Exercise 8.2.E (a case of B´ezout’s Theorem)
+showed that X and L meet at d points, counted “with multiplicity”. Suppose L
+meets X “with multiplicity at least 2” at a k-valued point p ∈L ∩X, and that p is
+
+
+[[page 345]]
+November 18, 2017 draft
+345
+a regular point of X. Show that L is contained in the tangent plane to X at p. (Do
+you have a picture of this in your mind?)
+12.3.4. Arithmetic examples.
+12.3.L. EASY EXERCISE. Show that Spec Z is a regular curve.
+12.3.M. EXERCISE. (This tricky exercise is for those who know about the primes of
+the Gaussian integers Z[i].) There are several ways of showing that Z[i] is dimen-
+sion 1. (For example: (i) it is a principal ideal domain; (ii) it is the normalization of
+Z in the ﬁeld extension Q(i)/Q; (iii) using Krull’s Principal Ideal Theorem 11.3.3
+and the fact that dim Z[x] = 2 by Exercise 11.1.H.) Show that Spec Z[i] is a regular
+curve. (There are several ways to proceed. You could use Exercise 12.1.B. As an
+example to work through ﬁrst, consider the prime (2, 1+i), which is cut out by the
+equations 2 and 1 + x in Spec Z[x]/(x2 + 1).) We will later (§12.5.10) have a simpler
+approach once we discuss discrete valuation rings.
+12.3.N. EXERCISE.
+Show that [(5, 5i)] is the unique singular point of Spec Z[5i].
+(Hint: Z[i]5 ∼= Z[5i]5. Use the previous exercise.)
+12.3.5. Back to geometry: An
+k is regular.
+The key step to showing that An
+k is regular (where k is a ﬁeld) is the following.
+12.3.6. Proposition. — Suppose (B, n, k) is a regular local ring of dimension d. Let
+φ: B →B[x]. Suppose p is a prime ideal of A := B[x] such that nB[x] ⊂p. Then Ap is a
+regular local ring.
+Proof. Geometrically: we have a morphism π: X = Spec B[x] →Y = Spec B, and
+π([p]) = [n]. The ﬁber π−1([n]) = Spec(B[x]/nB[x]) = Spec k[x]. Thus either (i) [p] is
+the ﬁber A1
+k above [n], or (ii) [p] is a closed point of the ﬁber A1
+k.
+Before considering these two cases, we make two remarks. As (B, n) is a regu-
+lar local ring of dimension d, n is generated by d elements of B, say f1, ..., fd (as
+discussed in the proof of Theorem 12.2.1), and there is a chain of prime ideals
+(12.3.6.1)
+0 = q0 ⊂q1 ⊂· · · ⊂qd = n.
+Case (i): [p] is the ﬁber A1
+k. In this case, p = nB[x]. Thus by Krull’s Height
+Theorem 11.3.7, the height of p = nB[x] is at most d, because p is generated by the
+d elements f1, ..., fd. But p has codimension at least d: given the chain (12.3.6.1)
+ending with n, we have a corresponding chain of prime ideals of B[x] ending with
+nB[x]. Hence the codimension of p is precisely d, and pAp is generated by f1, ...,
+fd, implying that it is a regular local ring.
+Case (ii): [p] is a closed point of the ﬁber A1
+k. The closed point p of k[x] corresponds
+to some monic irreducible polynomial g(x) ∈k[x]. Arbitrarily lift the coefﬁcients
+of g to B; we sloppily denote the resulting polynomial in B[x] by g(x) as well.
+Then p = (f1, . . . , fd, g), so by Krull’s Height Theorem 11.3.7, the codimension of
+p is at most d + 1. But p has codimension at least d + 1: given the chain (12.3.6.1)
+ending with n, we have a corresponding chain in B[x] ending with nB[x], and we
+can extend it by appending p. Hence the height of p is precisely d + 1, and pAp is
+generated by f1, ..., fd, g, implying that it is a regular local ring.
+□
+
+
+[[page 346]]
+346
+The Rising Sea: Foundations of Algebraic Geometry
+12.3.O. EXERCISE.
+Use Proposition 12.3.6 to show that if X is a regular (locally
+Noetherian) scheme, then so is X × A1. In particular, show that An
+k is regular.
+12.4 Bertini’s Theorem
+We now discuss Bertini’s Theorem, a fundamental classical result.
+12.4.1. Deﬁnition: dual projective space.
+The dual (or dual projective space) to
+Pn
+k (with coordinates x0, ..., xn), is informally the space of hyperplanes in Pn
+k.
+Somewhat more precisely, it is a projective space Pn
+k with coordinates a0, ..., an
+(which we denote Pn∨
+k
+with the futile intent of preventing confusion), along with
+the data of the “incidence variety” or “incidence correspondence” I ⊂Pn × Pn∨
+cut out by the equation a0x0+· · ·+anxn = 0. Note that the k-valued points of Pn∨
+indeed correspond to hyperplanes in Pn deﬁned over k, and this is also clearly a
+duality relation (there is a symmetry in the deﬁnition between the x-variables and
+the a-variables). So this is concrete enough to use in practice, and extends over an
+arbitrary base (notably Spec Z). (But if you have a delicate and reﬁned sensibility,
+you may want to come up with a coordinate-free deﬁnition.)
+12.4.2. Bertini’s Theorem. — Suppose X is a smooth subvariety of Pn
+k. Then there is
+a nonempty (=dense) open subset U of dual projective space Pn∨
+k
+such that for any closed
+point [H] ∈U, H doesn’t contain any component of X, and the scheme H ∩X is k-smooth.
+The hypothesis that k is algebraically closed is not essential (even in the proof
+below): see Exercise 12.4.A.
+We remark that any theorem of this ﬂavor is often called a “Bertini Theorem”.
+One example is the Kleiman-Bertini Theorem 25.3.7, which was not proved jointly
+by Kleiman and Bertini.
+As an application of Bertini’s Theorem 12.4.2, a general degree d > 0 hyper-
+surface in Pn
+k intersects X in a regular subvariety of codimension 1 in X: replace
+X "→Pn with the composition
+X
+% Pn! "
+νd % PN
+where νd is the dth Veronese embedding (8.2.8). Here “general” has its usual
+meaning in algebraic geometry, see §9.3.6, except that we are considering only
+closed points of U ⊂Pn∨
+k .
+A useful consequence of this, taking X = Pn: we
+immediately see that there exists a smooth degree d hypersurface in Pn (over an
+algebraically closed ﬁeld k), without any messing around with speciﬁc equations
+(as in the special case Exercise 12.3.E).
+Exercise 25.3.D gives a useful improvement of Bertini’s Theorem in character-
+istic 0 (see Exercise 25.3.E).
+Proof. In order to keep the proof as clean as possible, we assume X is irreducible,
+but essentially the same proof applies in general.
+The central idea of the proof is quite naive. We will describe the hyperplanes
+that are “bad”, and show that they form a closed subset of dimension at most n−1
+of Pn
+k
+∨, and hence that the complement is a dense open subset. Somewhat more
+
+
+[[page 347]]
+November 18, 2017 draft
+347
+precisely, we will deﬁne a projective variety Z ⊂X × Pn
+k
+∨that can informally be
+described as:
+Z
+=
+{(p ∈X, H ⊂Pn
+k) : p ∈H,
+(12.4.2.1)
+and either p is a singular point of H ∩X, or X ⊂H}
+We will see that the projection π: Z →X has ﬁbers at closed points that are projec-
+tive spaces of dimension n −1 −dim X, and use this to show that dim Z ≤n −1.
+Thus the image of Z in Pn
+k
+∨will be a closed subset (Theorem 7.4.7), of dimension
+of at most n −1, so its complement will be open and non-empty. We now put this
+strategy into action.
+12.4.3. We ﬁrst deﬁne Z more precisely, in terms of equations on Pn × Pn∨, where
+the coordinates on Pn are x0, . .. xn, and the dual coordinates on Pn∨are a0, ...,
+an. Suppose X is cut out by f1, ..., fr. Then we take these equations as the ﬁrst
+of the deﬁning equations of Z. (So far we have deﬁned the subscheme X × Pn∨.)
+We also add the equation a0x0 + · · · + anxn = 0. (So far we have described the
+subscheme of Pn × Pn∨corresponding to points (p, H) where p ∈X and p ∈H.)
+Note that the Jacobian matrix ((12.1.6.1), except with variables starting with x0
+rather than x1)
+⎛
+⎜
+⎝
+∂f1
+∂x0 (p)
+· · ·
+∂fr
+∂x0 (p)
+...
+...
+...
+∂f1
+∂xn (p)
+· · ·
+∂fr
+∂xn (p)
+⎞
+⎟
+⎠
+has corank equal to dim X at all closed points of X — this is precisely the Jacobian
+criterion for regularity (Exercise 12.2.D). We then require that the Jacobian matrix
+with a new column
+⎛
+⎜
+⎝
+a0
+...
+an
+⎞
+⎟
+⎠
+appended has corank ≥dim X (hence = dim X). This is cut out by equations (the
+determinants of certain minors). By the Jacobian description of the Zariski tangent
+space, this condition encodes the requirement that the Zariski tangent space of
+H ∩X at p has dimension precisely dim X, which is dim H ∩X + 1 (i.e., H ∩X is
+singular at p) if H does not contain X, or if H contains X. This is precisely the notion
+that we wished to capture. (Remark 12.4.4 works through an example, which may
+help clarify how this works.)
+We next show that dim Z ≤n −1. For each closed point p ∈X, let Wp be the
+locus of hyperplanes containing p, such that H ∩X is singular at p, or else contains
+all of X; what is the dimension of Wp? Suppose dim X = d. Then the restrictions
+on the hyperplanes in deﬁnition of Wp correspond to d + 1 linear conditions. (Do
+you see why?) This means that Wp is a codimension d + 1, or dimension n −d −1,
+projective space. Thus the ﬁber of π: Z →X over each closed point has pure
+dimension n −d −1. By Key Exercise 11.4.A, this implies that dim Z ≤n −1. (If
+you wish, you can use Exercise 11.4.C to show that dim Z = n −1, and you can
+later show that Z is a projective bundle over X, once you know what a projective
+bundle is (Deﬁnition 17.2.3). But we don’t need this for the proof.)
+□
+
+
+[[page 348]]
+348
+The Rising Sea: Foundations of Algebraic Geometry
+12.4.4. Remark. Here is an example that may help convince you that the algebra of
+paragraph 12.4.3 is describing the geometry we desire. Consider the plane conic
+x2
+0 −x2
+1 −x2
+2 = 0 over a ﬁeld of characteristic not 2, which you might picture as the
+circle x2 + y2 = 1 from the real picture in the chart U0. Consider the point [1, 1, 0],
+corresponding to (1, 0) on the circle. We expect the tangent line in the afﬁne plane
+to be x = 1, which corresponds to x0 −x1 = 0. Let’s see what the algebra gives us.
+The Jacobian matrix (12.1.6.1) is
+⎛
+⎝
+2x0
+−2x1
+−2x2
+⎞
+⎠=
+⎛
+⎝
+2
+−2
+0
+⎞
+⎠,
+which indeed has rank 1 as expected. Our recipe asks that the matrix
+⎛
+⎝
+2
+a0
+−2
+a1
+0
+a2
+⎞
+⎠
+have rank 1 (i.e., a0 = −a1 and a2 = 0), and also that a0x0 + a1x1 + a2x2 = 0,
+which (you should check) is precisely what we wanted.
+12.4.A. EXERCISE.
+Reword the proof of Bertini’s Theorem so as to remove the
+k = k hypothesis.
+12.4.B. EASY EXERCISE.
+(a) Prove Bertini’s Theorem with the weaker hypothesis that X has ﬁnitely many
+singular points.
+(b) Prove Bertini’s Theorem with the weaker hypothesis that X →Pn
+k is a locally
+closed embedding.
+12.4.C. EXERCISE.
+Continue to assume k = k. Show that if X is a projective vari-
+ety of dimension n in Pm, then the intersection of X with n general hyperplanes
+consists of a ﬁnite number of reduced points. More precisely: if Pm∨is the dual
+projective space, then there is a Zariski-open subset U ⊂(Pm∨)n such that for each
+closed point (H1, . . . , Hn) of U, the scheme-theoretic intersection H1 ∩· · · ∩Hn ∩X
+consists of a ﬁnite number of reduced points. (The number of such points, counted
+correctly, is called the degree of the variety, see Exercise 18.6.N.)
+12.4.5. Dual varieties.
+(We continue to assume k = k for convenience, although
+this can be relaxed.) This gives us an excuse to mention a classical construction.
+The image of Z (see (12.4.2.1)) in Pn∨is called the dual variety of X. As dim Z =
+n −1, we “expect” the dual of X to be a hypersurface of Pn∨. It is a nonobvious
+fact that this in fact is a duality: the dual of the dual of X is X itself (see [H2,
+Thm. 15.24]). The following exercise will give you some sense of the dual variety.
+12.4.D. EXERCISE. Show that the dual of a hyperplane in Pn is the corresponding
+point of the dual space Pn∨. In this way, the duality between Pn and Pn∨is a
+special case of duality between projective varieties.
+12.4.E. EXERCISE. Suppose C ⊂P2 is a smooth conic over an algebraically closed
+ﬁeld of characteristic not 2. Show that the dual variety to C is also a smooth conic.
+Thus for example, through a general point in the plane (if k = k), there are two
+
+
+[[page 349]]
+November 18, 2017 draft
+349
+tangents to C. (The points on a line in the dual plane corresponds to those lines
+through a point of the original plane.)
+12.4.F. ⋆EXERCISE (THERE IS ONE SMOOTH CONIC TANGENT TO FIVE GENERAL
+LINES, AND GENERALIZATIONS).
+Continuing the notation of the previous prob-
+lem, show that the number of smooth conics C containing i generally chosen
+points and tangent to 5 −i generally chosen lines is 1, 2, 4, 4, 2, 1 respectively for
+i = 0, 1, 2, 3, 4, 5. You might interpret the symmetry of the sequence in terms of the
+duality between the conic and the dual conic. This fact was likely known in the
+paleolithic era.
+12.5 Another (co)dimension one miracle: Discrete valuation rings
+The case of (co)dimension 1 is important, because if you understand how
+prime ideals behave that are separated by dimension 1, then you can use induc-
+tion to prove facts in arbitrary dimension. This is one reason why Krull’s Principal
+Ideal Theorem 11.3.3 is so useful.
+A dimension 1 Noetherian regular local ring can be thought of as a “germ of
+a smooth curve” (see Figure 12.4). Two examples to keep in mind are k[x](x) =
+{f(x)/g(x) : x ̸ | g(x)} and Z(5) = {a/b : 5 ̸ | b}. The ﬁrst example is “geometric”
+and the second is “arithmetic”, but hopefully it is clear that they have something
+fundamental in common.
+FIGURE 12.4. A germ of a curve
+The purpose of this section is to give a long series of equivalent deﬁnitions of
+these rings. Before beginning, we quickly sketch these seven deﬁnitions. There
+are a number of ways a Noetherian local ring can be “nice”. It can be regular, or a
+principal ideal domain, or a unique factorization domain, or normal. In dimension
+1, these are the same. Also equivalent are nice properties of ideals: if m is principal;
+or if all ideals are either powers of the maximal ideal, or 0. Finally, the ring can
+have a discrete valuation, a measure of “size” of elements that behaves particularly
+well.
+12.5.1. Theorem. — Suppose (A, m) is a Noetherian local ring of dimension 1. Then the
+following are equivalent.
+(a) (A, m) is regular.
+(b) m is principal.
+Proof. Here is why (a) implies (b). If A is regular, then m/m2 is one-dimensional.
+Choose any element t ∈m −m2. Then t generates m/m2, so generates m by
+
+
+[[page 350]]
+350
+The Rising Sea: Foundations of Algebraic Geometry
+Nakayama’s Lemma 7.2.H (m is ﬁnitely generated by the Noetherian hypothesis).
+We call such an element a uniformizer.
+Conversely, if m is generated by one element t over A, then m/m2 is generated
+by one element t over A/m = k. Since dimk m/m2 ≥1 by Theorem 12.2.1, we have
+dimk m/m2 = 1, so (A, m) is regular.
+□
+We will soon use a useful fact, which is geometrically motivated, and is a
+special case of an important result, the Artin-Rees Lemma 12.9.3. We will prove it
+in §12.9.
+12.5.2. Proposition. — If (A, m) is a Noetherian local ring, then ∩imi = 0.
+12.5.3. The geometric intuition for this is that any function that is analytically zero
+at a point (vanishes to all orders) actually vanishes in an open neighborhood of
+that point. (Exercise 12.9.B will make this precise.) The geometric intuition also
+suggests an example showing that Noetherianness is necessary: consider the func-
+tion e−1/x2 in the germs of C∞-functions on R at the origin. (In particular, this
+implies that the ring of C∞-functions on R, localized at the origin, is not Noether-
+ian!)
+It is tempting to argue that
+(12.5.3.1)
+m(∩imi) = ∩imi,
+and then to use Nakayama’s Lemma 7.2.9 to argue that ∩imi = 0. Unfortunately,
+it is not obvious that this ﬁrst equality is true: product does not commute with
+inﬁnite descending intersections in general. (Aside: product also doesn’t commute
+with ﬁnite intersections in general, as for example k[x, y, z]/(xz −yz), (z)((x) ∩
+(y)) ̸= (xz) ∩(yz).) We will establish Proposition 12.5.2 in Exercise 12.9.A(b). (We
+could do it directly right now without too much effort.)
+12.5.4. Theorem. — Suppose (A, m) is a Noetherian local ring of dimension 1. Then (a)
+and (b) are equivalent to:
+(c) all ideals are of the form mn (for n ≥0) or (0).
+Proof. Assume (a): suppose (A, m, k) is a Noetherian regular local ring of dimen-
+sion 1. Then I claim that mn ̸= mn+1 for any n. Otherwise, by Nakayama’s Lemma,
+mn = 0, from which tn = 0. But A is an integral domain (by Theorem 12.2.13), so
+t = 0, from which A = A/m is a ﬁeld, which doesn’t have dimension 1, contradic-
+tion.
+I next claim that mn/mn+1 is dimension 1. Reason: mn = (tn). So mn is
+generated as an a A-module by one element, and mn/(mmn) is generated as a
+(A/m = k)-module by 1 element (nonzero by the previous paragraph), so it is a
+one-dimensional vector space.
+So we have a chain of ideals A ⊃m ⊃m2 ⊃m3 ⊃· · · with ∩mi = (0)
+(Proposition 12.5.2). We want to say that there is no room for any ideal besides
+these, because each pair is “separated by dimension 1”, and there is “no room at
+the end”. Proof: suppose I ⊂A is an ideal. If I ̸= (0), then there is some n such that
+I ⊂mn but I ̸⊂mn+1. Choose some u ∈I −mn+1. Then (u) ⊂I. But u generates
+mn/mn+1, hence by Nakayama it generates mn, so we have mn ⊂I ⊂mn, so we
+are done: (c) holds.
+
+
+[[page 351]]
+November 18, 2017 draft
+351
+We now show that (c) implies (a). Assume (a) does not hold: suppose we
+have a dimension 1 Noetherian local integral domain that is not regular, so m/m2
+has dimension at least 2. Choose any u ∈m −m2. Then (u, m2) is an ideal, but
+m2 ⊊(u, m2) ⊊m.
+□
+12.5.A. EASY EXERCISE.
+Suppose (A, m) is a Noetherian dimension 1 local ring.
+Show that (a)–(c) above are equivalent to:
+(d) A is a principal ideal domain.
+12.5.5. Discrete valuation rings. We next deﬁne the notion of a discrete valuation
+ring. Suppose K is a ﬁeld. A discrete valuation on K is a surjective homomorphism
+v: K× →Z (in particular, v(xy) = v(x) + v(y)) satisfying
+v(x + y) ≥min(v(x), v(y))
+except if x + y = 0 (in which case the left side is undeﬁned). (Such a valuation is
+called non-archimedean, although we will not use that term.) It is often convenient
+to say v(0) = ∞. More generally, a valuation is a surjective homomorphism v :
+K× →G to a totally ordered abelian group G, although this isn’t so important to
+us.
+Here are three key examples.
+(i) (the 5-adic valuation) K = Q, v(r) is the “power of 5 appearing in r”, e.g.,
+v(35/2) = 1, v(27/125) = −3.
+(ii) K = k(x), v(f) is the “power of x appearing in f.”
+(iii) K = k(x), v(f) is the negative of the degree. This is really the same as (ii),
+with x replaced by 1/x.
+Then 0 ∪{x ∈K× : v(x) ≥0} is a ring, which we denote Ov. It is called the
+valuation ring of v. (Not every valuation is discrete. Consider the ring of Puiseux
+series over a ﬁeld k, K = ∪n≥1k((x1/n)), with v: K× →Q given by v(xq) = q.)
+12.5.B. EXERCISE.
+Describe the valuation rings in the three examples (i)–(iii)
+above. (You will notice that they are familiar-looking dimension 1 Noetherian
+local rings. What a coincidence!)
+12.5.C. EXERCISE. Show that {0}∪{x ∈K× : v(x) > 0} is the unique maximal ideal
+of the valuation ring. (Hint: show that everything in the complement is invertible.)
+Thus the valuation ring is a local ring.
+An integral domain A is called a discrete valuation ring (or DVR) if there
+exists a discrete valuation v on its fraction ﬁeld K = K(A) for which Ov = A.
+Similarly, A is a valuation ring if there exists a valuation v on K for which Ov = A.
+Now if A is a Noetherian regular local ring of dimension 1, and t is a uni-
+formizer (a generator of m as an ideal, or equivalently of m/m2 as a k-vector space)
+then any nonzero element r of A lies in some mn −mn+1, so r = tnu where u is in-
+vertible (as tn generates mn by Nakayama, and so does r), so K(A) = At = A[1/t].
+So any element of K(A)× can be written uniquely as utn where u is invertible and
+n ∈Z. Thus we can deﬁne a valuation v by v(utn) = n.
+12.5.D. EXERCISE. Show that v is a discrete valuation.
+
+
+[[page 352]]
+352
+The Rising Sea: Foundations of Algebraic Geometry
+12.5.E. EXERCISE.
+Conversely, suppose (A, m) is a discrete valuation ring. Show
+that (A, m) is a Noetherian regular local ring of dimension 1. (Hint: Show that the
+ideals are all of the form (0) or In = {r ∈A : v(r) ≥n}, and (0) and I1 are the only
+prime ideals. Thus we have Noetherianness, and dimension 1. Show that I1/I2 is
+generated by the image of any element of I1 −I2.)
+Hence we have proved:
+12.5.6. Theorem. — An integral domain A is a Noetherian local ring of dimension 1
+satisfying (a)–(d) if and only if
+(e) A is a discrete valuation ring.
+12.5.F. EXERCISE.
+Show that there is only one discrete valuation on a discrete
+valuation ring.
+12.5.7. Deﬁnition.
+Thus any Noetherian regular local ring of dimension 1 comes
+with a unique valuation on its fraction ﬁeld. If the valuation of an element is n > 0,
+we say that the element has a zero of order n. If the valuation is −n < 0, we say
+that the element has a pole of order n. We will come back to this shortly, after
+dealing with (f) and (g).
+12.5.8. Theorem. — Suppose (A, m) is a Noetherian local ring of dimension 1. Then
+(a)–(e) are equivalent to:
+(f) A is a unique factorization domain, and
+(g) A is an integral domain, integrally closed in its fraction ﬁeld K = K(A).
+Proof. (a)–(e) clearly imply (f), because we have the following stupid unique factor-
+ization: each nonzero element of A can be written uniquely as utn where n ∈Z≥0
+and u is invertible.
+Now (f) implies (g), because unique factorization domains are integrally closed
+in their fraction ﬁelds (Exercise 5.4.F).
+It remains to check that (g) implies (a)–(e). We will show that (g) implies (b).
+Suppose (A, m) is a Noetherian local integral domain of dimension 1, inte-
+grally closed in its fraction ﬁeld K = K(A). Choose any nonzero r ∈m. Then
+S = A/(r) is a Noetherian local ring of dimension 0 — its only prime is the image
+of m, which we denote n to avoid confusion. Then n is ﬁnitely generated, and each
+generator is nilpotent (the intersection of all the prime ideals in any ring are the
+nilpotents, Theorem 3.2.12). Then nN = 0, where N is sufﬁciently large. Hence
+there is some n such that nn = 0 but nn−1 ̸= 0.
+Now comes the crux of the argument. Thus in A, mn ⊂(r) but mn−1 ̸⊂(r).
+Choose s ∈mn−1 −(r). Consider s/r ∈K(A). As s /∈(r), s/r /∈A, so as A is
+integrally closed, s/r is not integral over A.
+Now (inside K(A)) s
+rm ̸⊂m (or else s
+rm ⊂m would imply that m is a faithful
+A[ s
+r]-module, contradicting Exercise 7.2.I). But sm ⊂mn ⊂rA, so s
+rm ⊂A. Thus
+s
+rm = A, from which m = r
+sA, so m is principal.
+□
+12.5.9. Geometry of normal Noetherian schemes.
+We can ﬁnally make precise
+(and generalize) the fact that the function (x −2)2x/(x −3)4 on A1
+C has a double
+zero at x = 2 and a quadruple pole at x = 3. Furthermore, we can say that 75/34
+
+
+[[page 353]]
+November 18, 2017 draft
+353
+has a double zero at 5, and a single pole at 2. (What are the zeros and poles of
+x3(x + y)/(x2 + xy)3 on A2?) Suppose X is a locally Noetherian scheme. Then for
+any regular codimension 1 point p (i.e., any point p where OX,p is a regular local
+ring of dimension 1), we have a discrete valuation v. If f is any nonzero element
+of the fraction ﬁeld of OX,p (e.g., if X is integral, and f is a nonzero element of the
+function ﬁeld of X), then if v(f) > 0, we say that the element has a zero of order
+v(f) at p, and if v(f) < 0, we say that the element has a pole of order −v(f) at p.
+(We are not yet allowed to discuss order of vanishing at a point that is not regular
+and codimension 1. One can make a deﬁnition, but it doesn’t behave as well as it
+does when have you have a discrete valuation.)
+12.5.G. EXERCISE (FINITENESS OF ZEROS AND POLES ON NOETHERIAN SCHEMES).
+Suppose X is an integral Noetherian scheme, and f ∈K(X)× is a nonzero element
+of its function ﬁeld. Show that f has a ﬁnite number of zeros and poles. (Hint:
+reduce to X = Spec A. If f = f1/f2, where fi ∈A, prove the result for fi.)
+Suppose A is a Noetherian integrally closed domain. Then it is regular in
+codimension 1 (translation: its points of codimension at most 1 are regular). If A
+is dimension 1, then obviously A is regular.
+12.5.H. EXERCISE. If f is a nonzero rational function on a locally Noetherian nor-
+mal scheme, and f has no poles, show that f is regular. (Hint: Algebraic Hartogs’s
+Lemma 11.3.11.)
+12.5.10. For example (cf. Exercise 12.3.M), Spec Z[i] is regular, because it is dimen-
+sion 1, and Z[i] is a unique factorization domain. Hence Z[i] is normal, so all its
+closed (codimension 1) points are regular. Its generic point is also regular, as Z[i]
+is an integral domain.
+12.5.11. Remark.
+A (Noetherian) scheme can be singular in codimension 2 and
+still be normal. For example, you have shown that the cone x2 + y2 = z2 in A3 in
+characteristic not 2 is normal (Exercise 5.4.I(b)), but it is singular at the origin (the
+Zariski tangent space is visibly three-dimensional).
+But singularities of normal schemes are not so bad in some ways: we have
+Algebraic Hartogs’s Lemma 11.3.11 for Noetherian normal schemes, which states
+that you can extend functions over codimension 2 sets.
+12.5.12. Remark. We know that for Noetherian rings we have implications
+unique factorization domain =⇒integrally closed =⇒regular in codimension 1.
+Hence for locally Noetherian schemes, we have similar implications:
+factorial =⇒normal =⇒regular in codimension 1.
+Here are two examples to show you that these inclusions are strict.
+12.5.I. EXERCISE (THE pinched plane).
+Let A be the subring k[x3, x2, xy, y] of
+k[x, y]. (Informally, we allow all polynomials that don’t include a nonzero multiple
+of the monomial x.) Show that Spec k[x, y] →Spec A is a normalization. Show that
+A is not integrally closed. Show that Spec A is regular in codimension 1. (Hint for
+the last part: show it is dimension 2, and when you throw out the origin you get
+
+
+[[page 354]]
+354
+The Rising Sea: Foundations of Algebraic Geometry
+something regular, by inverting x2 and y respectively, and considering Ax2 and
+Ay.)
+12.5.13. Example (the quadric once again).
+Suppose k is algebraically closed of
+characteristic not 2. Then k[w, x, y, z]/(wz −xy) is integrally closed, but not a
+unique factorization domain, see Exercise 5.4.L (and Exercise 12.1.E).
+12.5.14. Important remark: Finitely generated modules over a discrete valuation ring.
+We record a useful fact for future reference. Recall that ﬁnitely generated modules
+over a principal ideal domain are ﬁnite direct sums of cyclic modules (see for ex-
+ample [DF, §12.1, Thm. 5]). Hence any ﬁnitely generated module over a discrete
+valuation ring A with uniformizer t is a ﬁnite direct sum of terms A and A/(tr)
+(for various r). See Proposition 13.7.3 for an immediate consequence.
+12.5.15. Aside: Dedekind domains.
+A Dedekind domain is a Noetherian integral
+domain of dimension at most one that is normal (integrally closed in its fraction
+ﬁeld). The localization of a Dedekind domain at any prime but (0) (i.e., a codimen-
+sion one prime) is hence a discrete valuation ring. This is an important notion, but
+we won’t use it much. Rings of integers of number ﬁelds are examples, see §9.7.1.
+In particular, if n is a square-free integer congruent to 3 (mod 4), then Z[√n] is a
+Dedekind domain, by Exercise 5.4.I(a). If you wish you can prove unique factoriza-
+tion of ideals in a Dedekind domain: any nonzero ideal in a Dedekind domain can be
+uniquely factored into prime ideals.
+12.6 Smooth (and ´etale) morphisms (ﬁrst deﬁnition)
+In §12.2.5, we deﬁned smoothness over a ﬁeld. It is an imperfect deﬁnition
+(see §12.2.7), and we will improve it when we know more (in §21.3.1).
+We know enough to deﬁne smooth morphisms (and, as a special case, ´etale mor-
+phisms) in general. Our deﬁnition will be imperfect in a number of ways. For ex-
+ample, it will look a little surprising. As another sign, it will not be obvious that it
+actually generalizes smoothness over a ﬁeld. As a third sign, like Deﬁnition 12.2.6,
+because it is of the form “there exist open covers satisfying some property”, it is
+poorly designed to be used to show that some morphism is not smooth. But it
+has a major advantage that we can give the deﬁnition right now, and the basic
+properties of smooth morphisms will be straightforward to show.
+12.6.1. Differential geometric motivation.
+The notion of a smooth morphism is mo-
+tivated by the following idea from differential geometry. For the purposes of this
+discussion, we say a map π: X →Y of real manifolds (or real analytic spaces, or
+any variant thereof) is smooth of relative dimension n if locally (on X) it looks like
+Y ′ × Rn →Y ′. Translation: it is “locally on the source a smooth ﬁbration”. (If you
+have not heard the word ﬁbration before, don’t worry. Informally speaking, a ﬁbra-
+tion in some “category of geometric objects” is a map π: X →Y that locally on the
+source is a product V × W →V; in some sort of category of real manifolds, a ﬁbra-
+tion is a “locally on the source a smooth ﬁbration” if the W in the local description
+can be taken to be Ra for some a.)
+
+
+[[page 355]]
+November 18, 2017 draft
+355
+In particular, “smooth of relative dimension 0” is the same as the important
+notion of “local isomorphism” (“isomorphism locally on the source” — not quite
+the same as “covering space”). Carrying this idea too naively into algebraic geom-
+etry leads to the “wrong” deﬁnition (see Exercise 12.6.F). An explanation of how
+this differential geometric intuition leads to a good deﬁnition of smoothness will
+be given in §25.1, when we will be ready to give a good deﬁnition of smoothness.
+For now we will settle for a satisfactory (and correct) deﬁnition.
+12.6.2. Deﬁnition.
+A morphism π: X →Y is smooth of relative dimension n if
+there exist open covers {Ui} of X and {Vi} of Y, with π(Ui) ⊂Vi, such that for every
+i we have a commutative diagram
+Ui
+π|Ui
+"
+∼
+% W
+ρ|W
+"
+Vi
+∼% Spec B
+where there is a morphism ρ: Spec B[x1, . . . , xn+r]/(f1, . . . , fr) →Spec B (induced
+by the obvious map of rings in the opposite direction), and W is an open sub-
+scheme of Spec B[x1, . . . , xn+r]/(f1, . . . , fr), such that the determinant of the Jaco-
+bian matrix of the fi’s with respect to the ﬁrst r xi’s,
+(12.6.2.1)
+det
+" ∂fj
+∂xi
+#
+i,j≤r
+,
+is an invertible (= nowhere zero) function on W.
+´Etale means smooth of relative dimension 0.
+12.6.3. Quick observations.
+From the deﬁnition, smooth morphisms are locally of
+ﬁnite presentation (hence locally of ﬁnite type). Also, An
+B →Spec B is immediately
+seen to be smooth of relative dimension n. From the deﬁnition, the locus on X
+where π is smooth of relative dimension n is open. In particular, the locus where
+π is ´etale is open.
+As easy examples, open embeddings are ´etale, and the projection An × Y →Y
+is smooth of relative dimension n. You may already have some sense of what
+makes this deﬁnition imperfect. For example, how do you know a morphism is
+smooth if it isn’t given to you in a form where the “right” variables xi and “right”
+equations are clear?
+12.6.A. MOTIVATING EXERCISE (FOR THOSE WITH DIFFERENTIAL-GEOMETRIC BACK-
+GROUND). Show how Deﬁnition 12.6.2 gives the deﬁnition in differential geome-
+try, as described in §12.6.1. (Your argument will use the implicit function theorem,
+which “doesn’t work” in algebraic geometry, see Exercise 12.6.F.)
+12.6.B. EXERCISE. Show that the notion of smoothness of relative dimension n is
+local on both the source and target.
+We can thus make sense of the phrase “π: X →Y is smooth of relative dimen-
+sion n at p ∈X”: it means that there is an open neighborhood U of p such that π|U
+is smooth of relative dimension n.
+The phrase smooth morphism (without reference to relative dimension n)
+often informally means “smooth morphism of some relative dimension n”, but
+
+
+[[page 356]]
+356
+The Rising Sea: Foundations of Algebraic Geometry
+sometimes can mean “smooth of some relative dimension in the neighborhood of
+every point”.
+12.6.C. EASY EXERCISE. Show that the notion of smoothness of relative dimension
+n is preserved by base change.
+12.6.D. EXERCISE.
+Suppose π: X →Y is smooth of relative dimension m and
+ρ: Y →Z is smooth of relative dimension n. Show that ρ ◦π is smooth of rela-
+tive dimension m + n. (In particular, the composition of ´etale morphisms is ´etale.
+Furthermore, this implies that smooth morphisms are closed under product, by
+Exercise 9.4.F.)
+Exercises 12.6.B–12.6.D imply that smooth morphisms (and ´etale morphisms)
+form a “reasonable” class in the sense of §7.1.1.
+12.6.E. EXERCISE.
+Suppose π: X →Y is smooth of relative dimension n. Show
+that locally on X, π can be described as an ´etale cover of An
+Y. More precisely, show
+that for every p ∈X, there is an open neighborhood U of p, such that π|U can be
+factored into
+U
+α % An
+Y
+β
+% Y
+where α is ´etale and β is the obvious projection.
+12.6.F. EXERCISE.
+Suppose k is a ﬁeld of characteristic not 2. Let Y = Spec k[t],
+and X = Spec k[u, 1/u]. Show that the morphism π: X →Y induced by t (→u2 is
+´etale. (Sketch π!) Show that there is no nonempty open subset U of X on which π is
+an isomorphism. (This shows that ´etale cannot be deﬁned as “local isomorphism”,
+i.e., “isomorphism locally on the source”. In particular, the naive extension of the
+differential intuition of §12.6.1 does not give the right deﬁnition of ´etaleness in
+algebraic geometry.)
+We now show that our new Deﬁnition 12.6.2 specializes to Deﬁnition 12.2.6
+when the target is a ﬁeld. This is the hardest fact in this section. (It is also a
+consequence of Theorem 25.2.2, so you could skip the proof of Theorem 12.6.4 and
+take it on faith until Chapter 25. The crux of the proof of Theorem 25.2.2 is similar
+to the crux of the proof of Theorem 12.6.4.)
+12.6.4. Theorem. — Suppose X is a k-scheme. Then the following are equivalent.
+(i) X is smooth of relative dimension n over Spec k (Deﬁnition 12.6.2).
+(ii) X has pure dimension n, and is smooth over k (in the sense of Deﬁnition 12.2.6).
+This allows us to use the phrases “smooth over k” and “smooth over Spec k”
+interchangeably, as we would expect. More generally, “smooth over a ring A”
+means “smooth over Spec A”.
+⋆Proof. (i) implies (ii). Suppose X is smooth of relative dimension n over Spec k
+(Deﬁnition 12.6.2). We will show that X has pure dimension n, and is smooth over
+k (Deﬁnition 12.2.6). Our goal is a Zariski-local statement, so we may assume that
+X is an open subset
+W ⊂Spec k[x1, . . . , xn+r]/(f1, . . . , fr)
+as described in Deﬁnition 12.6.2.
+
+
+[[page 357]]
+November 18, 2017 draft
+357
+The central issue is showing that X has “pure dimension n”, as the latter half
+of the statement would then follow because the corank of the Jacobian matrix is
+then n.
+Let Xk := X×kk. By Exercise 11.1.G, Xk is pure dimension n if and only if X has
+pure dimension n. Let p be a closed point of the (ﬁnite type scheme) Xk. Then X
+has dimension at least n at p, by Krull’s Principal Ideal Theorem 11.3.3, combined
+with Theorem 11.2.9 (codimension is the difference of dimensions for varieties).
+But the Zariski tangent space at a closed point of a ﬁnite type scheme over k is
+cut out by the Jacobian matrix (Exercise 12.1.G), and thus has dimension exactly n
+(by the corank hypothesis in the deﬁnition of k-smooth). As the dimension of the
+Zariski tangent space bounds the dimension of the scheme (Theorem 12.2.1), Xk
+has pure dimension n as desired.
+(ii) implies (i). We will prove the result near any given closed point p of X.
+(Here we use that any union of open neighborhoods of all the closed points is all
+of X, by Exercise 5.1.E.) We thus may reduce to the following problem. Suppose we
+are given X := Spec k[x1, . . . , xn+r]/(f1, . . . , fN), and a point p ∈X, and an open
+neighborhood U of p in X such that U is pure dimension n, and the Jacobian matrix
+of the fj’s with respect to the xi’s has corank n everywhere on U. We wish to show
+that the structure morphism π: X →Spec k is smooth of relative dimension n at
+p (in the sense of Deﬁnition 12.6.2). At p, there exists an r × r submatrix of the
+Jacobian matrix that is invertible (by the corank condition). Rearrange the xi’s and
+fj’s so that the Jacobian of the ﬁrst r of the fj’s with respect to the ﬁrst r of the xi’s
+has nonzero determinant. Let I = (f1, . . . , fN). We will show that I = (f1, . . . , fr)
+“near p”, or more precisely, that there is some g ∈k[x1, . . . , xn+r] with g(p) ̸= 0
+such that Ig = (f1, . . . , fr)g (so I = (f1, . . . , fr) “in D(g)”).
+Choose a point p ∈Xk above p, i.e., such that if ψ is the morphism Xk →X
+induced by Spec k →Spec k, then ψ(p) = p. (Why does such a p exist?) Now Xk is
+k-smooth (in the sense of Deﬁnition 12.2.6, by Exercise 12.2.G) at p, hence regular
+(Exercise 12.2.I). Its Zariski tangent space at p is cut out in the tangent space of
+An+r
+k
+by the Jacobian conditions (Exercise 12.1.G), and hence cut out by f1, ..., fr.
+12.6.G. EXERCISE.
+Suppose m is the ideal of k[x1, . . . , xn+r] corresponding to p.
+Show that f1, ..., fr generate the ideal (f1, . . . , fN) in k[x1, . . . , xn+r]m. Hint: look
+at your argument for Exercise 12.2.L(a).
+For notational compactness, deﬁne A := k[x1, . . . , xn+r]/(f1, . . . , fr), and A :=
+k[x1, . . . , xn+r]/(f1, . . . , fr) = A ⊗k k. Let I (resp. I) be the ideal of A (resp. A)
+generated by fr+1, ..., fN (so I = I ⊗k k). We wish to show that I = 0 “near p”.
+Here p = [m], where m is a maximal ideal (recall p is a closed point).
+Exercise 12.6.G means that Im = 0, so taking the quotient by the maximal ideal
+m of A yields
+I ⊗A (A/m) = 0
+which implies
+(I ⊗A (A/m)) ⊗A/m (A/m) = 0.
+But k = A/m is a ﬁeld extension of ℓ:= A/m, and an ℓ-vector space V is 0 if (and
+only if) V ⊗ℓk = 0, so I ⊗A (A/m) = 0, i.e., Im/mIm = 0.
+
+
+[[page 358]]
+358
+The Rising Sea: Foundations of Algebraic Geometry
+12.6.H. EXERCISE. Conclude that there is some g ∈A \ m such that gI = 0. Hint:
+Nakayama, and the ﬁnite generation of I. (Be sure you understand why the proof
+is now complete.)
+□
+12.7 ⋆Valuative criteria for separatedness and properness
+(The only reason this section is placed here is that we need the theory of dis-
+crete valuation rings.)
+In reasonable circumstances, it is possible to verify separatedness by checking
+only maps from spectra of valuations rings. There are four reasons you might like
+this (even if you never use it). First, it gives useful intuition for what separated
+morphisms look like. Second, given that we understand schemes by maps to them
+(the Yoneda philosophy), we might expect to understand morphisms by mapping
+certain maps of schemes to them, and this is how you can interpret the diagram
+appearing in the valuative criterion. And the third concrete reason is that one of
+the two directions in the statement is much easier (a special case of the Reduced-
+to-Separated Theorem 10.2.2, see Exercise 12.7.A), and this is the direction we will
+repeatedly use. Finally, the criterion is very useful!
+Similarly, there is a valuative criterion for properness.
+In this section, we will meet the valuative criteria, but aside from outlining the
+proof of one result (the DVR version of the valuative criterion of separatedness),
+we will not give proofs, and satisfy ourselves with references. There are two rea-
+sons for this controversial decision. First, the proofs require the development of
+some commutative algebra involving valuation rings that we will not otherwise
+need. Second, we will not use these results in any essential way later in this book.
+We begin with a valuative criterion for separatedness that applies in a case
+that will sufﬁce for the interests of most people, that of ﬁnite type morphisms of
+Noetherian schemes. We will then give a more general version for more general
+readers.
+12.7.1. Theorem (Valuative criterion for separatedness, DVR version). — Sup-
+pose π: X →Y is a morphism of ﬁnite type of locally Noetherian schemes. Then π is
+separated if and only if the following condition holds: for any discrete valuation ring A,
+and any diagram of the form
+(12.7.1.1)
+Spec K(A)
+" #
+open emb.
+"
+% X
+π
+"
+Spec A
+% Y
+
+
+[[page 359]]
+November 18, 2017 draft
+359
+(where the vertical morphism on the left corresponds to the inclusion A "→K(A)), there is
+at most one morphism Spec A →X such that the diagram
+(12.7.1.2)
+Spec K(A)
+%
+" #
+open emb.
+"
+X
+π
+"
+Spec A
+≤1
+U
+% Y
+commutes.
+The idea behind the proof is explained in §12.7.3. We can show one direction
+right away, in the next exercise.
+12.7.A. EXERCISE (THE EASY DIRECTION).
+Use the Reduced-to-Separated Theo-
+rem 10.2.2 to prove one direction of the theorem: that if π is separated, then the
+valuative criterion holds.
+12.7.B. EXERCISE.
+Suppose X is an irreducible Noetherian separated curve. If
+p ∈X is a regular closed point, then OX,p is a discrete valuation ring, so each
+regular point yields a discrete valuation on K(X). Use the previous exercise to
+show that distinct points yield distinct discrete valuations.
+Here is the intuition behind the valuative criterion (see Figure 12.5). We think
+of Spec of a discrete valuation ring A as a “germ of a curve”, and Spec K(A) as
+the “germ minus the origin” (even though it is just a point!). Then the valuative
+criterion says that if we have a map from a germ of a curve to Y, and have a lift of
+the map away from the origin to X, then there is at most one way to lift the map
+from the entire germ. In the case where Y is the spectrum of a ﬁeld, you can think
+of this as saying that limits of one-parameter families are unique (if they exist).
+?
+FIGURE 12.5. The valuative criterion for separatedness
+For example, this captures the idea of what is wrong with the map of the line
+with the doubled origin over k (Figure 12.6): we take Spec A to be the germ of the
+afﬁne line at the origin, and consider the map of the germ minus the origin to the
+line with doubled origin. Then we have two choices for how the map can extend
+over the origin.
+
+
+[[page 360]]
+360
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 12.6. The line with the doubled origin fails the valuative
+criterion for separatedness. (You may notice Figure 10.4 embed-
+ded in this diagram.)
+12.7.C. EXERCISE.
+Make this precise: show that map of the line with doubled
+origin over k to Spec k fails the valuative criterion for separatedness. (Earlier argu-
+ments were given in Exercises 10.1.D and 10.2.C.)
+12.7.2. ⋆⋆Remark for experts: moduli spaces and the valuative criterion for separatedness.
+If Y = Spec k, and X is a (ﬁne) moduli space (a term we won’t deﬁne here) of some
+type of object, then the question of the separatedness of X (over Spec k) has a nat-
+ural interpretation: given a family of your objects parametrized by a “punctured
+discrete valuation ring”, is there always at most one way of extending it over the
+closed point?
+12.7.3. Idea behind the proof of Theorem 12.7.1 (the valuative criterion for separatedness,
+DVR version).
+(One direction was done in Exercise 12.7.A.) If π is not separated,
+our goal is to produce a diagram (12.7.1.1) that can be completed to (12.7.1.2) in
+more than one way. If π is not separated, then δ: X →X ×Y X is a locally closed
+embedding that is not a closed embedding.
+12.7.D. EXERCISE. Show that you can ﬁnd points p not in the diagonal ∆of X×Y X
+and q in ∆such that p ∈q, and there are no points “between p and q” (no points r
+distinct from p and q with p ∈r and r ∈q). (Exercise 7.4.C may shed some light.)
+Let Q be the scheme obtained by giving the induced reduced subscheme struc-
+ture to q. Let B = OQ,p be the local ring of Q at p.
+12.7.E. EXERCISE. Show that B is a Noetherian local integral domain of dimension
+1.
+If B were regular, then we would be done: composing the inclusion morphism
+Q →X ×Y X with the two projections induces the same morphism q →X (i.e.,
+Spec κ(q) →X) but different extensions to B precisely because p is not in the diag-
+onal. To complete the proof, one shows that the normalization of B is Noetherian;
+then localizing at any prime above p (there is one by the Lying Over Theorem 7.2.5)
+yields the desired discrete valuation ring A.
+For an actual proof, see [Stacks, tag 0207] or [Gr-EGA, II.72.3].
+With a more powerful invocation of commutative algebra, we can prove a
+valuative criterion with much less restrictive hypotheses.
+
+
+[[page 361]]
+November 18, 2017 draft
+361
+12.7.4. Theorem (Valuative criterion for separatedness). — Suppose π: X →Y is a
+quasiseparated morphism. Then π is separated if and only if for any valuation ring A with
+function ﬁeld K, and any diagram of the form (12.7.1.1), there is at most one morphism
+Spec A →X such that the diagram (12.7.1.2) commutes.
+Because I have already failed to completely prove the DVR version, I feel no
+urge to prove this harder fact. The proof of one direction, that π separated implies
+that the criterion holds, follows from the identical argument as in Exercise 12.7.A.
+For a complete proof, see [Stacks, tags 01KY and 01KZ] or [Gr-EGA, II.7.2.3].
+12.7.5. Valuative criteria for (universal closedness and) properness.
+There is a valuative criterion for properness too. It is philosophically useful,
+and sometimes directly useful, although we won’t need it. It naturally comes from
+the valuative criterion for separatedness combined with a valuative criterion for
+universal closedness.
+12.7.6. Theorem (Valuative criterion for universal closedness and properness,
+DVR version). — Suppose π: X →Y is a morphism of ﬁnite type of locally Noetherian
+schemes. Then π is universally closed (resp. proper) if and only if for any discrete valuation
+ring A and any diagram (12.7.1.1), there is at least one (resp. exactly one) morphism
+Spec A →X such that the diagram (12.7.1.2) commutes.
+See [Gr-EGA, II.7.3.8], [Ha1, Thm. II.4.7], or [Gr-EGA’, I.5.5] for proofs. A com-
+parison with Theorem 12.7.1 will convince you that these three criteria naturally
+form a family.
+In the case where Y is a ﬁeld, you can think of the valuative criterion of proper-
+ness as saying that limits of one-parameter families in proper varieties always ex-
+ist, and are unique. This is a useful intuition for the notion of properness.
+12.7.F. EASY EXERCISE.
+Use the valuative criterion for properness to prove that
+Pn
+A →Spec A is proper if A is Noetherian. (Don’t be fooled: Because this requires
+the valuative criterion, this is a difﬁcult way to prove a fact that we already showed
+in Theorem 10.3.5.)
+12.7.G. EXERCISE (CF. EXERCISE 12.7.B). Suppose X is an irreducible regular (Noe-
+therian) curve, proper over a ﬁeld k (respectively, over Z). Describe a bijection
+between the discrete valuations on K(X) for which the elements of k (respectively
+Z) have valuation 0, and the closed points of X.
+12.7.7. Remarks for experts.
+There is a moduli-theoretic interpretation similar to
+that for separatedness (Remark 12.7.2): X is proper if and only if there is always
+precisely one way of ﬁlling in a family over a punctured spectrum of a discrete
+valuation ring.
+12.7.8. Finally, here is a fancier version of the valuative criterion for universal
+closedness and properness.
+12.7.9. Theorem (Valuative criterion for universal closedness and properness).
+— Suppose π: X →Y is a quasiseparated, ﬁnite type (hence quasicompact) morphism.
+Then π is universally closed (resp. proper) if and only if the following condition holds. For
+
+
+[[page 362]]
+362
+The Rising Sea: Foundations of Algebraic Geometry
+any valuation ring A and any diagram of the form (12.7.1.1), there is at least one (resp.
+exactly one) morphism Spec A →X such that the diagram (12.7.1.2) commutes.
+Clearly the valuative criterion for properness is a consequence of the valua-
+tive criterion for separatedness (Theorem 12.7.4) and the valuative criterion for
+universal closedness. For proofs, see [Stacks, tag 01KF] or [Gr-EGA, II.7.3.8].
+12.7.10. On the importance of valuation rings in general.
+Although we have
+only discussed discrete valuation rings in depth, general valuation rings should
+not be thought of as an afterthought. Serre makes the case to Grothendieck in a
+letter, [GrS, p. 125]:
+Tu es bien s´ev`ere pour les Valuations! Je persiste pourtant `a les garder, pour plusieurs
+raisons: d’abord une pratique: n r´edacteurs ont su´e dessus, il n’y a rien `a reprocher au
+fourbi, on ne doit pas le vider sans raisons tr`es s´erieuses (et tu n’en as pas). ... Mˆeme
+un noeth´erien imp´enitent a besoin des valuations discr`etes, et de leurs extension; en fait,
+Tate, Dwork, et tous les gen p-adiques te diront qu’on ne peut se limiter au cas discret
+et que le cas de rang 1 est indispensable; `a ce moment, les m´ethodes noeth´eriennes devi-
+ennent un vrai carcan, et on comprend beaucoup mieux en r´edigeant le cas g´en´eral que
+uniquement le cas de rang 1. ... Il n’y a pas lieu d’en faire un plat, bien sˆur, et c’est
+pourquoi j’avias vivement combattu le plan Weil initial qui en faisait le th´eor`eme central
+de l’Alg`ebre Commutative, mais d’autre part il faut le garder.
+You are very harsh on Valuations! I persist nonetheless in keeping them, for several
+reasons, of which the ﬁrst is practical: n people have sweated over them, there is nothing
+wrong with the result, and it should not be thrown out without very serious reasons (which
+you do not have). ...Even an unrepentant Noetherian needs discrete valuations and their
+extensions; in fact, Tate, Dwork and all the p-adic people will tell you that one cannot
+restrict oneself to the discrete case and the rank 1 case is indispensable; Noetherian methods
+then become a burden, and one understands much better if one considers the general case
+and not only the rank 1 case. ... It is not worth making a mountain out of it, of course,
+which is why I energetically fought Weil’s original plan to make it the central theorem of
+Commutative Algebra, but on the other hand it must be kept.
+12.8 ⋆More sophisticated facts about regular local rings
+Regular local rings have essentially every good property you could want, but
+some of them require hard work. We now discuss a few fancier facts that may help
+you sleep well at night.
+12.8.1. Localizations of regular local rings are regular local rings.
+12.8.2. Fact ([E, Cor. 19.14], [Mat2, Thm. 19.3]). — If (A, m) is a regular local ring,
+then any localization of A at a prime is also a regular local ring.
+(We will not need this, and hence will not prove it.) This major theorem was
+an open problem in commutative algebra for a long time until settled by Serre and
+Auslander-Buchsbaum using homological methods.
+
+
+[[page 363]]
+November 18, 2017 draft
+363
+Hence to check if Spec A is regular (A Noetherian), it sufﬁces to check at closed
+points (at maximal ideals). Assuming Fact 12.8.2 (and using Exercise 5.1.E), you
+can check regularity of a Noetherian scheme by checking at closed points.
+We will prove two important cases of Fact 12.8.2. The ﬁrst you can do right
+now.
+12.8.A. EXERCISE.
+Suppose X is a Noetherian dimension 1 scheme that is regu-
+lar at its closed points. Show that X is reduced. Hence show (without invoking
+Fact 12.8.2) that X is regular.
+The second important case will be proved in §21.3.12:
+12.8.3. Theorem. — If X is a ﬁnite type scheme over a perfect ﬁeld k that is regular at its
+closed points, then X is regular.
+More generally, Exercise 21.3.G will show that Fact 12.8.2 holds if A is the
+localization of a ﬁnite type algebra over a perfect ﬁeld.
+12.8.B. EXERCISE (GENERALIZING EXERCISE 12.3.E). Suppose k is an algebraically
+closed ﬁeld of characteristic 0. Assuming Theorem 12.8.3, show that there exists a
+regular hypersurface of every positive degree d in Pn. (As in Exercise 12.3.E, feel
+free to weaken the hypotheses.)
+12.8.4. Regular local rings are unique factorization domains, integrally closed,
+and Cohen-Macaulay.
+12.8.5. Fact (Auslander-Buchsbaum Theorem). — Regular local rings are unique
+factorization domains.
+(This is a hard theorem, so we will not prove it, and will therefore not use it.
+For a proof, see [E, Thm. 19.19], [Mat2, Thm. 20.3] or [Gr-EGA, IV4.21.11.1], or
+[Mu7, §III.7] in the special case of varieties.) Thus regular schemes are factorial,
+and hence normal by Exercise 5.4.F.
+12.8.6. Remark: Factoriality is weaker than regularity.
+The implication “regular im-
+plies factorial” is strict. Here is an example showing this. Suppose k is an alge-
+braically closed ﬁeld of characteristic not 2. Let A = k[x1, . . . , xn]/(x2
+1+· · ·+x2
+n) (cf.
+Exercise 5.4.I). Note that Spec A is clearly singular at the origin. In Exercise 14.2.V,
+we will show that A is a unique factorization domain when n ≥5, so Spec A
+is factorial. In particular, A(x1,...,xn) is a Noetherian local ring that is a unique
+factorization domain, but not regular.
+(More generally, it is a consequence of
+Grothendieck’s proof of a conjecture of P. Samuel that a Noetherian local ring that
+is a complete intersection — in particular a hypersurface — that is factorial in codi-
+mension at most 3 must be factorial, [SGA2, Exp. XI, Cor. 3.14]. For a shorter and
+somewhat more elementary proof, see [CL].)
+12.8.7. Regular local rings are integrally closed. The Auslander-Buchsbaum Theorem
+(Fact 12.8.5) implies that regular local rings are integrally closed (by Exercise 5.4.F).
+We will prove this (without appealing to Fact 12.8.5) in the most important geomet-
+ric cases in §26.3.5.
+
+
+[[page 364]]
+364
+The Rising Sea: Foundations of Algebraic Geometry
+12.8.8. Regular local rings are Cohen-Macaulay. In §26.2.5, we will show that regular
+local rings are Cohen-Macaulay (a notion deﬁned in Chapter 26).
+12.9 ⋆Filtered rings and modules, and the Artin-Rees Lemma
+We conclude Chapter 12 by discussing the Artin-Rees Lemma 12.9.3, which
+was used to prove Proposition 12.5.2. The Artin-Rees Lemma generalizes the in-
+tuition behind Proposition 12.5.2, that any function that is analytically zero at a
+point actually vanishes in an open neighborhood of that point (§12.5.3). Because
+we will use it later (proving the Cohomology and Base Change Theorem 28.1.6),
+and because it is useful to recognize it in other contexts, we discuss it in some
+detail.
+12.9.1. Deﬁnitions. Suppose I is an ideal of a ring A. A descending ﬁltration of an
+A-module M
+(12.9.1.1)
+M = M0 ⊃M1 ⊃M2 ⊃· · ·
+is called an I-ﬁltration if IdMn ⊂Mn+d for all d, n ≥0. An example is the I-adic
+ﬁltration where Mk = IkM. We say an I-ﬁltration is I-stable if for some s and all
+d ≥0, IdMs = Md+s. For example, the I-adic ﬁltration is I-stable.
+Let A•(I) be the graded ring ⊕n≥0In. This is called the Rees algebra of the
+ideal I in A, although we will not need this terminology. Deﬁne M•(I) := ⊕Mn. It
+is naturally a graded module over A•(I).
+12.9.2. Proposition.
+If A is Noetherian, M is a ﬁnitely generated A-module, and
+(12.9.1.1) is an I-ﬁltration, then M•(I) is a ﬁnitely generated A•(I)-module if and only if
+the ﬁltration (12.9.1.1) is I-stable.
+Proof. Note that A•(I) is Noetherian (by Exercise 4.5.D(b), as A is Noetherian, and
+I is a ﬁnitely generated A-module).
+Assume ﬁrst that M•(I) is ﬁnitely generated over the Noetherian ring A•(I),
+and hence Noetherian. Consider the increasing chain of A•(I)-submodules whose
+kth element Lk is
+M ⊕M1 ⊕M2 ⊕· · · ⊕Mk ⊕IMk ⊕I2Mk ⊕· · ·
+(which agrees with M•(I) up until Mk, and then “I-stabilizes”). This chain must
+stabilize by Noetherianness. But ∪Lk = M•(I), so for some s ∈Z≥0, Ls = M•(I),
+so IdMs = Ms+d for all d ≥0 — (12.9.1.1) is I-stable.
+For the other direction, assume that Md+s = IdMs for a ﬁxed s and all d ≥0.
+Then M•(I) is generated over A•(I) by M ⊕M1 ⊕· · · ⊕Ms. But each Mj is ﬁnitely
+generated, so M•(I) is indeed a ﬁnitely generated A•(I)-module.
+□
+12.9.3. Artin-Rees Lemma. — Suppose A is a Noetherian ring, and (12.9.1.1) is an I-
+stable ﬁltration of a ﬁnitely generated A-module M. Suppose that L ⊂M is a submodule,
+and let Ln := L ∩Mn. Then
+L = L0 ⊃L1 ⊃L2 ⊃· · ·
+is an I-stable ﬁltration of L.
+
+
+[[page 365]]
+November 18, 2017 draft
+365
+Proof. Note that L• is an I-ﬁltration, as ILn ⊂IL ∩IMn ⊂L ∩Mn+1 = Ln+1. Also,
+L•(I) is an A•(I)-submodule of the ﬁnitely generated A•(I)-module M•(I), and
+hence ﬁnitely generated by Exercise 3.6.X (as A•(I) is Noetherian, see the proof of
+Proposition 12.9.2).
+□
+An important special case is the following.
+12.9.4. Corollary. — Suppose I ⊂A is an ideal of a Noetherian ring, and M is a ﬁnitely
+generated A-module, and L is a submodule. Then for some integer s, Id(L ∩IsM) =
+L ∩Id+sM for all d ≥0.
+Warning: it need not be true that IdL = L ∩IdM for all d. (Can you think of a
+counterexample to this statement?)
+Proof. Apply the Artin-Rees Lemma 12.9.3 to the ﬁltration Mn = InM.
+□
+12.9.A. EXERCISE (KRULL INTERSECTION THEOREM).
+(a) Suppose I is an ideal of a Noetherian ring A, and M is a ﬁnitely generated A-
+module. Show that there is some a ≡1 (mod I) such that a ∩∞
+j=1 IjM = 0. Hint:
+Apply the Artin-Rees Lemma 12.9.3 with L = ∩∞
+j=1IjM and Mn = InM. Show that
+L = IL, and apply the ﬁrst version of Nakayama (Lemma 7.2.8).
+(b) Show that if A is a Noetherian integral domain or a Noetherian local ring, and
+I is a proper ideal, then ∩∞
+j=1Ij = 0. In particular, you will have proved Proposi-
+tion 12.5.2: if (A, m) is a Noetherian local ring, then ∩imi = 0.
+12.9.B. EXERCISE.
+Make the following precise, and prove it (thereby justifying
+the intuition in §12.5.3): if X is a locally Noetherian scheme, and f is a function
+on X that is analytically zero at a point p ∈X, then f vanishes in a (Zariski) open
+neighborhood of p.
+
+
+[[page 366]]

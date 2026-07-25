@@ -1,0 +1,478 @@
+# Bibliography  (pages 769-774)
+
+[[page 769]]
+Bibliography
+[Al]
+P. Alufﬁ, Algebra, Chapter 0, Grad. Stud. in Math. 104, Amer. Math. Soc., Providence, RI,
+2009.
+[ACGH]
+E. Arbarello, M. Cornalba, P. Grifﬁths, and J. Harris, Geometry of Algebraic Curves, Vol. I,
+Grund. Math. Wiss. 267, Springer-Verlag, New York, 1985.
+[Ar1]
+M. Artin, On the solutions of analytic equations, Invent. Math. 5 (1968), no. 4, 277–291.
+[Ar2]
+, Algebraic approximation of structures over complete local rings, Publ. Math. IHES 36
+(1969), 23–58.
+[Ar3]
+, Lipman’s proof of resolution of singularities for surfaces, in Arithmetic geometry
+(Storrs, Conn., 1984), Springer-Verlag, New York, 1986, 267–287.
+[Ar4]
+, Algebra, Prentice Hall, Inc., Englewood Cliffs, NJ, 1991.
+[At1]
+M. F. Atiyah, On analytic surfaces with double points, Proc. Roy. Soc. London Ser. A 247
+(1958), 237-244.
+[At2]
+, Mathematics in the 20th century, Amer. Math. Monthly 108 (2001), no. 7, 654–666.
+[AtM]
+M. F. Atiyah and I. G. Macdonald, Introduction to Commutative Algebra, Addison-Wesley
+Publ. Co., Reading, MA, 1969.
+[Ba]
+L. B˘adescu, Algebraic Surfaces, V. Mas¸ek trans., Universitext, Springer-Verlag, New York,
+2001.
+[BCDKT]
+M. Baker, B. Conrad, S. Dasgupta, K. Kedlaya, and J. Teitelbaum, p-adic geometry, D.
+Savitt and D. Thakur ed., Univ. Lect. Series 45, Amer. Math. Soc., Providence, RI, 2008.
+[BPV]
+W. Barth, C. Peters, and A. van de Ven, Compact Complex Surfaces, Ergeb. Math. Grenz. 4,
+Springer-Verlag, Berlin, 1984.
+[Be]
+A. Beauville, Complex Algebraic Surfaces, 2nd ed., R. Barlow trans., Cambridge U.P., Cam-
+bridge, 1996.
+[BL]
+C. Birkenhake and H. Lange, Complex Abelian Varieties, 2nd ed., Grund. Math. Wiss. 302,
+Springer-Verlag, Berlin, 2004.
+[BLR]
+S. Bosch, W. L¨utkebohmert, and M. Raynaud, N´eron Models, Ergeb. Math. Grenz. 21,
+Springer-Verlag, Berlin, 1990.
+[Bo]
+N. Bourbaki, ´El´ements de math´ematique, Fasc. XXX: Alg`ebre Commutative, Actualit´es Scien-
+tiﬁques et Industrielles, no. 1308, Hermann, Paris, 1964.
+[BGS]
+S. Boissi`ere, O. Gabber, and O. Serman, Sur le produit de vari´et´es localement factorielles ou
+Q-factorielles, arxiv/1104.1861v1, preprint 2011.
+[BP]
+R. Brown and T. Porter, Analogy, concepts and methodology, in mathematics, UWB Math
+Preprint, www.maths.bangor.ac.uk/research/ftp/rpam/06_08.pdf, May 26,
+2006.
+[CL]
+F. Call and G. Lyubeznik, A simple proof of Grothendieck’s theorem on the parafactoriality
+of local rings, in Commutative algebra: syzygies, multiplicities, and birational algebra (South
+Hadley, MA, 1992), Contemp. Math. 159, Amer. Math. Soc., Providence, RI, 1994, 15–18.
+[Carr]
+L. Carroll, Alice’s Adventures in Wonderland, Macmillan, London, 1865.
+[Cart]
+P. Cartier, Les groupes Exts(A, B), in S´eminaire A. Grothendieck: Alg`ebre homologique, t. 1,
+1957, no. 3.
+[Co]
+B. Conrad, Deligne’s notes on Nagata compactiﬁcations, J. Ramanujan Math. Soc. 22 (2007),
+no. 3, 205–257.
+[Dan]
+V. I. Danilov, Samuel’s conjecture, Mat. Sb. (N.S.) 81 (123) (1970), 132–144.
+[Dav]
+E. D. Davis, Ideals of the principal class, R-sequences and a certain monoidal transformation,
+Paciﬁc J. Math. 20 (1967), 197–205.
+[DW]
+R. Dedekind and H. Weber, Theory of algebraic functions of one variable, J. Stillwell trans.
+History of Math. 39, Amer. Math. Soc., Providence, RI; London Math. Soc. London, 2012.
+769
+
+
+[[page 770]]
+770
+The Rising Sea: Foundations of Algebraic Geometry
+[De]
+P. Deligne, Courbes elliptiques: formulaire d’apr`es Tate, in Modular Functions of One Variable
+IV (Proc. Internat. Summer School, Univ. Antwerp, Antwerp, 1972), 53–73, Lect. Notes in
+Math. 476, Springer-Verlag, Berlin, 1975.
+[DeI]
+P. Deligne and L. Illusie, Rel`evements modulo p2 et d´ecomposition du complexe de de Rham,
+Invent. Math. 89 (1987), no. 2, 247–270.
+[Di]
+J. Dieudonn´e, On regular sequences, Nagoya Math. J. 27 (1966), 355–356.
+[Do]
+I. Dolgachev, Luigi Cremona and cubic surfaces, in Luigi Cremona (1830–1903), 55–70, In-
+contr. Studio, 36, Instituto Lombardo di Scienze e Lettere, Milan, 2005.
+[DS]
+R. Donagi and R. C. Smith, The structure of the Prym map, Acta Math. 146 (1981), no. 1–2,
+25–102.
+[DZ]
+H. Duan and X. Zhao, Schubert calculus and the integral cohomology of exceptional Lie groups,
+arXiv:0711.2541v10, preprint 2007.
+[DF]
+D. Dummit and R. Foote, Abstract Algebra, 3rd ed., Wiley and Sons, Inc., Hoboken, NJ,
+2004.
+[E]
+D. Eisenbud, Commutative Algebra with a View to Algebraic Geometry, Grad. Texts in Math.
+150, Springer-Verlag, New York, 1995.
+[EGH]
+D. Eisenbud, M. Green, and J. Harris, Cayley-Bacharach theorems and conjectures, Bull.
+AMS 33 (1996), no. 3, 295–324.
+[EH]
+D. Eisenbud and J. Harris, The Geometry of Schemes, Grad. Texts in Math. 197, Springer-
+Verlag, New York, 2000.
+[Ek]
+P. Eklof, Lefschetz’s principle and local functors, Proc. Amer. Math. Soc. 37 (1973), no. 2,
+1973.
+[EE]
+E. Enochs and S. Estrada, Relative homological algebra in the category of quasi-coherent
+sheaves, Adv. Math. 194 (2005), 284–295.
+[FGIKNV]
+B. Fantechi, L. G¨ottsche, L. Illusie, S. Kleiman, N. Nitsure and A. Vistoli, Fundamental
+algebraic geometry: Grothendieck’s FGA explained, Mathematical Surveys and Monographs
+123, Amer. Math. Soc., Providence, RI, 2005.
+[FK]
+H. M. Farkas and I. Kra, Riemann Surfaces, Grad. Texts in Math. 71, Springer-Verlag, New
+York, 1980.
+[FR]
+G. Frey and H.-G. R¨uck, The strong Lefschetz principle in algebraic geometry, manuscripta
+math. 55 (1986), no. 3–4, 385–401.
+[F]
+W. Fulton, Intersection Theory, 2nd ed., Ergeb. Math. Grenz. 2, Springer-Verlag, New
+York, 1998.
+[Ge]
+S.
+Germain,
+Œuvres
+Philosophiques
+de
+Sophie
+Germain
+(nov.
+´ed.),
+Librarie
+de
+Firmin-Didot
+et
+Cie,
+Paris,
+1896,
+http://fr.wikisource.org/wiki/OEuvres_philosophiques_de_Sophie_Germain.
+[GS]
+P. Gille and T. Szamuely, Central Simple Algebras and Galois Cohomology, Cambridge U.P.,
+Cambridge, 2006.
+[GW]
+U. G¨ortz and T. Wedhorn, Algebraic Geometry I, Vieweg + Teubner, Wiesbaden, 2010.
+(Appendices C, D, and E, collecting properties of schemes and morphisms and their
+relationships, are alone worth the price.)
+[GR]
+H. Grauert and R. Remmert, Coherent Analytic Sheaves, Grund. Math. Wiss. 265, Springer-
+Verlag, Berlin, 1984.
+[GH1]
+P. Grifﬁths and J. Harris, Principles of Algebraic Geometry, Wiley-Interscience, New York,
+1978.
+[GH2]
+, On the Noether-Lefschetz theorem and some remarks on codimension two cycles, Math.
+Ann. 271 (1985), 31–51.
+[Gr1]
+A. Grothendieck, Sur quelques points d’alg`ebre homologique, Tˆohoku Math. J. (2) 9 (1957),
+119–221.
+[Gr2]
+, Sur la classiﬁcation des ﬁbr´es holomorphes sur la sph`ere de Riemann, Amer. J. Math.
+79 (1957), 121–138.
+[Gr3]
+, Th´eor`emes de dualit´e pour les faisceaux alg´ebriques coh´erents, S´eminaire N. Bourbaki
+4, exp. no. 149, Soc. Math. France, Paris, 1995, 169–193.
+[Gr4]
+, The cohomology theory of abstract algebraic varieties, in Proc. Internat. Congress Math.
+(Edinburgh, 1958), Cambridge U.P., New York, 1960.
+[Gr5]
+, Fondements de la g´eom´etrie alg´ebrique, in Collected Bourbaki Talks, Secr´etariat
+Math´ematique, Paris, 1962.
+[Gr6]
+, R´ecoltes et Semailles, unpublished.
+
+
+[[page 771]]
+November 18, 2017 draft
+771
+[Gr-EGA]
+(w. J. Dieudonn´e), ´El´ements de G´eom´etrie Alg´ebrique, Publ. Math. IHES, Part I: 4
+(1960); Part II: 8 (1961); Part III: 11 (1961), 17 (1963); Part IV: 20 (1964), 24 (1965), 28
+(1966), 32 (1967).
+[Gr-EGA’]
+(w. J. Dieudonn´e), ´El´ements de G´eom´etrie Alg´ebrique I: Le langage des sch´emas,
+Grund. Math. Wiss. 166 (2nd ed.), Springer-Verlag, Berlin-New York, 1971.
+[GrS]
+A. Grothendieck and J.-P. Serre, Grothendieck-Serre Correspondence, P. Colmez and J.-P.
+Serre ed., C. Maclean trans., Amer. Math. Soc. and Soc. Math. de France, Paris, 2004.
+[H1]
+J. Harris, Galois groups of enumerative problems, Duke Math. J. 46 (1979), no. 4, 685724.
+[H2]
+, Algebraic Geometry: A First Course, Grad. Texts in Math. 133, Springer-Verlag,
+New York, 1995.
+[Ha1]
+R. Hartshorne, Algebraic Geometry, Grad. Texts in Math. 52, Springer-Verlag, New York-
+Heidelberg, 1977.
+[Ha2]
+, Ample Subvarieties of Algebraic Varieties, Lect. Notes in Math. 156, Springer-
+Verlag, Berlin-New York, 1970.
+[Hat]
+A. Hatcher, Algebraic Topology, Cambridge U.P., Cambridge, 2002.
+[HM]
+M. Hazewinkel and C. Martin, A short elementary proof of Grothendieck’s theorem on alge-
+braic vector bundles over the projective line, J. Pure Appl. Algebra 25 (1982), no. 2, 207–211.
+[He]
+R. C. Heitmann, Examples of noncatenary rings, Trans. Amer. Math. Soc. 247 (1979), 125–
+136.
+[Hil]
+D. Hilbert, Ueber die Theorie der algebraischen Formen, Math. Ann. 36 (1890), 473–534.
+[Hir]
+H. Hironaka, Resolution of singularities of an algebraic variety over a ﬁeld of characteristic zero.
+I, II, Ann. of Math. (2) 79 (1964), 109-203; ibid. (2) 79 (1964), 205-326.
+[Ho1]
+M. Hochster, Prime Ideal Structure in Commutative Rings, Ph.D. Thesis, Princeton Univer-
+sity, 1967.
+[Ho2]
+, Prime ideal structure in commutative rings, Trans. Amer. Math. Soc. 142 (1969),
+43–60.
+[Ig]
+J. Igusa, On some problems in abstract algebraic geometry, Proc. Nat. Acad. Sci. 41 (1955),
+964–967.
+[Ii]
+S. Iitaka, Algebraic Geometry: An Introduction to Birational Geometry of Algebraic Varieties,
+Grad. Texts in Math. 76, Springer-Verlag, New York-Berlin, 1982.
+[Il]
+L. Illusie, Frobenius and Hodge degeneration, in Introduction to Hodge Theory, SMF/AMS
+Texts and Monographs 8, 99–149, 2002.
+[dJ]
+A. J. de Jong, Smoothness, semi-stability and alterations, IHES Publ. Math. 83 (1996), 51–93.
+[KN]
+S. Kaji and M. Nakagawa, The Chow rings of the algebraic groups of type E6, E7, and E8,
+arXiv:0709.3702v3, preprint 2007.
+[Ka]
+I. Kaplansky, Commutative Rings (rev. ed.), U. of Chicago Press, Chicago, Ill.-London,
+1974.
+[KS1]
+M. Kashiwara and P. Schapira, Sheaves on Manifolds, Grund. Math. Wiss. 292, Springer-
+Verlag, Berlin, 1994.
+[KS2]
+, Categories and sheaves, Grund. Math. Wiss. 332, Springer-Verlag, Berlin, 2006.
+[KPV]
+K. Kedlaya, B. Poonen, and R. Vakil, The William Lowell Putnam Mathematical Competition
+1985–2000: Problems, Solutions, and Commentary, Math. Ass. of Amer., Washington, DC,
+2002.
+[Kl1]
+S. Kleiman, Toward a numerical theory of ampleness, Ann. Math. (2) 84 (1966), no. 3, 293–
+344.
+[Kl2]
+, The transversality of a general translate, Compositio Math. 28 (1974), no. 3, 287–
+297.
+[Kl3]
+, Cartier divisors versus invertible sheaves, Comm. Alg. 28 (2000), no. 12, 5677–5678.
+[Ko1]
+J. Koll´ar, Rational Curves on Algebraic Varieties, Ergeb. Math. Grenz. 32, Springer-Verlag,
+Berlin, 1996.
+[Ko2]
+, Lectures on Resolutions of Singularities, Annals of Math. Stud. 166, Princeton U.P.,
+Princeton, NJ, 2007.
+[Lan]
+S. Lang, Algebra (rev. 3rd ed.), Grad. Texts in Math. 211, Springer-Verlag, New York,
+2002.
+[Laz]
+R. Lazarsfeld, Positivity in Algebraic Geometry I: Classical setting: line bundles and linear
+series, Ergeb. Math. Grenz. 48, Springer-Verlag, Berlin, 2004.
+[Lef]
+S. Lefschetz, L’analysis situs et la g´eom´etrie alg´ebrique, Gauthier-Villars, Paris, 1924.
+
+
+[[page 772]]
+772
+The Rising Sea: Foundations of Algebraic Geometry
+[Leo]
+R. Leowontin, The Triple Helix: Gene, Organism, and Environment, Harvard U.P., Cam-
+bridge MA, 2000.
+[Lit]
+J. E. Littlewood, Littlewood’s Miscellany, Cambridge U.P., Cambridge, 1986.
+[Liu]
+Q. Liu, Algebraic Geometry and Arithmetic Curves, R. Ern´e trans., Oxford Grad. Texts in
+Math. 6, Oxford U.P., Oxford, 2002.
+[L¨u]
+W. L¨utkebohmert, On compactiﬁcation of schemes, Manuscripta Math. 80 (1), 95–111.
+[Mac]
+S. Mac Lane, Categories for the Working Mathematician, 2nd ed., Grad. Texts in Math. 5,
+Springer-Verlag, New York, 1998.
+[Mat1]
+H. Matsumura, Commutative Algebra, 2nd ed., Math. Lecture Note Series 56, Ben-
+jamin/Cummings Publ. Co., Inc., Reading, MA, 1980.
+[Mat2]
+, Commutative Ring Theory, M. Reid trans., 2nd ed, Cambridge Stud. in Adv. Math.
+8, Cambridge U.P., Cambridge, 1989.
+[MO7477]
+Answers by t3suji and G. Elencwajg to http://mathoverflow.net/questions/7477/
+[MO33489]
+http://mathoverflow.net/questions/33489/
+[MO68421]
+Answers by G. Elencwajg and M. Kim to http://mathoverflow.net/questions/68421/
+[MO70920]
+Answers by T. Ekedahl to http://mathoverflow.net/questions/70920/
+[MO90551]
+Answer by M. Brandenburg to http://mathoverflow.net/questions/90551/
+[MO93716]
+Answer by C. Rezk to http://mathoverflow.net/questions/93716/
+[MO129242]
+Answer by L. Moret-Bailly to http://mathoverflow.net/questions/129242/
+[Mc]
+C. McLarty, The Rising Sea: Grothendieck on simplicity and generality, in J. J. Gray and K.
+H. Parshall eds., Episodes in the History of Modern Algebra (1800–1950), Amer. Math. Soc.,
+Providence, RI, 2007.
+[MS]
+E. Miller and B. Sturmfels, Combinatorial Commutative Algebra, Grad. Texts in Math. 227,
+Springer-Verlag, New York, 2005.
+[Mu1]
+D. Mumford, Pathologies of modular algebraic surfaces, Amer. J. Math. 83 (no. 2), Apr. 1961,
+339–342.
+[Mu2]
+, Lectures on Curves on an Algebraic Surface, Princeton U.P., Princeton NJ, 1966.
+[Mu3]
+, Abelian Varieties, TIFR Studies in Math. 5, Oxford U.P., London, 1970.
+[Mu4]
+, Curves and Their Jacobians, Univ. of Michigan Press, Ann Arbor, MI, 1975.
+[Mu5]
+, Hilbert’s fourteenth problem — the ﬁnite generation of subrings such as rings of invari-
+ants, in Mathematical Developments Arising from Hilbert Problems, Part 2, F. Browder ed.,
+Amer. Math. Soc., Providence RI, 1976.
+[Mu6]
+, Algebraic Geometry I: Complex Projective Varieties, Classics in Math., Springer-
+Verlag, Berlin, 1995.
+[Mu7]
+, The Red Book of Varieties and Schemes (2nd expanded ed.), Lect. Notes in Math.
+1358, Springer-Verlag, Berlin, 1999. (Caution: in order to keep readers on their toes, a
+number of typos were introduced between the ﬁrst and second editions.)
+[Mur]
+D. Murfet, http://therisingsea.org/notes/ModulesOverAScheme.pdf
+[OSS]
+C. Okonek, M. Schneider, and H. Spindler, Vector Bundles on Complex Projective Spaces,
+corrected reprint of the 1988 edition, Birkh¨auser/Springer Basel AG, Basel, 2011.
+[Po1]
+H. Poincar´e, Analysis situs, J. de l’´Ecole Polytechnique (2) 1 (1895), 1–123.
+[Po2]
+H. Poincar´e, Papers on topology: Analysis situs and its ﬁve supplements, J. Stillwell trans.,
+Amer. Math. Soc., Providence, RI, 2010.
+[P1]
+B. Poonen, Varieties without extra automorphisms, I: Curves, Math. Res. Lett. 7 (2000), no.
+1, 67–76.
+[P2]
+, Rational Points on Varieties, http://www-math.mit.edu/˜poonen/papers/Qpoints.pdf,
+preprint.
+[Ra]
+M. Raynaud, Contre-exemple au vanishing theorem en caract´eristique p > 0, in C. P. Ramanu-
+jam — A Tribute, 273–278, TIFR Studies in Math. 8, Springer, Berlin-New York, 1978.
+[RS]
+M. Reed and B. Simon, Methods of Modern Mathematical Physics I: Functional Analysis,
+Academic Press, Inc., New York, 1980.
+[Rei]
+M. Reid, Undergraduate Algebraic Geometry, London Math. Soc. Student Texts 12, Cam-
+bridge U.P., Cambridge, 1988.
+[Rem]
+R. Remmert, Local theory of complex spaces, in Several complex variables VII: Sheaf-theoretical
+methods in complex analysis, Encl. of Math. Sci. 74, Springer-Verlag, Berlin, 1994.
+[Ro]
+F. Rohrer, Quasicoherent sheaves on toric schemes, Expo. Math. 32 (2014), 33–78.
+[RV]
+M. Roth and R. Vakil, The afﬁne stratiﬁcation number and the moduli space of curves, CRM
+Proceedings and Lecture Notes 38, Univ. de Montr´eal, 2004, 213–227.
+
+
+[[page 773]]
+November 18, 2017 draft
+773
+[Sa]
+P. Salmon, Sulla fattorialit`a delle algebre graduate e degli anelli locali, Rend. Sem. Mat. Univ.
+Padova 41 (1968), 119–138.
+[Schm]
+H. L. Schmid,
+¨Uber die Automorphismen eines algebraischen Funktionenk¨orpers von
+Primzahlcharacteristik, J. Reine Angew. Math. 179 (1938), 5–14.
+[Schw]
+K. Schwede, Gluing schemes and a scheme without closed points, in Recent Progress in Arith-
+metic and Algebraic Geometry, 157–172, Contemp. Math. 386, Amer. Math. Soc., Provi-
+dence, RI, 2005.
+[Se1]
+J.-P. Serre, Faisceaux alg´ebriques coh´erents, Ann. of Math. (2) 61 (1955), 197–278.
+[Se2]
+, Sur la dimension cohomologique des anneaux et des modules noeth´eriens, in Proc. In-
+tern. Symp. on Alg. Number Theory, 176–189, Tokyo-Nikko, 1955.
+[Se3]
+, G´eom´etrie alg´ebrique et g´eom´etrie analytique, Ann. de l’institut Fourier 6 (1956),
+1–42.
+[Se4]
+, Sur la topologie des vari´et´es alg´ebriques en caract´eristique p, in Symposium Interna-
+cional de Topolog´ıa Algebraica, International Symposium on Algebraic Topology, 24–53, Univ.
+Nacional Aut´onoma de M´exico and UNESCO, Mexico City, 1958.
+[Se5]
+, A Course in Arithmetic, Grad. Texts in Math. 7, Springer-Verlag, New York, 1973.
+[SGA2]
+A. Grothendieck, S´eminaire de G´eom´etrie Alg´ebrique du Bois Marie 1962: Cohomologie locale
+des faisceaux coh´erents et Th´eor`emes de Lefschetz locaux et globaux (SGA2), North-Holland
+Publ. Co., Amsterdam, 1968.
+[SGA6]
+P. Berthelot, A. Grothendieck, and L. Illusie eds., S´eminaire de G´eom´etrie Alg´ebrique du
+Bois Marie 1966–67: Th´eorie des intersections et th´eor`eme de Riemann Roch (SGA 6), Lect.
+Notes in Math. 225, Springer-Verlag, Berlin-New York, 1971.
+[Sh]
+I. Shafarevich, Basic Algebraic Geometry 1: Varieties in Projective Space, 2nd ed., M. Reid
+trans., Springer-Verlag, Berlin, 1994.
+[Si1]
+J. Silverman, The Arithmetic of Elliptic Curves, 2nd ed., Grad. Texts in Math. 206, Springer-
+Verlag, New York-Berlin, 2009.
+[Si2]
+, Advanced Topics in the Arithmetic of Elliptic Curves, Grad. Texts in Math. 151,
+Springer-Verlag, New York-Berlin, 1994.
+[Stacks]
+The Stacks Project Authors, Stacks Project, http://stacks.math.columbia.edu.
+(To
+look
+up
+tags:
+http://stacks.math.columbia.edu/tags.
+To
+search:
+http://stacks.math.columbia.edu/search.)
+[Stic]
+H. Stichtenoth, ¨Uber die Automorphismengruppe eines algebraischen Funktionenk¨orpers von
+Primzahlcharakteristik. I. Eine Absch¨atzung der Ordnung der Automorphismengruppe, Arch.
+Math. (Basel) 24 (1973), 527–544.
+[Ta]
+A. Tarski, A decision method for elementary algebra and geometry, RAND Corp., Santa Mon-
+ica, CA, 1948.
+[TWi]
+R. Taylor and A. Wiles, Ring-theoretic properties of certain Hecke algebras, Ann. of Math. (2)
+141 (3) (1995), 553–572.
+[To]
+L. Tolstoy, Anna Karenina, http://www.gutenberg.org/files/1399/1399-h/1399-h.htm.
+[Vak]
+R. Vakil, The Rising Sea: Foundations of Algebraic Geometry, preprint 2013.
+[Val]
+P. Val´ery, Au sujet du Cimeti`ere Marin, in Œuvres, ´edition Jean Hytier, tome I, Gallimard,
+La Pl´eiade, Paris, 1957.
+[vdW]
+B. L. van der Waerden, Algebra vol. II, J. R. Schulenberger trans., Springer-Verlag, New
+York, 1991.
+[Vo]
+C. Voisin, Hodge Theory and Complex Algebraic Geometry I and II, L. Schneps trans., Cam-
+bridge Stud. in Adv. Math. 76 and 77, Cambridge U.P., Cambridge, 2007.
+[Weib]
+C. Weibel, An Introduction to Homological Algebra, Cambridge Stud. in Adv. Math. 38,
+Cambridge U.P., Cambridge, 1994.
+[Weil]
+A. Weil, Scientiﬁc works — Collected papers Vol. II (1951–1964), Springer-Verlag, New York-
+Heidelberg, 1979.
+[Wey]
+H. Weyl, Philosophy of Mathematics and Natural Science, Princeton U.P., Princeton, NJ,
+2009.
+[Wh]
+H. Whitney, Geometric Integration Theory, Princeton U.P., Princeton, NJ, 1957.
+[Wi]
+A. Wiles, Modular elliptic curves and Fermat’s last theorem, Ann. of Math. (2) 141 (3) (1995),
+443–551.
+[Wł]
+J. Włodarcyzk, Simple constructive weak factorization, in Algebraic Geometry — Seattle 2005,
+957–1004, Proc. Sympos. Pure Math. 80, Part 2, Amer. Math. Soc., Providence, RI, 2009.
+
+
+[[page 774]]
+774
+The Rising Sea: Foundations of Algebraic Geometry
+[Z]
+O. Zariski, Foundations of a general theory of birational correspondences, Trans. Amer. Math.
+Soc. 53 (1943), 490–542.

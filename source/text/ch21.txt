@@ -1,0 +1,1984 @@
+# Differentials  (pages 561-596)
+
+[[page 561]]
+CHAPTER 21
+Differentials
+21.1 Motivation and game plan
+Differentials are an intuitive geometric notion, and we are going to ﬁgure out
+the right description of them algebraically. The algebraic manifestation is some-
+what non-intuitive, so it is helpful to understand differentials ﬁrst in terms of ge-
+ometry. Also, although the algebraic statements are odd, none of the proofs are
+hard or long. You will notice that this topic could have been done as soon as we
+knew about morphisms and quasicoherent sheaves. We have usually introduced
+new ideas through a number of examples, but in this case we will spend a fair
+amount of time discussing theory, and only then get to examples.
+Suppose X is a “smooth” k-variety. We would like to deﬁne a tangent bundle.
+We will see that the right way to do this will easily apply in much more general
+circumstances.
+• We will see that the cotangent sheaf is more “natural” for schemes than tangent
+bundle/sheaf. This is similar to the fact that the Zariski cotangent space is more
+natural than the tangent space (i.e., if A is a ring and m is a maximal ideal, then
+m/m2 is “more natural” than (m/m2)∨), as we have repeatedly discussed since
+§12.1. In both cases this is because we are understanding “spaces” via their (sheaf
+of) functions on them, which is somehow dual to the geometric pictures you have
+of spaces in your mind.
+So we will deﬁne the cotangent sheaf ﬁrst. An element of the (co)tangent space
+will be called a (co)tangent vector.
+• Our undergraduate intuition will continue to work — we can calculate using the
+Jacobian matrix, the answers will be the same in cases where our undergraduate
+calculations apply, and we will even have the advantage of avoiding δ’s and ϵ’s.
+• Our construction will automatically apply for general X, even if X is not “smooth”
+(or even at all nice, e.g., ﬁnite type). The cotangent sheaf will not necessarily be
+locally free, but it will still be a quasicoherent sheaf.
+• Better yet, this construction will naturally work “relatively”. For any π: X →
+Y, we will deﬁne Ωπ = ΩX/Y, a quasicoherent sheaf on X, the sheaf of relative
+differentials. The ﬁber of this sheaf at a point will be the cotangent vectors of the
+ﬁber of the map. This will specialize to the earlier case by taking Y = Spec k. The
+idea is that this glues together the cotangent sheaves of the ﬁbers of the family.
+Figure 21.1 is a sketch of the relative tangent space of a map X →Y at a point
+p ∈X — it is the tangent to the ﬁber. (The tangent space is easier to draw than the
+cotangent space!) An element of the relative (co)tangent space is called a vertical
+or relative (co)tangent vector.
+561
+
+
+[[page 562]]
+562
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 21.1. The relative tangent space of a morphism X →Y at
+a point p
+Thus the central concept of this chapter is the cotangent sheaf Ωπ = ΩX/Y
+for a morphism π: X →Y of schemes. A good picture to have in your mind
+is the following. If π: X →Y is a submersion of manifolds (a map inducing a
+surjection on tangent spaces), you might hope that the tangent spaces to the ﬁbers
+at each point p ∈X might ﬁt together to form a vector bundle. This is the relative
+tangent bundle (of π), and its dual is ΩX/Y (see Figure 21.1). Even if you are not
+geometrically minded, you will ﬁnd this useful. (For an arithmetic example, see
+Exercise 21.2.F.)
+21.2 Deﬁnitions and ﬁrst properties
+21.2.1. The afﬁne case: three deﬁnitions.
+We ﬁrst study the afﬁne case. Suppose A is a B-algebra, so we have a mor-
+phism of rings φ: B →A and a morphism of schemes Spec A →Spec B. I will
+deﬁne an A-module ΩA/B in three ways. This is called the module of relative
+differentials or the module of K¨ahler differentials. The module of differentials
+will be deﬁned to be this module, as well as a map d: A →ΩA/B satisfying three
+properties. (Caution: although d sends an A-module to an A-module, it is not in
+general A-linear. A priori we take it as a homomorphism of abelian groups, but
+we will momentarily make it a homomorphism of B-modules, Exercise 21.2.A.)
+(i) additivity: da + da′ = d(a + a′).
+(ii) Leibniz: d(aa′) = a da′ + a′ da.
+(iii) triviality on pullbacks: db = 0 for b ∈φ(B).
+These properties will not be surprising if you have seen differentials in any other
+context.
+21.2.A. TRIVIAL EXERCISE. Show that d is B-linear.
+21.2.B. EXERCISE. Prove the quotient rule: if a′ = as, then s2da = s da′ −a′ ds.
+
+
+[[page 563]]
+November 18, 2017 draft
+563
+21.2.C. EXERCISE. State and prove the chain rule for d(f(g)) where f is a polyno-
+mial with B-coefﬁcients, and g ∈A. (As motivation, think of the case B = k. So for
+example, dan = nan−1da, and more generally, if f is a polynomial in one variable,
+df(a) = f′(a) da, where f′ is deﬁned formally: if f = , cixi then f′ = , ciixi−1.)
+We will now see three deﬁnitions of the module of K¨ahler differentials, which
+will soon “sheaﬁfy” to the sheaf of relative differentials. The ﬁrst deﬁnition is a
+concrete hands-on deﬁnition. The second is by universal property. And the third
+will globalize well, and will allow us to deﬁne ΩX/Y conveniently in general.
+21.2.2. First deﬁnition of differentials: explicit description.
+We deﬁne ΩA/B
+to be ﬁnite A-linear combinations of symbols “da” for a ∈A, subject to the three
+rules (i)–(iii) above. For example, take A = k[x, y], B = k. Then a sample differen-
+tial is 3x2 dy+4 dx ∈ΩA/B. We have identities such as d(3xy2) = 3y2 dx+6xy dy.
+21.2.3. Key fact.
+Note that if A is generated over B (as an algebra) by xi ∈
+A (where i lies in some index set, possibly inﬁnite), subject to some relations rj
+(where j lies in some index set, and each is a polynomial in the xi), then the A-
+module ΩA/B is generated by the dxi, subject to the relations drj = 0. In short,
+we needn’t take every single element of A; we can take a generating set. And we
+needn’t take every single relation among these generating elements; we can take
+generators of the relations.
+21.2.D. EXERCISE. Verify Key fact 21.2.3. (If you wish, use the afﬁne conormal ex-
+act sequence, Theorem 21.2.12, to verify it; different people prefer to work through
+the theory in different orders. Just take care not to make circular arguments.)
+In particular:
+21.2.4. Proposition. — If A is a ﬁnitely generated B-algebra, then ΩA/B is a ﬁnite type
+(i.e., ﬁnitely generated) A-module. If A is a ﬁnitely presented B-algebra, then ΩA/B is a
+ﬁnitely presented A-module.
+Recall (§7.3.17) that a ring A is ﬁnitely presented over another ring B if it can be
+expressed with ﬁnite number of generators and ﬁnite number of relations:
+A = B[x1, . . . , xn]/(r1(x1, . . . , xn), . . . , rj(x1, . . . , xn)).
+If A is Noetherian, then ﬁnitely presented is the same as ﬁnite type, as the “ﬁnite
+number of relations” comes for free, so most of you will not care.
+Let’s now see some examples. Among these examples are three particularly
+important building blocks for ring maps: adding free variables; localizing; and
+taking quotients. If we know how to deal with these, we know (at least in theory)
+how to deal with any ring map. (They were similarly useful in understanding the
+ﬁbered product in practice, in §9.2.)
+21.2.5. Example: taking a quotient.
+If A = B/I, then ΩA/B = 0: da = 0 for all
+a ∈A, as each such a is the image of an element of B. This should be believable;
+in this case, there are no “vertical tangent vectors”.
+21.2.6. Example: adding variables.
+If A = B[x1, . . . , xn], then ΩA/B = Adx1 ⊕
+· · · ⊕Adxn. (Note that this argument applies even if we add an arbitrarily inﬁnite
+
+
+[[page 564]]
+564
+The Rising Sea: Foundations of Algebraic Geometry
+number of indeterminates.) The intuitive geometry behind this makes the answer
+very reasonable. The cotangent bundle of afﬁne n-space should indeed be free of
+rank n.
+21.2.7. Explicit example: an afﬁne plane curve.
+Consider the plane curve y2 =
+x3 −x in A2
+k, where the characteristic of k is not 2. Let A = k[x, y]/(y2 −x3 + x)
+and B = k. By Key fact 21.2.3, the module of differentials ΩA/B is generated by dx
+and dy, subject to the relation
+2y dy = (3x2 −1) dx.
+Thus in the locus where y ̸= 0, dx is a generator (as dy can be expressed in terms of
+dx). We conclude that where y ̸= 0, 3ΩA/B is isomorphic to the trivial line bundle
+(invertible sheaf). Similarly, in the locus where 3x2−1 ̸= 0, dy is a generator. These
+two loci cover the entire curve, as solving y = 0 gives x3 −x = 0, i.e., x = 0 or ±1,
+and in each of these cases 3x2 −1 ̸= 0. We have shown that 3ΩA/B is an invertible
+sheaf.
+We can interpret dx and dy geometrically. Where does the differential dx van-
+ish? The previous paragraph shows that it doesn’t vanish on the patch where 2y ̸=
+0. On the patch where 3x2 −1 ̸= 0, where dy is a generator, dx = (2y/(3x2 −1)) dy
+from which we see that dx vanishes precisely where y = 0. You should ﬁnd this
+believable from the picture. We have shown that dx = 0 precisely where the curve
+has a vertical tangent vector (see Figure 19.7 for a picture). Once we can pull back
+differentials (Exercise 21.2.K(a) or Theorem 21.2.27), we can interpret dx as the
+pullback of a differential on the x-axis to Spec A (pulling back along the projection
+to the x-axis). When we do that, using the fact that dx doesn’t vanish on the x-axis,
+we can interpret the locus where dx = 0 as the locus where the projection map
+branches. (Can you compute where dy = 0, and interpret it geometrically?)
+This discussion applies to plane curves more generally. Suppose A = k[x, y]/f(x, y),
+where for convenience k = k. Then the same argument as the one given above
+shows that 3ΩA/k is free of rank 1 on the open set D(∂f/∂x), and also on D(∂f/∂y).
+If Spec A is a regular curve, then these two sets cover all of Spec A. (Exercise 12.2.E
+— basically the Jacobian criterion — gives regularity at the closed points. Further-
+more, the curve must be reduced, or else as the nonreduced locus is closed, it
+would be nonreduced at a closed point, contradicting regularity. Finally, reduced-
+ness at a generic point is equivalent to regularity — a scheme whose underlying
+set is a point is reduced if and only if it is regular. Alternatively, we could invoke
+a big result, Fact 12.8.2, to get regularity at the generic point from regularity at the
+closed points.)
+If, on the other hand, the plane curve is singular, then Ωis not locally free of
+rank one. For example, consider the plane curve Spec A where A = C[x, y]/(y2 −
+x3), so
+ΩA/C = (A dx ⊕A dy)/(2y dy −3x2 dx).
+Then the ﬁber of ΩA/C over the origin (computed by setting x = y = 0) is rank 2,
+as it is generated by dx and dy, with no relation.
+Implicit in the above discussion is the following exercise, showing that Ωcan
+be computed using the Jacobian matrix.
+
+
+[[page 565]]
+November 18, 2017 draft
+565
+21.2.E. IMPORTANT BUT EASY EXERCISE (JACOBIAN DESCRIPTION OF ΩA/B). Sup-
+pose A = B[x1, . . . , xn]/(f1, . . . , fr). Then ΩA/B = {⊕iAdxi}/{dfj = 0} may be
+interpreted as the cokernel of the Jacobian matrix (12.1.6.1)
+J: A⊕r →A⊕n.
+21.2.8. Example: localization. If T is a multiplicative subset of B, and A = T −1B,
+then ΩA/B = 0. Reason: by the quotient rule (Exercise 21.2.B), if a = b/t, then
+da = (t db −b dt)/t2 = 0. If A = Bf, this is intuitively believable; then Spec A is
+an open subset of Spec B, so there should be no vertical (co)tangent vectors.
+21.2.F. IMPORTANT EXERCISE (FIELD EXTENSIONS). This notion of relative differ-
+entials is interesting even for ﬁnite extensions of ﬁelds. In other words, even when
+you map a reduced point to a reduced point, something interesting can happen
+with differentials.
+(a) Suppose K/k is a separable algebraic extension. Show that ΩK/k = 0. Do not
+assume that K/k is a ﬁnite extension! (Hint: for any α ∈K, there is a polynomial
+f(x) such that f(α) = 0 and f′(α) ̸= 0.)
+(b) Suppose k is a ﬁeld of characteristic p, K = k(tp), L = k(t). Compute ΩL/K
+(where K "→L is the “obvious” inclusion).
+We now delve a little deeper, and discuss two useful and geometrically moti-
+vated exact sequences.
+21.2.9. Theorem (relative cotangent sequence, afﬁne version). —
+Suppose C →
+B →A are ring morphisms. Then there is a natural exact sequence of A-modules
+A ⊗B ΩB/C
+a⊗db*→a db % ΩA/C
+da*→da
+% ΩA/B
+% 0.
+FIGURE 21.2. A sketch of the geometry behind the relative cotan-
+gent sequence
+
+
+[[page 566]]
+566
+The Rising Sea: Foundations of Algebraic Geometry
+The proof will be quite straightforward algebraically, but the statement comes
+fundamentally from geometry, and that is how best to remember it. Figure 21.2 is a
+sketch of a map π: X →Y. Here X should be interpreted as Spec A, Y as Spec B, and
+Spec C is a point. (If you would like a picture with a higher-dimensional Spec C,
+just “take the product of Figure 21.2 with a curve”.) In the Figure, Y is “smooth”,
+and X is “smooth over Y” — which means roughly that all the ﬁbers are smooth.
+Suppose p is a point of X. Then the tangent space of the ﬁber of π at p is certainly a
+subspace of the tangent space of the total space of X at p. The cokernel is naturally
+the pullback of the tangent space of Y at π(p). This short exact sequence for each
+p should be part of a short exact sequence of “relative tangent sheaves”
+0 →TX/Y →TX/Z →π∗TY/Z →0
+on X. (We will formally deﬁne “relative tangent sheaf” in §21.2.20.) Dualizing this
+yields
+0 →π∗ΩY/Z →ΩX/Z →ΩX/Y →0.
+This is precisely the statement of Theorem 21.2.9, except we also have left-
+exactness. This discrepancy is because the statement of the theorem is more gen-
+eral; we will see in Exercise 21.2.S that in the “smooth” case, we indeed have left-
+exactness.
+21.2.10. Intriguing Remark.
+As always, whenever you see something right-exact,
+you should suspect that there should be some sort of (co)homology theory so that
+this is the end of a long exact sequence. This is indeed the case, and this exact
+sequence involves Andr´e-Quillen homology (see [E, p. 386] for more). You should
+expect that the next term to the left should be the ﬁrst homology corresponding
+to A/B, and in particular shouldn’t involve C. So if you already suspect that you
+have exactness on the left in the case where A/B and B/C are “smooth” (whatever
+that means), and the intuition of Figure 21.2 applies, then you should expect fur-
+ther that all that is necessary is that A/B be “smooth”, and that this would imply
+that the ﬁrst Andr´e-Quillen homology should be zero. Even though you wouldn’t
+precisely know what all the words meant, you would be completely correct! You
+would also be developing a vague inkling about the cotangent complex. We will see
+examples when left-exactness holds in a sufﬁciently “smooth” situation in Propo-
+sition 21.7.2 and Exercise 21.2.S. For a more general statement, see [Stacks, tag
+06B6]. See also [Liu, Cor. 6.3.22] and [Liu, Prop. 6.3.11] for clean discussions of the
+next two terms in the sequence: “relative cotangent sequence”, “relative conormal
+sequence”, . . ..
+21.2.11. Proof of Theorem 21.2.9 (the relative cotangent sequence, afﬁne version).
+First,
+note that surjectivity of ΩA/C →ΩA/B is clear, as this map is given by da (→da
+(where a ∈A).
+Next, the composition over the middle term is clearly 0, as this composition is
+given by a ⊗db (→adb (→0.
+Finally, we wish to identify ΩA/B as the cokernel of A ⊗B ΩB/C →ΩA/C.
+Now ΩA/B is exactly the same as ΩA/C, except we have extra relations: db = 0
+for b ∈B. These are precisely the images of 1 ⊗db on the left.
+□
+21.2.12. Theorem (conormal exact sequence, afﬁne version). — Suppose B is a
+C-algebra, I is an ideal of B, and A = B/I. Then there is a natural exact sequence of
+
+
+[[page 567]]
+November 18, 2017 draft
+567
+A-modules
+I/I2
+δ
+% A ⊗B ΩB/C
+a⊗db*→a db % ΩA/C
+% 0.
+Here δ is, informally, i (→1 ⊗di, or more formally, 1 ⊗d: B/I ⊗B I →B/I ⊗B ΩB/C.
+(You will recognize the map A ⊗B ΩB/C →ΩA/C from the relative cotangent
+sequence, Theorem 21.2.9.) The proof is algebraic, so the geometric discussion
+thereafter may help clarify how you should really think of it.
+Proof. We will identify the cokernel of δ: I/I2 →A ⊗B ΩB/C with ΩA/C. Consider
+A ⊗B ΩB/C. As an A-module, it is generated by db (where b ∈B), subject to
+three types of relations: dc = 0 for c ∈φ(C) (where φ: C →B describes B as
+a C-algebra), additivity, and the Leibniz rule. Given any relation in B, d of that
+relation is 0.
+Now ΩA/C is deﬁned similarly, except there are more relations in A; these
+are precisely the elements of I ⊂B. Thus we obtain ΩA/C by starting out with
+A⊗BΩB/C, and adding the additional relations di where i ∈I. But this is precisely
+the image of δ! (Be sure that you see how the identiﬁcation of the cokernel of δ with
+ΩA/C is precisely via the map a ⊗db (→a db.)
+□
+We now give a geometric interpretation of the conormal exact sequence, and
+in particular deﬁne conormal modules/sheaves/bundles.
+As with the relative cotangent sequence (Theorem 21.2.9), the conormal exact
+sequence is fundamentally about geometry. To motivate it, consider the sketch
+of Figure 21.3. In the sketch, everything is “smooth”, X is one-dimensional, Y is
+two-dimensional, j is the inclusion j: X "→Y, and Z is a point. Then at a point
+p ∈X, the tangent space TX|p clearly injects into the tangent space of j(p) in Y,
+and the cokernel is the normal vector space to X in Y at p. This should give an
+exact sequence of bundles on X:
+0 →TX →j∗TY →NX/Y →0.
+Dualizing this should give
+0 →N ∨
+X/Y →j∗ΩY/Z →ΩX/Z →0.
+This is precisely what appears in the statement of the Theorem, except (i) the exact
+sequence in algebraic geometry is not necessarily exact on the left, and (ii) we see
+I/I2 instead of N ∨
+Spec A/ Spec B.
+21.2.13.
+We resolve the ﬁrst issue (i) by expecting that the sequence of Theo-
+rem 21.2.12 is exact on the left in appropriately “smooth” situations, and this
+is indeed the case, see Theorem 21.3.7 and Remark 21.3.8. (If you enjoyed Re-
+mark 21.2.10, you might correctly guess several things. The next term on the left
+should be the ﬁrst Andr´e-Quillen homology of A/C, so we should only need that
+A/C is smooth, and B should be irrelevant. Also, if A = B/I, then we should
+expect that I/I2 is the ﬁrst Andr´e-Quillen homology of A/B.)
+21.2.14. Conormal modules and conormal sheaves. We resolve the second issue (ii) by
+declaring I/I2 to be the conormal module, and in Deﬁnition 21.2.15 we will deﬁne
+the obvious analog as the conormal sheaf.
+
+
+[[page 568]]
+568
+The Rising Sea: Foundations of Algebraic Geometry
+Z
+X
+Y
+FIGURE 21.3. A sketch of the geometry behind the conormal ex-
+act sequence
+Here is some geometric intuition as to why we might want to call (the sheaf
+associated to) I/I2 the conormal sheaf, which will likely confuse you, but may of-
+fer some enlightenment. First, if Spec A is a closed point of Spec B, we expect the
+conormal space to be precisely the cotangent space. And indeed if A = B/m, the
+Zariski cotangent space is m/m2. (We made this subtle connection in §12.1.) In
+particular, at some point you will develop a sense of why the conormal (=cotan-
+gent) space to the origin in A2
+k = Spec k[x, y] is naturally the space of linear forms
+αx + βy. But then consider the z-axis in Spec k[x, y, z] = A3
+k, cut out by I = (x, y).
+Elements of I/I2 may be written as α(z)x + β(z)y, where α(z) and β(z) are poly-
+nomial. This reasonably should be the conormal space to the z-axis: as z varies,
+the coefﬁcients of x and y vary. More generally, the same idea suggests that the
+conormal module/sheaf to any coordinate k-plane inside n-space corresponds to
+I/I2. Now consider a k-dimensional (smooth or differentiable) real manifold X
+inside an n-dimensional manifold Y, with the classical topology. We can apply
+the same construction: if I is the ideal sheaf of X in Y, then I /I 2 can be iden-
+tiﬁed with the conormal sheaf (essentially the conormal vector bundle), because
+analytically locally X "→Y can be identiﬁed with Rk "→Rn. For this reason, you
+might hope that in algebraic geometry, if Spec A "→Spec B is an inclusion of some-
+thing “smooth” in something “smooth”, I/I2 should be the conormal module (or,
+after applying the functor ∼, the conormal sheaf). Motivated by this, we deﬁne the
+conormal module as I/I2 always, and then notice that it has good properties (such
+as Theorem 21.2.12), but take care to learn what unexpected behavior it might have
+when we are not in the “smooth” situation, by working out examples such as that
+of §21.2.7.
+21.2.15. Deﬁnition.
+Suppose i: X "→Y is a closed embedding of schemes cut out
+by ideal sheaf I . Deﬁne the conormal sheaf for a closed embedding by I /I 2,
+denoted by N ∨
+X/Y. (The product of quasicoherent ideal sheaves was deﬁned in
+
+
+[[page 569]]
+November 18, 2017 draft
+569
+Exercise 14.3.E.) Important: We interpret N ∨
+X/Y as a quasicoherent sheaf on X, not
+(just) Y — be sure you understand why we may do so. (Exercise 17.1.E is one
+reason, but it may confuse the issue more than help.)
+Deﬁne the normal sheaf as its dual NX/Y := Hom(N ∨
+X/Y, OX). This is imperfect
+notation, because it suggests that the dual of N is always N ∨. This is not always
+true, as for A-modules, the natural morphism from a module to its double-dual is
+not always an isomorphism. (Modules for which this is true are called reﬂexive,
+but we won’t use this notion.)
+If the normal sheaf is locally free, then we call the associated vector bundle the
+normal bundle of X in Y.
+21.2.G. EASY EXERCISE. Deﬁne the conormal sheaf N ∨
+X/Y (and hence the normal
+sheaf NX/Y) for a locally closed embedding i: X "→Y of schemes, a quasicoherent
+sheaf on X. (Make sure your deﬁnition is well-deﬁned!)
+In the good situation of a regular embedding, the conormal sheaf (and hence
+the normal sheaf) is locally free (or more informally, a vector bundle). In partic-
+ular, the dual of N is indeed N ∨. As a warm-up we deal with the important
+codimension 1 case.
+21.2.H. EXERCISE: NORMAL BUNDLES TO EFFECTIVE CARTIER DIVISORS.
+Sup-
+pose D ⊂X is an effective Cartier divisor (§8.4.1). Show that the conormal sheaf
+N ∨
+D/X is O(−D)|D (and in particular is an invertible sheaf), and hence that the
+normal sheaf is O(D)|D. It may be surprising that the normal sheaf should be lo-
+cally free if X ∼= A2 and D is the union of the two axes (and more generally if X
+is regular but D is singular), because you may be used to thinking that a “tubular
+neighborhood” is isomorphic to the normal bundle.
+We now treat the general case.
+21.2.16. Proposition. —
+(a) Suppose A is Noetherian. If I is generated by a regular sequence x1, ..., xr, then the
+map γ: (A/I)⊕r →I/I2 given by (a1, . . . , ar) (→a1x1 + · · · + arxr describes I/I2 as a
+free module of rank r over A/I with basis x1, .. ., xr.
+(b) The (co)normal sheaf of a codimension r regular embedding is locally free of rank r.
+Proof. (a) Clearly γ is surjective. We now show that it is injective. It sufﬁces to show
+that it is injective upon localization to all points of Spec A/I, because injectivity
+is a stalk-local condition. Then in such a localization, the regular sequence in A
+remains regular (Exercise 8.4.D, plus the fact that the strict inclusion (x1, . . . , xr) ⊊
+A remains strict upon localization at a prime containing I). We are thus reduced
+to the local question. (Caution: Make sure you see why (I/I2)m = Im/(Im)2.)
+Consider the ai’s instead as elements of A. Suppose now that (a1, . . . , ar) ∈
+ker γ; we will show that each ai is in I. Now because xr is not a zerodivisor on
+A/(x1, . . . , xr−1), since arxr = 0 in A/(x1, . . . , xr−1), we have ar ∈(x1, . . . , xr−1) ⊂
+I. Because the roles of the ai’s are symmetric by Theorem 8.4.6, we are done.
+(b) follows immediately from (a).
+□
+
+
+[[page 570]]
+570
+The Rising Sea: Foundations of Algebraic Geometry
+We will soon meet a related but harder fact, that if I is the ideal sheaf of a
+regular embedding of codimension r, then I n/I n+1 is locally free, because it is
+Symn(I /I 2) (see Theorem 22.3.8).
+21.2.17. Second deﬁnition: universal property.
+Here is a second deﬁnition that
+is important philosophically, by universal property. Of course, it is a characteriza-
+tion rather than a deﬁnition: by universal property nonsense, it shows that if the
+module exists (with the d map), then it is unique up to unique isomorphism, and
+then one still has to construct it to make sure that it exists.
+Suppose A is a B-algebra, and M is a A-module. A B-linear derivation of
+A into M is a map d: A →M of B-modules (not necessarily a map of A-modules)
+satisfying the Leibniz rule: d(fg) = f dg + g df. As an example, suppose B = k,
+and A = k[x], and M = A. Then d/dx is a k-linear derivation. As a second
+example, if B = k, A = k[x], and M = k, then (d/dx)|0 (the operator “evaluate the
+derivative at 0”) is a k-linear derivation.
+A third example is d: A →ΩA/B, and indeed d: A →ΩA/B is the universal B-
+linear derivation of A. Precisely, the map d: A →ΩA/B is deﬁned by the following
+universal property: any other B-linear derivation d′ : A →M factors uniquely
+through d:
+A
+d
+M❊
+❊
+❊
+❊
+❊
+❊
+❊
+❊
+❊
+d ′
+% M
+ΩA/B
+f
+N②
+②
+②
+②
+②
+②
+②
+②
+②
+Here f is a map of A-modules. (Note again that d and d′ are not necessarily maps
+of A-modules — they are only B-linear.) By universal property nonsense, if it
+exists, it is unique up to unique isomorphism. The map d: A →ΩA/B clearly
+satisﬁes this universal property, essentially by deﬁnition.
+The next result connects the cotangent module ΩA/B to the cotangent space at
+a (rational) point.
+21.2.18. Proposition (the ﬁber of Ωat a rational point is the cotangent space). —
+Suppose B is a k-algebra, and m ⊂B is a maximal ideal with residue ﬁeld k. Then there is
+an isomorphism of k-vector spaces δ: m/m2 →ΩB/k ⊗B k (where the k on the right is a
+B-module via the isomorphism k ∼= B/m).
+Corollary 21.3.9 will give a quite different proof, and generalize it to the case
+where B/m is a separable extension of k.
+Proof. We instead show an isomorphism of dual vector spaces
+Homk(ΩB/k ⊗B k, k) →Homk(m/m2, k).
+We have (canonical) isomorphisms
+Homk(ΩB/k ⊗B k, k)
+=
+HomB(ΩB/k ⊗B k, k)
+=
+HomB(ΩB/k, HomB(k, k))
+=
+HomB(ΩB/k, Homk(k, k))
+=
+HomB(ΩB/k, k),
+
+
+[[page 571]]
+November 18, 2017 draft
+571
+where in the right argument of HomB(ΩB/k, k), k is a B-module via its manifesta-
+tion as B/m. By the universal property of ΩB/k (§21.2.17), HomB(ΩB/k, k) corre-
+sponds to the k-derivations of B into B/m ∼= k.
+21.2.I. EXERCISE.
+Show that these are precisely the elements of Homk(m/m2, k).
+(The algebra involved is essentially the same as that of Exercise 12.1.A.)
+□
+You can verify that this δ is the one appearing in the conormal exact sequence,
+Theorem 21.2.12, with I = m and A = C = k. In fact, from the conormal exact
+sequence, we can immediately see that δ is a surjection, as Ωk/k = 0.
+21.2.19.
+Remark.
+Proposition 21.2.18, in combination with the Jacobian exer-
+cise 21.2.E above, gives a second proof of Exercise 12.1.G, the Jacobian method for
+computing the Zariski tangent space at a k-valued point of a ﬁnite type k-scheme.
+Corollary 21.3.9 will extend this to the case of a separable closed point.
+21.2.J. EXERCISE.
+Suppose X is a ﬁnite type scheme over an algebraically closed
+ﬁeld. Show that the function from the closed points of X to Z≥0 given by p (→
+dim TpX is upper semicontinuous in the Zariski topology. (Be clear on what the
+Zariski topology is on the set of closed points.) Corollary 21.3.9 will allow you to
+extend this to all ﬁelds of characteristic 0 and all ﬁnite ﬁelds.
+Depending on how your brain works, you may prefer using the ﬁrst (construc-
+tive) or second (universal property) deﬁnition to do the next two exercises.
+21.2.K. EXERCISE.
+(a) (pullback of differentials) If
+A′
+A
+(
+B′
+7
+B
+7
+(
+is a commutative diagram, describe a natural homomorphism of A′-modules A′⊗A
+ΩA/B →ΩA ′/B ′. An important special case is B = B′.
+(b) (differentials behave well with respect to base extension, afﬁne case) If furthermore
+the above diagram is a “tensor diagram” (i.e., A′ ∼= B′ ⊗B A, so the diagram is
+“co-Cartesian”) then show that A′ ⊗A ΩA/B →ΩA ′/B ′ is an isomorphism. (De-
+pending on how your proceed, this may be trickier than you expect.)
+21.2.L. EXERCISE: LOCALIZATION (STRONGER FORM; CF. EXAMPLE 21.2.8). Sup-
+pose φ: B →A is a map of rings, S is a multiplicative subset of A, and T is a
+multiplicative subset of B with φ(T) ⊂S, so we have the following commutative
+diagram.
+S−1A
+A
+(
+T −1B
+7
+B
+7
+(
+Show that the pullback of differentials S−1ΩA/B →ΩS−1A/T −1B of Exercise 21.2.K(a)
+is an isomorphism. (This should be believable from the intuitive picture of “verti-
+cal cotangent vectors”.) An important case is when T = {1}.
+
+
+[[page 572]]
+572
+The Rising Sea: Foundations of Algebraic Geometry
+21.2.M. EXERCISE (FIELD EXTENSIONS CONTINUED, CF. EXERCISE 21.2.F).
+(a) Compute Ωk(t)/k. (Hint: §21.2.6 followed by Exercise 21.2.L.)
+(b) If K/k is separably generated by t1, .. ., tn ∈K (i.e., t1, ..., tn form a tran-
+scendence basis, and K/k(t1, . . . , tn) is algebraic and separable), show that ΩK/k
+is a free K-module (i.e., vector space) with basis dt1, ..., dtn. Hint: use the rel-
+ative cotangent sequence (Theorem 21.2.9) for k "→k(t1, . . . , tn) "→K to show
+that the dti span ΩK/k as a K-vector space. The tricky part is showing that the
+dti are linearly independent. Do this by showing that there exists a unique map
+ΩK/k →K sending dt1 to 1, and dti to 0 for i > 1. Do this ﬁrst for the case where
+K/k(t1, . . . , tn) is generated by one element; then where it is ﬁnitely generated;
+then the general case by deﬁning it on all ﬁnitely generated subextensions, and
+using uniqueness to show that they “all agree”.
+21.2.20. Third deﬁnition: global. We now want to globalize this deﬁnition for an
+arbitrary morphism of schemes π: X →Y. We could do this “afﬁne by afﬁne”; we
+just need to make sure that the above notion behaves well with respect to “change
+of afﬁne sets”. Thus a relative differential on X would be the data of, for every
+afﬁne U ⊂X, a differential of the form , ai dbi, and on the intersection of two
+afﬁne open sets U ∩U′, with representatives , ai dbi on U and , a′
+i db′
+i on the
+second, an equality on the overlap. Instead, we take a different approach. I will
+give the (seemingly unintuitive) deﬁnition, then tell you how to think about it, and
+then get back to the deﬁnition.
+Let π: X →Y be any morphism of schemes. Recall that δ: X →X ×Y X is a
+locally closed embedding (Proposition 10.1.3). Deﬁne the relative cotangent sheaf
+ΩX/Y (or Ωπ) as the conormal sheaf N ∨
+X/X×YX of the diagonal (see §21.2.14 — and
+if X →Y is separated you needn’t even worry about Exercise 21.2.G). (Now is
+also as good a time as any to deﬁne the relative tangent sheaf TX/Y as the dual
+Hom(ΩX/Y, OX) to the relative cotangent sheaf. If we are working in the category
+of k-schemes, then ΩX/k and TX/k are often called the cotangent sheaf and tan-
+gent sheaf of X respectively.)
+We now deﬁne d: OX →ΩX/Y. Let pr1 : X ×Y X →X and pr2 : X ×Y X →X be
+the two projections. Then deﬁne d: OX →ΩX/Y on the open set U as follows:
+df = pr∗
+2f −pr∗
+1f.
+(Warning: this is not a morphism of quasicoherent sheaves on X, although it is
+OY-linear in the only possible meaning of that phrase.) We will soon see that d is
+indeed a derivation of the sheaf OX (in the only possible meaning of the phrase),
+and at the same time see that our new notion of differentials agrees with our old
+deﬁnition on afﬁne open sets, and hence globalizes the deﬁnition. Note that for
+any open subset U ⊂X, d induces a map
+(21.2.20.1)
+Γ(U, OX) →Γ(U, ΩX/Y),
+which we also call d, and interpret as “taking the derivative”.
+21.2.21. Motivation.
+Before connecting this to our other deﬁnitions, let me try
+to convince you that this is a reasonable deﬁnition to make. (This discussion is
+informal and nonrigorous.) Say for example that Y is a point, and X a differentiable
+manifold. Then the tangent bundle TX×X on X×X is pr∗
+1TX ⊕pr∗
+2TX, where pr1 and
+pr2 are the projections from X×X onto its two factors. Restrict this to the diagonal
+
+
+[[page 573]]
+November 18, 2017 draft
+573
+∆, and look at the normal bundle exact sequence:
+0 →T∆→TX×X|∆→N∆/X →0.
+Now the left morphism sends v to (v, v), so the cokernel can be interpreted as
+(v, −v). Thus N∆/X is isomorphic to TX. Thus we can turn this on its head: we
+know how to ﬁnd the normal bundle (or more precisely the conormal sheaf), and
+we can use this to deﬁne the tangent bundle (or more precisely the cotangent
+sheaf).
+21.2.22. Testing this out in the afﬁne case.
+Let’s now see how this works for the
+special case Spec A →Spec B. Then the diagonal δ : Spec A "→Spec A ⊗B A
+corresponds to the ideal I of A ⊗B A that is the kernel of the ring map
+α:
+.
+xi ⊗yi →
+.
+xiyi.
+21.2.23. The ideal I of A⊗B A is generated by the elements of the form 1⊗a−a⊗1.
+Reason: if α(, xi ⊗yi) = 0, i.e., , xiyi = 0, then
+.
+xi ⊗yi =
+.
+(xi ⊗yi −xiyi ⊗1) =
+.
+xi(1 ⊗yi −yi ⊗1).
+The derivation is d: A →A ⊗B A, a (→(1 ⊗a −a ⊗1) (an element of I, taken
+modulo I2). (We shouldn’t really call this “d” until we have veriﬁed that it agrees
+with our earlier deﬁnition, but we irresponsibly will anyway.)
+Let’s check that d is indeed a derivation (§21.2.17). Clearly d is B-linear, so we
+check the Leibniz rule:
+d(aa′) −a da′ −a′ da
+=
+1 ⊗aa′ −aa′ ⊗1 −a ⊗a′ + aa′ ⊗1 −a′ ⊗a + a′a ⊗1
+=
+−a ⊗a′ −a′ ⊗a + a′a ⊗1 + 1 ⊗aa′
+=
+(1 ⊗a −a ⊗1)(1 ⊗a′ −a′ ⊗1)
+∈
+I2.
+Thus by the universal property of ΩA/B, we have a natural morphism ΩA/B →
+I/I2 of A-modules.
+21.2.24. Theorem. — The natural morphism f: ΩA/B →I/I2 induced by the universal
+property of ΩA/B is an isomorphism.
+Proof. We will show this as follows. (i) We will show that f is surjective, and (ii)
+we will describe g: I/I2 →ΩA/B such that g ◦f: ΩA/B →ΩA/B is the identity
+(showing that f is injective).
+(i) The map f sends da to 1⊗a−a⊗1, and such elements generate I (§21.2.23),
+so f is surjective.
+(ii) Consider the map A⊗BA →ΩA/B deﬁned by x⊗y (→x dy. (This is a well-
+deﬁned map, by the universal property of ⊗, see §1.3.5.) Deﬁne g: I/I2 →ΩA/B
+as the restriction of this map to I. We need to check that this is well-deﬁned, i.e.,
+that elements of I2 are sent to 0, i.e., we need that
+$.
+xi ⊗yi
+% $.
+x′
+j ⊗y′
+j
+%
+=
+.
+i,j
+xix′
+j ⊗yiy′
+j (→0
+
+
+[[page 574]]
+574
+The Rising Sea: Foundations of Algebraic Geometry
+when ,
+i xiyi = , x′
+jy′
+j = 0. But by the Leibniz rule,
+.
+i,j
+xix′
+j d(yiy′
+j)
+=
+.
+i,j
+xix′
+jyi dy′
+j +
+.
+i,j
+xix′
+jy′
+j dyi
+=
+4.
+i
+xiyi
+5 ⎛
+⎝.
+j
+x′
+j dy′
+j
+⎞
+⎠+
+4.
+i
+xi dyi
+5 ⎛
+⎝.
+j
+x′
+jy′
+j
+⎞
+⎠
+=
+0.
+Then g ◦f is indeed the identity, as
+da ✤
+f
+% 1 ⊗a −a ⊗1 ✤
+g
+% 1 da −a d1 = da
+as desired.
+□
+21.2.N. EASY EXERCISE. Suppose π: X →Y is a morphism of schemes, with open
+subschemes Spec A ⊂X and Spec B ⊂Y, with Spec A ⊂π−1(Spec B). Identify
+ΩX/Y|Spec A with 3ΩA/B, and identify d: Γ(Spec A, OX) →Γ(Spec A, ΩX/Y) with
+d: A →ΩA/B. Thus the global construction indeed naturally “glues together” the
+afﬁne construction.
+We can now use our understanding of how Ωworks on afﬁne open sets to
+generalize previous statements to non-afﬁne settings.
+21.2.O. EXERCISE.
+If U ⊂X is an open subset, show that the map (21.2.20.1) is a
+derivation.
+21.2.P. EXERCISE.
+Suppose π: X →Y is locally of ﬁnite type, and Y (and hence
+X) is locally Noetherian. Show that ΩX/Y is a coherent sheaf on X. (Feel free to
+weaken the Noetherian hypotheses for weaker conclusions.)
+21.2.Q. EXERCISE.
+Suppose π: X →Y is smooth of relative dimension n. Prove
+that ΩX/Y is locally free of rank n. Hint: the Jacobian description of Ω, Exer-
+cise 21.2.E.
+The relative cotangent exact sequence and the conormal exact sequence for
+schemes now directly follow.
+21.2.25. Theorem. —
+(a) (relative cotangent exact sequence) Suppose X
+π
+% Y
+ρ
+% Z are morphisms of
+schemes. Then there is an exact sequence of quasicoherent sheaves on X
+π∗ΩY/Z
+% ΩX/Z
+% ΩX/Y
+% 0,
+globalizing Theorem 21.2.9.
+(b) (conormal exact sequence) Suppose ρ: Y →Z is a morphism of schemes, and i: X "→Y
+is a closed embedding, with conormal sheaf N ∨
+X/Y. Then there is an exact sequence of
+sheaves on X:
+N ∨
+X/Y
+δ
+% i∗ΩY/Z
+% ΩX/Z
+% 0,
+globalizing Theorem 21.2.12.
+
+
+[[page 575]]
+November 18, 2017 draft
+575
+21.2.R. EXERCISE. Prove Theorem 21.2.25. (What needs to be checked?)
+You should expect these exact sequences to be left-exact as well in the presence
+of appropriate smoothness (see Remark 21.2.10 and §21.2.13). The following is an
+important special case for the relative cotangent sequence. (Theorem 21.3.7 will
+give a similar statement for the conormal exact sequence, for smooth varieties.)
+21.2.S. EXERCISE (LEFT-EXACTNESS OF THE RELATIVE COTANGENT SEQUENCE WHEN
+π AND ρ ARE SMOOTH). Show that the relative cotangent exact sequence is exact
+on the left if π and ρ are smooth. Hint: the (m + n) × (m + n) matrix you used in
+Exercise 12.6.D is “block upper triangular”.
+21.2.26. Pulling back relative differentials.
+Not surprisingly, the sheaf of relative
+differentials pull back, and behave well under base change.
+21.2.27. Theorem (pullback of differentials). —
+(a) If
+X′
+µ
+%
+"
+X
+"
+Y ′
+% Y
+is a commutative diagram of schemes, there is a natural homomorphism µ∗ΩX/Y →
+ΩX ′/Y ′ of quasicoherent sheaves on X′. An important special case is Y = Y ′.
+(b) (Ωbehaves well under base change) If furthermore the above diagram is a Cartesian
+square (so X′ ∼= X ×Y Y ′) then µ∗ΩX/Y →ΩX ′/Y ′ is an isomorphism.
+21.2.T. EXERCISE.
+Derive Theorem 21.2.27 from Exercise 21.2.K. (Why does the
+construction of Exercise 21.2.K(a) “glue well”?)
+As a particular case of Theorem 21.2.27(b), the ﬁber of the sheaf of relative
+differentials is indeed the sheaf of differentials of the ﬁber. Thus the sheaf of dif-
+ferentials notion indeed “glues together” the differentials on each ﬁber.
+21.2.U. EXERCISE. Suppose α: X →Z and β: Y →Z are two morphisms. Describe
+an isomorphism ΩX×ZY/Z ∼= α∗ΩX/Z ⊕β∗ΩY/Z.
+21.3 Smoothness of varieties revisited
+Suppose k is a ﬁeld. Since §12.2.5, we have used an awkward deﬁnition of
+k-smoothness, and we now make our deﬁnition of k-smoothness more robust.
+21.3.1. Redeﬁnition.
+A k-scheme X is k-smooth of dimension n or smooth of
+dimension n over k if it is locally of ﬁnite type, of pure dimension n, and ΩX/k
+is locally free of rank n. The dimension n is often omitted, and one might (possi-
+bly) want to call something smooth if it is the (scheme-theoretic) disjoint union of
+things smooth of various dimensions.
+21.3.A. EXERCISE.
+Verify that this deﬁnition is equivalent to the one given in
+Deﬁnition 12.2.6.
+
+
+[[page 576]]
+576
+The Rising Sea: Foundations of Algebraic Geometry
+21.3.B. ⋆⋆EXERCISE (FOR THOSE WITH BACKGROUND IN COMPLEX GEOMETRY).
+Suppose X is a complex algebraic variety. Show that the analytiﬁcation Xan of X
+(deﬁned in Exercise 5.3.G) is smooth (in the differential-geometric sense) if and
+only if X is smooth (in the algebro-geometric sense, over C). In this case, show
+that complex dimension of the complex manifold Xan (half the real dimension) is
+dim X. Hint: the Jacobian criterion applies in both settings.
+21.3.2. Important observation. As a consequence of our better deﬁnition of smooth-
+ness, we see that it can be checked on any afﬁne cover by using the Jacobian crite-
+rion on each afﬁne open set in the cover, as hinted in §12.2.7.
+21.3.C. EXERCISE (SMOOTHNESS IS INSENSITIVE TO EXTENSION OF BASE FIELD).
+Prove the converse to Exercise 12.2.G.
+21.3.D. IMPORTANT EXERCISE.
+Suppose k is perfect, and X is a ﬁnite type k-
+scheme. Show that X is smooth if and only if X is regular at all closed points. In
+particular, Theorem 12.2.10(a) holds. Hint: let Xk := X ×k k. Explain why X is
+smooth if and only if Xk is smooth if and only if Xk is regular at all closed points
+if and only if X is regular at all closed points. See Exercise 12.2.O for the last step.
+21.3.3. Remark: A short deﬁnition of smoothness of varieties.
+Exercise 21.3.D gives
+another pithy characterization of smoothness of varieties: a ﬁnite type k-scheme is
+smooth if it is geometrically regular.
+21.3.4. Generic smoothness.
+We can now verify something you may already have intuited. In positive
+characteristic, this is a hard theorem, in that it uses a result from commutative
+algebra that we have not proved.
+21.3.5. Theorem (generic smoothness of varieties). — If X is an irreducible variety
+over a perfect ﬁeld k of dimension n, there is a dense open subset U of X such that U is
+smooth of dimension n.
+Hence, by Fact 12.8.2, U is regular.Theorem 25.3.1 will generalize this to smooth
+morphisms, at the expense of restricting to characteristic 0.
+Proof. The n = 0 case is immediate, so we assume n > 0.
+We will show that the rank at the generic point is n. Then by upper semicon-
+tinuity of the rank of a coherent sheaf (Exercise 13.7.J), it must be n in an open
+neighborhood of the generic point, and we are done.
+We thus have to check that if K is the fraction ﬁeld of a dimension n integral
+ﬁnite type k-scheme, i.e., (by Theorem 11.2.1) if K/k is a transcendence degree
+n extension, then ΩK/k is an n-dimensional vector space. But every extension
+of transcendence degree n > 1 is separably generated (see Exercise 21.2.M(b)): we
+can ﬁnd n algebraically independent elements of K over k, say x1, ..., xn, such
+that K/k(x1, . . . , xn) is separable. (In characteristic 0, this is automatic from tran-
+scendence theory, see Exercise 11.2.A, as all ﬁnite extensions are separable. But it
+also holds for perfect ﬁelds in positive characteristic, see [E, Cor. A1.7] or [Mat2,
+Thm. 26.2].) Then ΩK/k is generated by dx1, ..., dxn (by Exercise 21.2.M(b)).
+□
+
+
+[[page 577]]
+November 18, 2017 draft
+577
+21.3.6. Left-exactness of the conormal exact sequence for embeddings of smooth
+varieties.
+As described in §21.2.13, we expect the conormal exact sequence to be exact
+on the left in appropriately “smooth” situations.
+21.3.7. Theorem (conormal exact sequence for smooth varieties). — Suppose
+i: X "→Y is a closed embedding of smooth varieties over a ﬁeld k, with conormal sheaf
+N ∨
+X/Y. Then the conormal exact sequence (Theorem 21.2.25(b)) is exact on the left:
+0
+% N ∨
+X/Y
+δ
+% i∗ΩY/k
+% ΩX/k
+% 0
+is exact.
+By dualizing, i.e., applying Hom(·, OX), we obtain the normal exact sequence
+0 →TX/k →TY/k|X →NX/Y →0
+which is geometrically more intuitive (see Figure 21.3 and the discussion after the
+proof of Theorem 21.2.12).
+21.3.8. Remark.
+The conormal sequence is exact on the left in even more general
+circumstances. Essentially all that is required is appropriate smoothness of i ◦
+g: X →Z, see [Stacks, tag 06B7], and [Stacks, tag 06BB] for related facts.
+Proof. We use the fact that smooth k-varieties are regular at their closed points,
+which we have only proved for perfect ﬁelds, but which we shall later prove fully
+(see §12.2.9).
+Let I be the ideal sheaf of i : X "→Y. By Exercise 12.2.L(b), i is a regular
+embedding in the open neighborhood of all closed points, and hence everywhere.
+Thus by Proposition 21.2.16(b), I /I 2 is locally free of rank r. By Exercise 5.5.L,
+the associated points of ker δ are a subset of the associated points of I /I 2, so
+to show that ker δ = 0, it sufﬁces to check this at the associated points of I /I 2,
+which are precisely the associated points of X (as I /I 2 is locally free).
+As stated above, X is regular at closed points, hence (by Theorem 12.2.13) re-
+duced (the nonreduced locus is closed, §8.3.10, and hence if nonempty would nec-
+essarily contain a closed point). Thus we need only check at the generic points of
+(the irreducible components of) X (as X has no embedded points, Exercise 5.5.C).
+But this involves checking the left-exactness of a right-exact sequence of vector
+spaces, and as the dimension of the left (the codimension of X in Y by Proposi-
+tion 21.2.16(b)) is precisely the difference of the other two, we are done.
+□
+21.3.9. Important Corollary. — Suppose Y is a smooth k-variety, and q ∈Y is a closed
+point whose residue ﬁeld κ(q) is separable over k. (This is automatic if char k = 0 or if
+k is a ﬁnite ﬁeld.) Then the conormal exact sequence for q "→Y yields an isomorphism of
+the Zariski cotangent space of Y at q with the ﬁber of ΩY/k at q.
+Proof. Apply Theorem 21.3.7 with X = q. Note that q is indeed a smooth k-variety
+(using separability of κ(q)/k!), and that Ωq/k = 0.
+□
+21.3.10. Remark.
+This result generalizes Proposition 21.2.18 to separable closed
+points. As described after the statement of Proposition 21.2.18, this has a number
+
+
+[[page 578]]
+578
+The Rising Sea: Foundations of Algebraic Geometry
+of consequences. For example, it extends the Jacobian description of the Zariski
+tangent space to separable closed points.
+21.3.E. EXERCISE (CF. §12.2.16). Suppose p is a closed point of a k-variety X, with
+residue ﬁeld κ(p) that is separable over k. Deﬁne π: Xk := X ×k k →X by base
+change from Spec k →Spec k. Suppose q ∈π−1(p). Show that Xk is regular at q if
+and only if X is regular at p.
+21.3.11. Proving Theorem 12.8.3, that the localization of regular local rings are
+regular in the case of varieties over perfect ﬁelds.
+Theorems 21.3.5 and 21.3.7
+allow us to prove Theorem 12.8.3 (an important case of Fact 12.8.2).
+21.3.12. Proof of Theorem 12.8.3. Suppose Y is a variety over a perfect ﬁeld k that is
+regular at its closed points (so Y is smooth, by Exercise 21.3.D), and let η be a point
+of Y. We will show that Y is regular at η. Let X = η. By Theorem 21.3.5, X contains
+a dense (=nonempty) open subset of smooth points. By shrinking Y by discarding
+the points of X outside that open subset, we may assume X is smooth.
+Then Theorem 21.3.7 (exactness of the conormal exact sequence for smooth
+varieties) implies that I /I 2 is a locally free sheaf of rank codimX/Y = dim OY,η.
+21.3.F. EXERCISE. Let m be the maximal ideal of OY,η. Identify the stalk of I /I 2
+at the generic point η of X with m/m2. Conclude the proof of Theorem 12.8.3.
+□
+21.3.G. TRICKY EXERCISE (LOCALIZATION OF REGULAR LOCAL RINGS OF VARI-
+ETIES ARE REGULAR, PROMISED JUST AFTER THEOREM 12.8.3). Suppose (A, m) is
+a regular local ring that is the localization of a ﬁnitely generated k-algebra, where
+k is perfect. Show that the localization of A at a prime is also a regular local ring.
+21.4 Examples
+The examples below are organized by topic, not by difﬁculty.
+21.4.1. The geometric genus of a curve.
+A regular irreducible projective curve
+C (over a ﬁeld k) has geometric genus h0(C, ΩC/k). (This will be generalized
+to higher dimension in §21.5.3.) This is always ﬁnite, as ΩC/k is coherent (Exer-
+cise 21.2.P), and coherent sheaves on projective k-schemes have ﬁnite-dimensional
+spaces of sections (Theorem 18.1.4(i)). (The geometric genus is also called the
+ﬁrst algebraic de Rham cohomology group, in analogy with de Rham cohomology
+in the differentiable setting.)
+Sadly, this isn’t really a new invariant.
+We will
+see in Exercise 21.5.C that this agrees with our earlier deﬁnition of genus, i.e.,
+h0(C, ΩC/k) = h1(C, OC).
+Now let’s compute some differentials!
+21.4.2. The projective line.
+As an important ﬁrst example, consider P1
+k, with
+the usual projective coordinates x0 and x1. As usual, the ﬁrst patch corresponds
+to x0 ̸= 0, and is of the form Spec k[x1/0] where x1/0 = x1/x0. The second patch
+corresponds to x1 ̸= 0, and is of the form Spec k[x0/1] where x0/1 = x0/x1.
+
+
+[[page 579]]
+November 18, 2017 draft
+579
+Both patches are isomorphic to A1
+k, and ΩA1
+k ∼= OA1
+k. (More precisely, Ωk[x]/k =
+k[x] dx.) Thus ΩP1
+k is an invertible sheaf (a line bundle). The invertible sheaves on
+P1
+k are of the form O(m). So which invertible sheaf is ΩP1/k?
+Let’s take a section, dx1/0 on the ﬁrst patch. It has no zeros or poles there, so
+let’s check what happens on the other patch. As x1/0 = 1/x0/1, we have dx1/0 =
+−(1/x2
+0/1) dx0/1. Thus this section has a double pole where x0/1 = 0. Hence
+ΩP1
+k/k ∼= O(−2).
+Note that the above argument works equally well if k were replaced by Z: our
+theory of Weil divisors and line bundles of Chapter 14 applies (P1
+Z is factorial),
+so the previous argument essentially without change shows that ΩP1
+Z /Z ∼= O(−2).
+And because Ωbehaves well with respect to base change (Theorem 21.2.27(b)),
+and any scheme maps to Spec Z, this implies that ΩP1
+B/B ∼= OP1
+B(−2) for any base
+scheme B.
+(Also, as suggested by §18.5.2, this shows that ΩP1/k is the dualizing sheaf for
+P1
+k; see also Example 18.5.4. But given that we haven’t yet proved Serre duality,
+this isn’t so meaningful.)
+Side Remark: the fact that the degree of the tangent bundle is 2 is related to
+the “Hairy Ball Theorem” (the dimension 2 case of [Hat, Thm. 2.28]).
+21.4.3. Hyperelliptic curves. Throughout this discussion of hyperelliptic curves,
+we suppose that k = k and char k ̸= 2, so we may apply the discussion of §19.5.
+Consider a double cover π: C →P1
+k by a regular projective curve C, branched over
+2g + 2 distinct points. We will use the explicit coordinate description of hyperel-
+liptic curves of (19.5.2.1). By Theorem 19.5.1, C has genus g.
+21.4.A. EXERCISE: DIFFERENTIALS ON HYPERELLIPTIC CURVES.
+What is the de-
+gree of the invertible sheaf ΩC/k? (Hint: let x be a coordinate on one of the co-
+ordinate patches of P1
+k. Consider π∗dx on C, and count poles and zeros. Use the
+explicit coordinates of §19.5. You should ﬁnd that π∗dx has 2g + 2 zeros and 4
+poles (counted with multiplicity), for a total of 2g −2.) Doing this exercise will set
+you up well for the Riemann-Hurwitz formula, in §21.7.
+21.4.B. EXERCISE (“THE FIRST ALGEBRAIC DE RHAM COHOMOLOGY GROUP OF A
+HYPERELLIPTIC CURVE”). Show that h0(C, ΩC/k) = g as follows.
+(a) Show that dx
+y is a (regular) differential on Spec k[x, y]/(y2 −f(x)) (i.e., an ele-
+ment of Ω(k[x,y]/(y2−f(x)))/k).
+(b) Show that for 0 ≤i < g, xi(dx)/y extends to a global differential ωi on C (i.e.,
+with no poles).
+(c) Show that the ωi (0 ≤i < g) are linearly independent differentials. (Hint:
+Show that the valuation of ωi at x = 0 is i. If ω := ,g−1
+j=i ajωj is a nontrivial linear
+combination, with aj ∈k, and ai ̸= 0, show that the valuation of ω at x = 0 is i,
+and hence ω ̸= 0.)
+⋆(d) Show that the ωi form a basis for the differentials. (Hint: consider the order
+of zeros of the ωi at π−1(∞).)
+21.4.C. ⋆EXERCISE (TOWARD SERRE DUALITY).
+(a) Show that h1(C, ΩC/k) = 1. Interpret a generator of H1(C, ΩC/k) as x−1dx. (In
+particular, the pullback map H1(P1, ΩP1/k) →H1(C, ΩC/k) is an isomorphism.)
+
+
+[[page 580]]
+580
+The Rising Sea: Foundations of Algebraic Geometry
+(b) Describe a natural perfect pairing
+H0(C, ΩC/k) × H1(C, OC) →H1(C, ΩC/k).
+In terms of our explicit coordinates, you might interpret it as follows. Recall from
+the proof of the hyperelliptic Riemann-Hurwitz formula (Theorem 19.5.1) that
+H1(C, OC) can be interpreted as
+=y
+x , y
+x2 , . . . , y
+xg
+>
+.
+Then the pairing
+?dx
+y , x dx
+y , . . . , xg−1 dx
+y
+@
+×
+=y
+x , y
+x2 , . . . , y
+xg
+>
+→
+A
+x−1dx
+B
+is basically “multiply and read off the x−1dx term”. Or in fancier terms: “multiply
+and take the residue”. (You may want to compare this to Example 18.5.4.)
+21.4.4. Discrete valuation rings. The following exercise is used in the proof of the
+Riemann-Hurwitz formula, §21.7.
+21.4.D. EXERCISE. Suppose that the discrete valuation ring (A, m, k) is a localiza-
+tion of a ﬁnitely generated k-algebra. Let t be a uniformizer of A. Show that the
+differentials are free of rank one and generated by dt, i.e., ΩA/k = A dt, as follows.
+(It is also possible to show this using the ideas from §21.5.)
+(a) Show that ΩA/k is a ﬁnitely generated A-module.
+(b) Show that ⟨dt⟩= ΩA/k, i.e., that ×dt: A →ΩA/k is a surjection, as follows.
+Let π be the projection A →A/m = k, so for a ∈A, a −π(a) ∈m. Deﬁne
+σ(a) = (a −π(a))/t. Show that ΩA/k = ⟨dt⟩+ mΩA/k, using the fact that for
+every a ∈A,
+da = σ(a) dt + t dσ(a).
+Apply Nakayama’s Lemma version 3 (Exercise 7.2.G) to ⟨dt⟩⊂ΩA/k. (This argu-
+ment, with essentially no change, can be used to show that if (A, m, k) is a localiza-
+tion of a ﬁnitely generated algebra over k, and t1, ..., tn generate m, then dt1, ...,
+dtn generate ΩA/k.)
+(c) By part (b), ΩA/k is a principal A-module. Show that ×dt is an injection as
+follows. By the classiﬁcation of ﬁnite generated modules over discrete valuation
+rings (Remark 12.5.14), it sufﬁces to show that tm dt ̸= 0 for all m. The surjec-
+tion A →A/(tN) induces a map ΩA/k →Ω(A/(tN))/k, so it sufﬁces to show that
+tm dt is nonzero in Ω(A/(tN))/k. Show that A/(tN) ∼= k[t]/(tN). The usual dif-
+ferentiation rule for polynomials gives a map k[t]/(tN) →k[t]/(tN−1) which is a
+derivation of k[t]/(tN) over k, and tm dt will not map to 0 so long as N is suf-
+ﬁciently large. Put the pieces together and complete the proof. (An extension of
+these ideas can show that if (A, m, k) is a localization of a ﬁnitely generated algebra
+over k that is a regular local ring, then ΩA/k is free of rank dim A.)
+21.4.5. Projective space and the Euler exact sequence.
+We next examine the
+differentials of projective space Pn
+k, or more generally Pn
+A where A is an arbitrary
+ring. As projective space is covered by afﬁne open sets of the form An, on which
+the differentials form a rank n locally free sheaf, ΩPn
+A/A is also a rank n locally free
+sheaf.
+
+
+[[page 581]]
+November 18, 2017 draft
+581
+21.4.6. Theorem (the Euler exact sequence). —
+The sheaf of differentials ΩPn
+A/A
+satisﬁes the following exact sequence
+0
+% ΩPn
+A/A
+% OPn
+A(−1)⊕(n+1)
+φ
+% OPn
+A
+% 0.
+This is handy, because you can get a hold of ΩPn
+A/A in a concrete way. See
+Exercise 21.5.Q for an application. By dualizing this exact sequence, we have an
+exact sequence 0 →OPn
+A →OPn
+A(1)⊕(n+1) →TPn
+A/A →0.
+21.4.7. ⋆Proof of Theorem 21.4.6.
+(What is really going on in this proof is that we
+consider those differentials on An+1
+A
+\ {0} that are pullbacks of differentials on Pn
+A.
+For a different explanation, in terms of the Koszul complex, see [E, §17.5].)
+We ﬁrst describe a map φ: O(−1)⊕(n+1) →O, and later identify the kernel
+with ΩX/Y. The map is given by
+φ: (s0, s1, . . . , sn) (→x0s0 + x1s1 + · · · + xnsn.
+(Do you see why?) You should think of this as a “degree 1” map, as each xi has
+degree 1.
+21.4.8. Remark.
+The dual φ∨: O →O(1)⊕(n+1) of φ gives a map Pn →Pn via
+Important Theorem 16.4.1 on maps to projective space. This map is the identity,
+and this is one way of describing φ in a “natural” (coordinate-free) manner.
+21.4.E. EASY EXERCISE.
+Show that φ is surjective, by checking on the open set
+D(xi). (There is a one-line solution.)
+Now we must identify the kernel of φ with the differentials, and we can do
+this on each D(xi), so long as we do it in a way that works simultaneously for each
+open set. So we consider the open set U0, where x0 ̸= 0, and we have the usual
+coordinates xj/0 = xj/x0 (1 ≤j ≤n). Given a differential
+f1(x1/0, . . . , xn/0) dx1/0 + · · · + fn(x1/0, . . . , xn/0) dxn/0
+we must produce n + 1 sections of O(−1). As motivation, we just look at the ﬁrst
+term, and pretend that the projective coordinates are actual coordinates.
+f1 dx1/0
+=
+f1 d(x1/x0)
+=
+f1
+x0 dx1 −x1 dx0
+x2
+0
+=
+−x1
+x2
+0
+f1 dx0 + f1
+x0
+dx1
+Note that x0 times the “coefﬁcient of dx0” plus x1 times the “coefﬁcient of dx1” is
+0, and also both coefﬁcients are of homogeneous degree −1. Motivated by this, we
+take:
+(21.4.8.1)
+f1 dx1/0 + · · · + fn dxn/0 (→
+"
+−x1
+x2
+0
+f1 −· · · −xn
+x2
+0
+fn, f1
+x0
+, f2
+x0
+, . . . , fn
+x0
+#
+Note that over U0, this indeed gives an injection of ΩPn
+A/A to O(−1)⊕(n+1) that
+surjects onto the kernel of O(−1)⊕(n+1) →OX (if (g0, . . . , gn) is in the kernel, take
+fi = x0gi for i > 0).
+
+
+[[page 582]]
+582
+The Rising Sea: Foundations of Algebraic Geometry
+Let’s make sure this construction, applied to two different coordinate patches
+(say U0 and U1) gives the same answer. (This veriﬁcation is best ignored on a ﬁrst
+reading.) Note that
+f1 dx1/0 + f2 dx2/0 + · · ·
+=
+f1 d
+1
+x0/1
++ f2 dx2/1
+x0/1
++ · · ·
+=
+−f1
+x2
+0/1
+dx0/1 +
+f2
+x0/1
+dx2/1 −f2x2/1
+x2
+0/1
+dx0/1 + · · ·
+=
+−f1 + f2x2/1 + · · ·
+x2
+0/1
+dx0/1 + f2x1
+x0
+dx2/1 + · · · .
+Under this map, the dx2/1 term goes to the second factor (where the factors are
+indexed 0 through n) in O(−1)⊕(n+1), and yields f2/x0 as desired (and similarly
+for dxj/1 for j > 2). Also, the dx0/1 term goes to the “zero” factor, and yields
+4 n
+.
+i=1
+fi(xi/x1)/(x0/x1)2
+5
+/x1 = fixi/x2
+0
+as desired. Finally, the “ﬁrst” factor must be correct because the sum over i of xi
+times the ith factor is 0.
+21.4.F. EXERCISE.
+Finish the proof of Theorem 21.4.6, by verifying that this map
+ΩPn
+A/A →OPn
+A(−1)⊕(n+1) identiﬁes ΩPn
+A/A with ker φ.
+□
+21.4.G. EXERCISE (PROMISED IN §18.5.7).
+Show that h1(P2
+k, ΩP2
+k/k) > 0. Show
+that ΩP2
+k/k is not the direct sum of line bundles. Show that Theorem 18.5.6 (that
+all ﬁnite rank vector bundles on P1 split into line bundles) cannot be extended to
+rank 2 vector bundles on P2
+k.
+21.4.9. Generalizations of the Euler exact sequence. Generalizations of the Euler exact
+sequence are quite useful. We won’t use them later, so no proofs will be given.
+First, the argument generalizes readily if Spec A is replaced by an arbitrary base
+scheme. The Euler exact sequence generalizes further in a number of ways. As
+a ﬁrst step, suppose V is a rank n + 1 locally free sheaf (or vector bundle) on a
+scheme X. Then ΩPV /X sits in an Euler exact sequence:
+0 →ΩPV /X →O(−1) ⊗V ∨→OX →0
+If π: PV →X, the map O(−1) ⊗V ∨→OX is induced by V ∨⊗π∗O(1) ∼= (V ∨⊗
+V ) ⊗OX →OX, where V ∨⊗V →OX is the trace map (§13.7.1). (You may wish to
+compare this to Remark 21.4.8.)
+It is not obvious that this is useful, but we have already implicitly seen it in
+the case of P1-bundles over curves, in Exercise 20.2.J, where the normal bundle to
+a section was identiﬁed in this way.
+21.4.10. ⋆⋆Generalization to the Grassmannian.
+For another generalization, ﬁx a
+base ﬁeld k, and let G(m, n+1) be the space of sub-vector spaces of dimension m in
+an (n+1)-dimensional vector space V (the Grassmannian, §16.7). Over G(m, n+1)
+
+
+[[page 583]]
+November 18, 2017 draft
+583
+we have a short exact sequence of locally free sheaves
+0 →S →OG(m,n+1) ⊗V∨→Q →0
+where OG(m,n+1) ⊗V∨is the “trivial bundle whose ﬁbers are V∨” (do you under-
+stand what that means?), and S is the “universal vector bundle” or “tautological
+vector (sub)bundle”. Then there is a canonical isomorphism
+(21.4.10.1)
+ΩG(m,n+1)/k ∼= Hom(Q, S ).
+21.4.H. EXERCISE.
+Recall that in the case of projective space, i.e., m = 1, S =
+O(−1) (Exercise 17.1.H). Verify (21.4.10.1) in this case using the Euler exact se-
+quence (Theorem 21.4.6).
+21.4.I. EXERCISE. Prove (21.4.10.1), and explain how it generalizes Exercise 20.2.I.
+(The hint to Exercise 20.2.I may help.)
+This Grassmannian fact generalizes further to Grassmannian bundles, and to
+ﬂag varieties, and to ﬂag bundles.
+21.5 Understanding smooth varieties using their cotangent
+bundles
+In this section, we construct birational invariants of varieties over algebraically
+closed ﬁelds (such as the geometric genus), motivate the notion of an unramiﬁed
+morphism, show that varieties are “smooth almost everywhere”, and get a ﬁrst
+glimpse of Hodge theory.
+21.5.1. The geometric genus, and other birational invariants from i-forms Ωi
+X/Y.
+Suppose X is a projective scheme over k. Then for each i, hi(X, ΩX/k) is an
+invariant of X, which can be useful. The ﬁrst useful fact is that it, and related
+invariants, are birational invariants if X is smooth, as shown in the following Exer-
+cise 21.5.A. We ﬁrst deﬁne the sheaf of (relative) i-forms Ωi
+X/Y := ∧iΩX/Y.
+Sec-
+tions of Ωi
+X/Y (over some open set) are called (relative) i-forms (over that open
+set).
+21.5.2. Joke. Old Macdonald had a form; ei ∧ei = 0.
+21.5.A. EXERCISE (h0(X, Ωi
+X/k) ARE BIRATIONAL INVARIANTS).
+Suppose X and
+X′ are birational irreducible smooth projective k-varieties. Show (for each i) that
+H0(X, Ωi
+X/k) ∼= H0(X′, Ωi
+X ′/k). Hint: ﬁx a birational map φ: X ""# X′. By Exer-
+cise 16.5.B, the complement of the domain of deﬁnition U of φ is codimension at
+least 2. By pulling back i-forms from X′ to U, we get a map φ∗: H0(X′, Ωi
+X ′/k) →
+H0(U, Ωi
+X/k). Use Algebraic Hartogs’s Lemma 11.3.11 and the fact that Ωi is lo-
+cally free to show the map extends to a map φ∗: H0(X′, Ωi
+X ′/k) →H0(X, Ωi
+X/k). If
+ψ: X′ ""# X is the inverse rational map, we similarly get a map ψ∗: H0(X, Ωi
+X/k) →
+H0(X′, Ωi
+X ′/k). Show that φ∗and ψ∗are inverses by showing that each composi-
+tion is the identity on a dense open subset of X or X′.
+
+
+[[page 584]]
+584
+The Rising Sea: Foundations of Algebraic Geometry
+21.5.3. The canonical bundle KX and the geometric genus pg(X).
+If X is a dimension
+n smooth k-variety, the invertible sheaf (or line bundle) det ΩX/k = Ωn
+X/k (the
+sheaf of “algebraic volume forms”) has particular importance, and is called the
+canonical (invertible) sheaf, or the canonical (line) bundle. It is denoted KX (or
+KX/k). As mentioned in §18.5.2, if X is projective, then KX is the dualizing sheaf
+ωX appearing in the statement of Serre duality, something we will establish in
+§30.4 (see Desideratum 30.1.1).
+21.5.B. EXERCISE (THE ADJUNCTION FORMULA FOR KX). Suppose X is a smooth
+variety, and and Z is a smooth subvariety of X. Show that
+KZ ∼= KX|Z ⊗det NZ/X.
+(Hint: apply Exercise 13.5.H to Theorem 21.3.7.) In particular, by Exercise 21.2.H,
+if Z is codimension 1, then
+KZ ∼= (KX ⊗OX(Z)) |Z,
+which is more commonly and compactly written as KX(Z)|Z. The adjunction for-
+mula is often used inductively, for complete intersections; see Exercise 21.5.H for
+an example. (And see Exercise 20.2.B(a) and §30.4 for other versions of the adjunc-
+tion formula.)
+21.5.4. Deﬁnition.
+If X is a projective (or even proper) smooth k-variety, the bira-
+tional invariant h0(X, KX) = h0(X, Ωn
+X/k) has particular importance. It is called
+the geometric genus, and is denoted pg(X). We saw this in the case of curves in
+§21.4.1. If X is an irreducible variety that is not smooth or projective, the phrase
+geometric genus refers to h0(X′, KX ′) for some smooth projective X′ birational to
+X. (By Exercise 21.5.A, this is independent of the choice of X′.) For example, if X
+is an irreducible reduced projective curve over k, the geometric genus is the geo-
+metric genus of the normalization of X. (But in higher dimension, it is not clear
+if there exists such an X′. It is a nontrivial fact that this is true in characteristic 0
+— Hironaka’s Theorem on resolution of singularities — and it is not yet known in
+positive characteristic; see Remark 22.4.6.)
+It is a miracle that for a complex curve the geometric genus is the same as the
+topological genus and the arithmetic genus. We will connect the geometric genus
+to the topological genus in our discussion of the Riemann-Hurwitz formula soon
+(Exercise 21.7.I). We connect the geometric genus to the arithmetic genus in the
+following exercise.
+21.5.C. EASY EXERCISE.
+Assuming Miracle 18.5.2 (that the canonical bundle is
+Serre-dualizing), show that the geometric genus of an irreducible smooth projec-
+tive curve over k = k equals its arithmetic genus.
+21.5.D. EXERCISE.
+Suppose Z is a regular degree d surface in P3
+k. Compute the
+geometric genus pg(Z) of Z. Show that no regular quartic surface in P3
+k is rational
+(i.e., birational to P2
+k, Deﬁnition 6.5.4). (Such quartic surfaces are examples of K3
+surfaces, see Exercise 21.5.I.)
+21.5.5. Important classes of varieties: Fano, Calabi-Yau, general type.
+
+
+[[page 585]]
+November 18, 2017 draft
+585
+Suppose X is a smooth projective k-variety. Then X is said to be Fano if K ∨
+X
+is ample, and Calabi-Yau if KX ∼= OX. (Caution: there are other deﬁnitions of
+Calabi-Yau.)
+21.5.E. EXERCISE. For all j ≥0, the jth plurigenus of a smooth projective k-variety
+is h0(X, K ⊗j
+X ). Show that the jth plurigenus is a birational invariant.
+(By contrast, h0(X, K ⊗j) is not a birational invariant if j < 0. For example,
+you can show that h0(X, K ∨) differs for X = P2
+k and X = Blp P2
+k.)
+The Kodaira dimension of X, denoted κ(X), tracks the rate of growth of the
+plurigenera. It is the smallest k such that h0(X, K ⊗j
+X )/jk is bounded (as j varies
+through the positive integers), except that if all the plurigenera h0(X, K ⊗j
+X ) are 0,
+we say κ(X) = −1. It is a nontrivial fact that the Kodaira dimension always exists,
+and that it is the maximum of the dimensions of images of the jth “pluricanonical
+rational maps”. The latter fact implies that the Kodaira dimension is an integer be-
+tween −1 and dim X inclusive. Exercise 21.5.E shows that the Kodaira dimension
+is a birational invariant. If κ(X) = dim X, we say that X is of general type. (For
+more information on the Kodaira dimension, see [Ii, §10.5].)
+21.5.F. EXERCISE. Show that if KX is ample then X is of general type.
+21.5.G. EXERCISE. Show that a smooth geometrically irreducible projective curve
+(over a ﬁeld k) is Fano (resp. Calabi-Yau, general type) if its genus is 0 (resp. 1,
+greater than 1).
+The “trichotomy” of Exercise 21.5.G is morally the reason that curves behave
+differently depending on which of the three classes they lie in (see §19.6.1). In some
+sense, important aspects of this trichotomy extend to higher dimension, which is
+part of the reason for making these deﬁnitions. We now explore this trichotomy in
+the case of complete intersections.
+21.5.H. EXERCISE.
+Suppose X is a smooth complete intersection in PN
+k of hyper-
+surfaces of degree d1, ..., dn, where k is algebraically closed.
+(a) Show that KX ∼= O(−N −1 + d1 + · · · + dn)|X.
+(b) Show that −N −1 + d1 + · · · + dn is negative (resp. zero, positive) then X is
+Fano (resp. Calabi-Yau, general type).
+(c) Find all possible values of N and d1, ..., dn where X is Calabi-Yau of dimension
+at most 3. Notice how small this list is.
+21.5.I. EXERCISE.
+A K3 surface over a ﬁeld k is a proper smooth geometrically
+connected Calabi-Yau surface X over k such that H1(X, OX) = 0. (Weil has written
+that K3 surfaces were named in honor of Kummer, K¨ahler, and Kodaira, and the
+mountain K2, [BPV, p. 288].) Prove that the dimension 2 (smooth) Calabi-Yau
+complete intersections of Exercise 21.5.H(c) are all K3 surfaces.
+21.5.6. Tantalizing side remark. If you compare the degrees of the hypersurfaces cut-
+ting out complete intersection K3 surfaces (in Exercise 21.5.H(c)), with the degrees
+of hypersurfaces cutting out complete intersection canonical curves (see §19.8.2
+and Exercise 19.8.G), you will notice a remarkable coincidence. Of course this is
+not a coincidence at all.
+
+
+[[page 586]]
+586
+The Rising Sea: Foundations of Algebraic Geometry
+21.5.J. EXERCISE (NOT EVERYTHING FITS INTO THIS TRICHOTOMY). Suppose C is
+a smooth projective irreducible complex curve of genus greater than 1. Show that
+C ×C P1
+C is neither Fano, nor Calabi-Yau, nor general type. Hint: Exercise 21.2.U.
+21.5.7. ⋆Kodaira vanishing.
+The Kodaira vanishing theorem is an important result that is an important
+tool in a number of different areas of algebraic geometry. We state it for the sake
+of culture, but do not prove it (and hence will not use it).
+21.5.8. The Kodaira Vanishing Theorem. — Suppose k is a ﬁeld of characteristic 0,
+and X is a smooth projective k-variety. Then for any ample invertible sheaf L , Hi(X, K ⊗
+L ) = 0 for i > 0.
+21.5.9. The restriction on characteristic is necessary; Raynaud gave an example
+where Kodaira vanishing fails in positive characteristic, [Ra]. The original proof is
+by proving the complex-analytic version, and then transferring it into a complex
+algebraic statement using Serre’s GAGA Theorem [Se3]. The general characteristic
+0 case can be reduced to C — any reduction of this sort is often called (somewhat
+vaguely) an application of the Lefschetz principle. (For a precise formulation of the
+Lefschetz principle, with a short proof which applies in any characteristic see [Ek].
+See [FR] for a generalization. See [MO90551] for more context.) Raynaud later
+gave a dramatic algebraic proof of Kodaira vanishing using positive characteristic
+(!), see [DeI] or [Il].
+21.5.K. EXERCISE.
+Prove the Kodaira Vanishing Theorem in the case dim X = 1,
+and for Pn
+k. (Neither case requires the characteristic 0 hypothesis.)
+21.5.10. ⋆A ﬁrst glimpse of Hodge theory.
+The invariant hj(X, Ωi
+X/k) is called the Hodge number hi,j(X). By Exercise 21.5.A,
+hi,0 are birational invariants. We will soon see (in Exercise 21.5.O) that this isn’t
+true for all hi,j.
+21.5.L. EXERCISE.
+Suppose X is a smooth projective variety over k = k. Assum-
+ing Miracle 18.5.2 (that the canonical bundle is Serre-dualizing), show that Hodge
+numbers satisfy the symmetry hp,q = hn−p,n−q. (Exercise 13.5.G will be useful.)
+21.5.M. EXERCISE (THE HODGE NUMBERS OF PROJECTIVE SPACE).
+Show that
+hp,q(Pn
+k) = 1 if 0 ≤p = q ≤n and hp,q(Pn
+k) = 0 otherwise. Hint: use the Euler
+exact sequence (Theorem 21.4.6) and apply Exercise 13.5.F.
+21.5.11. Remark: The Hodge diamond.
+Over k = C, further miracles occur. If X is
+an irreducible smooth projective complex variety, then it turns out that there is a
+direct sum decomposition
+(21.5.11.1)
+Hm(X, C) = ⊕i+j=mHj(X, Ωi
+X/C),
+from which hm(X, C) = ,
+i+j=m hi,j, so the Hodge numbers (purely algebraic
+objects) yield the Betti numbers (a priori topological information). Moreover, com-
+plex conjugation interchanges Hj(X, Ωi
+X/C) with Hi(X, Ωj
+X/C), from which
+(21.5.11.2)
+hi,j = hj,i.
+
+
+[[page 587]]
+November 18, 2017 draft
+587
+(Aside: This additional symmetry holds in characteristic 0 in general, but can fail
+in positive characteristic, see for example [Ig, p. 966], [Mu1, §II], [Se4, Prop. 16].)
+This is the beginning of the vast and rich subject of Hodge theory (see [GH1, §0.6]
+for more, or [Vo] for much more).
+If we write the Hodge numbers in a diamond, with hi,j the ith entry in the
+(i+j)th row, then the diamond has the two symmetries coming from Serre duality
+and complex conjugation. For example, the Hodge diamond of an irreducible
+smooth projective complex surface will be of the following form:
+1
+q
+q
+pg
+h1,1
+pg
+q
+q
+1
+where pg is the geometric genus of the surface, and q = h0,1 = h1,0 = h2,1 = h1,2
+is called the irregularity of the surface. As another example, by Exercise 21.5.M,
+the Hodge diamond of Pn is all 0 except for 1’s down the vertical axis of symmetry.
+You won’t need the unproved statements (21.5.11.1) or (21.5.11.2) to solve the
+following problems.
+21.5.N. EXERCISE.
+Assuming Miracle 18.5.2 (that the canonical bundle is Serre-
+dualizing), show that the Hodge diamond of a smooth projective geometrically
+irreducible genus g curve over a ﬁeld k is the following.
+1
+g
+g
+1
+21.5.O. EXERCISE. Show that the Hodge diamond of P1
+k × P1
+k is the following.
+1
+0
+0
+0
+2
+0
+0
+0
+1
+By comparing your answer to the Hodge diamond of P2
+k (Exercise 21.5.M), show
+that h1,1 is not a birational invariant.
+Notice that in both cases, h1,1 is the Picard number ρ (deﬁned in §18.4.10). In
+general, ρ ≤h1,1 (see [GH1, §3.5, p. 456-7]).
+21.5.12. ⋆Aside: Inﬁnitesimal deformations and automorphisms.
+It is beyond the scope of this book to make this precise, but if X is a va-
+riety, H0(X, TX) parametrizes inﬁnitesimal automorphisms of X, and H1(X, TX)
+parametrizes inﬁnitesimal deformations. As an example if X = P1 (over a ﬁeld),
+TP1 ∼= O(2) (§21.4.2), so h0(P1, TP1) = 3, which is precisely the dimension of the
+automorphism group of P1 (Exercise 16.4.B).
+21.5.P. EXERCISE.
+Compute h0(Pn
+k, TPn
+k ) using the Euler exact sequence (Theo-
+rem 21.4.6). Compare this to the dimension of the automorphism group of Pn
+k
+(Exercise 16.4.B).
+
+
+[[page 588]]
+588
+The Rising Sea: Foundations of Algebraic Geometry
+21.5.Q. EXERCISE.
+Show that H1(Pn
+A, TPn
+A) = 0. (Thus projective space can’t
+deform, and is “rigid”.)
+21.5.R. EXERCISE.
+Assuming Miracle 18.5.2 (that the canonical bundle is Serre-
+dualizing), compute hi(C, TC) for a genus g smooth projective geometrically irre-
+ducible curve over k, for i = 0 and 1. You should notice that h1(C, TC) for genus
+0, 1, and g > 1 is 0, 1, and 3g −3 respectively; after doing this, re-read §19.8.3.
+21.6 Unramiﬁed morphisms
+Suppose π: X →Y is a morphism of schemes. The support of the quasicoher-
+ent sheaf Ωπ = ΩX/Y is called the ramiﬁcation locus, and the image of its support,
+π(Supp ΩX/Y), is called the branch locus. If Ωπ = 0, we say that π is formally
+unramiﬁed, and if π is also furthermore locally of ﬁnite type, we say π is unram-
+iﬁed. (Caution: there is some lack of consensus in the deﬁnition of “unramiﬁed”;
+“locally of ﬁnite type” is sometimes replaced by “locally of ﬁnite presentation”,
+which was the deﬁnition originally used in [Gr-EGA].)
+21.6.A. EASY EXERCISE (EXAMPLES OF UNRAMIFIED MORPHISMS).
+(a) Show that locally closed embeddings are unramiﬁed.
+(b) Show that if S is a multiplicative subset of the ring B, then Spec S−1B →Spec B
+is formally unramiﬁed. (Thus if η is the generic point of an integral scheme Y, then
+Spec OY,η →Y is formally unramiﬁed.)
+(c) Show that ﬁnite separable ﬁeld extensions (or more correctly, the corresponding
+maps of schemes) are unramiﬁed.
+21.6.B. EXERCISE (PRACTICE WITH THE CONCEPT).
+(a) Show that the normalization of the node in Exercise 9.7.E (see Figure 7.4) is
+unramiﬁed.
+(b) Show that the normalization of the cusp in Exercise 9.7.F (see Figure 9.4) is not
+unramiﬁed.
+21.6.C. EASY EXERCISE (UNRAMIFIED MORPHISMS ARE PRESERVED BY COMPOSI-
+TION).
+Suppose π: X →Y and ρ: Y →Z are unramiﬁed. Show that ρ ◦π is
+unramiﬁed.
+21.6.D. EXERCISE (CHARACTERIZATIONS OF UNRAMIFIED MORPHISMS BY THEIR
+FIBERS). Suppose π: X →Y is locally of ﬁnite type.
+(a) Show that π is unramiﬁed if and only if for each q ∈Y, π−1(q) is the (scheme-
+theoretic) disjoint union of schemes of the form Spec K, where K is a ﬁnite separa-
+ble extension of κ(q).
+(b) Show that π is unramiﬁed if and only if for each geometric point q, π−1(q) :=
+q ×Y X is the (scheme-theoretic) disjoint union of copies of q.
+21.6.E. UNIMPORTANT EXERCISE (FOR NUMBER THEORISTS). Suppose φ: (A, m) →
+(B, n) is a local homomorphism of local rings. In algebraic number theory, such a
+ring morphism is said to be unramiﬁed if B/φ(m)B is a ﬁnite separable extension of
+A/m. Show that if φ is ﬁnite type, this agrees with our deﬁnition.
+
+
+[[page 589]]
+November 18, 2017 draft
+589
+21.6.F. EXERCISE (FOR USE IN EXERCISE 21.6.G(B) AND EXERCISE 25.2.G).
+(a) Suppose π: X →Y is a locally ﬁnite type morphism of locally Noetherian
+schemes. Show that π is unramiﬁed if and only if δπ : X →X×YX is an open embed-
+ding. Hint: Show the following. If φ: X →Z is a closed embedding of Noetherian
+schemes, and the ideal sheaf I of φ satisﬁes I = I 2, then φ is also an open em-
+bedding. For that, show that if (A, m) is a Noetherian local ring, and I is a proper
+ideal of A satisfying I = I2, then I = 0. For that in turn, use Nakayama version 2
+(Lemma 7.2.9). Also use the fact that Supp I is closed (using Exercise 13.7.D), so
+its complement is open.
+⋆(b) Adapt your proof of (a) to drop the locally Noetherian hypothesis. Hint:
+show that if π is locally of ﬁnite type, then δπ is locally ﬁnitely presented.
+21.6.G. EASY EXERCISE. Suppose π: X →Y and ρ: Y →Z are locally of ﬁnite type.
+Let τ = ρ ◦π:
+X
+π
+%
+τ
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+Y
+ρ
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Z
+(a) Show that if τ is unramiﬁed, then so is π.
+(b) Show that if ρ is unramiﬁed, and τ is smooth of relative dimension n (e.g., ´etale
+if n = 0), then π is smooth of relative dimension n.
+(Does this agree with your geometric intuition?)
+21.6.H. EXERCISE. Suppose π: X →Y is locally of ﬁnite type. Show that the locus
+in X where π is unramiﬁed is open.
+21.6.I. EXERCISE (THE MEANING OF UNRAMIFIEDNESS IN “VERY GEOMETRIC” SET-
+TINGS).
+Show that a morphism π: X →Y of ﬁnite type schemes over an al-
+gebraically closed ﬁeld is unramiﬁed if and only if π is injective on tangent vec-
+tors at closed points. (This was mentioned in the remark immediately after Theo-
+rem 19.1.1.)
+21.6.1. Arithmetic side remark: the different and discriminant.
+If B is the ring of
+integers in a number ﬁeld (§9.7.1), the different ideal of B is the annihilator of
+ΩB/Z. It measures how “ramiﬁed” Spec B →Spec Z is, and is a ring-theoretic
+version of the ramiﬁcation locus. The discriminant ideal can be interpreted as the
+ideal of Z corresponding to effective divisor on Spec Z that is the “push forward”
+(not deﬁned here, but deﬁned as you might expect) of the divisor corresponding
+to the different. It is a ring-theoretic version of the branch locus. If B/A is an
+extension of rings of integers of number ﬁelds, the relative different ideal (of B)
+and relative discriminant ideal (of A) are deﬁned similarly. (We won’t use these
+ideas.)
+21.7 The Riemann-Hurwitz Formula
+The Riemann-Hurwitz formula generalizes our calculation of the genus g of
+a double cover of P1 branched at 2g + 2 points, Theorem 19.5.1, to higher degree
+covers, and to higher genus target curves.
+
+
+[[page 590]]
+590
+The Rising Sea: Foundations of Algebraic Geometry
+21.7.1. Deﬁnition. A ﬁnite morphism between integral schemes X →Y is said to be
+separable if it is dominant, and the induced extension of function ﬁelds K(X)/K(Y)
+is a separable extension. Similarly, a generically ﬁnite morphism is generically
+separable if it is dominant, and the induced extension of function ﬁelds is a sepa-
+rable extension. Note that ﬁnite morphisms of integral schemes are automatically
+separable in characteristic 0.
+21.7.2. Proposition. — If π: X →Y is a generically separable morphism of irreducible
+smooth varieties of the same dimension n, then the relative cotangent sequence (Theo-
+rem 21.2.25) is exact on the left as well:
+(21.7.2.1)
+0
+% π∗ΩY/k
+φ
+% ΩX/k
+% ΩX/Y
+% 0.
+This is an example of left-exactness of the relative cotangent sequence in the
+presence of appropriate “smoothness”, see Remark 21.2.10.
+Proof. We must check that φ is injective. Now ΩY/k is a rank n locally free sheaf on
+Y, so π∗ΩY/k is a rank n locally free sheaf on X. A locally free sheaf on an integral
+scheme (such as π∗ΩY/k) is torsion-free (any section over any open set is nonzero
+at the generic point, see §13.5.5), so if a subsheaf of it (such as ker φ) is nonzero,
+it is nonzero at the generic point. Thus to show the injectivity of φ, we need only
+check that φ is an inclusion at the generic point. We thus tensor with Oη where
+η is the generic point of X. Tensoring with Oη is an exact functor (localization is
+exact, Exercise 1.6.F), and Oη⊗ΩX/Y = 0 (as K(X)/K(Y) is a separable extension by
+hypothesis, and Ωfor separable ﬁeld extensions is 0 by Exercise 21.2.F(a)). Also,
+Oη ⊗π∗ΩY/k and Oη ⊗ΩX/k are both n-dimensional Oη-vector spaces (they are
+the stalks of rank n locally free sheaves at the generic point). Thus by considering
+Oη ⊗π∗ΩY/k →Oη ⊗ΩX/k →Oη ⊗ΩX/Y →0
+(which is O⊕n
+η
+→O⊕n
+η
+→0 →0) we see that Oη ⊗π∗ΩY/k →Oη ⊗ΩX/k is
+injective, and thus that π∗ΩY/k →ΩX/k is injective.
+□
+People not conﬁned to characteristic 0 should note what goes wrong for non-
+separable morphisms. For example, suppose k is a ﬁeld of characteristic p, and
+consider the map π: A1
+k = Spec k[t] →A1
+k = Spec k[u] given by u = tp. Then
+Ωπ is the trivial invertible sheaf generated by dt. As another (similar but differ-
+ent) example, if K = k(x) and K′ = k(xp), then the inclusion K′ "→K induces
+π: Spec K[t] →Spec K′[t]. Once again, Ωπ is an invertible sheaf, generated by dx
+(which in this case is pulled back from ΩK/K ′ on Spec K). In both of these cases, we
+have maps from one afﬁne line to another, and there are vertical tangent vectors.
+21.7.A. EXERCISE. If X and Y are smooth varieties of dimension n, and π: X →Y is
+generically separable, show that the ramiﬁcation locus is pure codimension 1, and
+has a natural interpretation as an effective divisor, as follows. Interpret φ as an n×
+n Jacobian matrix (12.1.6.1) in appropriate local coordinates, and hence interpret
+the locus where φ is not an isomorphism as (locally) the vanishing scheme of the
+determinant of an n × n matrix. Hence the branch locus is also pure codimension
+1. Hence we use the terms ramiﬁcation divisor and branch divisor.
+
+
+[[page 591]]
+November 18, 2017 draft
+591
+Before getting down to our case of interest, dimension 1, we begin with some-
+thing (literally) small but fun. Suppose π: X →Y is a surjective k-morphism from
+a smooth k-scheme that contracts a subset of codimension greater than 1. More
+precisely, suppose π is an isomorphism over an open subset of Y, from an open
+subset U of X whose complement has codimension greater than 1. Then by Exer-
+cise 21.7.A, Y cannot be smooth. (Small resolutions, to be deﬁned in Exercise 22.4.N,
+are examples of such π. In particular, you can ﬁnd an example there.)
+Suppose now that X and Y are dimension 1. Then the ramiﬁcation locus is a
+ﬁnite set (ramiﬁcation points) of X, and the branch locus is a ﬁnite set (branch
+points) of Y. (Figure 21.4 shows a morphism with two ramiﬁcation points and one
+branch point.) Now assume that k = k. We examine ΩX/Y near a point p ∈X.
+FIGURE 21.4. An example where the branch divisor appears with
+multiplicity 2 (see Exercise 21.7.C)
+As motivation for what we will see, we note that in complex geometry, noncon-
+stant maps from (complex) curves to curves may be written in appropriate local
+coordinates as x (→xm = y, from which we see that dy pulls back to mxm−1dx, so
+ΩX/Y locally looks like functions times dx modulo multiples of mxm−1dx.
+Consider now our map π: X →Y, and ﬁx p ∈X, and q = π(p). Because the
+construction of Ωbehaves well under base change (Theorem 21.2.27(b)), we may
+replace Y with Spec of the local ring OY,q at q, i.e., we may assume Y = Spec B,
+where B is a discrete valuation ring (as Y is a regular curve), with residue ﬁeld
+k = k corresponding to q. Then as π is ﬁnite, X is afﬁne too. Similarly, as the
+construction of Ωbehaves well with respect to localization (Exercise 21.2.8), we
+may replace X by Spec OX,p, and thus assume X = Spec A, where A is a discrete
+valuation ring, and π corresponds to B →A, inducing an isomorphism of residue
+ﬁelds (with k).
+Suppose their uniformizers are s and t respectively, with t (→usn where u is
+an invertible element of A.
+X
+"
+A
+usn
+Y
+B
+7
+t
+❴
+7
+
+
+[[page 592]]
+592
+The Rising Sea: Foundations of Algebraic Geometry
+Recall that the differentials of a discrete valuation ring over k are generated by d
+of the uniformizer (Exercise 21.4.D). Then
+dt = d(usn) = unsn−1 ds + sn du.
+This differential on Spec A vanishes to order at least n −1, and precisely n −1 if
+n is not divisible by the characteristic. The former case is called tame ramiﬁcation,
+and the latter is called wild ramiﬁcation. We call this order the ramiﬁcation order
+at this point of X.
+21.7.B. EXERCISE.
+Show that the degree of ΩX/Y at p ∈X is precisely the ram-
+iﬁcation order of π at p. (The degree of a coherent sheaf on a curve was deﬁned
+in §18.4.4. To do this exercise, you will have to explain why a coherent sheaf F
+supported on a ﬁnite set of points has a “degree” at each of these points, which
+sum to the total degree of F.)
+21.7.C. EXERCISE: INTERPRETING THE RAMIFICATION DIVISOR IN TERMS OF NUM-
+BER OF PREIMAGES. For this exercise, we take the base ﬁeld k to be algebraically
+closed. Suppose all the ramiﬁcation above q ∈Y is tame (which is always true in
+characteristic 0). Show that the degree of the branch divisor at q is deg π−|π−1(q)|.
+Thus the multiplicity of the branch divisor counts the extent to which the number
+of preimages is less than the degree (see Figure 21.4).
+21.7.3. Theorem (the Riemann-Hurwitz formula). — Suppose π: X →Y is a ﬁnite
+separable morphism of projective regular curves, of pure degree n. Let R be the ramiﬁcation
+divisor. Then
+(21.7.3.1)
+2g(X) −2 = n(2g(Y) −2) + deg R.
+21.7.D. EXERCISE.
+Prove the Riemann-Hurwitz formula. Hint: Apply the fact
+that degree is additive in exact sequences (Exercise 18.4.I) to (21.7.2.1). Recall that
+degrees of line bundles pull back well under ﬁnite morphisms of integral projec-
+tive curves, Exercise 18.4.F. A torsion coherent sheaf on a reduced curve (such as
+Ωπ) is supported in dimension 0 (Exercise 13.7.G(b)), so χ(Ωπ) = h0(Ωπ). Show
+that the degree of R as a divisor is the same as its degree in the sense of h0.
+Here are some applications of the Riemann-Hurwitz formula.
+21.7.4. Example.
+The degree of R is always even: any cover of a curve must be
+branched over an even number of points (counted with appropriate multiplicity).
+21.7.E. EASY EXERCISE.
+Show that there is no nonconstant map from a smooth
+projective irreducible genus 2 curve to a smooth projective irreducible genus 3
+curve. (Hint: deg R ≥0.)
+21.7.5. Example (“P1
+k is simply connected”). If k = k, the only connected unbranched
+ﬁnite separable cover of P1
+k is the isomorphism, for the following reason. Suppose
+X is connected and X →P1
+k is unramiﬁed. Then X is a curve, and regular by
+Exercise 25.2.E(a). Applying the Riemann-Hurwitz theorem, using that the ramiﬁ-
+cation divisor is 0, we have 2−2gX = 2d with d ≥1 and gX ≥0, from which d = 1
+and gX = 0.
+
+
+[[page 593]]
+November 18, 2017 draft
+593
+21.7.F. EXERCISE (“IN CHARACTERISTIC 0, A1
+k IS SIMPLY CONNECTED”.
+Show
+that if k = k has characteristic 0, the only connected unbranched cover of A1
+k is
+itself. (Aside: in characteristic p, this needn’t hold; Spec k[x, y]/(yp −y −x) →
+Spec k[x] is such a map, as you can show yourself. Once the theory of the algebraic
+fundamental group is developed, this translates to: “A1 is not simply connected
+in characteristic p.” This cover is an example of an Artin-Schreier cover. Fun fact:
+the group Z/p acts on this cover via the map y (→y + 1. This is an example of a
+Galois cover; you can check that the extension of function ﬁelds is Galois.)
+21.7.G. UNIMPORTANT EXERCISE.
+Extend Example 21.7.5 and Exercise 21.7.F,
+by removing the k = k hypothesis, and changing “connected” to “geometrically
+connected”.
+21.7.6. Example: L¨uroth’s Theorem. Continuing the notation of Theorem 21.7.3, sup-
+pose g(X) = 0. Then from the Riemann-Hurwitz formula (21.7.3.1), g(Y) = 0.
+(Otherwise, if g(Y) were at least 1, then the right side of the Riemann-Hurwitz
+formula would be non-negative, and thus couldn’t be −2, which is the left side.)
+Informally: the only maps from a genus 0 curve to a curve of positive genus are
+the constant maps. This has a nonobvious algebraic consequence, by our identiﬁ-
+cation of covers of curves with ﬁeld extensions (Theorem 17.4.3): all subﬁelds of
+k(x) containing k are of the form k(y) where y = f(x) for some f ∈k(x).
+k(x)
+P1
+"
+K(C)
+$!
+7
+C
+= P1
+(It turns out that the hypotheses char k = 0 and k = k are not necessary.) This is
+L¨uroth’s Theorem.
+21.7.H. EXERCISE.
+Use L¨uroth’s Theorem to give new geometric solutions to Ex-
+ercises 6.5.J and 6.5.L. (These arguments will be less ad hoc, and more suitable for
+generalization, than the algebraic solutions suggested in the hints to those exer-
+cises.)
+21.7.I. ⋆EXERCISE (GEOMETRIC GENUS EQUALS TOPOLOGICAL GENUS).
+This
+exercise is intended for those with some complex background, who know that
+the Riemann-Hurwitz formula holds in the complex analytic category. Suppose
+C is an irreducible regular projective complex curve. Show that there is an alge-
+braic nonconstant map π: C →P1
+C. Describe the corresponding map of Riemann
+surfaces. Use the Riemann-Hurwitz formula to show that the algebraic notion
+of genus (as computed using the branched cover π) agrees with the topological
+notion of genus (using the same branched cover). (Recall that assuming Mira-
+cle 18.5.2 — that the canonical bundle is Serre-dualizing — we know that the geo-
+metric genus equals the arithmetic genus, Exercise 21.5.C.)
+21.7.J. UNIMPORTANT EXERCISE. Suppose π: X →Y is a dominant morphism of
+regular curves, and R is the ramiﬁcation divisor of π. Show that ΩX(−R) ∼= π∗ΩY.
+(This exercise is geometrically pleasant, but we won’t use it.) Hint: This says that
+
+
+[[page 594]]
+594
+The Rising Sea: Foundations of Algebraic Geometry
+we can interpret the invertible sheaf π∗ΩY over an open set U of X as precisely
+those differentials on U vanishing along the ramiﬁcation divisor.
+21.7.7. Informal example: The degree of the discriminant of degree d polynomials in one
+variable. You may be aware that there is a degree 2d −2 polynomial in the coefﬁ-
+cients ad, . . . , a0 of the degree d polynomial
+f(x) = adxd + ad−1xd−1 + · · · + a0 = 0
+that vanishes precisely when f(x) has a multiple root. For example, when d = 2,
+the discriminant is a2
+1 −4a0a2. We can “compute” this degree 2d −2 using the
+Riemann-Hurwitz formula as follows. (You should try to make sense of the fol-
+lowing informal and imprecise discussion.) We work over an algebraically closed
+ﬁeld k of characteristic 0 for the sake of simplicity. If we take two general degree d
+polynomials, g(x) and h(x), the degree of the discriminant “should be” the num-
+ber of λ ∈k for which g(x) −λh(x) has a double root. Consider the morphism
+P1 →P1 given by x (→[g(x), h(x)]. (Here we use “afﬁne coordinates” on the
+source P1: by x we mean [x, 1].) Then this morphism has degree d. A ramiﬁcation
+point a mapping to the branch point [λ, 1] in the target P1 corresponds to a being
+a double root of g(x) −λh(x). Thus the number of branch points should be the
+desired degree of the discriminant. By the Riemann-Hurwitz formula there are
+2d −2 branch points (admittedly, with multiplicity). It is possible to turn this into
+a proof, and it is interesting to do so.
+21.7.8. Bounds on automorphism groups of curves.
+It is a nontrivial fact that irreducible smooth projective curves of genus g ≥2
+have ﬁnite automorphism groups. (See [FK, §5.1] for a proof over C. See [Schm]
+for the ﬁrst proof in arbitrary characteristic, although better approaches are now
+available.)
+Granting this fact, we can show that in characteristic 0, the automor-
+phism group has order at most 84(g −1) (Hurwitz’s Automorphisms Theorem), as
+follows.
+Suppose C is an irreducible smooth projective curve over an algebraically
+closed ﬁeld k = k of characteristic 0, of genus g ≥2. Suppose that G is a ﬁnite
+group of automorphisms of C. We now show that |G| ≤84(g−1). (The case where
+k is not algebraically closed is quickly dispatched by base-changing to k.)
+21.7.K. EXERCISE.
+(a) Let C′ be the smooth projective curve corresponding to the ﬁeld extension
+K(C)G of k (via Theorem 17.4.3). (K(C)G means the G-invariants of K(C).) De-
+scribe a morphism π: C →C′ of degree |G|, as well as a faithful G-action on C that
+commutes with π.
+(b) Show that above each branch point of π, the preimages are all ramiﬁed to the
+same order (as G acts transitively on them). Suppose there are n branch points
+and the ith one has ramiﬁcation ri (each |G|/ri times).
+(c) Use the Riemann-Hurwitz formula to show that
+(2g −2) = |G|
+4
+2g(C′) −2 +
+n
+.
+i=1
+ri −1
+ri
+5
+
+
+[[page 595]]
+November 18, 2017 draft
+595
+To maximize |G|, we wish to minimize
+(21.7.8.1)
+2g(C′) −2 +
+n
+.
+i=1
+ri −1
+ri
+subject to (21.7.8.1) being positive. Note that 1/42 is possible: take g(C′) = 0,
+n = 3, and (r1, r2, r3) = (2, 3, 7).
+21.7.L. EXERCISE.
+Show that you can’t do better than 1/42 by considering the
+following cases separately:
+(a) g(C′) > 1,
+(b) g(C′) = 1,
+(c) g(C′) = 0 and n ≥5,
+(d) g(C′) = 0 and n = 4, and
+(e) g(C′) = 0 and n = 3.
+21.7.M. EXERCISE. Use the fact that (21.7.8.1) is at least 1/42 to prove the result.
+21.7.9. Remark. In positive characteristic, there can be many more automorphisms.
+For example, [Stic], in characteristic p, if pn is a prime power that is not 2, then
+the completion of the afﬁne curve ypn = x + xpn+1 has genus g = pn(pn −1)/2
+and automorphism group of order p3n(p3n + 1)(p2n −1).
+
+
+[[page 596]]

@@ -1,0 +1,1086 @@
+# Cohomology and base change theorems  (pages 707-724)
+
+[[page 707]]
+CHAPTER 28
+Cohomology and base change theorems
+28.1 Statements and applications
+Higher pushforwards are easy to deﬁne, but it is hard to get a geometric sense
+of what they are, or how they behave. For example, given a morphism π: X →Y,
+and a quasicoherent sheaf F on X, you might reasonably hope that the ﬁbers of
+Riπ∗F are the cohomologies of F along the ﬁbers. More precisely, given ψ: q →Y
+corresponding to the inclusion of a point (better: ψ: Spec κ(q) →Y), yielding the
+ﬁbered diagram
+(28.1.0.1)
+Xq
+ψ ′
+%
+π ′
+"
+X
+π
+"
+q
+ψ
+% Y,
+one might hope that the morphism
+φp
+q : ψ∗(Rpπ∗F) →Hp(Xq, (ψ′)∗F)
+(given in Exercise 18.8.C) is an isomorphism. (Note: F|Xq and (ψ′)∗F are symbols
+for the same thing. The ﬁrst is often preferred, but we sometimes use the second
+because we will consider more general ψ and ψ′.) We could then picture Riπ∗F
+as somehow ﬁtting together the cohomology groups of ﬁbers into a coherent sheaf.
+(Warning: this is too much to hope for, see Exercise 28.1.A.)
+It would also be nice if hp(Xq, (ψ′)∗F) was constant, and φp
+q put them to-
+gether into a nice locally free sheaf (vector bundle) π∗F.
+There is no reason to imagine that the particular choice of base change ψ: q →
+Y should be special. As long as we are dreaming, we may as well hope that in
+good circumstances, given a Cartesian diagram (18.8.4.1)
+(28.1.0.2)
+W
+ψ ′
+%
+π ′
+"
+X
+π
+"
+Z
+ψ
+% Y,
+the natural morphism
+(28.1.0.3)
+φp
+Z : ψ∗(Rpπ∗F) →Rpπ′
+∗(ψ′)∗F
+707
+
+
+[[page 708]]
+708
+The Rising Sea: Foundations of Algebraic Geometry
+of sheaves on Z (Exercise 18.8.B(a)) is an isomorphism. (In some cases, we can
+already address this question. For example, cohomology commutes with ﬂat base
+change, Theorem 24.2.8, so the result holds if ψ is ﬂat. Also related: if F is ﬂat over
+Y, then the Euler characteristic of F on ﬁbers is locally constant, Theorem 24.7.1.)
+There is no point in dreaming if we are not going to try to make our dreams
+come true. So let’s formalize them. Suppose F is a coherent sheaf on X, π: X →Y
+is proper, Y (hence X) is Noetherian, and F is ﬂat over Y. We formalize our dreams
+into three nice properties that we might wish in this situation. We will see that they
+are closely related.
+(a) Given a Cartesian square (28.1.0.1), is φp
+q : Rpπ∗F⊗κ(q) →Hp(Xq, F|Xq)
+an isomorphism?
+(b) Given a Cartesian square (28.1.0.2), is φp
+Z : ψ∗(Rpπ∗F) →Rpπ′
+∗(ψ′)∗F
+an isomorphism?
+(c) Is Rpπ∗F locally free?
+We turn ﬁrst to property (a). The dimension of the left side Rpπ∗F ⊗κ(q) is an
+upper semicontinuous function of q ∈Y by upper semicontinuity of rank of ﬁnite
+type quasicoherent sheaves (Exercise 13.7.J). The Semicontinuity Theorem states
+that the dimension of the right is also upper semicontinuous. More formally:
+28.1.1. Semicontinuity Theorem. — Suppose π: X →Y is a proper morphism of
+Noetherian schemes, and F is a coherent sheaf on X ﬂat over Y. Then for each p ≥0,
+the function Y →Z given by q (→dimκ(q) Hp(Xq, F|Xq) is an upper semicontinuous
+function of q ∈Y.
+Translation: ranks of cohomology groups are upper semicontinuous in proper
+ﬂat families. (A proof will be given in §28.2.4.)
+28.1.2. Example.
+You may already have seen an example of cohomology groups
+jumping, in §24.4.14. Here is a simpler example, albeit not of the structure sheaf.
+Let (E, p0) be an elliptic curve over a ﬁeld k, and consider the second projection
+π: E × E →E. Let L be the invertible sheaf (line bundle) on E × E corresponding
+to the divisor that is the diagonal, minus the section of p0 × E of π (where p0 ∈E).
+Then L |p0 (i.e., L |p0×E) is trivial, but L |p is non-trivial for any p ̸= p0 (as we
+showed in our study of genus 1 curves, in §19.9). Thus h0(E, L |p) is 0 in general,
+but jumps to 1 for p = p0.
+28.1.A. EXERCISE.
+Show that π∗L = 0. Thus we cannot picture π∗L as “gluing
+together” h0 of the ﬁbers; in this example, cohomology does not commute with
+“base change” or “taking ﬁbers”.
+28.1.3. Side Remark.
+In characteristic 0, the cohomology of O doesn’t jump in
+smooth families. Over C, this is because Betti numbers are constant in connected
+families, and (21.5.11.1) (from Hodge theory) expresses the Betti constants hk
+Betti as
+sums (over i + j = k) of upper semicontinuous functions hj(Ωi), so the Hodge
+numbers hj(Ωi) must in fact be constant. The general characteristic 0 case can
+be reduced to C by an application of the Lefschetz principle (which also arose in
+§21.5.9). But ranks of cohomology groups of O for smooth families of varieties can
+jump in positive characteristic (see for example [MO70920]).
+Also, the example
+of §24.4.14 shows that the “smoothness” hypothesis cannot be removed.
+
+
+[[page 709]]
+November 18, 2017 draft
+709
+28.1.4. Grauert’s Theorem.
+If Rpπ∗F is locally free (property (c)) and φp
+q is
+an isomorphism (property (a)), then hp(Xq, F|Xq) is clearly locally constant. The
+following is a partial converse.
+28.1.5. Grauert’s Theorem. — If π: X →Y is proper, Y is reduced and locally Noether-
+ian, F is a coherent sheaf on X ﬂat over Y, and hp(Xq, F|Xq) is a locally constant func-
+tion of q ∈Y, then Rpπ∗F is locally free, and φp
+Z is an isomorphism for all ψ: Z →Y.
+In other words, if cohomology groups of ﬁbers have locally constant dimen-
+sion (over a reduced base), then they can be ﬁt together to form a vector bundle,
+and the ﬁber of the pushforward is identiﬁed with the cohomology of the ﬁber.
+(No Noetherian hypotheses are needed.)
+We further note that if Y is integral, π is proper, and F is a coherent sheaf
+on X ﬂat over Y, then by the Semicontinuity Theorem 28.1.1 there is a dense open
+subset of Y on which Rpπ∗F is locally free (and on which the ﬁber of the pth higher
+pushforward is the pth cohomology of the ﬁber).
+The following statement is even more magical than Grauert’s Theorem 28.1.5.
+28.1.6. Cohomology and Base Change Theorem. — Suppose π is proper, Y is locally
+Noetherian, F is coherent over X and ﬂat over Y, and φp
+q is surjective. Then the following
+hold.
+(i) There is an open neighborhood U of q such that for any ψ: Z →U, φp
+Z is an
+isomorphism. In particular, φp
+q is an isomorphism.
+(ii) Furthermore, φp−1
+q
+is surjective (hence an isomorphism by (i)) if and only if
+Rpπ∗F is locally free in some open neighborhood of q (or equivalently, (Rpπ∗F)q
+is a free OY,q-module, Exercise 13.7.F). This in turn implies that hp is constant
+in an open neighborhood of q.
+(Proofs of Theorems 28.1.5 and 28.1.6 will be given in §28.2. Note in (ii) that if
+p = 0, φp−1
+q
+is automatically surjective, as the codomain of φ−1
+q
+is H−1(Xq, F|Xq),
+which is 0 by deﬁnition.)
+This is amazing: the hypothesis that φp
+q is surjective involves what happens
+only over reduced points, and it has implications over the (possibly nonreduced)
+scheme as a whole! This might remind you of the local criterion for ﬂatness (The-
+orem 24.6.2), and indeed that is the key technical ingredient of the proof.
+Here are some consequences.
+28.1.B. EXERCISE. Use Theorem 28.1.6 to give a second solution to Exercise 24.4.E.
+(This is a big weapon to bring to bear on this problem, but it is still enlightening;
+the original solution to Exercise 24.4.E foreshadowed the proof of the Cohomology
+and Base Change Theorem 28.1.6.)
+28.1.C. EXERCISE. Suppose π: X →Y is proper, Y is locally Noetherian, and F is a
+coherent sheaf on X, ﬂat over Y. Suppose further that Hp(Xq, F|Xq) = 0 for some
+q ∈Y. Show that there is an open neighborhood U of q such that (Rpπ∗F)|U = 0.
+28.1.D. EXERCISE. Suppose π: X →Y is proper, Y is locally Noetherian, and F is
+a coherent sheaf on X, ﬂat over Y. Suppose further that Hp(Xq, F|Xq) = 0 for all
+q ∈Y. Show that the (p −1)st cohomology commutes with arbitrary base change:
+φp−1
+Z
+is an isomorphism for all ψ: Z →Y.
+
+
+[[page 710]]
+710
+The Rising Sea: Foundations of Algebraic Geometry
+28.1.E. EXERCISE. Suppose π is proper, Y is locally Noetherian, and F is a coher-
+ent sheaf on X ﬂat over Y. Suppose further that Rpπ∗F = 0 for p ≥p0. Show that
+Hp(Xq, F|Xq) = 0 for all q ∈Y, p ≥p0.
+28.1.F. EXERCISE. Suppose π is proper, Y is locally Noetherian, and F is a coherent
+sheaf on X, ﬂat over Y. Suppose further that Y is reduced. Show that there exists
+a dense open subset U of Y such that φp
+Z is an isomorphism for all ψ: Z →U
+and all p. (Hint: ﬁnd suitable open neighborhoods of the generic points of Y. See
+Exercise 24.2.M and the paragraph following it.)
+28.1.7. An important class of morphisms: Proper, O-connected morphisms π: X →
+Y of locally Noetherian schemes.
+If a morphism π: X →Y satisﬁes the property that the natural map OY →
+π∗OX is an isomorphism, we say that π is O-connected.
+28.1.G. EASY EXERCISE.
+Show that proper O-connected morphisms of locally
+Noetherian schemes are surjective.
+28.1.8. We will soon meet Zariski’s Connectedness Lemma 29.5.1, which shows
+that proper, O-connected morphisms of locally Noetherian schemes have connected
+ﬁbers. In some sense, this class of morphisms is really the right class of morphisms
+capturing what we might want by “connected ﬁbers”; this is the motivation for the
+terminology. The following result gives some evidence for this point of view, in
+the ﬂat context.
+28.1.H. IMPORTANT EXERCISE.
+Suppose π: X →Y is a proper ﬂat morphism of
+locally Noetherian schemes, whose ﬁbers satisfy h0(Xq, OXq) = 1. (Important re-
+mark: this is satisﬁed if π has geometrically connected and geometrically reduced
+ﬁbers, by §10.3.7.) Show that π is O-connected. Hint: consider
+OY ⊗κ(q)
+% (π∗OX) ⊗κ(q)
+φ0
+q % H0(Xq, OXq) ∼= κ(q) .
+The composition is surjective, hence φ0
+q is surjective, hence it is an isomorphism
+by the Cohomology and Base Change Theorem 28.1.6(i). Then by the Cohomology
+and Base Change Theorem 28.1.6(ii), π∗OX is locally free, thus of rank 1. Perhaps
+use Nakayama’s Lemma to show that a map of invertible sheaves OY →π∗OX
+that is an isomorphism on ﬁbers over closed points points is necessarily an iso-
+morphism of sheaves.
+28.1.9. ⋆Unimportant remark.
+This class of proper, O-connected morphisms is
+not preserved by arbitrary base change, and thus is not “reasonable” in the sense
+of §7.1.1. But you can show that they are preserved by ﬂat base change, using
+the fact that cohomology commutes with ﬂat base change, Theorem 24.2.8. Fur-
+thermore, the conditions of Exercise 28.1.H behave well under base change, and
+Noetherian hypotheses can be removed from the Cohomology and Base Change
+Theorem 28.1.6 (at the expense of ﬁnitely presented hypotheses, see §28.2.9), so
+the class of morphisms π: X →Y that are proper, ﬁnitely presented, and ﬂat, with
+geometrically connected and geometrically reduced ﬁbers, is “reasonable” (and
+useful).
+
+
+[[page 711]]
+November 18, 2017 draft
+711
+28.1.10. We next address the following question. Suppose π: X →Y is a morphism
+of schemes. Given an invertible sheaf L on X, we ask when it is the pullback of
+an invertible sheaf M on Y. For this to be true, we certainly need that L is trivial
+on the ﬁbers. We will see that if π is a proper O-connected morphism of locally
+Noetherian schemes, then this often sufﬁces. Given L , we recover M as π∗L ; the
+ﬁbers of M are one-dimensional, and glue together to form a line bundle. We now
+begin to make this precise.
+28.1.I. EXERCISE. Suppose π: X →Y is a proper, O-connected morphism of locally
+Noetherian schemes. Show that if M is any invertible sheaf on Y, then the natural
+morphism M →π∗π∗M is an isomorphism. In particular, we can recover M from
+π∗M by applying the pushforward π∗.
+28.1.11. Proposition. — Suppose π: X →Y is a ﬂat, proper, O-connected morphism of
+locally Noetherian schemes. Suppose also that Y is reduced, and L is an invertible sheaf on
+X that is trivial on the ﬁbers of π (i.e., Lq is a trivial invertible sheaf on Xq for all q ∈Y).
+Then π∗L is an invertible sheaf on Y (call it M ), and the natural map π∗M →L is an
+isomorphism.
+Proof. By Grauert’s Theorem 28.1.5, π∗L is locally free of rank 1 (again, call it
+M ), and M ⊗OY κ(q) →H0(Xq, Lq) is an isomorphism. We have a natural map
+of invertible sheaves π∗M = π∗π∗L →L . To show that it is an isomorphism,
+we need only show that it is surjective. (Do you see why? If A is a ring, and
+φ: A →A is a surjection of A-modules, why is φ an isomorphism?) For this, it
+sufﬁces to show that it is surjective on the ﬁbers of π. (Do you see why? Hint: if
+the cokernel of the map is not 0, then it is not 0 above some point of Y.) But this
+follows from the hypotheses.
+□
+Proposition 28.1.11 has some pleasant consequences. For example, if you have
+two invertible sheaves A and B on X that are isomorphic on every ﬁber of π, then
+they differ by a pullback of an invertible sheaf on Y: just apply Proposition 28.1.11
+to A ⊗B∨. But Proposition 28.1.11 has the unpleasant hypothesis that the tar-
+get must be reduced. We can get rid of this hypothesis by replacing the use of
+Grauert’s Theorem with the Cohomology and Base Change Theorem 28.1.6. We
+do this now.
+28.1.12. Projective bundles.
+28.1.J. EXERCISE. Let X be a locally Noetherian scheme, and let pr1 : X × Pn →X
+be the projection onto the ﬁrst factor. Suppose L is a line bundle on X × Pn,
+whose degree on every ﬁber of pr1 is zero. Use the Cohomology and Base Change
+Theorem 28.1.6 to show that (pr1)∗L is an invertible sheaf on X. Use Nakayama’s
+Lemma (in some guise) to show that the natural map pr∗
+1((pr1)∗L ) →L is an
+isomorphism.
+Your argument will apply just as well to the situation where pr1 : X × Pn →X
+is replaced by a Pn-bundle over X, pr1 : Z →X; or by pr1 : Z →X which is a
+smooth morphism whose geometric ﬁbers are integral curves of genus 0.
+Furthermore, the locally Noetherian hypotheses can be removed, see §28.2.9.
+
+
+[[page 712]]
+712
+The Rising Sea: Foundations of Algebraic Geometry
+28.1.K. EXERCISE.
+Suppose X is a connected Noetherian scheme. Show that
+Pic(X × Pn) ∼= Pic X × Z. Hint: the map Pic X × Pic Pn →Pic(X × Pn) is given by
+(L , O(m)) (→pr∗
+1L ⊗pr∗
+2O(m), where pr1 : X × Pn →X and pr2 : X × Pn →Pn
+are the projections from X × Pn to its factors. (The notation ⊠is often used for this
+construction, see §16.4.8.)
+A very similar argument will show that if Z is a Pn-bundle over X, then Pic Z ∼=
+Pic X × Z. You will undoubtedly also be able to ﬁgure out the right statement if X
+is not connected.
+28.1.13. Remark.
+As mentioned in §19.10.1, the Picard group of a scheme often
+“wants to be a scheme”. You may be able to make this precise in the case of Pic Pn
+Z .
+In this case, the scheme Pic Pn
+Z is “Z copies of Spec Z”, with the “obvious” group
+scheme structure. Can you ﬁgure out what functor it represents? Can you show
+that it represents this functor? This will require extending Exercise 28.1.K out of
+the Noetherian setting, using §28.2.9.
+28.1.L. EXERCISE.
+Suppose π: X →Y is a projective ﬂat morphism over a Noe-
+therian integral scheme, all of whose geometric ﬁbers are isomorphic to Pn (over
+the appropriate ﬁeld). Show that π is a projective bundle if and only if there is
+an invertible sheaf L on X that restricts to O(1) on all the geometric ﬁbers. (One
+direction is clear: if it is a projective bundle, then it has a O(1) which comes from
+the projectivization, see Exercise 17.2.D. In the other direction, the candidate vec-
+tor bundle is π∗L . Show that it is indeed a locally free sheaf of the desired rank.
+Show that its projectivization is indeed π: X →Y.)
+Caution: the map π: Proj R[x, y, z]/(x2 + y2 + z2) →Spec R shows that not ev-
+ery projective ﬂat morphism over a Noetherian integral scheme, all of whose geo-
+metric ﬁbers are isomorphic to Pn, is necessarily a Pn-bundle. However, Tsen’s The-
+orem implies that if the target is a smooth curve over an algebraically closed ﬁeld, then
+the morphism is a Pn-bundle (see [GS, Thm. 6.2.8]). Example 18.4.5 shows that
+“curve” cannot be replaced by “5-fold” in this statement — the “universal smooth
+plane conic” is not a P1-bundle over the parameter space U ⊂P5 of smooth plane
+conics. If you wish, you can extend Example 18.4.5 to show that “curve” cannot
+even be replaced by “surface”. (Just replace the P5 of all conics with a generally
+chosen P2 of conics — but then ﬁgure out what goes wrong if you try to replace it
+with a generally chosen P1 of conics.)
+28.1.M. EXERCISE. Suppose π: X →Y is the projectivization of a vector bundle F
+over a locally Noetherian scheme (i.e., X ∼= Proj Sym• F). Recall from §17.2.3 that
+for any invertible sheaf L on Y, X ∼= Proj Sym•(F ⊗L )). Show that these are the
+only ways in which it is the projectivization of a vector bundle. (Hint: recover F
+by pushing forward O(1).)
+28.1.14. The Hodge bundle.
+28.1.N. EXERCISE (THE HODGE BUNDLE). Suppose π: X →Y is a ﬂat proper mor-
+phism of locally Noetherian schemes, and the ﬁbers of π are regular irreducible
+curves of genus g. Show that π∗ΩX/Y is a locally free sheaf on Y of rank g, and
+
+
+[[page 713]]
+November 18, 2017 draft
+713
+that the construction of π commutes with base change: given a Cartesian square
+(28.1.14.1)
+X′
+ψ ′
+%
+π ′
+"
+X
+π
+"
+Y ′
+ψ
+% Y,
+there is a canonical isomorphism
+)
+π′
+∗ΩX ′/Y ′* ∼= ψ∗)
+π∗ΩX/Y
+*
+.
+(The locally free sheaf π∗ΩX/Y is called the Hodge bundle.) Hint: use the Coho-
+mology and Base Change Theorem 28.1.6 twice, once with p = 2, and once with
+p = 1.
+28.2 ⋆Proofs of cohomology and base change theorems
+The key to proving the Semicontinuity Theorem 28.1.1, Grauert’s Theorem 28.1.5,
+and the Cohomology and Base Change Theorem 28.1.6 is the following wonderful
+idea of Mumford (see [Mu3, p. 47 Lem. 1]). It turns questions of pushforwards
+(and how they behave under arbitrary base change) into something computable
+with vector bundles (hence questions of linear algebra). After stating it, we will
+interpret it.
+28.2.1. Key Theorem. — Suppose π: X →Spec B is a proper morphism, and F is a
+coherent sheaf on X, ﬂat over Spec B. Then there is a complex
+(28.2.1.1)
+· · ·
+% K−1
+% K0
+% K1
+% · · ·
+% Kn
+% 0
+of ﬁnitely generated free B-modules and an isomorphism of functors
+(28.2.1.2)
+Hp(X ×B A, F ⊗B A) ∼= Hp(K• ⊗B A)
+for all p, for all ring maps B →A.
+Because (28.2.1.1) is a complex of free B-modules, all of the information is con-
+tained in the maps, which are matrices with entries in B. This will turn questions
+about cohomology (and base change) into questions about linear algebra. For ex-
+ample, semicontinuity will turn into the fact that ranks of matrices (with functions
+as entries) drop on closed subsets (§11.4.4(ii)).
+Although the complex (28.2.1.1) is inﬁnite, by (28.2.1.2) it has no cohomology
+in negative degree, even after any ring extension B →A (as the left side of (28.2.1.2)
+is 0 for p < 0).
+The idea behind the proof is as follows: take the ˇCech complex, produce a
+complex of ﬁnite rank free modules mapping to it “with the same cohomology” (a
+quasiisomorphic complex, §18.2.3). We ﬁrst construct the complex so that (28.2.1.2)
+holds for B = A, and then show the same complex works for general A. We begin
+with a lemma.
+28.2.2. Lemma. — Let B be a Noetherian ring. Suppose C• is a complex of B-modules
+such that Hi(C•) are ﬁnitely generated B-modules, and such that Cp = 0 for p > n. Then
+there exists a complex K• of ﬁnite rank free B-modules such that Kp = 0 for p > n, and a
+
+
+[[page 714]]
+714
+The Rising Sea: Foundations of Algebraic Geometry
+homomorphism of complexes α: K• →C• such that α induces isomorphisms Hi(K•) →
+Hi(C•) for all i.
+Proof. We build this complex inductively. (This may remind you of Hint 23.3.3.)
+Assume we have deﬁned (Kp, αp, δp) for p ≥m + 1 (as in (28.2.2.1)) such that the
+squares commute, and the top row is a complex, and αq deﬁnes an isomorphism
+of cohomology Hq(K•) →Hq(C•) for q ≥m + 2 and a surjection ker δm+1 →
+Hm+1(C•), and the Kp are ﬁnite rank free B-modules. (Our base case is m = p:
+take Kn = 0 for n > p.)
+(28.2.2.1)
+Km+1 δm+1 %
+αm+1
+"
+Km+2
+%
+αm+2
+"
+· · ·
+· · ·
+% Cm−1
+% Cm
+δm % Cm+1
+δm+1 % Cm+2
+% · · · .
+(We sloppily use δq for the horizontal morphisms in both rows.)
+We construct (Km, δm, αm). Choose generators of Hm(C•), say c1, ..., cM. Let
+Dm+1 := ker
+"
+ker(δm+1)
+αm+1
+−→Hm+1(C•)
+#
+(where the δm+1 is the differential of the top complex K•). Choose generators of
+Dm+1, say d1, . .., dN. Let Km = B⊕(M+N). Deﬁne δm : Km →Km+1 by sending
+the last N generators to d1, ..., dN, and the ﬁrst M generators to 0. Deﬁne αm
+by sending the ﬁrst M generators of B⊕(M+N) to (lifts of) c1, ..., cM, and sending
+the last N generators to arbitrarily chosen lifts of the αm+1(di) (as the αm+1(di)
+are 0 in Hm+1(C•), and thus lie in the image of δm), so the square (with upper left
+corner Km) commutes. Then by construction, we have completed our inductive
+step:
+Km
+αm
+"
+δm % Km+1 δm+1 %
+αm+1
+"
+Km+2
+%
+αm+2
+"
+· · ·
+· · ·
+% Cm−1
+% Cm
+δm % Cm+1
+δm+1 % Cm+2
+% · · · .
+□
+28.2.3. Lemma. — Suppose α: K• →C• is a morphism of complexes of ﬂat B-modules,
+bounded on the right (i.e., Kn = Cn = 0 for n ≫0), inducing isomorphisms of coho-
+mology (a quasiisomorphism, §18.2.3). Then “this quasiisomorphism commutes with arbi-
+trary change of base ring”: for every B-algebra A, the maps Hp(K•⊗BA) →Hp(C•⊗BA)
+are isomorphisms.
+Proof. The mapping cone M• of α: K• →C• is exact by Exercise 1.7.E. Then M• ⊗B
+A is still exact, by Exercise 24.3.F. But M• ⊗B A is the mapping cone of
+α ⊗B A: K• ⊗B A →C• ⊗B A,
+so by Exercise 1.7.E, α ⊗B A induces an isomorphism of cohomology (i.e., is a
+quasiisomorphism) too.
+□
+
+
+[[page 715]]
+November 18, 2017 draft
+715
+Proof of Key Theorem 28.2.1. Choose a ﬁnite afﬁne covering of X. Take the ˇCech com-
+plex C• for F with respect to this cover. Recall that Grothendieck’s Coherence The-
+orem 18.9.1 (which had Noetherian hypotheses) showed that the cohomology of
+F is coherent. (Theorem 18.9.1 required serious work. If you need Theorem 28.2.1
+only in the projective case, the analogous statement with projective hypotheses,
+Theorem 18.8.1(d), was much easier.) Apply Lemma 28.2.2 to get the nicer vari-
+ant K• of the same complex C•. By Lemma 28.2.3, if we tensor with A and take
+cohomology, we get the same answer whether we use K• or C•.
+□
+We now use Theorem 28.2.1 to prove some of the fundamental results stated
+earlier: the Semicontinuity Theorem 28.1.1, Grauert’s Theorem 28.1.5, and the Co-
+homology and Base Change Theorem 28.1.6. In the course of proving Semiconti-
+nuity, we will give a new proof of Theorem 24.7.1, that Euler characteristics are
+locally constant in ﬂat families (that applies more generally in proper situations).
+28.2.4. Proof of the Semicontinuity Theorem 28.1.1.
+The result is local on Y, so
+we may assume Y is afﬁne. Let K• be a complex as in Key Theorem 28.2.1.
+Then for q ∈Y,
+dimκ(q) Hp(Xq, F|Xq)
+=
+dimκ(q) ker(δp ⊗B κ(q)) −dimκ(q) im(δp−1 ⊗B κ(q))
+=
+dimκ(q)(Kp ⊗B κ(q)) −dimκ(q) im(δp ⊗B κ(q))
+−dimκ(q) im(δp−1 ⊗B κ(q))
+(28.2.4.1)
+Now dimκ(q) im(δp⊗Bκ(q)) is a lower semicontinuous function on Y. (Reason:
+the locus where the dimension is less than some number N is obtained by setting
+all N × N minors of the matrix Kp →Kp+1 to 0; cf. §11.4.4(ii)).) The same is true
+for dimκ(q) im(δp−1 ⊗B κ(q)). The result follows.
+□
+28.2.5. A new proof (and extension to the proper case) of Theorem 24.7.1 that
+Euler characteristics of ﬂat sheaves are locally constant.
+If K• were ﬁnite “on the left” as well — if Kp = 0 for p ≪0 — then we
+would have a short proof of Theorem 24.7.1. By taking alternating sums (over p)
+of (28.2.4.1), we would have that
+χ(Xq, F|Xq) =
+.
+(−1)php(Xq, F|Xq) =
+.
+(−1)p rank Kp,
+which is locally constant. The only problem is that the sums are inﬁnite. We patch
+this problem as follows. Deﬁne J• by Jp = Kp for p ≥0, Jp = 0 for p < −1, and
+J−1 := ker(K0 →K1). Combine the J• into a complex, by deﬁning Jp →Jp+1 as the
+obvious map induced by K•. We have a map of complexes J• →K•. Clearly this
+induces an isomorphism on cohomology (as J• patently has the same cohomology
+as K• at step p ≥0, and both have 0 cohomology for p < 0). Thus the composition
+β: J• →K• →C• induces an isomorphism on cohomology as well.
+Now J−1 is coherent (as it is the kernel of a map of coherent modules). Con-
+sider the mapping cone M• of β: J• →C•:
+0 →J−1 →C−1 ⊕J0 →C0 ⊕J1 →· · · →Cn−1 ⊕Jn →Cn →0.
+From Exercise 1.7.E, as J• →C• induces an isomorphism on cohomology, the map-
+ping cone has no cohomology — it is exact. All terms in it are ﬂat except possibly
+J−1 (the Cp are ﬂat by assumption, and Ji is free for i ̸= −1). Hence J−1 is ﬂat
+
+
+[[page 716]]
+716
+The Rising Sea: Foundations of Algebraic Geometry
+too, by Exercise 24.3.G. But ﬂat coherent sheaves are locally free (Theorem 24.4.7).
+Then Theorem 24.7.1 follows from
+χ(Xq, F|Xq) =
+.
+(−1)php(Xq, F|Xq) =
+.
+(−1)p rank Jp.
+□
+28.2.6.
+⋆⋆Proof of Grauert’s Theorem 28.1.5 and the Cohomology and Base
+Change Theorem 28.1.6.
+Thanks to Theorem 28.2.1, Theorems 28.1.5 and 28.1.6 are now statements
+about complexes of free modules over a Noetherian ring. We begin with some
+general comments on dealing with the cohomology of a complex
+· · ·
+% Kp
+δp % Kp+1
+% · · · .
+We deﬁne some notation for functions on a complex (most of which already ap-
+peared in §23.3.7).
+• Let Zp be the kernel of the pth differential of a complex, so for example
+ZpK• = ker δp.
+• Let Bp+1 be the image of the pth differential, so for example Bp+1K• =
+im δp.
+• Let Wp+1 be the cokernel of the pth differential, so for example Wp+1K• =
+coker δp.
+• As usual, let Hp be the homology at the pth step.
+We have exact sequences (cf. (1.6.5.3) and (1.6.5.4))
+(28.2.6.1)
+0
+% Zp
+% Kp
+% Kp+1
+% Wp+1
+% 0
+(28.2.6.2)
+0
+% Zp
+% Kp
+% Bp+1
+% 0
+(28.2.6.3)
+0
+% Bp
+% Zp
+% Hp
+% 0
+(28.2.6.4)
+0
+% Bp
+% Kp
+% Wp
+% 0
+(28.2.6.5)
+0
+% Hp
+% Wp
+% Bp+1
+% 0.
+We proceed by a series of exercises, some of which were involved in the proof
+of the FHHF Theorem (Exercise 1.6.H). Suppose C• is any complex in an abelian
+category A with enough projectives, and suppose F is any right-exact functor from
+A .
+28.2.A. EXERCISE (COKERNELS COMMUTE WITH RIGHT-EXACT FUNCTORS).
+De-
+scribe an isomorphism γp : FWpC•
+∼
+% WpFC• . (Hint: consider Cp−1 →Cp →
+WpC• →0.)
+28.2.B. EXERCISE.
+(a) Describe a map βp : FBpC• →BpFC•. Hint: (28.2.6.4) induces
+R1FWpC•
+% FBpC•
+%
+βp
+"
+FCp
+%
+=
+"
+FWpC•
+%
+∼
+γp
+"
+0
+0
+% BpFC•
+% FCp
+% WpFC•
+% 0.
+
+
+[[page 717]]
+November 18, 2017 draft
+717
+(b) Show that βp is surjective. Possible hint: use Exercise 1.7.B, a weaker version
+of the Snake Lemma, to get an exact sequence
+R1FCp
+% R1FWpC•
+% ker βp
+% 0
+% ker γp
+% coker βp
+% 0
+% coker γp
+% 0.
+28.2.C. EXERCISE.
+(a) Describe a map αp : FZpC• →ZpFC•. Hint: use (28.2.6.2) to induce
+R1FBp+1C•
+% FZpC•
+%
+αp
+"
+FCp
+%
+=
+"
+FBp+1C•
+%
+βp+1
+"
+0
+0
+% ZpFC•
+% FCp
+% Bp+1FC•
+% 0
+(b) Use Exercise 1.7.B to get an exact sequence
+R1FCp
+% R1FBp+1C•
+% ker αp
+% 0
+% ker βp+1
+% coker αp
+% 0
+% coker βp+1
+% 0.
+28.2.D. EXERCISE.
+(a) Describe a map ϵp : FHKp →HFKp. (This is the FHHF Theorem for right-exact
+functors, Exercise 1.6.H(a).) Hint: (28.2.6.3) induces
+R1FHpC•
+% FBpC•
+%
+βp
+"
+FZpC•
+%
+αp
+"
+FHpC•
+%
+ϵp
+"
+0
+0
+% BpFC•
+% ZpFC•
+% HpFC•
+% 0
+(b) Use Exercise 1.7.B to get an exact sequence:
+R1FZpC•
+% R1FHpC•
+% ker βp
+% ker αp
+% ker ϵp
+% coker βp
+% coker αp
+% coker ϵp
+% 0.
+28.2.7. Back to the theorems we want to prove. Recall the properties we discussed at
+the start of §28.1.
+(a) Given a Cartesian square (28.1.0.1), is φp
+q : Rpπ∗F⊗κ(q) →Hp(Xq, F|Xq)
+an isomorphism?
+(b) Given a Cartesian square (28.1.0.2), is φp
+Z : ψ∗(Rpπ∗F) →Rpπ′
+∗(ψ′)∗F
+an isomorphism?
+(c) Is Rpπ∗F locally free?
+
+
+[[page 718]]
+718
+The Rising Sea: Foundations of Algebraic Geometry
+We reduce to the case Y and Z are both afﬁne, say Y = Spec B. We apply our
+general results of §28.2.6 to the complex (28.2.1.1) of Theorem 28.2.1.
+28.2.E. EXERCISE. Suppose WpK• and Wp+1K• are ﬂat. Show that the answer to
+(b), and hence (a), is yes. Show that the answer to (c) is yes if Y is reduced or locally
+Noetherian. Hint: (You will take F to be the functor (·) ⊗B A, where A is some B-
+algebra.) Use (28.2.6.4) (shifted) to show that Bp+1K• is ﬂat, and then (28.2.6.5) to
+show that HpK• is ﬂat. By Exercise 28.2.A, the construction of the cokernel W•
+behaves well under base change. The ﬂatness of Bp+1 and Hp imply that their
+constructions behave well under base change as well — apply F to (28.2.6.4) and
+(28.2.6.5) respectively. (If you care, you can check that ZpK• is also locally free, and
+behaves well under base change.)
+28.2.F. EXERCISE.
+Prove Grauert’s Theorem 28.1.5. (Reminder: you won’t need
+Noetherian hypotheses.) Hint: By (28.2.4.1), WpK• and Wp+1K• have constant
+rank. But ﬁnite type quasicoherent sheaves having constant rank on a reduced
+scheme are locally free (Exercise 13.7.K), so we can invoke Exercise 28.2.E. Con-
+clude that HpK• is ﬂat of constant rank, and hence locally free.
+28.2.8. Proof of the Cohomology and Base Change Theorem 28.1.6. Keep in mind that
+we now have locally Noetherian hypotheses. We have reduced to the case Y and Z
+are both afﬁne, say Y = Spec B. Let F be the functor · ⊗B κ(q). The key input is the
+local criterion for ﬂatness (Theorem 24.6.2): R1FWpK• = 0 if and only if WpK• is
+ﬂat at q (and similarly with W replaced by other letters). In particular, R1FKp = 0
+for all p. Also keep in mind that if a coherent sheaf on a locally Noetherian scheme
+(such as Spec B) is ﬂat at a point q, then it is ﬂat in an open neighborhood of that
+point, by Corollary 24.4.7 (ﬂat = locally free for such sheaves).
+28.2.G. EXERCISE. Look at the boxed snakes in §28.2.6 (with C• = K•), and show
+the following in order, starting from the assumption that coker ϵp = 0:
+• coker αp = 0, ker βp+1 = 0, R1FWp+1K• = 0;
+• Wp+1K• is ﬂat at q, Bp+1K• is ﬂat at q (use (28.2.6.4) with the indexing
+shifted by one), ZpK• is ﬂat at q (use (28.2.6.3));
+• R1FBp+1K• = 0;
+• ker αp = 0, ker ϵp = 0.
+It might be useful for later to note that
+R1FWpK• ∼= ker βp ∼= R1FHpK•
+At this point, we have shown that φp
+q is an isomorphism — part of part (i) of
+the theorem.
+28.2.H. EXERCISE.
+Prove part (i) of the Cohomology and Base Change Theo-
+rem 28.1.6.
+Also, φp−1
+q
+surjective implies WpK• is ﬂat (in the same way that you showed
+φp
+q surjective implies Wp+1K• is ﬂat), so we get Hp is free by Exercise 28.2.E, yield-
+ing half of (ii).
+
+
+[[page 719]]
+November 18, 2017 draft
+719
+28.2.I. EXERCISE.
+For the other direction of (ii), shift the grading of the last two
+boxed snakes down by one, to obtain further isomorphisms
+ker βp ∼= coker αp−1 ∼= coker ϵp−1.
+For the other direction of (ii), note that if the stalks WpK• and Wp+1K• at y are
+ﬂat, then they are locally free (by Corollary 24.4.7), and hence WpK• and Wp+1K•
+are locally free in an open neighborhood of q by Exercise 13.7.F. Thus the stalks of
+WpK• and Wp+1K• are ﬂat in an open neighborhood of q, and the same argument
+applies for any point in this open neighborhood to show that Wp+1K•, Bp+1K•,
+and ZpK• are all ﬂat.
+28.2.J. EXERCISE. Use this to show the following, possibly in order:
+• R1FCp+1 = R1FBp+1 = R1FZp = 0.
+• ker βp+1 = 0, coker αp = 0, coker ϵp = 0.
+28.2.K. EXERCISE. Put all the pieces together and ﬁnish the proof of part (ii) of the
+Cohomology and Base Change Theorem 28.1.6.
+□
+28.2.9. ⋆Removing Noetherian conditions.
+It can be helpful to have versions of the theorems of §28.1 without Noetherian
+conditions; important examples come from moduli theory, and will be discussed
+in the next section. Noetherian conditions can often be exchanged for ﬁnite pre-
+sentation conditions. We begin with an extension of Exercise 9.3.H.
+28.2.L. EXERCISE.
+Suppose π: X →Spec B is a ﬁnitely presented morphism, and
+F is a ﬁnitely presented quasicoherent sheaf on X. Show that there exists a base
+change diagram of the form
+(28.2.9.1)
+F
+F ′
+X
+π
+"
+σ
+% X′
+π ′
+"
+Spec B
+ρ
+% Spec Z[x1, . . . , xN]/I
+where N is some integer, I ⊂Z[x1, . . . , xN], and π′ is ﬁnitely presented (= ﬁnite
+type as the target is Noetherian, see §7.3.17), and a ﬁnitely presented (= coherent)
+quasicoherent sheaf F ′ on X′ with F ∼= σ∗F ′.
+28.2.10. Properties of π′.
+(The ideal I appears in the statement of Exercise 28.2.L
+not because it is needed there, but to make the statement of this remark correct.)
+If π is proper, then diagram (28.2.9.1) can be constructed so that π′ is also proper
+(using [Gr-EGA, IV3.8.10.5]). Furthermore, if F is ﬂat over Spec B, then (28.2.9.1)
+can be constructed so that F ′ is ﬂat over Spec Z[x1, . . . , xN]/I (using [Gr-EGA,
+IV3.11.2.6]). This requires signiﬁcantly more work.
+28.2.M. EXERCISE. Assuming the results stated in §28.2.10, prove the following re-
+sults, with the “locally Noetherian” hypotheses removed, and “ﬁnite presentation”
+hypotheses added:
+
+
+[[page 720]]
+720
+The Rising Sea: Foundations of Algebraic Geometry
+(a) the constancy of Euler characteristic in ﬂat families (Theorem 24.7.1, ex-
+tended to the proper case as in §28.2.5);
+(b) the Semicontinuity Theorem 28.1.1;
+(c) Grauert’s Theorem 28.1.5 (you will have to show that Z[x1, . . . , xN]/I in
+(28.2.9.1) can be taken to be reduced); and
+(d) the Cohomology and Base Change Theorem 28.1.6.
+28.2.11. Necessity of ﬁnite presentation conditions. The ﬁnite presentation conditions
+are necessary. There is a projective ﬂat morphism to a connected target where the
+ﬁber dimension jumps. There is a ﬁnite ﬂat morphism where the degree of the
+ﬁber is not locally constant. There is a projective ﬂat morphism to a connected
+target where the ﬁbers are curves, and the arithmetic genus is not constant. See
+[Stacks, tag 05LB] for the ﬁrst example; the other two use the same idea.
+28.3 Applying cohomology and base change to moduli problems
+The theory of moduli relies on ideas of cohomology and base change. We
+explore this by examining two special cases of one of the primordial moduli spaces,
+the Hilbert scheme: the Grassmannian, and the fact that degree d hypersurfaces in
+projective space are “parametrized” by another projective space (corresponding to
+degree d polynomials, see Remark 4.5.3).
+As suggested in §24.1, the Hilbert functor HilbY Pn of Pn
+Y parametrizes ﬁnitely
+presented closed subschemes of Pn
+Y, where Y is an arbitrary scheme. More pre-
+cisely, it is a contravariant functor sending the Y-scheme X to the set of ﬁnitely pre-
+sented closed subschemes of X ×Y Pn
+Y = Pn
+X ﬂat over X (and sending morphisms
+X1 →X2 to pullbacks of ﬂat families). An early achievement of Grothendieck
+was the construction of the Hilbert scheme, which can then be cleverly used to
+construct many other moduli spaces.
+28.3.1. Theorem (Grothendieck). — HilbZ Pn is representable by a scheme locally of
+ﬁnite type.
+(Grothendieck’s original argument is in [Gr5].
+A readable construction is
+given in [Mu2], and in [FGIKNV, Ch. 5].)
+28.3.A. EASY EXERCISE.
+Assuming Theorem 28.3.1, show that HilbY Pn is repre-
+sentable, by showing that it is represented by HilbZ Pn ×Z Y. Thus the general case
+follows from the “universal” case of Y = Z.
+28.3.B. EXERCISE.
+Assuming Theorem 28.3.1, show that HilbZ Pn is the disjoint
+union of schemes Hilbp(m)
+Z
+Pn, each one corresponding to ﬁnitely presented closed
+subschemes of Pn
+Z whose ﬁbers have ﬁxed Hilbert polynomial p(m). Hint: Corol-
+lary 24.7.2.
+28.3.2. Theorem (Grothendieck). — Each Hilbp(m)
+Z
+Pn is projective over Z.
+In order to get some feeling for the Hilbert scheme, we discuss two important
+examples, without relying on Theorem 28.3.1.
+
+
+[[page 721]]
+November 18, 2017 draft
+721
+28.3.3. The Grassmannian.
+We have deﬁned the Grassmannian G(k, n) twice before, in §6.7 and §16.7.
+The second time involved showing the representability of a (contravariant) functor
+(from Sheaves to Sets), of rank k locally free quotient sheaves of a rank n free sheaf.
+We now consider a parameter space for a more geometric problem. The space
+will again be G(k, n), but because we won’t immediately know this, we invent
+some temporary notation. Let G′(k, n) be the contravariant functor (from Schemes
+to Sets) which assigns to a scheme B the set of ﬁnitely presented closed subschemes
+of Pn−1
+B
+, ﬂat over B, whose ﬁber over any point b ∈B is a (linearly embedded)
+Pk−1
+κ(b) in Pn−1
+κ(b):
+(28.3.3.1)
+X
+ﬂat, f. pr.
+"
+! "
+cl. subscheme % Pn−1
+B
+π
+D♣♣♣♣♣♣♣♣♣♣♣♣♣
+B
+(This describes the map to Sets; you should think through how pullback makes
+this into a contravariant functor.)
+28.3.4. Theorem. — The functor G′(k, n) is represented by G(k, n).
+Translation: there is a natural bijection between diagrams of the form (28.3.3.1)
+(where the ﬁbers are Pk−1’s) and diagrams of the form (16.7.0.1) (the diagrams that
+G(k, n) parametrizes, or represents).
+One direction is notably easier. Suppose we are given a diagram of the form
+(16.7.0.1) over a scheme B,
+(28.3.4.1)
+O⊕n
+B
+% % Q,
+where Q is locally free of rank k. Applying Proj B to the Sym• construction on both
+O⊕n
+B
+and Q, we obtain a closed embedding
+(28.3.4.2)
+Proj B (Sym• Q)! "
+%
+d▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+Proj B
+)
+Sym• O⊕n
+B
+*
+h♣♣♣♣♣♣♣♣♣♣♣♣
+= Pn−1 × B
+B
+(as, for example, in Exercise 17.2.H).
+The ﬁbers are linearly embedded Pk−1’s (as base change, in this case to a point
+of B, commutes with the Proj construction, Exercise 17.2.E). Note that Proj(Sym• Q)
+is ﬂat and ﬁnitely presented over B, as it is a projective bundle. We have con-
+structed a diagram of the form (28.3.3.1).
+We now need to reverse this. The trick is to produce (28.3.4.1) from our geo-
+metric situation (28.3.3.1), and this is where cohomology and base change will be
+used.
+Given a diagram of the form (28.3.3.1) (where the ﬁbers are Pk−1’s), consider
+the closed subscheme exact sequence for X:
+0 →IX →OPn−1
+B
+→OX →0.
+
+
+[[page 722]]
+722
+The Rising Sea: Foundations of Algebraic Geometry
+Tensor this with OPn−1
+B
+(1):
+(28.3.4.3)
+0 →IX(1) →OPn−1
+B
+(1) →OX(1) →0.
+Note that OX(1) restricted to each ﬁber of π is O(1) on Pk−1 (over the residue
+ﬁeld), for which all higher cohomology vanishes (§18.3).
+28.3.C. EXERCISE. Show that Riπ∗OX(1) = 0 for i > 0, and π∗OX(1) is locally free
+of rank k. Hint: use the Cohomology and Base Change Theorem 28.1.6. Either use
+the non-Noetherian discussion of §28.2.9 (which we haven’t proved), or else just
+assume B is locally Noetherian.
+28.3.D. EXERCISE. Show that the long exact sequence obtained by applying π∗to
+(28.3.4.3) is just a short exact sequence of locally free sheaves
+0 →π∗IX(1) →π∗OPn−1
+B
+(1) →π∗OX(1) →0.
+of ranks n −k, n, and k respectively, where the middle term is canonically identi-
+ﬁed with O⊕n
+B .
+The surjection O⊕n
+B
+→π∗OX(1) is precisely a diagram of the sort we wished
+to construct, (16.7.0.1).
+28.3.E. EXERCISE.
+Close the loop, by using these two “inverse” constructions to
+show that G(k, n) represents the functor G′(k, n).
+28.3.5. Hypersurfaces.
+Ages ago (in Remark 4.5.3), we informally said that hypersurfaces of degree d
+in Pn are parametrized by a P(
+n+d
+d )−1. We now make this precise. We work over
+a base Z for suitable generality. You are welcome to replace Z by a ﬁeld of your
+choice, but by the same argument as in Easy Exercise 28.3.A, all other cases are
+obtained from this one by base change.
+Deﬁne the contravariant functor Hd,n : Sch →Sets from schemes to sets as
+follows. To a scheme B, we associated the set of all closed subschemes X "→Pn
+B,
+ﬂat and ﬁnitely presented over B, all of whose ﬁbers are degree d hypersurfaces in
+Pn (over the appropriate residue ﬁeld). To a morphism B1 →B2, we obtain a map
+Hd,n(B2) →Hd,n(B1) by pullback.
+28.3.6. Proposition. — The functor Hd,n is represented by P(
+n+d
+d )−1.
+As with the case of the Grassmannian, one direction is easy, and the other
+requires cohomology and base change.
+28.3.F. EASY EXERCISE.
+Over P(
+n+d
+d )−1, described a closed subscheme X "→
+Pn × P(
+n+d
+d )−1 that will be the universal hypersurface. Show that X is ﬂat and
+ﬁnitely presented over P(
+n+d
+d )−1. (For ﬂatness, you can use the local criterion of
+ﬂatness on the source, Exercise 24.6.F, but it is possible to deal with it easily by
+working by hand.)
+Thus given any morphism B →P(
+n+d
+d )−1, by pullback, we have a degree d
+hypersurface X over B (an element of Hd,n(B)).
+
+
+[[page 723]]
+November 18, 2017 draft
+723
+Our goal is to reverse this process: from a degree d hypersurface π: X →Pn
+B
+over B (an element of Hd,n(B)), we want to describe a morphism B →P(
+n+d
+d )−1.
+Consider the closed subscheme exact sequence for X "→Pn
+B, twisted by OPn
+B(d):
+(28.3.6.1)
+0 →IX(d) →OPn
+B(d) →OX(d) →0.
+28.3.G. EXERCISE (CF. EXERCISE 28.3.C). Show that the higher pushforwards (by
+π) of each term of (28.3.6.1) is 0, and that the long exact sequence of pushforwards
+of (28.3.6.1) is
+0 →π∗IX(d) →π∗OPn
+B(d) →π∗OX(d) →0.
+where the middle term is free of rank
+)n+d
+d
+*
+(whose summands can be identiﬁed
+with degree d monomials in the projective variables x1, . . . , xn (see Exercise 8.2.K),
+and the left term π∗IX(d) is locally free of rank 1 (basically, a line bundle).
+(It is helpful to interpret the middle term O
+⊕(
+n+d
+d )
+B
+as parametrizing homoge-
+neous degree d polynomials in n+1 variables, and the rank 1 subsheaf of π∗IX(d)
+as “the equation of X”. This will motivate what comes next.)
+Taking the dual of the injection π∗IX(d) "→O
+⊕(
+n+d
+d )
+B
+, we have a surjection
+O
+⊕(
+n+d
+d )
+B
+% % L
+from a free sheaf onto an invertible sheaf L = (π∗IX(d))∨, which (by the univer-
+sal property of projective space) yields a morphism B →P(
+n+d
+d )−1.
+28.3.H. EXERCISE. Close the loop: show that these two constructions are inverses,
+thereby proving Proposition 28.3.6.
+28.3.7. Remark.
+The proof of the representability of the Hilbert scheme shares a
+number of features of our arguments about the Grassmannian and the parameter
+space of hypersurfaces.
+
+
+[[page 724]]

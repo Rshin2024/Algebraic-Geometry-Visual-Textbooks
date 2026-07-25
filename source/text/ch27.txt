@@ -1,0 +1,482 @@
+# Twenty-seven lines  (pages 697-706)
+
+[[page 697]]
+CHAPTER 27
+Twenty-seven lines
+This topic is placed in Chapter 27 for purely numerological reasons. As a
+result, it invokes one fact that we will only meet in a later chapter: Castelnuovo’s
+Criterion (Theorem 29.7.1) is used in the proof of Proposition 27.4.1. This is a
+feature rather than a bug: you needn’t read the details of the later chapters in order
+to enjoy this one. In fact, you should probably read this many chapters earlier,
+taking key facts as “black boxes”, to appreciate the value of seemingly technical
+deﬁnitions and theorems before you learn about them in detail. This topic is a
+ﬁtting conclusion to an energetic introduction to algebraic geometry, even if you
+do not earlier cover everything needed to justify all details.
+27.1 Introduction
+Wake an algebraic geometer in the dead of night, whispering: “27”. Chances are, he
+will respond: “lines on a cubic surface”.
+— R. Donagi and R. Smith, [DS] (on page 27, of course)
+Since the middle of the nineteenth century, geometers have been entranced by
+the fact that there are 27 lines on every smooth cubic surface, and by the remark-
+able structure of the conﬁguration of the lines. Their discovery by Cayley and
+Salmon in 1849 has been called the beginning of modern algebraic geometry, [Do,
+p. 55].
+The reason so many people are bewitched by this fact is because it requires
+some magic, and this magic connects to many other things, including fundamental
+ideas we have discussed, other beautiful classical constructions (such as Pascal’s
+Mystical Hexagon Theorem 19.4.4, the fact that most smooth quartic plane curves
+have 28 bitangents, exceptional Lie groups, ...), and many themes in modern al-
+gebraic geometry (deformation theory, intersection theory, enumerative geometry,
+arithmetic and diophantine questions, ...). It will be particularly pleasant for us, as
+it takes advantage of many of the things we have learned.
+You are now ready to be initiated into the secret fellowship of the twenty-seven
+lines.
+27.1.1. Theorem. — Every smooth cubic surface in P3
+k has exactly 27 lines.
+Theorem 27.1.1 is closely related to the following.
+27.1.2. Theorem. — Every smooth cubic surface over k is isomorphic to P2 blown up at
+6 points.
+697
+
+
+[[page 698]]
+698
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 27.1. Twenty-seven lines on a cubic surface
+There are many reasons why people consider these facts magical. First, there
+is the fact that there are always 27 lines. Unlike most questions in enumerative ge-
+ometry, there are no weasel words such as “a general cubic surface” or “most cubic
+surfaces” or “counted correctly” — as in, “every monic degree d polynomial has
+d roots — counted correctly”. And somehow (and we will see how) it is precisely
+the smoothness of the surface that makes it work.
+Second, there is the magic that you always get the blow-up of the plane at six
+points (§27.4).
+Third, there is the magical incidence structure of the 27 lines, which relates to
+E6 in Lie theory. The Weyl group of E6 is the symmetry group of the incidence
+structure (see Remark 27.3.5). In a natural way, the 27 lines form a basis of the
+27-dimensional fundamental representation of E6.
+27.1.3. Structure of this chapter. Throughout this chapter, X will be a smooth cu-
+bic surface over an algebraically closed ﬁeld k. In §27.2, we establish some prelim-
+inary facts. In §27.3, we prove Theorem 27.1.1. In §27.4, we prove Theorem 27.1.2.
+We remark here that the only input that §27.4 needs from §27.3 is Exercise 27.3.J.
+This can be done directly by hand (see for example [Rei, §7], [Be, Thm. IV.13], or
+[Sh, p. 246-7]), and Theorem 27.1.2 readily implies Theorem 27.1.1, using Exer-
+cise 27.4.E. We would thus have another, shorter, proof of Theorem 27.1.1. The
+reason for giving the argument of §27.3 is that it is natural given what we have
+
+
+[[page 699]]
+November 18, 2017 draft
+699
+done so far, it gives you some glimpse of some ideas used more broadly in the sub-
+ject (the key idea is that a map from one moduli space to another is ﬁnite and ﬂat),
+and it may help you further appreciate and digest the tools we have developed.
+27.2 Preliminary facts
+By Essential Exercise 14.1.C, there is a 20-dimensional vector space of cubic
+forms in four variables, so the cubic surfaces in P3 are parametrized by P19.
+27.2.A. EXERCISE.
+Show that the any smooth cubic surface X is “anticanonically
+embedded” — it is embedded by the complete anticanonical linear series K ∨
+X .
+Hint: the adjunction formula, Exercise 21.5.B.
+27.2.B. EXERCISE.
+Suppose X ⊂P3
+k is a smooth cubic surface. Suppose C is a
+curve on X. Show that C is a line if and only if C is a (−1)-curve (Deﬁnition 20.2.7).
+Hint: the adjunction formula again, perhaps in the guise of Exercise 20.2.B(a); and
+also Exercise 18.6.L.
+It will be useful to ﬁnd a single cubic surface with exactly 27 lines:
+27.2.C. EXERCISE. Show that the Fermat cubic surface
+(27.2.0.1)
+x3
+0 + x3
+1 + x3
+2 + x3
+3 = 0
+in P3
+C has precisely 27 lines, each of the form
+x0 + ωxi = xj + ω′xk = 0,
+where {1, 2, 3} = {i, j, k}, j < k, and ω and ω′ are cube roots of 1 (possibly the
+same). Hint: up to a permutation of coordinates, show that every line in P3 can be
+written x0 = ax2 + bx3, x1 = cx2 + dx3. Show that this line is on (27.2.0.1) if and
+only if
+(27.2.0.2)
+a3 + c3 + 1 = b3 + d3 + 1 = a2b + c2d = ab2 + cd2 = 0
+Show that if a, b, c, and d are all nonzero, then (27.2.0.2) has no solutions.
+27.2.1. ⋆The singular cubic surfaces give an irreducible divisor in the parameter
+space P19 of all cubic surfaces.
+This discussion is starred not because it is hard,
+but because it is not needed in the rest of the chapter. Nonetheless, it is a pretty
+application of what we have learned, and it foreshadows key parts of the argument
+in §27.3.
+Fix a ﬁeld k. Bertini’s Theorem 12.4.2 shows that the locus of smooth cubics
+in the parameter space P19 of all cubics is dense and open. The proof suggests
+more: that the complement ∆of this locus is of pure codimension 1. We now
+show that this is the case, and even that this “discriminant hypersurface” ∆is also
+irreducible.
+27.2.D. EXERCISE. (Hint for both: recall the solution to Exercise 11.2.K.)
+(a) Deﬁne the incidence correspondence Y ⊂P19 ×P3 corresponding to the data of
+a cubic surface X, along with a singular point p ∈X. (This is part of the problem!
+
+
+[[page 700]]
+700
+The Rising Sea: Foundations of Algebraic Geometry
+We need Y as a scheme, not just as a set.) Let µ be the projection Y →P19.
+Y
+P15-bundle
+8❅
+❅
+❅
+❅
+❅
+❅
+❅
+µ
+a⑥⑥⑥⑥⑥⑥⑥
+P19
+P3
+(b) Show that Y is an irreducible smooth variety of dimension 18, by describing it
+as a P15-bundle over P3.
+27.2.E. EXERCISE.
+Show that there exists a cubic surface with a single singular
+point. Feel free to assume k is your favorite ﬁeld; the main point is to familiarize
+yourself with geometric ideas, not the peculiarities of positive characteristic ﬁelds.
+(Hint if char k ̸= 2: Exercise 12.3.C.)
+27.2.F. EXERCISE.
+Show that µ(Y) = ∆is a closed irreducible subset of codimen-
+sion 1. Hint for the codimension 1 statement: Exercise 11.4.A or Theorem 11.4.1,
+in combination with Exercise 27.2.E.
+Your argument will generalize with essentially no change to deal with degree
+d hypersurfaces in Pn.
+27.3 Every smooth cubic surface (over k) has 27 lines
+We are now ready to prove Theorem 27.1.1. Until Exercise 27.3.K, to avoid
+distraction, we assume char k = 0. (However, the following argument carries
+through without change if char k ̸= 3. The one required check — and the reason for
+the restriction on the characteristic — is that Exercise 27.2.C works with C replaced
+by any such k.)
+27.3.A. EXERCISE. (Hint for both: recall the solution to Exercise 11.2.K.)
+(a) Deﬁne the incidence correspondence Z ⊂P19 × G(1, 3) corresponding to the
+data of a line ℓin P3 contained in a cubic surface X. (As in Exercise 27.2.D, this is
+part of the problem.) Let π be the projection Z →P19.
+Z
+P15-bundle
+M❊
+❊
+❊
+❊
+❊
+❊
+❊
+❊
+❊
+π
+a⑥⑥⑥⑥⑥⑥⑥⑥
+P19
+G(1, 3)
+(b) Show that Z is an irreducible smooth variety of dimension 19, by describing it
+as a P15-bundle over the Grassmannian G(1, 3).
+27.3.B. EXERCISE. Use the fact that there exists a cubic surface with a ﬁnite number
+of lines (Exercise 27.2.C), and the behavior of dimensions of ﬁbers of morphisms
+(Exercise 11.4.A or Theorem 11.4.1) to show the following.
+(a) Every cubic surface contains a line, i.e., π is surjective. (Hint: show that
+π is projective.)
+
+
+[[page 701]]
+November 18, 2017 draft
+701
+(b) “Most cubic surfaces have a ﬁnite number of lines”: there is a dense
+open subset U ⊂P19 such that the cubic surfaces parametrized by closed
+points of U have a positive ﬁnite number of lines. (Hint: upper semicon-
+tinuity of ﬁber dimension, Theorem 11.4.2.)
+The following fact is the key result in the proof of Theorem 27.1.1, and one
+of the main miracles of the 27 lines, that ensures that the lines stay distinct on a
+smooth surface. It states, informally, that two lines can’t come together without
+damaging the surface. This is really a result in deformation theory: we are explic-
+itly showing that a line in a smooth cubic surface has no ﬁrst-order deformations.
+27.3.1. Theorem. — If ℓis a line in a regular cubic surface X, then {ℓ⊂X} is a reduced
+isolated point of the ﬁber of π : Z →P19.
+Before proving Theorem 27.3.1, we use it to prove Theorem 27.1.1.
+27.3.2. Proof of Theorem 27.1.1. Now π is a projective morphism, and over P19 \ ∆,
+π has relative dimension 0, and hence has ﬁnite ﬁbers. Hence by Theorem 18.1.8,
+π is ﬁnite over P19 \ ∆.
+Furthermore, as Z is regular (hence Cohen-Macaulay, §26.2.5) and P19 is regu-
+lar, the Miracle Flatness Theorem 26.2.11 implies that π is ﬂat over P19 \ ∆.
+Thus, over P19 \ ∆, π is a ﬁnite ﬂat morphism, and so the ﬁbers of π (again,
+away from ∆) always have the same number of points, “counted correctly” (Re-
+mark 24.4.8). But by Theorem 27.3.1, above each closed point of P19 \∆, each point
+of the ﬁber of π counts with multiplicity one (here using k = k). Finally, by Exer-
+cise 27.2.C, the Fermat cubic surface gives an example of one regular cubic surface
+with precisely 27 lines, so (as P19 \ ∆is connected) we are done.
+□
+We have actually shown that away from ∆, Z →P19 is a ﬁnite ´etale morphism
+of degree 27.
+27.3.3. ⋆Proof of Theorem 27.3.1.
+Choose projective coordinates so that the line ℓ
+is given, in a distinguished afﬁne subset (with coordinates named x, y, z), by the
+z-axis. (We use afﬁne coordinates to help visualize what we are doing, although
+this argument is better done in projective coordinates. On a second reading, you
+should translate this to a fully projective argument.)
+27.3.C. EXERCISE.
+Consider the lines of the form (x, y, z) = (a, b, 0) + t(a′, b′, 1)
+(where (a, b, a′, b′) ∈A4 is ﬁxed, and t varies in A1). Show that a, b, a′, b′ can be
+interpreted as the “usual” coordinates on one of the standard open subsets of the
+Grassmannian (see §6.7), with [ℓ] as the origin.
+Having set up local coordinates on the moduli space, we can get down to
+business. Suppose f(x, y, z) is the (afﬁne version) of the equation for the cubic
+surface X. Because X contains the z-axis ℓ, f(x, y, z) ∈(x, y). More generally, the
+line
+(27.3.3.1)
+(x, y, z) = (a, b, 0) + t(a′, b′, 1)
+lies in X precisely when f(a + ta′, b + tb′, t) is 0 as a cubic polynomial in t. This is
+equivalent to four equations in a, a′, b, and b′, corresponding to the coefﬁcients
+of t3, t2, t, and 1. This is better than just a set-theoretic statement:
+
+
+[[page 702]]
+702
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 27.2. Parameters for the space of “lines near ℓ”, in terms
+of where they meet the z = 0 plane and the z = 1 plane
+27.3.D. EXERCISE.
+Verify that these four equations are local equations for the
+scheme-theoretic ﬁber π−1([X]).
+Now we come to the crux of the argument, where we use the regularity of X
+(along ℓ). We have a speciﬁc question in algebra. We have a cubic surface X given
+by f = 0, containing ℓ, and we know that X is regular (including “at ∞”, i.e., in P3).
+To show that [ℓ] = V(a, a′, b, b′) is a reduced isolated point in the ﬁber, we work
+in the ring k[a, a′, b, b′]/(a, a′, b, b′)2, i.e., we impose the equations
+(27.3.3.2)
+a2 = aa′ = · · · = (b′)2 = 0,
+and try to show that a = a′ = b = b′ = 0. (It is essential that you understand
+why we are setting (a, a′, b, b′)2 = 0. You can also interpret this argument in
+terms of the derivatives of the functions involved — which after all can be inter-
+preted as forgetting higher-order information and remembering only linear terms
+in the relevant variables, cf. Exercise 12.1.G. See [Mu6, §8D] for a description of
+this calculation in terms of derivatives.)
+Suppose f(x, y, z) = cx3x3 + cx2yx2y + · · · + c11 = 0, where cx3, cx2y, · · · ∈k.
+Because ℓ⊂X, i.e., f ∈(x, y), we have c1 = cz = cz2 = cz3 = 0. We now substitute
+(27.3.3.1) into f, and then apply (27.3.3.2). Only the coefﬁcients of f of monomials
+involving precisely one x or y survive:
+cx(a + a′t) + cxz(a + a′t)t + cxz2(a + a′t)t2
++cy(b + b′t) + cyz(b + b′t)t + cyz2(b + b′t)t2
+=
+(a + a′t)(cx + cxzt + cxz2t2) + (b + b′t)(cy + cyzt + cyz2t2)
+is required to be 0 as a polynomial in t. (Recall that cx, ..., cyz2 are ﬁxed elements
+of k.) Let Cx(t) = cx+cxzt+cxz2t2 and Cy(t) = cy+cyzt+cyz2t2 for convenience.
+
+
+[[page 703]]
+November 18, 2017 draft
+703
+Now X is regular at (0, 0, 0) precisely when cx and cy are not both 0 (as cz = 0).
+More generally, X is regular at (0, 0, t0) precisely if cx + cxzt0 + cxz2t2
+0 = Cx(t0)
+and cy + cyzt0 + cyz2t2
+0 = Cy(t0) are not both zero. You should be able to quickly
+check that X is regular at the point of ℓ“at ∞” precisely if cxz2 and cyz2 are not
+both zero. We summarize this as follows: X is regular at every point of ℓprecisely
+if the two quadratics Cx(t) and Cy(t) have no common roots, including “at ∞”.
+We now use this to force a = a′ = b = b′ = 0 using (a + a′t)Cx(t) + (b +
+b′t)Cy(t) ≡0.
+We deal ﬁrst with the special case where Cx and Cy have two distinct roots,
+both ﬁnite (i.e., cxz2 and cyz2 are nonzero). If t0 and t1 are the roots of Cx(t), then
+substituting t0 and t1 into (a + a′t)Cx(t) + (b + b′t)Cy(t), we obtain b + b′t0 = 0,
+and b + b′t1 = 0, from which b = b′ = 0. Similarly, a = a′ = 0.
+27.3.E. EXERCISE.
+Deal with the remaining cases to conclude the proof of Theo-
+rem 27.3.1. (It is possible to do this quite cleverly. For example, you may be able
+to re-choose coordinates to ensure that Cx and Cy have ﬁnite roots.)
+□
+27.3.4. The conﬁguration of lines.
+By the “conﬁguration of lines” on a cubic surface, we mean the data of which
+pairs of the 27 lines intersect. We can readily work this out in the special case
+of the Fermat cubic surface (Exercise 27.2.C). (It can be more enlightening to use
+the description of X as a blow-up of P2, see Exercise 27.4.E.) We now show that
+the conﬁguration is the “same” (interpreted appropriately) for all smooth cubic
+surfaces.
+27.3.F. EXERCISE.
+Construct a degree 27! ﬁnite ´etale map W →P19 \ ∆, that
+parametrizes a cubic surface along with an ordered list of 27 distinct lines. Hint: let
+W ′ be the 27th ﬁbered power of Z over P19 \ ∆, interpreted as parametrizing a
+cubic surface with an ordered list of 27 lines, not necessarily distinct. Let W be the
+subset corresponding to where the lines are distinct, and show that W is open and
+closed in W ′, and thus a union of connected components of W ′.
+We now make sense of the statement that the conﬁguration of lines on the
+Fermat cubic surface (call it X0) is the “same” as the conﬁguration on some other
+smooth cubic surface (call it X1). Lift the point [X0] to a point w0 ∈W. Let W ′′ be
+the connected component of W containing w0.
+27.3.G. EXERCISE. Show that the morphism W ′′ →P19 \ ∆is ﬁnite and ´etale (and
+surjective).
+Choose a point w1 ∈W ′′ mapping to [X1]. Because W parametrizes a “label-
+ing” or ordering of the 27 lines on a surface, we now have chosen an identiﬁcation
+of the lines on X0 with those of X1. Let the lines be ℓ1, ..., ℓ27 on X0, and let the
+corresponding lines on X1 be m1, .. ., m27.
+27.3.H. EXERCISE (USING STARRED EXERCISE 24.7.D). Show that ℓi · ℓj = mi · mj
+for all i and j.
+
+
+[[page 704]]
+704
+The Rising Sea: Foundations of Algebraic Geometry
+27.3.I. EXERCISE. Show that for each smooth cubic surface X ⊂P3
+k, each line on X
+meets exactly 10 other lines ℓ1, ℓ′
+1, ..., ℓ5, ℓ′
+5 on X, where ℓi and ℓ′
+i meet for each i,
+and no other pair of the lines meet.
+27.3.J. EXERCISE.
+Show that every smooth cubic surface contains two disjoint
+lines ℓand ℓ′, such that there are precisely ﬁve other lines ℓ1, ..., ℓ5 meeting both ℓ
+and ℓ′. (In fact, for any two disjoint lines ℓand ℓ′ in a smooth cubic surface, there
+are precise ﬁve other lines meeting them; but this is strictly harder than what the
+problem asks.)
+27.3.5. Remark: The Weyl group W(E6). The symmetry group of the conﬁguration
+of lines — i.e., the subgroup of the permutations of the 27 lines preserving the
+intersection data — magically turns out to be the Weyl group of E6, a group of
+order 51840. (You know enough to at least verify that the size of the group is
+51840, using the Fermat surface of Exercise 27.2.C, but this takes some work.) It is
+no coincidence that the degree of W ′′ over P19 \ ∆is 51840, and the Galois group
+of the Galois closure of K(Z)/K(P19 \ ∆) is isomorphic to W(E6) (see [H1, III.3]).
+27.3.K. ⋆⋆EXERCISE.
+Prove Theorem 27.3.1 in arbitrary characteristic. Begin by
+ﬁguring out the right statement of Exercise 27.3.A over Z, and proving it. Then
+follow the argument given in this section, making changes when necessary.
+27.3.6.
+⋆Fano varieties of lines, and Hilbert schemes.
+In Exercises 27.3.A
+and 27.3.K, you constructed a moduli space of lines contained in a X, as a scheme.
+Your argument can be generalized to any X ⊂PN. This construction is called
+the Fano variety of lines of X (not to be confused with the notion of a Fano variety,
+§21.5.5), and is an example of a Hilbert scheme.
+27.4 Every smooth cubic surface (over k) is a blown up plane
+We now prove Theorem 27.1.2. As stated in §27.1.3, this section is remarkably
+independent from the previous one; all we will need is Exercise 27.3.J, and it is
+possible to prove this in other ways.
+Suppose X is a smooth cubic surface (over k). Suppose ℓis a line on X, and
+choose coordinates on the ambient P3 so that ℓis cut out by x0 and x1. Projection
+from ℓgives a rational map P3 ""# P1 (given by [x0, x1, x2, x3] (→[x0, x1]), which
+extends to a morphism on X. The reason is that this rational map is resolved by
+blowing up the closed subscheme V(x0, x1) (Exercise 22.4.L). But (x0, x1) cuts out
+the effective Cartier divisor ℓon X, and blowing up an effective Cartier divisor
+does not change X (Observation 22.2.1).
+Now choose two disjoint lines ℓand ℓ′ as in Exercise 27.3.J, and consider the
+morphism ρ: X →P1 × P1, where the map to the ﬁrst P1 is projection from ℓ,
+and the map to the second P1 is the projection from ℓ′. The ﬁrst P1 can then be
+identiﬁed with ℓ′, and the second with ℓ.
+27.4.A. EXERCISE. Show that the morphism ρ is birational. Hint: given a general
+point of (p, q) ∈ℓ′ × ℓ, we obtain a point of X as follows: the line pq in P3 meets
+the cubic X at three points by B´ezout’s Theorem 8.2.E: p, q, and some third point
+
+
+[[page 705]]
+November 18, 2017 draft
+705
+x ∈X; send (p, q) to x. (This idea appeared earlier in the development of the group
+law on the cubic curve, see Proposition 19.10.3.) Given a general point x ∈X, we
+obtain a point (p, q) ∈ℓ′ × ℓby projecting from ℓ′ and ℓ.
+In particular, we have shown for the ﬁrst time that every smooth cubic surface
+over k is rational.
+27.4.B. EXERCISE: ρ CONTRACTS PRECISELY ℓ1, . . . , ℓ5. Show that ρ is an isomor-
+phism away from the ℓi mentioned in Exercise 27.3.J, and that each ρ(ℓi) is a point
+pi ∈ℓ′ × ℓ.
+27.4.1. Proposition. — The morphism ρ: X →P1 × P1 is the blow-up at P1 × P1 at
+the ﬁve pi.
+Proof. By Castelnuovo’s Criterion (Theorem 29.7.1), as the lines ℓi are (−1)-curves
+(Exercise 27.2.B), they can be contracted.
+More precisely, there is a morphism
+β: X →X′ that is the blow-up of X′ at ﬁve closed points p′
+1, ..., p′
+5, such that
+ℓi is the exceptional divisor at p′
+i. We wish to show that X′ is P1 × P1.
+The morphism ρ: X →P1×P1 yields a morphism ρ′ : X′\{p′
+1, . . . p′
+5} →P1×P1.
+We now show that ρ′ extends over p′
+i for each i, sending p′
+i to pi. Choose an open
+neighborhood of pi ∈P1 × P1 isomorphic to A2, with coordinates x and y. Then
+both x and y pull back to functions on a punctured open neighborhoods of p′
+i (i.e.,
+there is some open neighborhood U of p′
+i such that x and y are functions on U\{p′
+i}).
+By Algebraic Hartogs’s Lemma 11.3.11, they extend over p′
+i, and this extension is
+unique as P1 × P1 is separated — use the Reduced-to-Separated Theorem 10.2.2 if
+you really need to. Thus ρ′ extends over p′
+i. (Do you see why ρ′(p′
+i) = pi?)
+27.4.C. EXERCISE. Show that the birational morphism ρ′ : X′ →P1 × P1 is invert-
+ible. Hint: you can use Zariski’s Main Theorem (in the guise of Exercise 29.6.D),
+but you needn’t use something so powerful. Instead, note that the birational map
+ρ′−1 is a morphism away from p1, . . . , p5. Use essentially the same argument as
+in the last paragraph to extend ρ′−1 over each pi.
+□
+As a consequence we see that X is the blow-up of P1 × P1 at 5 points. Because
+the blow-up of P1 × P1 at one point is isomorphic to the blow-up of P2 at two
+points (Exercise 22.4.K), Theorem 27.1.2 then follows.
+□
+27.4.2. Reversing the process.
+(This is a more precise version of 22.4.10(iii).) The process can be reversed: we
+can blow-up P2 at six points, and embed it in P3. We ﬁrst explain why we can’t
+blow up P2 at just any six points and hope to embed the result in P3. Because the
+cubic surface is embedded anticanonically (Exercise 27.2.A), we see that any curve
+C in X must satisfy (KX · C) < 0.
+27.4.D. EXERCISE. Suppose P2 is sequentially blown up at p1, ..., p6, resulting in
+a smooth surface X.
+(a) If pi lies on the exceptional divisor of the blow-up at pj (i > j), then show that
+there is a curve C ⊂X isomorphic to P1, with (KX · C) ≥0.
+(b) If the pi are distinct points on P2, and three of them are collinear, show that
+
+
+[[page 706]]
+706
+The Rising Sea: Foundations of Algebraic Geometry
+there is a curve C ⊂X isomorphic to P1, with (KX · C) ≥0.
+(c) If the six pi are distinct points on a smooth conic, show that there is a curve
+C ⊂X isomorphic to P1, with (KX · C) ≥0.
+Thus the only chance we have of obtaining a smooth cubic surface by blowing
+up six points on P2 is by blowing up six distinct points, no three on a line and not
+all on a conic.
+27.4.3. Proposition. — The anticanonical map of P2 blown up at six distinct points, no
+three on a line and not all on a conic, gives a closed embedding into P3, as a cubic surface.
+Because we won’t use this, we only describe the main steps of the proof: ﬁrst
+count sections of the anticanonical bundle K ∨
+P2 ∼= OP2(3) (there is a 4-dimensional
+vector space of cubics on P2 vanishing at the six points, and these correspond to
+sections of the anticanonical bundle of the blow-up via Exercise 22.4.S(a)). Then
+show that these sections separate points and tangent vectors of X, thus showing
+that the anticanonical linear series gives a closed embedding, Theorem 19.1.1. Ju-
+dicious use of the Cremona transformation (Exercise 6.5.I) can reduce the amount
+of tedious case-checking in this step.
+27.4.E. EXERCISE.
+Suppose X is the blow-up of P2
+k at six distinct points p1, ...,
+p6, no three on a line and not all on a conic. Verify that the only (−1)-curves on X
+are the six exceptional divisors, the proper transforms of the 15 lines pipj, and the
+proper transforms of the six conics through ﬁve of the six points, for a total of 27.
+27.4.F. EXERCISE.
+Solve Exercises 27.3.I and 27.3.J again, this time using the de-
+scription of X as a blow-up of P2.
+27.4.4. Remark.
+If you blow-up 4 ≤n ≤8 points on P2, with no three on a line
+and no six on a conic, then the symmetry group of the conﬁguration of lines is a
+Weyl group, as shown in the following table.
+n
+4
+5
+6
+7
+8
+W(A4)
+W(D5)
+W(E6)
+W(E7)
+W(E8)
+(If you know about Dynkin diagrams, you may see the pattern, and may be able
+to interpret what happens for n = 3 and n = 9.) This generalizes part of Re-
+mark 27.3.5, and the rest of it can similarly be generalized.

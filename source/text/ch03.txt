@@ -1,0 +1,1517 @@
+# Toward affine schemes: the underlying set, and topological space  (pages 99-128)
+
+[[page 99]]
+CHAPTER 3
+Toward afﬁne schemes: the underlying set, and
+topological space
+There is no serious historical question of how Grothendieck found his deﬁnition of
+schemes. It was in the air. Serre has well said that no one invented schemes... . The
+question is, what made Grothendieck believe he should use this deﬁnition to simplify an 80
+page paper by Serre into some 1000 pages of ´Elements de G´eom´etrie Alg´ebrique?
+— C. McLarty [Mc, p. 313]
+3.1 Toward schemes
+We are now ready to consider the notion of a scheme, which is the type of geometric
+space central to algebraic geometry. We should ﬁrst think through what we mean
+by “geometric space”. You have likely seen the notion of a manifold, and we wish
+to abstract this notion so that it can be generalized to other settings, notably so that
+we can deal with nonsmooth and arithmetic objects.
+The key insight behind this generalization is the following: we can understand
+a geometric space (such as a manifold) well by understanding the functions on
+this space. More precisely, we will understand it through the sheaf of functions
+on the space. If we are interested in differentiable manifolds, we will consider
+differentiable functions; if we are interested in smooth manifolds, we will consider
+smooth functions; and so on.
+Thus we will deﬁne a scheme to be the following data
+• The set: the points of the scheme
+• The topology: the open sets of the scheme
+• The structure sheaf: the sheaf of “algebraic functions” (a sheaf of rings) on
+the scheme.
+Recall that a topological space with a sheaf of rings is called a ringed space (§2.2.13).
+We will try to draw pictures throughout. Pictures can help develop geometric
+intuition, which can guide the algebraic development (and, eventually, vice versa).
+Some people ﬁnd pictures very helpful, while others are repulsed or confused.
+We will try to make all three notions as intuitive as possible. For the set, in
+the key example of complex (afﬁne) varieties (roughly, things cut out in Cn by
+polynomials), we will see that the points are the “traditional points” (n-tuples of
+complex numbers), plus some extra points that will be handy to have around. For
+the topology, we will require that “the subset where an algebraic function vanishes
+must be closed”, and require nothing else. For the sheaf of algebraic functions (the
+structure sheaf), we will expect that in the complex plane, (3x2+y2)/(2x+4xy+1)
+99
+
+
+[[page 100]]
+100
+The Rising Sea: Foundations of Algebraic Geometry
+should be an algebraic function on the open set consisting of points where the
+denominator doesn’t vanish, and this will largely motivate our deﬁnition.
+3.1.1. Example: Differentiable manifolds.
+As motivation, we return to our
+example of differentiable manifolds, reinterpreting them in this light. We will be
+quite informal in this discussion. Suppose X is a differentiable manifold. It is a
+topological space, and has a sheaf of differentiable functions OX (see §2.1). This gives
+X the structure of a ringed space. We have observed that evaluation at a point
+p ∈X gives a surjective map from the stalk to R
+OX,p
+% % R,
+so the kernel, the (germs of) functions vanishing at p, is a maximal ideal mX,p (see
+§2.1.1).
+We could deﬁne a differentiable real manifold as a topological space X with a
+sheaf of rings. We would require that there is a cover of X by open sets such that
+on each open set the ringed space is isomorphic to a ball around the origin in Rn
+(with the sheaf of differentiable functions on that ball). With this deﬁnition, the
+ball is the basic patch, and a general manifold is obtained by gluing these patches
+together. (Admittedly, a great deal of geometry comes from how one chooses to
+patch the balls together!) In the algebraic setting, the basic patch is the notion of an
+afﬁne scheme, which we will discuss soon. (In the deﬁnition of manifold, there is an
+additional requirement that the topological space be Hausdorff, to avoid patholo-
+gies. Schemes are often required to be “separated” to avoid essentially the same
+pathologies. Separatedness will be discussed in Chapter 10.)
+Functions are determined by their values at points. This is an obvious statement,
+but won’t be true for schemes in general. We will see an example in Exercise 3.2.A(a),
+and discuss this behavior further in §3.2.11.
+Morphisms of manifolds. How can we describe differentiable maps of manifolds
+π: X →Y? They are certainly continuous maps — but which ones? We can pull
+back functions along continuous maps. Differentiable functions pull back to dif-
+ferentiable functions. More formally, we have a map π−1OY →OX. (The inverse
+image sheaf π−1 was deﬁned in §2.7.) Inverse image is left-adjoint to pushforward,
+so we also get a map π♯: OY →π∗OX.
+Certainly given a differentiable map of differentiable manifolds, differentiable
+functions pull back to differentiable functions. It is less obvious that this is a sufﬁ-
+cient condition for a continuous function to be differentiable.
+3.1.A. IMPORTANT EXERCISE FOR THOSE WITH A LITTLE EXPERIENCE WITH MAN-
+IFOLDS.
+Suppose that π: X →Y is a continuous map of differentiable manifolds
+(as topological spaces — not a priori differentiable). Show that π is differentiable
+if differentiable functions pull back to differentiable functions, i.e., if pullback by
+π gives a map OY →π∗OX. (Hint: check this on small patches. Once you ﬁgure
+out what you are trying to show, you will realize that the result is immediate.)
+3.1.B. EXERCISE.
+Show that a morphism of differentiable manifolds π: X →
+Y with π(p) = q induces a morphism of stalks π♯: OY,q →OX,p. Show that
+π♯(mY,q) ⊂mX,p. In other words, if you pull back a function that vanishes at
+
+
+[[page 101]]
+November 18, 2017 draft
+101
+q, you get a function that vanishes at p — not a huge surprise. (In §6.3, we formal-
+ize this by saying that maps of differentiable manifolds are maps of locally ringed
+spaces.)
+3.1.2. Aside.
+Here is a little more for experts: Notice that π induces a map on
+tangent spaces (see Aside 2.1.2)
+(mX,p/m2
+X,p)∨→(mY,q/m2
+Y,q)∨.
+This is the tangent map you would geometrically expect. Again, it is interesting
+that the cotangent map mY,q/m2
+Y,q →mX,p/m2
+X,p is algebraically more natural than
+the tangent map (there are no “duals”).
+Experts are now free to try to interpret other differential-geometric informa-
+tion using only the map of topological spaces and map of sheaves. For example:
+how can one check if π is a submersion of manifolds? How can one check if f is
+an immersion?
+(We will see that the algebro-geometric version of these notions
+are smooth morphism and unramiﬁed morphism; see Chapter 25, although they will
+be deﬁned earlier, in Deﬁnition 12.6.2 and §21.6, respectively.)
+3.1.3. Side Remark.
+Manifolds are covered by disks that are all isomorphic. This
+isn’t true for schemes (even for “smooth complex varieties”). There are examples
+of two “smooth complex curves” (the algebraic version of Riemann surfaces) X
+and Y so that no nonempty open subset of X is isomorphic to a nonempty open
+subset of Y (see Exercise 6.5.K). And there is a Riemann surface X such that no two
+open subsets of X are isomorphic (see Exercise 19.7.D). Informally, this is because
+in the Zariski topology on schemes, all nonempty open sets are “huge” and have
+more “structure”.
+3.1.4. Other examples. If you are interested in differential geometry, you will be
+interested in differentiable manifolds, on which the functions under consideration
+are differentiable functions. Similarly, if you are interested in topology, you will be
+interested in topological spaces, on which you will consider the continuous func-
+tion. If you are interested in complex geometry, you will be interested in complex
+manifolds (or possibly “complex analytic varieties”), on which the functions are
+holomorphic functions. In each of these cases of interesting “geometric spaces”,
+the topological space and sheaf of functions is clear. The notion of scheme ﬁts
+naturally into this family.
+3.2 The underlying set of afﬁne schemes
+For any ring A, we are going to deﬁne something called Spec A, the spectrum
+of A. In this section, we will deﬁne it as a set, but we will soon endow it with a
+topology, and later we will deﬁne a sheaf of rings on it (the structure sheaf). Such
+an object is called an afﬁne scheme. Later Spec A will denote the set along with
+the topology, and a sheaf of functions. But for now, as there is no possibility of
+confusion, Spec A will just be the set.
+
+
+[[page 102]]
+102
+The Rising Sea: Foundations of Algebraic Geometry
+3.2.1. The set Spec A is the set of prime ideals of A. The prime ideal p of A when
+considered as an element of Spec A will be denoted [p], to avoid confusion. Ele-
+ments a ∈A will be called functions on Spec A, and their value at the point [p]
+will be a (mod p). This is weird: a function can take values in different rings at differ-
+ent points — the function 5 on Spec Z takes the value 1 (mod 2) at [(2)] and 2 (mod 3)
+at [(3)].
+“An element a of the ring lying in a prime ideal p” translates to “a function a that
+is 0 at the point [p]” or “a function a vanishing at the point [p]”, and we will use
+these phrases interchangeably. Notice that if you add or multiply two functions,
+you add or multiply their values at all points; this is a translation of the fact that
+A →A/p is a ring morphism. These translations are important — make sure you
+are very comfortable with them! They should become second nature.
+If A is generated over a base ﬁeld (or base ring) by elements x1, ..., xr, the
+elements x1, ..., xr are often called coordinates, because we will later be able to
+reinterpret them as restrictions of “coordinates on r-space”, via the idea of §3.2.9,
+made precise in Exercise 6.2.D.
+3.2.2. Glimpses of the future.
+In §4.1.3: we will interpret functions on Spec A as
+global sections of the “structure sheaf”, i.e., as a function on a ringed space, in the
+sense of §2.2.13. We repeat a caution from §2.2.13: what we will call “functions”,
+others may call “regular functions”. And we will later deﬁne “rational functions”
+(§5.5.6), which are not precisely functions in this sense; they are a particular type
+of “partially-deﬁned function”.
+The notion of “value of a function” will be later interpreted as a value of a
+function on a particular locally ringed space, see Deﬁnition 4.3.6.
+3.2.3. We now give some examples.
+Example 1 (the complex afﬁne line): A1
+C := Spec C[x]. Let’s ﬁnd the prime
+ideals of C[x]. As C[x] is an integral domain, 0 is prime. Also, (x −a) is prime, for
+any a ∈C: it is even a maximal ideal, as the quotient by this ideal is a ﬁeld:
+0
+% (x −a)
+% C[x]
+f*→f(a)
+% C
+% 0
+(This exact sequence may remind you of (2.1.1.1) in our motivating example of
+manifolds.)
+We now show that there are no other prime ideals. We use the fact that C[x]
+has a division algorithm, and is a unique factorization domain. Suppose p is a
+prime ideal. If p ̸= (0), then suppose f(x) ∈p is a nonzero element of smallest
+degree. It is not constant, as prime ideals can’t contain 1. If f(x) is not linear,
+then factor f(x) = g(x)h(x), where g(x) and h(x) have positive degree. (Here we
+use that C is algebraically closed.) Then g(x) ∈p or h(x) ∈p, contradicting the
+minimality of the degree of f. Hence there is a linear element x −a of p. Then I
+claim that p = (x −a). Suppose f(x) ∈p. Then the division algorithm would give
+f(x) = g(x)(x −a) + m where m ∈C. Then m = f(x) −g(x)(x −a) ∈p. If m ̸= 0,
+then 1 ∈p, giving a contradiction.
+Thus we can and should (and must!) make a picture of A1
+C = Spec C[x] (see
+Figure 3.1). This is just the ﬁrst illustration of a point of view of Sophie Germain
+[Ge]: “L’alg`ebre n’est qu’une g´eom´etrie ´ecrite; la g´eom´etrie n’est qu’une alg`ebre
+ﬁgur´ee.” (Algebra is but written geometry; geometry is but drawn algebra.)
+
+
+[[page 103]]
+November 18, 2017 draft
+103
+There is one “traditional” point for each complex number, plus one extra (“bonus”)
+point [(0)]. We can mostly picture A1
+C as C: the point [(x −a)] we will reasonably
+associate to a ∈C. Where should we picture the point [(0)]? The best way of think-
+ing about it is somewhat zen. It is somewhere on the complex line, but nowhere in
+particular. Because (0) is contained in all of these prime ideals, we will somehow
+associate it with this line passing through all the other points. This new point [(0)]
+is called the “generic point” of the line. (We will formally deﬁne “generic point”
+in §3.6.) It is “generically on the line” but you can’t pin it down any further than
+that. It is not at any particular place on the line. (This is misleading too — we will
+see in Easy Exercise 3.6.N that it is “near” every point. So it is near everything, but
+located nowhere precisely.) We will place it far to the right for lack of anywhere
+better to put it. You will notice that we sketch A1
+C as one-(real-)dimensional (even
+though we picture it as an enhanced version of C); this is to later remind ourselves
+that this will be a one-dimensional space, where dimensions are deﬁned in an al-
+gebraic (or complex-geometric) sense. (Dimension will be deﬁned in Chapter 11.)
+FIGURE 3.1. A picture of A1
+C = Spec C[x]
+To give you some feeling for this space, we make some statements that are
+currently undeﬁned, but suggestive. The functions on A1
+C are the polynomials. So
+f(x) = x2 −3x + 1 is a function. What is its value at [(x −1)], which we think of as
+the point 1 ∈C? Answer: f(1)! Or equivalently, we can evaluate f(x) modulo x−1
+— this is the same thing by the division algorithm. (What is its value at [(0)]? It is
+f(x) (mod 0), which is just f(x).)
+Here is a more complicated example: g(x) = (x −3)3/(x −2) is a “rational
+function”. It is deﬁned everywhere but x = 2. (When we know what the structure
+sheaf is, we will be able to say that it is an element of the structure sheaf on the
+open set A1
+C \ {2}.) We want to say that g(x) has a triple zero at 3, and a single pole
+at 2, and we will be able to after §12.5.
+
+
+[[page 104]]
+104
+The Rising Sea: Foundations of Algebraic Geometry
+Example 2 (the afﬁne line over k = k): A1
+k := Spec k[x] where k is an alge-
+braically closed ﬁeld. This is called the afﬁne line over k. All of our discussion in
+the previous example carries over without change. We will use the same picture,
+which is after all intended to just be a metaphor.
+Example 3: Spec Z. An amazing fact is that from our perspective, this will
+look a lot like the afﬁne line A1
+k. The integers, like k[x], form a unique factorization
+domain, with a division algorithm. The prime ideals are: (0), and (p) where p
+is prime. Thus everything from Example 1 carries over without change, even the
+picture. Our picture of Spec Z is shown in Figure 3.2.
+· · ·
+(2)
+(3)
+(5)
+(0)
+FIGURE 3.2. A “picture” of Spec Z, which looks suspiciously like Figure 3.1
+Let’s blithely carry over our discussion of functions to this space. 100 is a
+function on Spec Z. Its value at (3) is “1 (mod 3)”. Its value at (2) is “0 (mod 2)”,
+and in fact it has a double zero. 27/4 is a “rational function” on Spec Z, deﬁned
+away from (2). We want to say that it has a double pole at (2), and a triple zero at
+(3). Its value at (5) is
+27 × 4−1 ≡2 × (−1) ≡3
+(mod 5).
+(We will gradually make this discussion precise over time.)
+Example 4: silly but important examples, and the German word for bacon.
+The set Spec k where k is any ﬁeld is boring: one point. Spec 0, where 0 is the
+zero-ring, is the empty set, as 0 has no prime ideals.
+3.2.A. A SMALL EXERCISE ABOUT SMALL SCHEMES.
+(a) Describe the set Spec k[ϵ]/(ϵ2). The ring k[ϵ]/(ϵ2) is called the ring of dual
+numbers, and will turn out to be quite useful. You should think of ϵ as a very small
+number, so small that its square is 0 (although it itself is not 0). It is a nonzero func-
+tion whose value at all points is zero, thus giving our ﬁrst example of functions
+not being determined by their values at points. We will discuss this phenomenon
+further in §3.2.11.
+(b) Describe the set Spec k[x](x) (see §1.3.3 for a discussion of localization). We
+will see this scheme again repeatedly, starting with §3.2.8 and Exercise 3.4.K. You
+might later think of it as a shred of a particularly nice “smooth curve”.
+In Example 2, we restricted to the case of algebraically closed ﬁelds for a rea-
+son: things are more subtle if the ﬁeld is not algebraically closed.
+Example 5 (the afﬁne line over R): A1
+R = Spec R[x]. Using the fact that R[x] is a
+Euclidean domain domain, similar arguments to those of Examples 1–3 show that
+the prime ideals are (0), (x −a) where a ∈R, and (x2 + ax + b) where x2 + ax + b
+is an irreducible quadratic. The latter two are maximal ideals, i.e., their quotients
+are ﬁelds. For example: R[x]/(x −3) ∼= R, R[x]/(x2 + 1) ∼= C.
+
+
+[[page 105]]
+November 18, 2017 draft
+105
+3.2.B. UNIMPORTANT EXERCISE. Show that for the last type of prime, of the form
+(x2 + ax + b), the quotient is always isomorphic to C.
+So we have the points that we would normally expect to see on the real line,
+corresponding to real numbers; the generic point 0; and new points which we may
+interpret as conjugate pairs of complex numbers (the roots of the quadratic). This
+last type of point should be seen as more akin to the real numbers than to the
+generic point. You can picture A1
+R as the complex plane, folded along the real axis.
+But the key point is that Galois-conjugate points (such as i and −i) are considered
+glued.
+Let’s explore functions on this space. Consider the function f(x) = x3 −1. Its
+value at the point [(x−2)] is f(x) = 7, or perhaps better, 7 (mod x−2). How about
+at (x2 + 1)? We get
+x3 −1 ≡−x −1
+(mod x2 + 1),
+which may be proﬁtably interpreted as −i −1.
+One moral of this example is that we can work over a non-algebraically closed
+ﬁeld if we wish. It is more complicated, but we can recover much of the informa-
+tion we care about.
+3.2.C. IMPORTANT EXERCISE.
+Describe the set A1
+Q. (This is harder to picture in a
+way analogous to A1
+R. But the rough cartoon of points on a line, as in Figure 3.1,
+remains a reasonable sketch.)
+Example 6 (the afﬁne line over Fp): A1
+Fp = Spec Fp[x]. As in the previous
+examples, Fp[x] is a Euclidean domain, so the prime ideals are of the form (0) or
+(f(x)) where f(x) ∈Fp[x] is an irreducible polynomial, which can be of any degree.
+Irreducible polynomials correspond to sets of Galois conjugates in Fp.
+Note that Spec Fp[x] has p points corresponding to the elements of Fp, but
+also many more (inﬁnitely more, see Exercise 3.2.D). This makes this space much
+richer than simply p points. For example, a polynomial f(x) is not determined by
+its values at the p elements of Fp, but it is determined by its values at the points of
+Spec Fp[x]. (As we have mentioned before, this is not true for all schemes.)
+You should think about this, even if you are a geometric person — this intu-
+ition will later turn up in geometric situations. Even if you think you are interested
+only in working over an algebraically closed ﬁeld (such as C), you will have non-
+algebraically closed ﬁelds (such as C(x)) forced upon you.
+3.2.D. EXERCISE.
+If k is a ﬁeld, show that Spec k[x] has inﬁnitely many points.
+(Hint: Euclid’s proof of the inﬁnitude of primes of Z.)
+Example 7 (the complex afﬁne plane): A2
+C = Spec C[x, y]. (As with Examples 1
+and 2, our discussion will apply with C replaced by any algebraically closed ﬁeld.)
+Sadly, C[x, y] is not a principal ideal domain: (x, y) is not a principal ideal. We
+can quickly name some prime ideals. One is (0), which has the same ﬂavor as the
+(0) ideals in the previous examples. (x −2, y −3) is prime, and indeed maximal,
+because C[x, y]/(x −2, y −3) ∼= C, where this isomorphism is via f(x, y) (→f(2, 3).
+More generally, (x −a, y −b) is prime for any (a, b) ∈C2. Also, if f(x, y) is an
+irreducible polynomial (e.g., y −x2 or y2 −x3) then (f(x, y)) is prime.
+
+
+[[page 106]]
+106
+The Rising Sea: Foundations of Algebraic Geometry
+3.2.E. EXERCISE. Show that we have identiﬁed all the prime ideals of C[x, y]. Hint:
+Suppose p is a prime ideal that is not principal. Show you can ﬁnd f(x, y), g(x, y) ∈
+p with no common factor. By considering the Euclidean algorithm in the Euclidean
+domain C(x)[y], show that you can ﬁnd a nonzero h(x) ∈(f(x, y), g(x, y)) ⊂p.
+Using primality, show that one of the linear factors of h(x), say (x −a), is in p.
+Similarly show there is some (y −b) ∈p.
+FIGURE 3.3. Picturing A2
+C = Spec C[x, y]
+We now attempt to draw a picture of A2
+C (see Figure 3.3). The maximal prime
+ideals of C[x, y] correspond to the traditional points in C2: [(x −a, y −b)] corre-
+sponds to (a, b) ∈C2. We now have to visualize the “bonus points”. [(0)] some-
+how lives behind all of the traditional points; it is somewhere on the plane, but
+nowhere in particular. So for example, it does not lie on the parabola y = x2. The
+point [(y −x2)] lies on the parabola y = x2, but nowhere in particular on it. (Fig-
+ure 3.3 is a bit misleading. For example, the point [(0)] isn’t in the fourth quadrant;
+it is somehow near every other point, which is why it is depicted as a somewhat
+diffuse large dot.) You can see from this picture that we already are implicitly
+thinking about “dimension”. The prime ideals (x −a, y −b) are somehow of di-
+mension 0, the prime ideals (f(x, y)) are of dimension 1, and (0) is of dimension
+2. (All of our dimensions here are complex or algebraic dimensions. The complex
+plane C2 has real dimension 4, but complex dimension 2. Complex dimensions
+are in general half of real dimensions.) We won’t deﬁne dimension precisely until
+Chapter 11, but you should feel free to keep it in mind before then.
+Note too that maximal ideals correspond to the “smallest” points. Smaller
+ideals correspond to “bigger” points. “One prime ideal contains another” means
+that the points “have the opposite containment.” All of this will be made precise
+once we have a topology. This order-reversal is a little confusing, and will remain
+so even once we have made the notions precise.
+We now come to the obvious generalization of Example 7.
+Example 8 (complex afﬁne n-space — important!): Let An
+C := Spec C[x1, . . . , xn].
+(Important deﬁnition: More generally, An
+A is deﬁned to be Spec A[x1, . . . , xn], where
+A is an arbitrary ring. When the base ring is clear from context, the subscript A is
+
+
+[[page 107]]
+November 18, 2017 draft
+107
+often omitted. For pedants: the notation An
+A implicitly includes the data of the n
+“coordinate functions” x1, ..., xn.) For concreteness, let’s consider n = 3. We now
+have an interesting question in what at ﬁrst appears to be pure algebra: What are
+the prime ideals of C[x, y, z]?
+Analogously to before, (x −a, y −b, z −c) is a prime ideal. This is a maximal
+ideal, because its residue ring is a ﬁeld (C); we think of these as “0-dimensional
+points”. We will often write (a, b, c) for [(x−a, y−b, z−c)] because of our geomet-
+ric interpretation of these ideals. There are no more maximal ideals, by Hilbert’s
+Weak Nullstellensatz.
+3.2.4. Hilbert’s Weak Nullstellensatz. — If k is an algebraically closed ﬁeld, then the
+maximal ideals of k[x1, . . . , xn] are precisely those ideals of the form (x1 −a1, . . . , xn −
+an), where ai ∈k.
+We may as well state a slightly stronger version now.
+3.2.5. Hilbert’s Nullstellensatz. — If k is any ﬁeld, every maximal ideal of k[x1, . . . , xn]
+has residue ﬁeld a ﬁnite extension of k. Translation: any ﬁeld extension of k that is ﬁnitely
+generated as a ring is necessarily also ﬁnitely generated as a module (i.e., is a ﬁnite exten-
+sion of ﬁelds).
+This statement is also often called Zariski’s Lemma.
+3.2.F. EXERCISE. Show that the Nullstellensatz 3.2.5 implies the Weak Nullstellen-
+satz 3.2.4.
+We will prove the Nullstellensatz in §7.4.3, and again in Exercise 11.2.B.
+The following fact is a useful accompaniment to the Nullstellensatz.
+3.2.G. EXERCISE (NOT REQUIRING THE NULLSTELLENSATZ).
+Any integral do-
+main A which is a ﬁnite k-algebra (i.e., a k-algebra that is a ﬁnite-dimensional vec-
+tor space over k) must be a ﬁeld. Hint: for any nonzero x ∈A, show ×x: A →A
+is an isomorphism. (Thus, in combination the Nullstellensatz 3.2.5, we see that
+prime ideals of k[x1, . . . , xn] with ﬁnite residue ring are the same as maximal ideals of
+k[x1, . . . , xn]. This is worth remembering.)
+There are other prime ideals of C[x, y, z] too. We have (0), which corresponds
+to a “3-dimensional point”. We have (f(x, y, z)), where f is irreducible. To this
+we associate the “hypersurface” f = 0, so this is “2-dimensional” in nature. But
+we have not found them all! One clue: we have prime ideals of “dimension” 0,
+2, and 3 — we are missing “dimension 1”. Here is one such prime ideal: (x, y).
+We picture this as the locus where x = y = 0, which is the z-axis. This is a prime
+ideal, as the corresponding quotient C[x, y, z]/(x, y) ∼= C[z] is an integral domain
+(and should be interpreted as the functions on the z-axis). There are lots of “1-
+dimensional prime ideals”, and it is not possible to classify them in a reasonable
+way. It will turn out that they correspond to things that we think of as irreducible
+curves. Thus remarkably the answer to the purely algebraic question (“what are
+the prime ideals of C[x, y, z]”) is fundamentally geometric!
+The fact that the points of A1
+Q corresponding to maximal ideals of the ring Q[x]
+(what we will soon call “closed points”, see Deﬁnition 3.6.8) can be interpreted as
+points of Q where Galois-conjugates are glued together (Exercise 3.2.C) extends to
+
+
+[[page 108]]
+108
+The Rising Sea: Foundations of Algebraic Geometry
+An
+Q. For example, in A2
+Q, (
+√
+2,
+√
+2) is glued to (−
+√
+2, −
+√
+2) but not to (
+√
+2, −
+√
+2).
+The following exercise will give you some idea of how this works.
+3.2.H. EXERCISE. Describe the maximal ideal of Q[x, y] corresponding to (
+√
+2,
+√
+2)
+and (−
+√
+2, −
+√
+2). Describe the maximal ideal of Q[x, y] corresponding to (
+√
+2, −
+√
+2)
+and (−
+√
+2,
+√
+2). What are the residue ﬁelds in each case?
+The description of “closed points” of A2
+Q (those points corresponding to maxi-
+mal ideals of the ring Q[x, y]) as Galois-orbits of points in Q
+2 can even be extended
+to other “nonclosed” points, as follows.
+3.2.I. UNIMPORTANT AND TRICKY BUT FUN EXERCISE.
+Consider the map of sets
+φ: C2 →A2
+Q deﬁned as follows. (z1, z2) is sent to the prime ideal of Q[x, y] con-
+sisting of polynomials vanishing at (z1, z2).
+(a) What is the image of (π, π2)?
+⋆(b) Show that φ is surjective. (Warning: You will need some ideas we haven’t
+discussed in order to solve this. Once we deﬁne the Zariski topology on A2
+Q, you
+will be able to check that φ is continuous, where we give C2 the classical topology.
+This example generalizes. For example, you may later be able to generalize this to
+arbitrary dimension.)
+3.2.6. Quotients and localizations.
+Two natural ways of getting new rings from
+old — quotients and localizations — have interpretations in terms of spectra.
+3.2.7. Quotients: Spec A/I as a subset of Spec A.
+It is an important fact that the
+prime ideals of A/I are in bijection with the prime ideals of A containing I.
+3.2.J. ESSENTIAL ALGEBRA EXERCISE (MANDATORY IF YOU HAVEN’T SEEN IT BE-
+FORE). Suppose A is a ring, and I an ideal of A. Let φ: A →A/I. Show that φ−1
+gives an inclusion-preserving bijection between prime ideals of A/I and prime
+ideals of A containing I. Thus we can picture Spec A/I as a subset of Spec A.
+As an important motivational special case, you now have a picture of afﬁne
+complex varieties. Suppose A is a ﬁnitely generated C-algebra, generated by x1, ...,
+xn, with relations f1(x1, . . . , xn) = · · · = fr(x1, . . . , xn) = 0. Then this description
+in terms of generators and relations naturally gives us an interpretation of Spec A
+as a subset of An
+C, which we think of as “traditional points” (n-tuples of complex
+numbers) along with some “bonus” points we haven’t yet fully described. To see
+which of the traditional points are in Spec A, we simply solve the equations f1 =
+· · · = fr = 0. For example, Spec C[x, y, z]/(x2+y2−z2) may be pictured as shown in
+Figure 3.4. (Admittedly this is just a “sketch of the R-points”, but we will still ﬁnd
+it helpful later.) This entire picture carries over (along with the Nullstellensatz)
+with C replaced by any algebraically closed ﬁeld. Indeed, the picture of Figure 3.4
+can be said to depict k[x, y, z]/(x2 + y2 −z2) for most algebraically closed ﬁelds k
+(although it is misleading in characteristic 2, because of the coincidence x2 + y2 −
+z2 = (x + y + z)2).
+3.2.8. Localizations: Spec S−1A as a subset of Spec A. The following exercise shows
+how prime ideals behave under localization.
+
+
+[[page 109]]
+November 18, 2017 draft
+109
+FIGURE 3.4. A “picture” of Spec C[x, y, z]/(x2 + y2 −z2)
+3.2.K. ESSENTIAL ALGEBRA EXERCISE (MANDATORY IF YOU HAVEN’T SEEN IT BE-
+FORE).
+Suppose S is a multiplicative subset of A. Describe an order-preserving
+bijection of the prime ideals of S−1A with the prime ideals of A that don’t meet the
+multiplicative set S.
+Recall from §1.3.3 that there are two important ﬂavors of localization. The
+ﬁrst is Af = {1, f, f2, . . . }−1A where f ∈A. A motivating example is A = C[x, y],
+f = y−x2. The second is Ap = (A−p)−1A, where p is a prime ideal. A motivating
+example is A = C[x, y], S = A −(x, y).
+If S = {1, f, f2, . . . }, the prime ideals of S−1A are just those prime ideals not con-
+taining f — the points where “f doesn’t vanish”. (In §3.5, we will call this a distin-
+guished open set, once we know what open sets are.) So to picture Spec C[x, y]y−x2,
+we picture the afﬁne plane, and throw out those points on the parabola y −x2 —
+the points (a, a2) for a ∈C (by which we mean [(x −a, y −a2)]), as well as the
+“new kind of point” [(y −x2)].
+It can be initially confusing to think about localization in the case where zerodi-
+visors are inverted, because localization A →S−1A is not injective (Exercise 1.3.C).
+Geometric intuition can help. Consider the case A = C[x, y]/(xy) and f = x. What
+is the localization Af? The space Spec C[x, y]/(xy) “is” the union of the two axes
+in the plane. Localizing means throwing out the locus where x vanishes. So we
+are left with the x-axis, minus the origin, so we expect Spec C[x]x. So there should
+be some natural isomorphism
+(C[x, y]/(xy))x
+∼
+% C[x]x.
+3.2.L. EXERCISE.
+Show that these two rings are isomorphic. (You will see that y
+on the left goes to 0 on the right.)
+If S = A−p, the prime ideals of S−1A are just the prime ideals of A contained in
+p. In our example A = C[x, y], p = (x, y), we keep all those points corresponding to
+“things through the origin”, i.e., the 0-dimensional point (x, y), the 2-dimensional
+point (0), and those 1-dimensional points (f(x, y)) where f(0, 0) = 0, i.e., those
+“irreducible curves through the origin”. You can think of this being a shred of the
+plane near the origin; anything not actually “visible” at the origin is discarded (see
+Figure 3.5).
+
+
+[[page 110]]
+110
+The Rising Sea: Foundations of Algebraic Geometry
+Spec C[x, y](x,y)
+FIGURE 3.5. Picturing Spec C[x, y](x,y) as a “shred of A2
+C”. Only
+those points near the origin remain.
+Another example is when A = k[x], and p = (x) (or more generally when p is
+any maximal ideal). Then Ap has only two prime ideals (Exercise 3.2.A(b)). You
+should see this as the germ of a “smooth curve”, where one point is the “classical
+point”, and the other is the “generic point of the curve”. This is an example of a
+discrete valuation ring, and indeed all discrete valuation rings should be visual-
+ized in such a way. We will discuss discrete valuation rings in §12.5. By then we
+will have justiﬁed the use of the words “smooth” and “curve”. (Reality check: try
+to picture Spec of Z localized at (2) and at (0). How do the two pictures differ?)
+3.2.9. Important fact: Maps of rings induce maps of spectra (as sets).
+We now
+make an observation that will later grow up to be the notion of morphisms of
+schemes.
+3.2.M. IMPORTANT EASY EXERCISE.
+If φ: B →A is a map of rings, and p is a
+prime ideal of A, show that φ−1(p) is a prime ideal of B.
+Hence a map of rings φ: B →A induces a map of sets Spec A →Spec B “in
+the opposite direction”. This gives a contravariant functor from the category of
+rings to the category of sets: the composition of two maps of rings induces the
+composition of the corresponding maps of spectra.
+3.2.N. EASY EXERCISE (REALITY CHECK). Let B be a ring.
+(a) Suppose I ⊂B is an ideal. Show that the map Spec B/I →Spec B is the inclu-
+sion of §3.2.7.
+(b) Suppose S ⊂B is a multiplicative set. Show that the map Spec S−1B →Spec B
+is the inclusion of §3.2.8.
+3.2.10. An explicit example.
+In the case of “afﬁne complex varieties” (or indeed
+afﬁne varieties over any algebraically closed ﬁeld), the translation between maps
+given by explicit formulas and maps of rings is quite direct. For example, consider
+a map from the parabola in C2 (with coordinates a and b) given by b = a2, to the
+“curve” in C3 (with coordinates x, y, and z) cut out by the equations y = x2 and
+z = y2. Suppose the map sends the point (a, b) ∈C2 to the point (a, b, b2) ∈C3.
+
+
+[[page 111]]
+November 18, 2017 draft
+111
+In our new language, we have a map
+Spec C[a, b]/(b −a2)
+% Spec C[x, y, z]/(y −x2, z −y2)
+given by
+C[a, b]/(b −a2)
+C[x, y, z]/(y −x2, z −y2)
+(
+(a, b, b2)
+(x, y, z),
+✤
+(
+i.e., x (→a, y (→b, and z (→b2. If the idea is not yet clear, the following two
+exercises are very much worth doing — they can be very confusing the ﬁrst time
+you see them, and very enlightening (and ﬁnally, trivial) when you ﬁnally ﬁgure
+them out.
+y-line
+x-line
+FIGURE 3.6. The map C →C given by x (→y = x2
+3.2.O. IMPORTANT EXERCISE (SPECIAL CASE).
+Consider the map of complex
+manifolds sending C →C via x (→y = x2. We interpret the “source” C as the
+“x-line”, and the “target” C the “y-line”. You can picture it as the projection of
+the parabola y = x2 in the xy-plane to the y-axis (see Figure 3.6). Interpret the
+corresponding map of rings as given by C[y] →C[x] by y (→x2. Verify that the
+preimage (the ﬁber) above the point a ∈C is the point(s) ±√a ∈C, using the
+deﬁnition given above. (A more sophisticated version of this example appears in
+Example 9.3.3. Warning: the roles of x and y are swapped there, in order to picture
+double covers in a certain way.)
+3.2.P. IMPORTANT EXERCISE (GENERALIZING EXAMPLE 3.2.10).
+Suppose k is a
+ﬁeld, and f1, . . . , fn ∈k[x1, . . . , xm] are given. Let φ: k[y1, . . . , yn] →k[x1, . . . , xm]
+be the ring morphism deﬁned by yi (→fi.
+(a) Show that φ induces a map of sets Spec k[x1, . . . , xm]/I →Spec k[y1, . . . , yn]/J
+for any ideals I ⊂k[x1, . . . , xm] and J ⊂k[y1, . . . , yn] such that φ(J) ⊂I. (You may
+wish to consider the case I = 0 and J = 0 ﬁrst. In fact, part (a) has nothing to do
+with k-algebras; you may wish to prove the statement when the rings k[x1, . . . , xm]
+and k[y1, . . . , yn] are replaced by general rings A and B.)
+
+
+[[page 112]]
+112
+The Rising Sea: Foundations of Algebraic Geometry
+(b) Show that the map of part (a) sends the point (a1, . . . , am) ∈km (or more
+precisely, [(x1 −a1, . . . , xm −am)] ∈Spec k[x1, . . . , xm]) to
+(f1(a1, . . . , am), . . . , fn(a1, . . . , am)) ∈kn.
+3.2.Q. EXERCISE: PICTURING An
+Z .
+Consider the map of sets π: An
+Z →Spec Z,
+given by the ring map Z →Z[x1, . . . , xn]. If p is prime, describe a bijection between
+the ﬁber π−1([(p)]) and An
+Fp. (You won’t need to describe either set! Which is good
+because you can’t.) This exercise may give you a sense of how to picture maps
+(see Figure 3.7), and in particular why you can think of An
+Z as an “An-bundle”
+over Spec Z. (Can you interpret the ﬁber over [(0)] as An
+k for some ﬁeld k?)
+FIGURE 3.7. A picture of An
+Z →Spec Z as a “family of An’s”, or
+an “An-bundle over Spec Z”. What is the ﬁeld k? How should
+you “geometrically” think of the three points indicated?
+3.2.11. Functions are not determined by their values at points: the fault of nilpo-
+tents.
+We conclude this section by describing some strange behavior. We are de-
+veloping machinery that will let us bring our geometric intuition to algebra. There
+is one serious serious point where your intuition will be false, so you should know
+now, and adjust your intuition appropriately. As noted by Mumford ([Mu2, p. 12]),
+“it is this aspect of schemes which was most scandalous when Grothendieck de-
+ﬁned them.”
+Suppose we have a function (ring element) vanishing at all points. Then it is
+not necessarily the zero function! The translation of this question is: is the inter-
+section of all prime ideals necessarily just 0? The answer is no, as is shown by the
+example of the ring of dual numbers k[ϵ]/(ϵ2): ϵ ̸= 0, but ϵ2 = 0. (We saw this
+ring in Exercise 3.2.A(a).) Any function whose power is zero certainly lies in the
+intersection of all prime ideals.
+
+
+[[page 113]]
+November 18, 2017 draft
+113
+3.2.R. EXERCISE. Ring elements that have a power that is 0 are called nilpotents.
+(a) Show that if I is an ideal of nilpotents, then the inclusion Spec B/I →Spec B
+of Exercise 3.2.J is a bijection. Thus nilpotents don’t affect the underlying set. (We
+will soon see in §3.4.5 that they won’t affect the topology either — the difference
+will be in the structure sheaf.)
+(b) Show that the nilpotents of a ring B form an ideal. This ideal is called the
+nilradical, and is denoted N = N(B).
+Thus the nilradical is contained in the intersection of all the prime ideals. The
+converse is also true:
+3.2.12. Theorem. — The nilradical N(A) is the intersection of all the prime ideals of A.
+Geometrically: a function on Spec A vanishes at every point if and only if it is nilpotent.
+3.2.S. EXERCISE.
+If you don’t know this theorem, then look it up, or better yet,
+prove it yourself. (Hint: Use the fact that any proper ideal of A is contained in
+a maximal ideal, which requires Zorn’s Lemma. Possible further hint: Suppose
+x /∈N(A). We wish to show that there is a prime ideal not containing x. Show that
+Ax is not the 0-ring, by showing that 1 ̸= 0.)
+3.2.13. In particular, although it is upsetting that functions are not determined by
+their values at points, we have precisely speciﬁed what the failure of this intuition
+is: two functions have the same values at points if and only if they differ by a
+nilpotent. You should think of this geometrically: a function vanishes at every
+point of the spectrum of a ring if and only if it has a power that is zero. And if
+there are no nonzero nilpotents — if N = (0) — then functions are determined by
+their values at points. If a ring has no nonzero nilpotents, we say that it is reduced.
+3.2.T. FUN UNIMPORTANT EXERCISE: DERIVATIVES WITHOUT DELTAS AND EPSILONS
+(OR AT LEAST WITHOUT DELTAS). Suppose we have a polynomial f(x) ∈k[x]. In-
+stead, we work in k[x, ϵ]/(ϵ2). What then is f(x + ϵ)? (Do a couple of examples,
+then prove the pattern you observe.) This is a hint that nilpotents will be important
+in deﬁning differential information (Chapter 21).
+3.3 Visualizing schemes I: generic points
+A heavy warning used to be given that pictures are not rigorous; this has never had
+its bluff called and has permanently frightened its victims into playing for safety. Some
+pictures, of course, are not rigorous, but I should say most are (and I use them whenever
+possible myself).
+— J. E. Littlewood, [Lit, p. 54]
+For years, you have been able to picture x2 + y2 = 1 in the plane, and you
+now have an idea of how to picture Spec Z. If we are claiming to understand rings
+as geometric objects (through the Spec functor), then we should wish to develop
+geometric insight into them. To develop geometric intuition about schemes, it is
+helpful to have pictures in your mind, extending your intuition about geometric
+spaces you are already familiar with. As we go along, we will empirically develop
+
+
+[[page 114]]
+114
+The Rising Sea: Foundations of Algebraic Geometry
+some idea of what schemes should look like. This section summarizes what we
+have gleaned so far.
+Some mathematicians prefer to think completely algebraically, and never think
+in terms of pictures. Others will be disturbed by the fact that this is an art, not a sci-
+ence. And ﬁnally, this hand-waving will necessarily never be used in the rigorous
+development of the theory. For these reasons, you may wish to skip these sections.
+However, having the right picture in your mind can greatly help understanding
+what facts should be true, and how to prove them.
+Our starting point is the example of “afﬁne complex varieties” (things cut out
+by equations involving a ﬁnite number variables over C), and more generally simi-
+lar examples over arbitrary algebraically closed ﬁelds. We begin with notions that
+are intuitive (“traditional” points behaving the way you expect them to), and then
+add in the two features which are new and disturbing, generic points and nonre-
+duced behavior. You can then extend this notion to seemingly different spaces,
+such as Spec Z.
+Hilbert’s Weak Nullstellensatz 3.2.4 shows that the “traditional points” are
+present as points of the scheme, and this carries over to any algebraically closed
+ﬁeld. If the ﬁeld is not algebraically closed, the traditional points are glued to-
+gether into clumps by Galois conjugation, as in Examples 5 (the real afﬁne line)
+and 6 (the afﬁne line over Fp) in §3.2. This is a geometric interpretation of Hilbert’s
+Nullstellensatz 3.2.5.
+But we have some additional points to add to the picture. You should re-
+member that they “correspond” to “irreducible” “closed” (algebraic) subsets. As
+motivation, consider the case of the complex afﬁne plane (Example 7): we had
+one for each irreducible polynomial, plus one corresponding to the entire plane.
+We will make “closed” precise when we deﬁne the Zariski topology (in the next
+section). You may already have an idea of what “irreducible” should mean; we
+make that precise at the start of §3.6. By “correspond” we mean that each closed
+irreducible subset has a corresponding point sitting on it, called its generic point
+(deﬁned in §3.6). It is a new point, distinct from all the other points in the subset.
+(The correspondence is described in Exercise 3.7.E for Spec A, and in Exercise 5.1.B
+for schemes in general.) We don’t know precisely where to draw the generic point,
+so we may stick it arbitrarily anywhere, but you should think of it as being “almost
+everywhere”, and in particular, near every other point in the subset.
+In §3.2.7, we saw how the points of Spec A/I should be interpreted as a subset
+of Spec A. So for example, when you see Spec C[x, y]/(x + y), you should picture
+this not just as a line, but as a line in the xy-plane; the choice of generators x and y
+of the algebra C[x, y] implies an inclusion into afﬁne space.
+In §3.2.8, we saw how the points of Spec S−1A should be interpreted as subsets
+of Spec A. The two most important cases were discussed. The points of Spec Af
+correspond to the points of Spec A where f doesn’t vanish; we will later (§3.5)
+interpret this as a distinguished open set.
+If p is a prime ideal, then Spec Ap should be seen as a “shred of the space
+Spec A near the subset corresponding to p”. The simplest nontrivial case of this
+is p = (x) ⊂Spec k[x] = A (see Exercise 3.2.A, which we discuss again in Exer-
+cise 3.4.K).
+
+
+[[page 115]]
+November 18, 2017 draft
+115
+“If any one of them can explain it,” said Alice, (she had grown so large in the last few
+minutes that she wasn’t a bit afraid of interrupting him), “I’ll give him sixpence. I don’t
+believe there’s an atom of meaning in it.” ...
+“If there’s no meaning in it,” said the King, “that saves a world of trouble, you know,
+as we needn’t try to ﬁnd any.”
+— Lewis Carroll [Carr, Ch. XII]
+3.4 The underlying topological space of an afﬁne scheme
+We next introduce the Zariski topology on the spectrum of a ring. When you
+ﬁrst hear the deﬁnition, it seems odd, but with a little experience it becomes rea-
+sonable. As motivation, consider A2
+C = Spec C[x, y], the complex plane (with a few
+extra points). In algebraic geometry, we will only be allowed to consider algebraic
+functions, i.e., polynomials in x and y. The locus where a polynomial vanishes
+should reasonably be a closed set, and the Zariski topology is deﬁned by saying
+that the only sets we should consider closed should be these sets, and other sets
+forced to be closed by these. In other words, it is the coarsest topology where these
+sets are closed.
+In particular, although topologies are often described using open subsets, it
+will be more convenient for us to deﬁne this topology in terms of closed subsets.
+If S is a subset of a ring A, deﬁne the Vanishing set of S by
+V(S) := {[p] ∈Spec A : S ⊂p}.
+It is the set of points on which all elements of S are zero. (It should now be second
+nature to equate “vanishing at a point” with “contained in a prime”.) We declare
+that these — and no others — are the closed subsets.
+For example, consider V(xy, yz) ⊂A3
+C = Spec C[x, y, z]. Which points are con-
+tained in this locus? We think of this as solving xy = yz = 0. Of the “traditional”
+points (interpreted as ordered triples of complex numbers, thanks to the Hilbert’s
+Nullstellensatz 3.2.4), we have the points where y = 0 or x = z = 0: the xz-plane
+and the y-axis respectively. Of the “new” points, we have the generic point of the
+xz-plane (also known as the point [(y)]), and the generic point of the y-axis (also
+known as the point [(x, z)]). You might imagine that we also have a number of
+“one-dimensional” points contained in the xz-plane.
+3.4.A. EASY EXERCISE. Check that the x-axis is contained in V(xy, yz). (The x-axis
+is deﬁned by y = z = 0, and the y-axis and z-axis are deﬁned analogously.)
+Let’s return to the general situation. The following exercise lets us restrict
+attention to vanishing sets of ideals.
+3.4.B. EASY EXERCISE.
+Show that if (S) is the ideal generated by S, then V(S) =
+V((S)).
+We deﬁne the Zariski topology by declaring that V(S) is closed for all S. Let’s
+check that this is a topology:
+3.4.C. EXERCISE.
+(a) Show that ∅and Spec A are both open subsets of Spec A.
+
+
+[[page 116]]
+116
+The Rising Sea: Foundations of Algebraic Geometry
+(b) If Ii is a collection of ideals (as i runs over some index set), show that ∩iV(Ii) =
+V(,
+i Ii). Hence the union of any collection of open sets is open.
+(c) Show that V(I1) ∪V(I2) = V(I1I2). (The product of two ideals I1 and I2 of A
+are ﬁnite A-linear combinations of products of elements of I1 and I2, i.e., elements
+of the form ,n
+j=1 i1,ji2,j, where ik,j ∈Ik. Equivalently, it is the ideal generated by
+products of elements of I1 and I2. You should quickly check that this is an ideal,
+and that products are associative, i.e., (I1I2)I3 = I1(I2I3).) Hence the intersection
+of any ﬁnite number of open sets is open.
+3.4.1. Properties of the “vanishing set” function V(·).
+The function V(·) is ob-
+viously inclusion-reversing: If S1 ⊂S2, then V(S2) ⊂V(S1). Warning: We could
+have equality in the second inclusion without equality in the ﬁrst, as the next exer-
+cise shows.
+3.4.D. EXERCISE/DEFINITION. If I ⊂A is an ideal, then deﬁne its radical by
+√
+I := {r ∈A : rn ∈I for some n ∈Z>0}.
+For example, the nilradical N (§3.2.R) is
+&
+(0). Show that
+√
+I is an ideal (cf. Exer-
+cise 3.2.R(b)). Show that V(
+√
+I) = V(I).
+We say an ideal is radical if it equals its
+own radical. Show that
+&√
+I =
+√
+I, and that prime ideals are radical.
+Here are two useful consequences. As (I ∩J)2 ⊂IJ ⊂I ∩J (products of ideals
+were deﬁned in Exercise 3.4.C), we have that V(IJ) = V(I ∩J) (= V(I) ∪V(J)
+by Exercise 3.4.C(c)). Also, combining this with Exercise 3.4.B, we see V(S) =
+V((S)) = V(
+&
+(S)).
+3.4.E. EXERCISE (RADICALS COMMUTE WITH FINITE INTERSECTIONS).
+If I1, ...,
+In are ideals of a ring A, show that
+&
+∩n
+i=1Ii = ∩n
+i=1
+√Ii. We will use this property
+repeatedly without referring back to this exercise.
+3.4.F. EXERCISE FOR LATER USE. Show that
+√
+I is the intersection of all the prime
+ideals containing I. (Hint: Use Theorem 3.2.12 on an appropriate ring.)
+3.4.2. Examples. Let’s see how this meshes with our examples from the previous
+section.
+Recall that A1
+C, as a set, was just the “traditional” points (corresponding to
+maximal ideals, in bijection with a ∈C), and one “new” point [(0)]. The Zariski
+topology on A1
+C is not that exciting: the open sets are the empty set, and A1
+C minus a
+ﬁnite number of maximal ideals. (It “almost” has the coﬁnite topology. Notice that
+the open sets are determined by their intersections with the “traditional points”.
+The “new” point [(0)] comes along for the ride, which is a good sign that it is
+harmless. Ignoring the “new” point, observe that the topology on A1
+C is a coarser
+topology than the classical topology on C.)
+3.4.G. EXERCISE.
+Describe the topological space A1
+k (cf. Exercise 3.2.D). (Notice
+that the strange new point [(0)] is “near every other point” — every neighborhood
+of every point contains [(0)]. This is typical of these new points, see Easy Exer-
+cise 3.6.N.)
+
+
+[[page 117]]
+November 18, 2017 draft
+117
+The case Spec Z is similar. The topology is “almost” the coﬁnite topology in
+the same way. The open sets are the empty set, and Spec Z minus a ﬁnite number
+of “ordinary” ((p) where p is prime) primes.
+3.4.3. Closed subsets of A2
+C.
+The case A2
+C is more interesting. You should think
+through where the “one-dimensional prime ideals” ﬁt into the picture. In Exer-
+cise 3.2.E, we identiﬁed all the prime ideals of C[x, y] (i.e., the points of A2
+C) as the
+maximal ideals [(x −a, y −b)] (where a, b ∈C — “zero-dimensional points”), the
+“one-dimensional points” [(f(x, y))] (where f(x, y) is irreducible), and the “two-
+dimensional point” [(0)].
+Then the closed subsets are of the following form:
+(a) the entire space (the closure of the “two-dimensional point” [(0)]), and
+(b) a ﬁnite number (possibly none) of “curves” (each the closure of a “one-
+dimensional point” — the “one-dimensional point” along with the “zero-dimensional
+points” “lying on it”) and a ﬁnite number (possibly none) of “zero-dimensional”
+points (what we will soon call “closed points”, see Deﬁnition 3.6.8).
+We will soon know enough to verify this using general theory, but you can
+prove it yourself now, using ideas in Exercise 3.2.E. (The key idea: if f(x, y) and
+g(x, y) are irreducible polynomials that are not multiples of each other, why do
+their zero sets intersect in a ﬁnite number of points?)
+3.4.4. Important fact: Maps of rings induce continuous maps of topological
+spaces.
+We saw in §3.2.9 that a map of rings φ: B →A induces a map of sets
+π: Spec A →Spec B.
+3.4.H. IMPORTANT EASY EXERCISE.
+By showing that closed sets pull back to
+closed sets, show that π is a continuous map. Interpret Spec as a contravariant
+functor Rings →Top.
+Not all continuous maps arise in this way. Consider for example the contin-
+uous map on A1
+C that is the identity except 0 and 1 (i.e., [(x)] and [(x −1)]) are
+swapped; no polynomial can manage this marvellous feat.
+In §3.2.9, we saw that Spec B/I and Spec S−1B are naturally subsets of Spec B.
+It is natural to ask if the Zariski topology behaves well with respect to these inclu-
+sions, and indeed it does.
+3.4.I. IMPORTANT EXERCISE (CF. EXERCISE 3.2.N). Suppose that I, S ⊂B are an
+ideal and multiplicative subset respectively.
+(a) Show that Spec B/I is naturally a closed subset of Spec B. If S = {1, f, f2, . . . }
+(f ∈B), show that Spec S−1B is naturally an open subset of Spec B. Show that for
+arbitrary S, Spec S−1B need not be open or closed. (Hint: Spec Q ⊂Spec Z, or
+possibly Figure 3.5.)
+(b) Show that the Zariski topology on Spec B/I (resp. Spec S−1B) is the subspace
+topology induced by inclusion in Spec B. (Hint: compare closed subsets.)
+3.4.5. In particular, if I ⊂N is an ideal of nilpotents, the bijection Spec B/I →
+Spec B (Exercise 3.2.R) is a homeomorphism. Thus nilpotents don’t affect the topo-
+logical space. (The difference will be in the structure sheaf.)
+
+
+[[page 118]]
+118
+The Rising Sea: Foundations of Algebraic Geometry
+3.4.J. USEFUL EXERCISE FOR LATER.
+Suppose I ⊂B is an ideal. Show that f van-
+ishes on V(I) if and only if f ∈
+√
+I (i.e., fn ∈I for some n ≥1). (Hint: Exercise 3.4.F.
+If you are stuck, you will get another hint when you see Exercise 3.5.E.)
+3.4.K. EASY EXERCISE (CF. EXERCISE 3.2.A). Describe the topological space Spec k[x](x).
+3.5 A base of the Zariski topology on Spec A: Distinguished open
+sets
+If f ∈A, deﬁne the distinguished open set
+D(f)
+:=
+{[p] ∈Spec A : f /∈p}
+=
+{[p] ∈Spec A : f([p]) ̸= 0}.
+It is the locus where f doesn’t vanish. (I often privately write this as D(f ̸= 0)
+to remind myself of this. I also privately call this the “Doesn’t-vanish set” of f
+in analogy with V(f) being the Vanishing set of f.) We have already seen this set
+when discussing Spec Af as a subset of Spec A. For example, we have observed
+that the Zariski-topology on the distinguished open set D(f) ⊂Spec A coincides
+with the Zariski topology on Spec Af (Exercise 3.4.I).
+The reason these sets are important is that they form a particularly nice base
+for the (Zariski) topology:
+3.5.A. EASY EXERCISE. Show that the distinguished open sets form a base for the
+(Zariski) topology. (Hint: Given a subset S ⊂A, show that the complement of
+V(S) is ∪f∈SD(f).)
+Here are some important but not difﬁcult exercises to give you a feel for this
+concept.
+3.5.B. EXERCISE.
+Suppose fi ∈A as i runs over some index set J. Show that
+∪i∈JD(fi) = Spec A if and only if ({fi}i∈J) = A, or equivalently and very usefully,
+if there are ai (i ∈J), all but ﬁnitely many 0, such that ,
+i∈J aifi = 1. (One of the
+directions will use the fact that any proper ideal of A is contained in some maximal
+ideal.)
+3.5.C. EXERCISE.
+Show that if Spec A is an inﬁnite union of distinguished open
+sets ∪j∈JD(fj), then in fact it is a union of a ﬁnite number of these, i.e., there is a
+ﬁnite subset J′ so that Spec A = ∪j∈J ′D(fj). (Hint: Exercise 3.5.B.)
+3.5.D. EASY EXERCISE. Show that D(f) ∩D(g) = D(fg).
+3.5.E. IMPORTANT EXERCISE (CF. EXERCISE 3.4.J). Show that D(f) ⊂D(g) if and
+only if fn ∈(g) for some n ≥1, if and only if g is an invertible element of Af.
+We will use Exercise 3.5.E often. You can solve it thinking purely algebraically,
+but the following geometric interpretation may be helpful. (You should try to
+draw your own picture to go with this discussion.) Inside Spec A, we have the
+closed subset V(g) = Spec A/(g), where g vanishes, and its complement D(g),
+where g doesn’t vanish. Then f is a function on this closed subset V(g) (or more
+
+
+[[page 119]]
+November 18, 2017 draft
+119
+precisely, on Spec A/(g)), and by assumption it vanishes at all points of the closed
+subset. Now any function vanishing at every point of the spectrum of a ring must
+be nilpotent (Theorem 3.2.12). In other words, there is some n such that fn = 0 in
+A/(g), i.e., fn ≡0 (mod g) in A, i.e., fn ∈(g).
+3.5.F. EASY EXERCISE. Show that D(f) = ∅if and only if f ∈N.
+3.6 Topological (and Noetherian) properties
+Many topological notions are useful when applied to the topological space
+Spec A, and later, to schemes.
+3.6.1. Possible topological attributes of Spec A: connectedness, irreducibility,
+quasicompactness.
+3.6.2. Connectedness.
+A topological space X is connected if it cannot be written as the disjoint union
+of two nonempty open sets. Exercise 3.6.A below gives an example of a noncon-
+nected Spec A, and the subsequent remark explains that all examples are of this
+form.
+3.6.A. EXERCISE.
+If A = A1 × A2 × · · · × An, describe a homeomorphism
+Spec A1
+# Spec A2
+# · · · # Spec An →Spec A for which each Spec Ai is mapped
+onto a distinguished open subset D(fi) of Spec A. Thus Spec "n
+i=1 Ai = #n
+i=1 Spec Ai
+as topological spaces. (Hint: reduce to n = 2 for convenience. Let f1 = (1, 0) and
+f2 = (0, 1).)
+3.6.3. Remark.
+An extension of Exercise 3.6.A (that you can prove if you wish)
+is that Spec A is not connected if and only if A is isomorphic to the product of
+nonzero rings A1 and A2. The key idea is to show that both conditions are equiva-
+lent to there existing nonzero a1, a2 ∈A for which a2
+1 = a1, a2
+2 = a2, a1 + a2 = 1,
+and hence a1a2 = 0. An element a ∈A satisfying a2 = a is called an idempotent.
+This will appear as Exercise 9.5.J.
+3.6.4. Irreducibility.
+A topological space is said to be irreducible if it is nonempty, and it is not the
+union of two proper closed subsets. In other words, a nonempty topological space
+X is irreducible if whenever X = Y ∪Z with Y and Z closed in X, we have Y = X or
+Z = X. This is a less useful notion in classical geometry — C2 is reducible (i.e., not
+irreducible), but we will see that A2
+C is irreducible (Exercise 3.6.C).
+3.6.B. EASY EXERCISE.
+(a) Show that in an irreducible topological space, any nonempty open set is dense.
+(For this reason, you will see that unlike in the classical topology, in the Zariski
+topology, nonempty open sets are all “huge”.)
+(b) If X is a topological space, and Z (with the subspace topology) is an irreducible
+subset, then the closure Z in X is irreducible as well.
+
+
+[[page 120]]
+120
+The Rising Sea: Foundations of Algebraic Geometry
+3.6.C. EASY EXERCISE. If A is an integral domain, show that Spec A is irreducible.
+(Hint: pay attention to the generic point [(0)].) We will generalize this in Exer-
+cise 3.7.F.
+3.6.D. EXERCISE. Show that an irreducible topological space is connected.
+3.6.E. EXERCISE.
+Give (with proof!) an example of a ring A where Spec A is
+connected but reducible. (Possible hint: a picture may help. The symbol “×” has
+two “pieces” yet is connected.)
+3.6.F. TRICKY EXERCISE.
+(a) Suppose I = (wz−xy, wy−x2, xz−y2) ⊂k[w, x, y, z]. Show that Spec k[w, x, y, z]/I
+is irreducible, by showing that k[w, x, y, z]/I is an integral domain. (This is hard,
+so here is one of several possible hints: Show that k[w, x, y, z]/I is isomorphic to
+the subring of k[a, b] generated by monomials of degree divisible by 3. There are
+other approaches as well, some of which we will see later. This is an example of
+a hard question: how do you tell if an ideal is prime?) We will later see this as
+the cone over the twisted cubic curve (the twisted cubic curve is deﬁned in Exer-
+cise 8.2.A, and is a special case of a Veronese embedding, §8.2.6).
+⋆(b) Note that the generators of the ideal of part (a) may be rewritten as the equa-
+tions ensuring that
+rank
+" w
+x
+y
+x
+y
+z
+#
+≤1,
+i.e., as the determinants of the 2 × 2 submatrices. Generalize part (a) to the ideal of
+rank one 2 × n matrices. This notion will correspond to the cone (§8.2.12) over the
+degree n rational normal curve (Exercise 8.2.J).
+3.6.5. Quasicompactness.
+A topological space X is quasicompact if given any cover X = ∪i∈IUi by open
+sets, there is a ﬁnite subset S of the index set I such that X = ∪i∈SUi. Informally:
+every open cover has a ﬁnite subcover. We will like this condition, because we are
+afraid of inﬁnity. Depending on your deﬁnition of “compactness”, this is the deﬁ-
+nition of compactness, minus possibly a Hausdorff condition. However, this isn’t
+really the algebro-geometric analog of “compact” (we certainly wouldn’t want A1
+C
+to be compact) — the right analog is “properness” (§10.3).
+3.6.G. EXERCISE.
+(a) Show that Spec A is quasicompact. (Hint: Exercise 3.5.C.)
+⋆(b) (less important) Show that in general Spec A can have nonquasicompact open
+sets. Possible hint: let A = k[x1, x2, x3, . . . ] and m = (x1, x2, . . . ) ⊂A, and consider
+the complement of V(m). This example will be useful to construct other “coun-
+terexamples” later, e.g., Exercises 7.1.C and 5.1.J. In Exercise 3.6.T, we will see that
+such weird behavior doesn’t happen for “suitably nice” (Noetherian) rings.
+3.6.H. EXERCISE.
+(a) If X is a topological space that is a ﬁnite union of quasicompact spaces, show
+that X is quasicompact.
+(b) Show that every closed subset of a quasicompact topological space is quasicom-
+pact.
+
+
+[[page 121]]
+November 18, 2017 draft
+121
+3.6.6. ⋆⋆Fun but irrelevant remark.
+Exercise 3.6.A shows that #n
+i=1 Spec Ai ∼=
+Spec "n
+i=1 Ai, but this never holds if “n is inﬁnite” and all Ai are nonzero, as
+Spec of any ring is quasicompact (Exercise 3.6.G(a)). This leads to an interesting
+phenomenon. We show that Spec "∞
+i=1 Ai is “strictly bigger” than #∞
+i=1 Spec Ai
+where each Ai is isomorphic to the ﬁeld k. First, we have an inclusion of sets
+#∞
+i=1 Spec Ai "→Spec "∞
+i=1 Ai, as there is a maximal ideal of " Ai correspond-
+ing to each i (precisely, those elements 0 in the ith component.) But there are other
+maximal ideals of " Ai. Hint: describe a proper ideal not contained in any of these
+maximal ideals. (One idea: consider elements " ai that are “eventually zero”, i.e.,
+ai = 0 for i ≫0.) This leads to the notion of ultraﬁlters, which are very useful, but
+irrelevant to our current discussion.
+3.6.7. Possible topological properties of points of Spec A.
+3.6.8. Deﬁnition. A point of a topological space p ∈X is said to be a closed point
+if {p} is a closed subset. In the classical topology on Cn, all points are closed. In
+Spec Z and Spec k[t], all the points are closed except for [(0)].
+3.6.I. EXERCISE. Show that the closed points of Spec A correspond to the maximal
+ideals. (In particular, non-empty afﬁne schemes have closed points, as nonzero
+rings have maximal ideals, §0.3.)
+3.6.9. Connection to the classical theory of varieties.
+Hilbert’s Nullstellensatz lets us
+interpret the closed points of An
+C as the n-tuples of complex numbers. More gen-
+erally, the closed points of Spec k[x1, . . . , xn]/(f1, . . . , fr) are naturally interpreted
+as those points in k
+n satisfying the equations f1 = · · · = fr = 0 (see Exercises 3.2.J
+and 3.2.N(a) for example). Hence from now on we will say “closed point” instead
+of “traditional point” and “non-closed point” instead of “bonus” point when dis-
+cussing subsets of An
+k.
+3.6.J. EXERCISE.
+(a) Suppose that k is a ﬁeld, and A is a ﬁnitely generated k-algebra. Show that
+closed points of Spec A are dense, by showing that if f ∈A, and D(f) is a nonempty
+(distinguished) open subset of Spec A, then D(f) contains a closed point of Spec A.
+Hint: note that Af is also a ﬁnitely generated k-algebra. Use the Nullstellensatz 3.2.5
+to recognize closed points of Spec of a ﬁnitely generated k-algebra B as those for
+which the residue ﬁeld is a ﬁnite extension of k. Apply this to both B = A and
+B = Af.
+(b) Show that if A is a k-algebra that is not ﬁnitely generated the closed points
+need not be dense. (Hint: Exercise 3.4.K.)
+3.6.K. EXERCISE. Suppose k is an algebraically closed ﬁeld, and A = k[x1, . . . , xn]/I
+is a ﬁnitely generated k-algebra with N(A) = {0} (so the discussion of §3.2.13 ap-
+plies). Consider the set X = Spec A as a subset of An
+k. The space An
+k contains
+the “classical” points kn. Show that functions on X are determined by their val-
+ues on the closed points (by the weak Nullstellensatz 3.2.4, the “classical” points
+kn ∩Spec A of Spec A). Hint: if f and g are different functions on X, then f −g is
+nowhere zero on an open subset of X. Use Exercise 3.6.J(a).
+
+
+[[page 122]]
+122
+The Rising Sea: Foundations of Algebraic Geometry
+Once we know what a variety is (Deﬁnition 10.1.7), this will immediately im-
+ply that a function on a variety over an algebraically closed ﬁeld is determined by its values
+on the “classical points”. (Before the advent of scheme theory, functions on varieties
+— over algebraically closed ﬁelds — were thought of as functions on “classical”
+points, and Exercise 3.6.K basically shows that there is no harm in thinking of “tra-
+ditional” varieties as a particular ﬂavor of schemes.)
+3.6.10. Specialization and generization. Given two points x, y of a topological space
+X, we say that x is a specialization of y, and y is a generization of x, if x ∈{y}.
+This (and Exercise 3.6.L) now makes precise our hand-waving about “one point
+containing another”. It is of course nonsense for a point to contain another. But it
+is not nonsense to say that the closure of a point contains another. For example, in
+A2
+C = Spec C[x, y], [(y −x2)] is a generization of [(x −2, y −4)] = (2, 4) ∈C2, and
+(2, 4) is a specialization of [(y −x2)] (see Figure 3.8).
+FIGURE 3.8. (2, 4) = [(x −2y −4)] is a specialization of [(y −x2)].
+[(y −x2)] is a generization of (2, 4).
+3.6.L. EXERCISE.
+If X = Spec A, show that [q] is a specialization of [p] if and only
+if p ⊂q. Hence show that V(p) = {[p]}.
+3.6.11. Deﬁnition. We say that a point p ∈X is a generic point for a closed subset
+K if {p} = K.
+This important notion predates Grothendieck. The early twentieth-century
+Italian algebraic geometers had a notion of “generic points” of a variety, by which
+they meant points with no special properties, so that anything proved of “a generic
+point” was true of “almost all” the points on that variety. The modern “generic
+point” has the same intuitive meaning. If something is “generically” or “mostly”
+true for the points of an irreducible subset, in the sense of being true for a dense
+open subset (for “almost all points”), then it is true for the generic point, and vice
+versa. (This is a statement of principle, not of fact. An interesting case is “reduced-
+ness”, for which this principle does not hold in general, but does hold for “reason-
+able” schemes such as varieties, see Remark 5.2.2.) For example, a function has
+value zero at the generic point of an integral scheme if and only if it has the value
+
+
+[[page 123]]
+November 18, 2017 draft
+123
+zero at all points. (See Exercise 5.5.C and the paragraph following it, although you
+will be able to prove this yourself well before then.) You should keep an eye out
+for other examples of this.
+The phrase general point does not have the same meaning. The phrase “the
+general point of K satisﬁes such-and-such a property” means “every point of some
+dense open subset of X satisﬁes such-and-such a property”. Be careful not to
+confuse “general” and “generic”. But be warned that accepted terminology does
+not always follow this convention; witness “generic freeness” (see Lemma 7.4.4),
+“generic ﬂatness” (§24.5.9), and “generic smoothness” (§25.3, for example).
+3.6.M. EXERCISE. Verify that [(y −x2)] ∈A2 is a generic point for V(y −x2).
+As more motivation for the terminology “generic”: we think of [(y −x2)] as
+being some nonspeciﬁc point on the parabola (with the closed points (a, a2) ∈
+C2, i.e., (x −a, y −a2) for a ∈C, being “speciﬁc points”); it is “generic” in the
+conventional sense of the word. We might “specialize it” to a speciﬁc point of
+the parabola; hence for example (2, 4) is a specialization of [(y −x2)]. (Again, see
+Figure 3.8.) To make this somewhat more precise:
+3.6.N. EASY EXERCISE. Suppose p is a generic point for the closed subset K. Show
+that it is “near every point q of K” (every neighborhood of q contains p), and “not
+near any point r not in K” (there is a neighborhood of r not containing p). (This
+idea was mentioned in §3.2.3 Example 1 and in Exercise 3.4.G.)
+We will soon see (Exercise 3.7.E) that there is a natural bijection between points
+of Spec A and irreducible closed subsets of Spec A, sending each point to its clo-
+sure, and each irreducible closed subset to its (unique) generic point. You can
+prove this now, but we will wait until we have developed some convenient termi-
+nology.
+3.6.12. Irreducible and connected components, and Noetherian conditions.
+An irreducible component of a topological space is a maximal irreducible
+subset (an irreducible subset not contained in any larger irreducible subset). irre-
+ducible components are closed (as the closure of irreducible subsets are irreducible,
+Exercise 3.6.B(b)), and it can be helpful to think of irreducible components of a
+topological space X as maximal among the irreducible closed subsets of X. We
+think of these as the “pieces of X” (see Figure 3.9).
+Similarly, a subset Y of a topological space X is a connected component if it
+is a maximal connected subset (a connected subset not contained in any larger
+connected subset).
+3.6.O. EXERCISE (EVERY TOPOLOGICAL SPACE IS THE UNION OF IRREDUCIBLE
+COMPONENTS).
+Show that every point x of a topological space X is contained
+in an irreducible component of X. Hint: Zorn’s Lemma. More precisely, consider
+the partially ordered set S of irreducible closed subsets of X containing x. Show
+that there exists a maximal totally ordered subset {Zα} of S . Show that ∪Zα is
+irreducible.
+3.6.13. Remark.
+Every point is contained in a connected component, and con-
+nected components are always closed. You can prove this now, but we deliberately
+postpone this until we need it, in an optional starred section (Exercise 9.5.H). On
+
+
+[[page 124]]
+124
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 3.9. This closed subset of A2
+C has six irreducible components
+the other hand, connected components need not be open, see [Stacks, tag 004T].
+An example of an afﬁne scheme with connected components that are not open is
+Spec("∞
+1 F2).
+3.6.14. In the examples we have considered, the spaces have naturally broken up
+into a ﬁnite number of irreducible components. For example, the locus xy = 0
+in A2
+C we think of as having two “pieces” — the two axes. The reason for this is
+that their underlying topological spaces (as we shall soon establish) are Noether-
+ian. A topological space X is called Noetherian if it satisﬁes the descending chain
+condition for closed subsets: any sequence Z1 ⊃Z2 ⊃· · · ⊃Zn ⊃· · · of closed
+subsets eventually stabilizes: there is an r such that Zr = Zr+1 = · · · . Here is a
+ﬁrst example (which you should work out explicitly, not using Noetherian rings).
+3.6.P. EXERCISE. Show that A2
+C is a Noetherian topological space: any decreasing
+sequence of closed subsets of A2
+C = Spec C[x, y] must eventually stabilize. Note
+that it can take arbitrarily long to stabilize. (The closed subsets of A2
+C were de-
+scribed in §3.4.3.) Show that C2 with the classical topology is not a Noetherian
+topological space.
+3.6.15. Proposition. —
+Suppose X is a Noetherian topological space. Then every
+nonempty closed subset Z can be expressed uniquely as a ﬁnite union Z = Z1 ∪· · · ∪Zn
+of irreducible closed subsets, none contained in any other.
+Translation: any closed subset Z has a ﬁnite number of “pieces”.
+Proof. The following technique is called Noetherian induction, for reasons that
+will be clear. We will use it again, many times.
+Consider the collection of closed subsets of X that cannot be expressed as a
+ﬁnite union of irreducible closed subsets. We will show that it is empty. Otherwise,
+let Y1 be one such. If Y1 properly contains another such, then choose one, and call
+it Y2. If Y2 properly contains another such, then choose one, and call it Y3, and so
+
+
+[[page 125]]
+November 18, 2017 draft
+125
+on. By the descending chain condition, this must eventually stop, and we must
+have some Yr that cannot be written as a ﬁnite union of irreducible closed subsets,
+but every closed subset properly contained in it can be so written. But then Yr is
+not itself irreducible, so we can write Yr = Y ′∪Y ′′ where Y ′ and Y ′′ are both proper
+closed subsets. Both of these by hypothesis can be written as the union of a ﬁnite
+number of irreducible subsets, and hence so can Yr, yielding a contradiction. Thus
+each closed subset can be written as a ﬁnite union of irreducible closed subsets.
+We can assume that none of these irreducible closed subsets contain any others, by
+discarding some of them.
+We now show uniqueness. Suppose
+Z = Z1 ∪Z2 ∪· · · ∪Zr = Z′
+1 ∪Z′
+2 ∪· · · ∪Z′
+s
+are two such representations. Then Z′
+1 ⊂Z1 ∪Z2 ∪· · · ∪Zr, so Z′
+1 = (Z1 ∩Z′
+1) ∪
+· · · ∪(Zr ∩Z′
+1). Now Z′
+1 is irreducible, so one of these is Z′
+1 itself, say (without
+loss of generality) Z1 ∩Z′
+1. Thus Z′
+1 ⊂Z1. Similarly, Z1 ⊂Z′
+a for some a; but
+because Z′
+1 ⊂Z1 ⊂Z′
+a, and Z′
+1 is contained in no other Z′
+i, we must have a = 1,
+and Z′
+1 = Z1. Thus each element of the list of Z’s is in the list of Z′’s, and vice
+versa, so they must be the same list.
+□
+3.6.Q. EXERCISE.
+Show that every connected component of a topological space
+X is the union of irreducible components of X. Show that any subset of X that is
+simultaneously open and closed must be the union of some of the connected com-
+ponents of X. If X is a Noetherian topological space, show that the union of any
+subset of the connected components of X is always open and closed in X. (In par-
+ticular, connected components of Noetherian topological spaces are always open,
+which is not true for more general topological spaces, see Remark 3.6.13.)
+3.6.16. Noetherian rings.
+It turns out that all of the spectra we have considered
+(except in starred Exercise 3.6.G(b)) are Noetherian topological spaces, but that
+isn’t true of the spectra of all rings. The key characteristic all of our examples have
+had in common is that the rings were Noetherian. A ring is Noetherian if every
+ascending sequence I1 ⊂I2 ⊂· · · of ideals eventually stabilizes: there is an r such
+that Ir = Ir+1 = · · · . (This is called the ascending chain condition on ideals.)
+Here are some quick facts about Noetherian rings. You should be able to prove
+them all.
+• Fields are Noetherian. Z is Noetherian.
+• (Noetherianness is preserved by quotients.) If A is Noetherian, and I is any
+ideal of A, then A/I is Noetherian.
+• (Noetherianness is preserved by localization.) If A is Noetherian, and S is any
+multiplicative set, then S−1A is Noetherian.
+3.6.R. IMPORTANT EXERCISE.
+Show that a ring A is Noetherian if and only if
+every ideal of A is ﬁnitely generated.
+The next fact is nontrivial.
+3.6.17. The Hilbert Basis Theorem. — If A is Noetherian, then so is A[x].
+
+
+[[page 126]]
+126
+The Rising Sea: Foundations of Algebraic Geometry
+Hilbert proved this in the epochal paper [Hil] where he also proved the Hilbert
+Syzygy Theorem (§15.3.2), and deﬁned Hilbert functions and showed that they are
+eventually polynomial (§18.6).
+3.6.18. By the results described above, any polynomial ring over any ﬁeld, or over
+the integers, is Noetherian — and also any quotient or localization thereof. Hence
+for example any ﬁnitely generated algebra over k or Z, or any localization thereof,
+is Noetherian. Most “nice” rings are Noetherian, but not all rings are Noether-
+ian: k[x1, x2, . . . ] is not, because (x1) ⊂(x1, x2) ⊂(x1, x2, x3) ⊂· · · is a strictly
+ascending chain of ideals (cf. Exercise 3.6.G(b)).
+3.6.19. Proof of the Hilbert Basis Theorem 3.6.17.
+We show that any ideal I ⊂A[x]
+is ﬁnitely generated. We inductively produce a set of generators f1, ...as follows.
+For n > 0, if I ̸= (f1, . . . , fn−1), let fn be any nonzero element of I −(f1, . . . , fn−1)
+of lowest degree. Thus f1 is any element of I of lowest degree, assuming I ̸= (0).
+If this procedure terminates, we are done. Otherwise, let an ∈A be the initial
+coefﬁcient of fn for n > 0. Then as A is Noetherian, (a1, a2, . . . ) = (a1, . . . , aN)
+for some N. Say aN+1 = ,N
+i=1 biai. Then
+fN+1 −
+N
+.
+i=1
+bifixdeg fN+1−deg fi
+is an element of I that is nonzero (as fN+1 /∈(f1, . . . , fN)), and of lower degree
+than fN+1, yielding a contradiction.
+□
+We now connect Noetherian rings and Noetherian topological spaces.
+3.6.S. EXERCISE. If A is Noetherian, show that Spec A is a Noetherian topological
+space. Describe a ring A such that Spec A is not a Noetherian topological space.
+(Aside: if Spec A is a Noetherian topological space, A need not be Noetherian.
+One example is A = k[x1, x2, x3, . . . ]/(x1, x2
+2, x3
+3, . . . ). Then Spec A has one point,
+so is Noetherian. But A is not Noetherian as (x1) ⊊(x1, x2) ⊊(x1, x2, x3) ⊊· · · in
+A.)
+3.6.T. EXERCISE (PROMISED IN EXERCISE 3.6.G(B)). Show that every open subset
+of a Noetherian topological space is quasicompact. Hence if A is Noetherian, every
+open subset of Spec A is quasicompact.
+3.6.20. For future use: Noetherian conditions for modules. An important related
+notion is that of a Noetherian module. Although we won’t use this notion for some
+time (§9.7.3), we will develop their most important properties, while Noetherian
+ideas are still fresh in your mind. If A is any ring, not necessarily Noetherian,
+we say an A-module is Noetherian if it satisﬁes the ascending chain condition
+for submodules. Thus for example a ring A is Noetherian if and only if it is a
+Noetherian A-module.
+3.6.U. EXERCISE (CF. IMPORTANT EXERCISE 3.6.R). Show that if M is a Noetherian
+A-module, then any submodule of M is a ﬁnitely generated A-module.
+3.6.V. EXERCISE. If 0 →M′ →M →M′′ →0 is exact, show that M′ and M′′ are
+Noetherian if and only if M is Noetherian. (Hint: Given an ascending chain in M,
+
+
+[[page 127]]
+November 18, 2017 draft
+127
+we get two simultaneous ascending chains in M′ and M′′. Possible further hint:
+prove that if
+M′
+% M
+φ % M′′
+is exact, and N ⊂N′ ⊂M, and N ∩M′ = N′ ∩M′ and φ(N) = φ(N′), then
+N = N′.)
+3.6.W. EXERCISE.
+Show that if A is a Noetherian ring, then A⊕n is a Noetherian
+A-module.
+3.6.X. EXERCISE. Show that if A is a Noetherian ring and M is a ﬁnitely generated
+A-module, then M is a Noetherian module. Hence by Exercise 3.6.U, any submod-
+ule of a ﬁnitely generated module over a Noetherian ring is ﬁnitely generated.
+3.6.21. Why you should not worry about Noetherian hypotheses.
+Should you
+work hard to eliminate Noetherian hypotheses? Should you worry about Noether-
+ian hypotheses? Should you stay up at night thinking about non-Noetherian rings?
+For the most part, the answer to these questions is “no”. Most people will never
+need to worry about non-Noetherian rings, but there are reasons to be open to
+them. First, they can actually come up. For example, ﬁbered products of Noether-
+ian schemes over Noetherian schemes (and even ﬁbered products of Noetherian
+points over Noetherian points!) can be non-Noetherian (Warning 9.1.4), and the
+normalization of Noetherian rings can be non-Noetherian (Warning 9.7.4). You
+can either work hard to show that the rings or schemes you care about don’t have
+this pathology, or you can just relax and not worry about it. Second, there is often
+no harm in working with schemes in general. Knowing when Noetherian condi-
+tions are needed will help you remember why results are true, because you will
+have some sense of where Noetherian conditions enter into arguments. Finally,
+for some people, non-Noetherian rings naturally come up. For example, adeles
+are not Noetherian. And many valuation rings that naturally arise in arithmetic
+and tropical geometry are not Noetherian.
+3.7 The function I(·), taking subsets of Spec A to ideals of A
+We now introduce a notion that is in some sense “inverse” to the vanishing set
+function V(·). Given a subset S ⊂Spec A, I(S) is the set of functions vanishing on
+S. In other words, I(S) = '
+[p]∈S p ⊂A (at least when S is nonempty).
+We make three quick observations. (Do you see why they are true?)
+• I(S) is clearly an ideal of A.
+• I(·) is inclusion-reversing: if S1 ⊂S2, then I(S2) ⊂I(S1).
+• I(S) = I(S).
+3.7.A. EXERCISE.
+Let A = k[x, y]. If S = {[(y)], [(x, y −1)]} (see Figure 3.10), then
+I(S) consists of those polynomials vanishing on the y-axis, and at the point (1, 0).
+Give generators for this ideal.
+
+
+[[page 128]]
+128
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 3.10. The set S of Exercise 3.7.A, pictured as a subset of A2
+3.7.B. EXERCISE. Suppose S ⊂A3
+C is the union of the three axes. Give generators
+for the ideal I(S). Be sure to prove it! We will see in Exercise 12.1.F that this ideal
+is not generated by less than three elements.
+3.7.C. EXERCISE. Show that V(I(S)) = S. Hence V(I(S)) = S for a closed set S.
+Note that I(S) is always a radical ideal — if f ∈
+&
+I(S), then fn vanishes on S
+for some n > 0, so then f vanishes on S, so f ∈I(S).
+3.7.D. EASY EXERCISE. Prove that if J ⊂A is an ideal, then I(V(J)) = √J. (Huge
+hint: Exercise 3.4.J.)
+Exercises 3.7.C and 3.7.D show that V and I are “almost” inverse. More pre-
+cisely:
+3.7.1. Theorem. — V(·) and I(·) give an inclusion-reversing bijection between closed
+subsets of Spec A and radical ideals of A (where a closed subset gives a radical ideal by
+I(·), and a radical ideal gives a closed subset by V(·)).
+Theorem 3.7.1 is sometimes called Hilbert’s Nullstellensatz, but we reserve
+that name for Theorem 3.2.5.
+3.7.E. IMPORTANT EXERCISE (CF. EXERCISE 3.7.F). Show that V(·) and I(·) give
+a bijection between irreducible closed subsets of Spec A and prime ideals of A. From
+this conclude that in Spec A there is a bijection between points of Spec A and irre-
+ducible closed subsets of Spec A (where a point determines an irreducible closed
+subset by taking the closure). Hence each irreducible closed subset of Spec A has pre-
+cisely one generic point — any irreducible closed subset Z can be written uniquely
+as {z}.
+3.7.F. EXERCISE/DEFINITION. A prime ideal of a ring A is a minimal prime ideal
+(or more simply, minimal prime) if it is minimal with respect to inclusion. (For
+example, the only minimal prime of k[x, y] is (0).) If A is any ring, show that the
+irreducible components of Spec A are in bijection with the minimal prime ideals of
+A. In particular, Spec A is irreducible if and only if A has only one minimal prime
+ideal; this generalizes Exercise 3.6.C.
+Proposition 3.6.15, Exercise 3.6.S, and Exercise 3.7.F imply that every Noether-
+ian ring has a ﬁnite number of minimal prime ideals: an algebraic fact is now
+revealed to be really a “geometric” fact!
+3.7.G. EXERCISE. What are the minimal prime ideals of k[x, y]/(xy) (where k is a
+ﬁeld)?

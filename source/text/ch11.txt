@@ -1,0 +1,1489 @@
+# Dimension  (pages 303-330)
+
+[[page 303]]
+CHAPTER 11
+Dimension
+11.1 Dimension and codimension
+Everyone knows what a curve is, until he has studied enough mathematics to become
+confused ...
+— F. Klein, [RS, p. 90]
+At this point, you know a fair bit about schemes, but there are some funda-
+mental notions you cannot yet deﬁne. In particular, you cannot use the phrase
+“smooth surface”, as it involves the notion of dimension and of smoothness. You
+may be surprised that we have gotten so far without using these ideas. You may
+also be disturbed to ﬁnd that these notions can be subtle, but you should keep in
+mind that they are subtle in all parts of mathematics.
+In this chapter, we will address the ﬁrst notion, that of dimension of schemes.
+This should agree with, and generalize, our geometric intuition. Although we
+think of dimension as a basic notion in geometry, it is a slippery concept, as it is
+throughout mathematics. Even in linear algebra, the deﬁnition of dimension of a
+vector space is surprising the ﬁrst time you see it, even though it quickly becomes
+second nature. The deﬁnition of dimension for manifolds is equally nontrivial.
+For example, how do we know that there isn’t an isomorphism between some 2-
+dimensional manifold and some 3-dimensional manifold? Your answer will likely
+use topology, and hence you should not be surprised that the notion of dimension
+is often quite topological in nature.
+A caution for those thinking over the complex numbers: our dimensions will
+be algebraic, and hence half that of the “real” picture. For example, we will see
+very shortly that A1
+C, which you may picture as the complex numbers (plus one
+generic point), has dimension 1.
+11.1.1. Deﬁnition(s): dimension. Surprisingly, the right deﬁnition is purely topolog-
+ical — it just depends on the topological space, and not on the structure sheaf. We
+deﬁne the dimension of a topological space X (denoted dim X) as the supremum
+of lengths of chains of closed irreducible sets, starting the indexing of the closed
+irreducible sets with 0. (The dimension may be inﬁnite.) Scholars of the empty
+set can take the dimension of the empty set to be −∞. (An analogy from linear
+algebra: the dimension of a vector space is the supremum of the length of chains
+of subspaces.) Deﬁne the dimension of a ring as the supremum of the lengths of
+the chains of nested prime ideals (where indexing starts at zero). These two def-
+initions of dimension are sometimes called Krull dimension. (You might think a
+303
+
+
+[[page 304]]
+304
+The Rising Sea: Foundations of Algebraic Geometry
+Noetherian ring has ﬁnite dimension because all chains of prime ideals are ﬁnite,
+but this isn’t necessarily true — see Exercise 11.1.K.)
+11.1.A. EASY EXERCISE.
+Show that dim Spec A = dim A. (Hint: Exercise 3.7.E
+gives a bijection between irreducible closed subsets of Spec A and prime ideals of
+A. It is “inclusion-reversing”.)
+The homeomorphism between Spec A and Spec A/N(A) (§3.4.5: the Zariski
+topology disregards nilpotents) implies that dim Spec A = dim Spec A/N(A).
+11.1.2. Examples.
+We have identiﬁed all the prime ideals of k[t] (they are 0, and
+(f(t)) for irreducible polynomials f(t)), Z ((0) and (p)), k (only (0)), and k[x]/(x2)
+(only (x)), so we can quickly check that dim A1
+k = dim Spec Z = 1, dim Spec k = 0,
+dim Spec k[x]/(x2) = 0.
+11.1.3. We must be careful with the notion of dimension for reducible spaces. If Z
+is the union of two closed subsets X and Y, then dim Z = max(dim X, dim Y). Thus
+dimension is not a “local” characteristic of a space. This sometimes bothers us,
+so we try to only talk about dimensions of irreducible topological spaces. We say
+a topological space is equidimensional or pure dimensional (resp. equidimen-
+sional of dimension n or pure dimension n) if each of its irreducible components
+has the same dimension (resp. they are all of dimension n). An equidimensional
+dimension 1 (resp. 2, n) topological space is said to be a curve (resp. surface, n-
+fold).
+11.1.B. EXERCISE.
+Show that a scheme has dimension n if and only if it admits
+an open cover by afﬁne open subsets of dimension at most n, where equality is
+achieved for some afﬁne open subset. Hint: You may ﬁnd it helpful, here and later,
+to show the following. For any topological space X and open subset U ⊂X, there is
+a bijection between irreducible closed subsets of U, and irreducible closed subsets
+of X that meet U.
+11.1.C. EASY EXERCISE.
+Show that a Noetherian scheme of dimension 0 has a
+ﬁnite number of points.
+11.1.D. EXERCISE (FIBERS OF INTEGRAL MORPHISMS, PROMISED IN §7.3.11). Sup-
+pose π: X →Y is an integral morphism. Show that every (nonempty) ﬁber of π
+has dimension 0. Hint: As integral morphisms are preserved by base change, we
+assume that Y = Spec k. Hence we must show that if φ: k →A is an integral
+extension, then dim A = 0. Outline of proof: Suppose p ⊂m are two prime ideals
+of A. Mod out by p, so we can assume that A is an integral domain. I claim that
+any nonzero element is invertible: Say x ∈A, and x ̸= 0. Then the minimal monic
+polynomial for x has nonzero constant term. But then x is invertible — recall the
+coefﬁcients are in a ﬁeld.
+11.1.E. IMPORTANT EXERCISE.
+Show that if π: Spec A →Spec B corresponds
+to an integral extension of rings, then dim Spec A = dim Spec B. Hint: show that
+a chain of prime ideals downstairs gives a chain upstairs of the same length, by
+the Going-Up Theorem (Exercise 7.2.F). Conversely, a chain upstairs gives a chain
+downstairs. Use Exercise 11.1.D to show that no two elements of the chain upstairs
+go to the same element [q] ∈Spec B of the chain downstairs.
+
+
+[[page 305]]
+November 18, 2017 draft
+305
+11.1.F. EXERCISE. Show that if ν: 3X →X is the normalization of a scheme (possibly
+in a ﬁnite extension of ﬁelds), then dim 3X = dim X. Feel free to assume that X is
+integral for convenience.
+11.1.G. EXERCISE.
+Suppose X is an afﬁne k-scheme, and K/k is an algebraic ﬁeld
+extension.
+(a) Suppose X has pure dimension n. Show that XK := X ×k K has pure dimension
+n. (See Exercise 24.5.F for a generalization, which for example removes the afﬁne
+hypothesis. Also, see Exercise 11.2.J and Remark 11.2.16 for the fate of possible
+generalizations to arbitrary ﬁeld extensions.) Hint: If X = Spec A, reduce to the
+case where A is an integral domain. An irreducible component of X′ corresponds
+to a minimal prime p of A′ := A ⊗k K. Suppose a ∈ker(A →A′/p). Show
+that a = 0, using the fact that a lies in a minimal prime p of A′ (and is hence a
+zerodivisor, by Remark 5.5.12), and A′ is a free A-module (so multiplication in
+A′ by a ∈A is injective if a is nonzero). Thus A →A′/p is injective. Then use
+Exercise 11.1.E.
+(b) Prove the converse to (a): show that if XK has pure dimension n, then X has
+pure dimension n.
+11.1.H. EXERCISE.
+Show that dim Z[x] = 2. (Hint: The prime ideals of Z[x] were
+implicitly determined in Exercise 3.2.Q.)
+11.1.4. Codimension.
+Because dimension behaves oddly for disjoint unions, we
+need some care when deﬁning codimension, and in using the phrase. For example,
+if Y is a closed subset of X, we might deﬁne the codimension to be dim X −dim Y,
+but this behaves badly. For example, if X is the disjoint union of a point Y and a
+curve Z, then dim X−dim Y = 1, but this has nothing to do with the local behavior
+of X near Y.
+A better deﬁnition is as follows. In order to avoid excessive pathology, we de-
+ﬁne the codimension of Y in X only when Y is irreducible. (Use extreme caution when
+using this word in any other setting.) Deﬁne the codimension of an irreducible
+subset Y ⊂X of a topological space as the supremum of lengths of increasing chains
+of irreducible closed subsets starting with Y (where indexing starts at 0 — recall
+that the closure of an irreducible set is irreducible, Exercise 3.6.B(b)). In particular,
+the codimension of a point is the codimension of its closure. The codimension of
+Y in X is denoted by codimX Y.
+We say that a prime ideal p in a ring has codimension equal to the supremum
+of lengths of the chains of decreasing prime ideals starting at p, with indexing
+starting at 0. Thus in an integral domain, the ideal (0) has codimension 0; and in Z,
+the ideal (23) has codimension 1. Note that the codimension of the prime ideal p in
+A is dim Ap (see §3.2.8). (This notion is often called height.) Thus the codimension
+of p in A is the codimension of [p] in Spec A.
+(Continuing an analogy with linear algebra: the codimension of a vector sub-
+space Y ⊂X is the supremum of lengths of increasing chains of subspaces starting
+with Y. This is a better deﬁnition than dim X −dim Y, because it works even when
+dim X = ∞. You might prefer to deﬁne codimX Y as dim(X/Y); that is analogous
+to deﬁning the codimension of p in A as the dimension of Ap — see the previous
+paragraph.)
+
+
+[[page 306]]
+306
+The Rising Sea: Foundations of Algebraic Geometry
+11.1.I. EXERCISE. Show that if Y is an irreducible closed subset of a scheme X, and
+η is the generic point of Y, then the codimension of Y is the dimension of the local
+ring OX,η.
+Notice that Y is codimension 0 in X if it is an irreducible component of X. Sim-
+ilarly, Y is codimension 1 if it is not an irreducible component, and for every ir-
+reducible component Y ′ it is contained in, there is no irreducible subset strictly
+between Y and Y ′. (See Figure 11.1 for examples.) A closed subset all of whose
+irreducible components are codimension 1 in some ambient space X is said to be a
+hypersurface in X.
+q
+p
+C
+FIGURE 11.1. Behavior of codimension
+11.1.J. EASY EXERCISE.
+If Y is an irreducible closed subset of a scheme X, show
+that
+(11.1.4.1)
+codimX Y + dim Y ≤dim X.
+We will soon see that equality always holds if X and Y are varieties (Theo-
+rem 11.2.9), but equality doesn’t hold in general (§11.3.9).
+Warning. The notion of codimension still can behave slightly oddly. For exam-
+ple, consider Figure 11.1. (You should think of this as an intuitive sketch.) Here
+the total space X has dimension 2, but point p is dimension 0, and codimension 1.
+We also have an example of a codimension 2 subset q contained in a codimension
+0 subset C with no codimension 1 subset “in between”.
+Worse things can happen; we will soon see an example of a closed point in an
+irreducible surface that is nonetheless codimension 1, not 2, in §11.3.9. However, for
+irreducible varieties this can’t happen, and inequality (11.1.4.1) must be an equality
+(Theorem 11.2.9).
+11.1.5. In unique factorization domains, codimension 1 prime ideals are princi-
+pal. For the sake of further applications, we make a short observation.
+
+
+[[page 307]]
+November 18, 2017 draft
+307
+11.1.6. Lemma. — In a unique factorization domain A, all codimension 1 prime ideals
+are principal.
+This is a ﬁrst glimpse of the fact that codimension one is rather special — this
+theme will continue in §11.3. We will see that the converse of Lemma 11.1.6 holds
+as well (when A is a Noetherian integral domain, Proposition 11.3.5).
+Proof. Suppose p is a codimension 1 prime. Choose any f ̸= 0 in p, and let g be
+any irreducible/prime factor of f that is in p (there is at least one). Then (g) is a
+nonzero prime ideal contained in p, so (0) ⊂(g) ⊂p. As p is codimension 1, we
+must have p = (g), and thus p is principal.
+□
+11.1.7. A fun but unimportant counterexample. We end this introductory section
+with a fun pathology. As a Noetherian ring has no inﬁnite chain of prime ideals,
+you may think that Noetherian rings must have ﬁnite dimension. Nagata, the
+master of counterexamples, shows you otherwise with the following example.
+11.1.K. ⋆⋆EXERCISE: AN INFINITE-DIMENSIONAL NOETHERIAN RING.
+Let A =
+k[x1, x2, . . . ]. Choose an increasing sequence of positive integers m1, m2, ...whose
+differences are also increasing (mi+1−mi > mi−mi−1). Let pi = (xmi+1, . . . , xmi+1)
+and S = A −∪ipi.
+(a) Show that S is a multiplicative set.
+(b) Show that S−1pi in S−1A is the largest prime ideal in a chain of prime ideals of
+length mi+1 −mi. Hence conclude that dim S−1A = ∞.
+(c) Suppose B is a ring such that (i) for every maximal ideal m, Bm is Noether-
+ian, and (ii) every nonzero b ∈B is contained in ﬁnitely many maximal ideals.
+Show that B is Noetherian. (One possible approach: show that for any x1, x2, ...,
+(x1, x2, . . . ) is ﬁnitely generated.)
+(d) Use (c) to show that S−1A is Noetherian.
+11.1.8. Remark: Noetherian local rings have ﬁnite dimension. However, we shall see in
+Exercise 11.3.I(a) that Noetherian local rings always have ﬁnite dimension. (This
+requires a surprisingly hard fact, Krull’s Height Theorem 11.3.7.) Thus points of
+locally Noetherian schemes always have ﬁnite codimension.
+11.2 Dimension, transcendence degree, and Noether
+normalization
+We now give a powerful alternative interpretation for dimension for irreducible
+varieties, in terms of transcendence degree. The proof will involve a classical con-
+struction, Noether normalization, which will be useful in other ways as well. In case
+you haven’t seen transcendence theory, here is a lightning introduction.
+11.2.A. EXERCISE/DEFINITION.
+Recall that an element of a ﬁeld extension E/F
+is algebraic over F if it is integral over F. Recall also that a ﬁeld extension E/F is an
+algebraic extension if it is an integral extension (if all elements of E are algebraic over
+F). The composition of two algebraic extensions is algebraic, by Exercise 7.2.C.
+If E/F is a ﬁeld extension, and F′ and F′′ are two intermediate ﬁeld extensions,
+
+
+[[page 308]]
+308
+The Rising Sea: Foundations of Algebraic Geometry
+then we write F′ ∼F′′ if F′F′′ is algebraic over both F′ and F′′. Here F′F′′ is the
+compositum of F′ and F′′, the smallest ﬁeld extension in E containing F′ and F′′. (a)
+Show that ∼is an equivalence relation on subextensions of E/F. A transcendence basis
+of E/F is a set of elements {xi} that are algebraically independent over F (there is
+no nontrivial polynomial relation among the xi with coefﬁcients in F) such that
+F({xi}) ∼E. (b) Show that if E/F has two transcendence bases, and one has cardinality n,
+then both have cardinality n. (Hint: show that you can substitute elements from the
+one basis into the other one at a time.) The size of any transcendence basis is called
+the transcendence degree (which may be ∞), and is denoted tr. deg. Any ﬁnitely
+generated ﬁeld extension necessarily has ﬁnite transcendence degree. (Remark: A
+related result was mentioned in Algebraic Fact 9.5.16.)
+11.2.1. Theorem (dimension = transcendence degree). — Suppose A is a ﬁnitely
+generated domain over a ﬁeld k (i.e., a ﬁnitely generated k-algebra that is an integral
+domain). Then dim Spec A = tr. deg K(A)/k. Hence if X is an irreducible k-variety,
+then dim X = tr. deg K(X)/k.
+We will prove Theorem 11.2.1 shortly (§11.2.7). We ﬁrst show that it is useful
+by giving some immediate consequences. We seem to have immediately dim An
+k =
+n. However, our proof of Theorem 11.2.1 will go through this fact, so it isn’t really
+a consequence.
+A more substantive consequence is the following. If X is an irreducible k-
+variety, then dim X is the transcendence degree of the function ﬁeld (the stalk at
+the generic point) OX,η over k. Thus (as the generic point lies in all nonempty open
+sets) the dimension can be computed in any open set of X. (Warning: this is false
+without the ﬁnite type hypothesis, even in quite reasonable circumstances: let X
+be the two-point space Spec k[x](x), and let U consist of only the generic point, see
+Exercise 3.4.K.)
+Another consequence is a second proof of the Nullstellensatz 3.2.5.
+11.2.B. EXERCISE: THE NULLSTELLENSATZ FROM DIMENSION THEORY.
+Suppose
+A = k[x1, . . . , xn]/I. Show that the residue ﬁeld of any maximal ideal of A is a
+ﬁnite extension of k. (Hint: the maximal ideals correspond to dimension 0 points,
+which correspond to transcendence degree 0 ﬁnitely generated extensions of k, i.e.,
+ﬁnite extensions of k.)
+Yet another consequence is geometrically believable.
+11.2.C. EXERCISE. If π: X →Y is a dominant morphism of irreducible k-varieties,
+then dim X ≥dim Y. (This is false more generally: consider the inclusion of the
+generic point into an irreducible curve.)
+11.2.D. EXERCISE (PRACTICE WITH THE CONCEPT). Show that the three equations
+wz −xy = 0,
+wy −x2 = 0,
+xz −y2 = 0
+cut out an integral surface S in A4
+k. (You may recognize these equations from Ex-
+ercises 3.6.F and 8.2.A.) You might expect S to be a curve, because it is cut out by
+three equations in four-space. One of many ways to proceed: cut S into pieces.
+For example, show that D(w) ∼= Spec k[x, w]w. (You may recognize S as the afﬁne
+cone over the twisted cubic. The twisted cubic was deﬁned in Exercise 8.2.A.) It
+
+
+[[page 309]]
+November 18, 2017 draft
+309
+turns out that you need three equations to cut out this surface. The ﬁrst equa-
+tion cuts out a threefold in A4
+k (by Krull’s Principal Ideal Theorem 11.3.3, which
+we will meet soon). The second equation cuts out a surface: our surface, along
+with another surface. The third equation cuts out our surface, and removes the
+“extraneous component”. One last aside: notice once again that the cone over the
+quadric surface k[w, x, y, z]/(wz −xy) makes an appearance.)
+11.2.2. Deﬁnition: degree of a rational map of irreducible varieties.
+If π: X ""# Y
+is a dominant rational map of irreducible (hence integral) k-varieties of the same
+dimension, the degree of the ﬁeld extension is called the degree of the rational
+map. This readily extends if X is reducible: we add up the degrees on each of
+the components of X. If π is a rational map of integral afﬁne k-varieties of the
+same dimension that is not dominant we say the degree is 0. We will interpret
+this degree in terms of counting preimages of general points of Y in §24.5.10. Note
+that degree is multiplicative under composition: if ρ: Y ""# Z is a rational map
+of integral k-varieties of the same dimension, then deg(ρ ◦π) = deg(ρ) deg(π), as
+degrees of ﬁeld extensions are multiplicative in towers.
+11.2.3. Noether normalization.
+Our proof of Theorem 11.2.1 will use another important classical notion, Noether
+normalization.
+11.2.4. Noether Normalization Lemma. — Suppose A is an integral domain, ﬁnitely
+generated over a ﬁeld k. If tr. degk K(A) = n, then there are elements x1, ..., xn ∈A,
+algebraically independent over k, such that A is a ﬁnite (hence integral by Corollary 7.2.2)
+extension of k[x1, . . . , xn].
+The geometric content behind this result is that given any integral ﬁnite type
+afﬁne k-scheme X, we can ﬁnd a surjective ﬁnite morphism X →An
+k, where n is
+the transcendence degree of the function ﬁeld of X (over k). Surjectivity follows
+from the Lying Over Theorem 7.2.5, in particular Exercise 11.1.E. This interpreta-
+tion is sometimes called geometric Noether normalization. (See Remark 30.3.7 for a
+projective version of Noether normalization.)
+11.2.5. Nagata’s proof of the Noether Normalization Lemma 11.2.4.
+Suppose we can
+write A = k[y1, . . . , ym]/p, i.e., that A can be chosen to have m generators. Note
+that m ≥n. We show the result by induction on m. The base case m = n is
+immediate.
+Assume now that m > n, and that we have proved the result for smaller
+m. We will ﬁnd m −1 elements z1, ..., zm−1 of A such that A is ﬁnite over
+k[z1, . . . , zm−1]/q (i.e., the subring of A generated by z1, ..., zm−1, where the
+zi satisfy the relations given by the ideal q). Then by the inductive hypothesis,
+k[z1, . . . , zm−1]/q is ﬁnite over some k[x1, . . . , xn], and A is ﬁnite over k[z1, . . . , zm−1],
+
+
+[[page 310]]
+310
+The Rising Sea: Foundations of Algebraic Geometry
+so by Exercise 7.3.I, A is ﬁnite over k[x1, . . . , xn].
+A = k[y1, . . . , ym]/p
+ﬁnite
+k[z1, . . . , zm−1]/q
+ﬁnite
+k[x1, . . . , xn]
+As y1, ..., ym are algebraically dependent in A, there is some nonzero alge-
+braic relation f(y1, . . . , ym) = 0 among them (where f is a polynomial in m vari-
+ables over k).
+Let z1 = y1 −yr1
+m, z2 = y2 −yr2
+m, ..., zm−1 = ym−1 −yrm−1
+m
+, where r1, ...,
+rm−1 are positive integers to be chosen shortly. Then
+f(z1 + yr1
+m, z2 + yr2
+m, . . . , zm−1 + yrm−1
+m
+, ym) = 0.
+Then upon expanding this out, each monomial in f (as a polynomial in m variables)
+will yield a single term that is a constant times a power of ym (with no zi factors).
+By choosing the ri so that 0 ≪r1 ≪r2 ≪· · · ≪rm−1, we can ensure that the
+powers of ym appearing are all distinct, and so that in particular there is a leading
+term yN
+m, and all other terms (including those with factors of zi) are of smaller
+degree in ym. Thus we have described an integral dependence of ym on z1, ...,
+zm−1 as desired.
+□
+11.2.6. The geometry behind Nagata’s proof.
+Here is the geometric intuition be-
+hind Nagata’s argument. Suppose we have an n-dimensional variety in Am
+k with
+n < m, for example xy = 1 in A2. One approach is to hope the projection to a
+hyperplane is a ﬁnite morphism. In the case of xy = 1, if we projected to the x-
+axis, it wouldn’t be ﬁnite, roughly speaking because the asymptote x = 0 prevents
+the map from being closed (cf. Exercise 7.3.L). If we instead projected to a random
+line, we might hope that we would get rid of this problem, and indeed we usually
+can: this problem arises for only a ﬁnite number of directions. But we might have
+a problem if the ﬁeld were ﬁnite: perhaps the ﬁnite number of directions in which
+to project each have a problem. (You can show that if k is an inﬁnite ﬁeld, then the
+substitution in the above proof zi = yi −yri
+m can be replaced by the linear substitu-
+tion zi = yi −aiym where ai ∈k, and that for a nonempty Zariski-open choice of
+ai, we indeed obtain a ﬁnite morphism.) Nagata’s trick in general is to “jiggle” the
+variables in a nonlinear way, and this jiggling kills the nonﬁniteness of the map.
+11.2.7. Proof of Theorem 11.2.1 on dimension and transcendence degree.
+Suppose X is
+an integral afﬁne k-scheme of ﬁnite type. We show that dim X equals the transcen-
+dence degree n of its function ﬁeld, by induction on n. (The idea is that we reduce
+from X to An to a hypersurface in An to An−1.) Assume the result is known for all
+transcendence degrees less than n.
+By the Noether Normalization Lemma 11.2.4, there exists a surjective ﬁnite
+morphism X →An
+k. By Exercise 11.1.E, dim X = dim An
+k. If n = 0, we are done, as
+dim A0
+k = 0.
+
+
+[[page 311]]
+November 18, 2017 draft
+311
+We now show that dim An
+k = n for n > 0, by induction. Clearly dim An
+k ≥n,
+as we can describe a chain of irreducible subsets of length n: if x1, ..., xn are
+coordinates on An, consider the chain of ideals
+(0) ⊂(x1) ⊂· · · ⊂(x1, . . . , xn)
+in k[x1, . . . , xn]. Suppose we have a chain of prime ideals of length at least n + 1:
+(0) = p0 ⊂· · · ⊂pm.
+Choose any nonzero element g of p1, and let f be any irreducible factor of g lying
+in p1. Then replace p1 by (f). (Of course, p1 may have been (f) to begin with.) Then
+K(k[x1, . . . , xn]/(f(x1, . . . , xn))) has transcendence degree n −1, so by induction,
+dim k[x1, . . . , xn]/(f) = n −1,
+so dim k[x1, . . . , xn] ≤n, completing the proof.
+□
+11.2.E. EXERCISE (DIMENSION IS ADDITIVE FOR PRODUCTS OF FINITE TYPE k-SCHEMES).
+If X and Y are irreducible k-varieties, show that dim X×kY = dim X+dim Y. (Hint:
+If we had surjective ﬁnite morphisms X →Adim X
+k
+and Y →Adim Y
+k
+, we could con-
+struct a surjective ﬁnite morphism X ×k Y →Adim X+dim Y
+k
+.)
+11.2.8. Codimension is the difference of dimensions for irreducible varieties.
+Noether normalization will help us show that codimension is the difference of
+dimensions for irreducible varieties, i.e., that the inequality (11.1.4.1) is always an
+equality.
+11.2.9. Theorem. — Suppose X is a pure-dimensional k scheme locally of ﬁnite type
+(for example, an irreducible k-variety), Y is an irreducible closed subset, and η is the
+generic point of Y. Then dim Y + dim OX,η = dim X. Hence by Exercise 11.1.I, dim Y +
+codimX Y = dim X — inequality (11.1.4.1) is always an equality.
+Proving this will give us an excuse to introduce some useful notions, such
+as the Going-Down Theorem for ﬁnite extensions of integrally closed domains
+(Theorem 11.2.12). Before we begin the proof, we give an algebraic translation.
+11.2.F. EXERCISE.
+A ring A is called catenary if for every nested pair of prime
+ideals p ⊂q ⊂A, all maximal chains of prime ideals between p and q have the
+same length. (We will not use this term in any serious way later.) Show that if A is
+a localization of a ﬁnitely generated ring over a ﬁeld k, then A is catenary.
+11.2.10. Remark.
+Most rings arising naturally in algebraic geometry are catenary.
+Important examples include: localizations of ﬁnitely generated Z-algebras; com-
+plete Noetherian local rings; Dedekind domains; and Cohen-Macaulay rings (see
+§26.2.13). It is hard to give an example of a noncatenary ring; see for example
+[Stacks, tag 02JE] or [He].
+11.2.11. Proof of Theorem 11.2.9.
+11.2.G. EXERCISE.
+Reduce the proof of Theorem 11.2.9 to the following problem.
+If X is an irreducible afﬁne k-variety and Z is a closed irreducible subset maximal
+among those smaller than X (the only larger closed irreducible subset is X), then
+dim Z = dim X −1.
+
+
+[[page 312]]
+312
+The Rising Sea: Foundations of Algebraic Geometry
+Let d = dim X for convenience. By Noether normalization 11.2.4, we have a
+ﬁnite morphism π: X →Ad corresponding to a ﬁnite extension of rings. Then π(Z)
+is an irreducible closed subset of Ad (ﬁnite morphisms are closed, Exercise 7.3.M).
+11.2.H. EXERCISE. Show that it sufﬁces to show that π(Z) is a hypersurface. (Hint:
+the dimension of any hypersurface is d −1 by Theorem 11.2.1 on dimension and
+transcendence degree. Exercise 11.1.E implies that dim π−1(π(Z)) = dim π(Z). But
+be careful: Z is not π−1(π(Z)) in general.)
+Now if π(Z) is not a hypersurface, then it is properly contained in an irre-
+ducible hypersurface H, so by the Going-Down Theorem 11.2.12 for ﬁnite exten-
+sions of integrally closed domains (which we shall now prove), there is some
+closed irreducible subset Z′ of X properly containing Z, contradicting the maxi-
+mality of Z.
+□
+11.2.12. Theorem (Going-Down Theorem for ﬁnite extensions of integrally closed
+domains). — Suppose φ: B "→A is a ﬁnite extension of rings (so A is a ﬁnite B-module),
+B is an integrally closed domain, and A is an integral domain. Then given nested prime
+ideals q ⊂q′ of B, and a prime p′ of A lying over q′ (i.e., p′ ∩B = q′), there exists a prime
+p of A contained in p′, lying over q.
+As usual, you should sketch a geometric picture of the statement. This the-
+orem is usually stated about extending a chain of ideals, in the same way as the
+Going-Up Theorem (Exercise 7.2.F), and you may want to think this through. (An-
+other Going-Down Theorem, for ﬂat morphisms, will be given in Exercise 24.5.E.)
+This theorem is true more generally with “ﬁnite” replaced by “integral”; see
+[E, p. 291] (“Completion of the proof of 13.9”) for the extension of Theorem 11.2.12,
+or else see [AtM, Thm. 5.16] or [Mat1, Thm. 5(v)] for completely different proofs.
+See [E, Fig. 10.4] for an example (in the form of a picture) of why the “integrally
+closed” hypothesis on B cannot be removed.
+In the course of the proof, we will need the following fact. It is not hard, and
+we could prove it now, but we leave it until Exercise 11.3.D, because the proof uses
+a trick arising in Exercise 11.3.C.
+11.2.13. Proposition (prime avoidance). — Suppose p1, ..., pn are prime ideals of a
+ring A, and I is another ideal of A not contained in any pi. Then I is not contained in ∪pi:
+there is an element f ∈I not in any of the pi.
+(Can you give a geometric interpretation of this result? Can you ﬁgure out
+why it is called “prime avoidance”?)
+11.2.14. Proof of Theorem 11.2.12 (Going-Down Theorem for ﬁnite extensions of integrally
+closed domains).
+The proof uses Galois theory. Let L be the normal closure of
+K(A)/K(B) (the smallest subﬁeld of K(B) containing K(A), and that is mapped to
+itself by any automorphism over K(B)/K(B)). Let C be the integral closure of B in
+L (discussed in Exercise 9.7.I). Because A "→C is an integral extension, there is a
+prime Q of C lying over q ⊂B (by the Lying Over Theorem 7.2.5), and a prime
+Q′ of C containing Q lying over q′ (by the Going-Up Theorem, Exercise 7.2.F).
+Similarly, there is a prime P ′ of C lying over p′ ⊂A (and thus over q′ ⊂B). We
+would be done if P ′ = Q′ (just take p = Q ∩A), but this needn’t be the case.
+
+
+[[page 313]]
+November 18, 2017 draft
+313
+However, Lemma 11.2.15 below shows there is an automorphism σ of C over B,
+that sends Q′ to P ′, and then the image of σ(Q) in A will do the trick, completing
+the proof. The following diagram, in geometric terms, may help.
+Spec C/P ′
+E
+% &
+@❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+Spec C/Q′
+σ
+7
+! "
+%
+E
+Spec C/Q
+E
+! "
+% Spec C
+"
+L
+Spec A/p′
+"
+! "
+% ?! "
+%
+"
+Spec A
+"
+K(A)
+$!
+7
+Spec B/q′! "
+% Spec B/q! "
+% Spec B
+K(B)
+$!
+7
+11.2.15. Lemma. — Suppose B is an integrally closed domain, L/K(B) is a ﬁnite normal
+ﬁeld extension, and C is the integral closure of B in L. If q′ is a prime ideal of B, then
+automorphisms of L/K(B) act transitively on the prime ideals of C lying over q′.
+This result is often ﬁrst seen in number theory, with B = Z and L a Galois
+extension of Q.
+Proof. Let P and Q1 be two prime ideals of C lying over q′, and let Q2, ..., Qn be
+the prime ideals of C conjugate to Q1 (the image of Q1 under Aut(L/K(B))). If P
+is not one of the Qi, then P is not contained in any of the Qi. (Do you see why?
+Hint: Exercise 11.1.D or 11.1.E.) Hence by prime avoidance (Proposition 11.2.13),
+P is not contained in their union, so there is some a ∈P not contained in any Qi.
+Thus no conjugate of a can be contained in Q1, so the norm NL/K(B)(a) ∈B is
+not contained in Q1 ∩B = q′. (Recall: If L/K(B) is separable, the norm is just
+the product of the conjugates. But even if L/K(B) is not separable, the norm is
+the product of conjugates to the appropriate power, because we can factor L/K(B)
+as a separable extension followed by a purely inseparable extension, or because
+we can take an explicit basis for the extension and calculate the norm of a.) But
+since a ∈P, its norm lies in P, but also in B, and hence in P ∩B = q′, yielding a
+contradiction.
+□
+We end with three exercises which may give you practice and enlightenment.
+11.2.I. EXERCISE/DEFINITION. Suppose p is a closed point of a locally ﬁnite type
+k-scheme X. Show that the following three integers are the same:
+(a) the largest dimension of an irreducible component of X containing p;
+(b) dim OX,p;
+(c) codimp X.
+We call this the dimension of X at p. Use (a) to show that this function on X is an
+upper semicontinuous function on the closed points of X. (The Zariski topology on
+the closed points of a ﬁnite type k-scheme in the obvious way: closed subsets are
+cut out by equations. A case of this already arose in §7.4.5.)
+
+
+[[page 314]]
+314
+The Rising Sea: Foundations of Algebraic Geometry
+11.2.J. EXERCISE (THE DIMENSION OF A LOCALLY FINITE TYPE k-SCHEME IS PRE-
+SERVED BY ANY FIELD EXTENSION, CF. EXERCISE 11.1.G(A)).
+Suppose X is a
+locally ﬁnite type k-scheme of pure dimension n, and K/k is a ﬁeld extension (not
+necessarily algebraic). Show that XK has pure dimension n. Hint: Reduce to the
+case where X is afﬁne, so say X = Spec A. Reduce to the case where A is an integral
+domain. Show (using the axiom of choice) that K/k can be written as an algebraic
+extension of a purely transcendental extension. Hence by Exercise 11.1.G(a), it
+sufﬁces to deal with the case where K/k is purely transcendental, say with tran-
+scendence basis {ei}i∈I (possibly inﬁnite). Show that A′ := A ⊗k K is an integral
+domain, by interpreting it as a certain localization of the domain A[{ei}]. If t1, ...,
+td is a transcendence basis for K(A)/k, show that {ei}∪{tj} is a transcendence basis
+for K(A′)/k. Show that {tj} is a transcendence basis for K(A′)/K.
+Exercise 11.2.J is conceptually very useful.
+For example, if X is described
+by some equations with Q-coefﬁcients, the dimension of X doesn’t depend on
+whether we consider it as a Q-scheme or as a C-scheme.
+11.2.16. Remark. Unlike Exercise 11.1.G, Exercise 11.2.J has ﬁnite type hypotheses
+on X. It is not true that if X is an arbitrary k-scheme of pure dimension n, and K/k
+is an arbitrary extension, then Xk necessarily has pure dimension n. For example,
+you can show that dim k(x) ⊗k k(y) = 1 using the same ideas as in Exercise 9.2.K.
+11.2.17. ⋆Lines on hypersurfaces, part 1.
+Notice: although dimension theory is
+not central to the following statement, it is essential to the proof.
+11.2.K. ENLIGHTENING STRENUOUS EXERCISE: MOST SURFACES IN THREE-SPACE
+OF DEGREE d > 3 HAVE NO LINES. In this exercise, we work over an algebraically
+closed ﬁeld k. For any d > 3, show that most degree d surfaces in P3 contain no
+lines. Here, “most” means “all closed points of a Zariski-open subset of the param-
+eter space for degree d homogeneous polynomials in 4 variables, up to scalars”. As
+there are
+)d+3
+3
+*
+such monomials, the degree d hypersurfaces are parametrized by
+P(
+d+3
+3 )−1 (see Remark 4.5.3). Hint: Construct an incidence correspondence
+X = {(ℓ, H) : [ℓ] ∈G(1, 3), [H] ∈P(
+d+3
+3 )−1, ℓ⊂H},
+parametrizing lines in P3 contained in a hypersurface: deﬁne a closed subscheme
+X of P(
+d+3
+3 )−1 × G(1, 3) that makes this notion precise. (Recall that G(1, 3) is a
+Grassmannian.) Show that X is a P(
+d+3
+3 )−1−(d+1)-bundle over G(1, 3). (Possible
+hint for this: how many degree d hypersurfaces contain the line x = y = 0?)
+Show that dim G(1, 3) = 4 (see §6.7: G(1, 3) has an open cover by A4’s). Show that
+dim X =
+)d+3
+3
+*
+−1−(d+1)+4. Show that the image of the projection X →P(
+d+3
+3 )−1
+
+
+[[page 315]]
+November 18, 2017 draft
+315
+must lie in a proper closed subset. The following diagram may help.
+dim
+)d+3
+3
+*
+−1 −(d + 1) + 4
+X
+P(d+3
+3 )−1−(d+1)
+0❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+*❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦
+P(
+d+3
+3 )−1
+G(1, 3)
+dim 4
+(The argument readily generalizes to show that if d > 2n−3, then “most” degree d
+hypersurfaces in Pn have no lines. The case n = 1 and n = 2 are trivial but worth
+thinking through.)
+11.2.18. Side Remark.
+If you do the previous Exercise, your dimension count will
+suggest the true facts that degree 1 hypersurfaces — i.e., hyperplanes — have 2-
+dimensional families of lines, and that most degree 2 hypersurfaces have 1-dimensional
+families (rulings) of lines, as shown in Exercise 8.2.M. They will also suggest that
+most degree 3 hypersurfaces contain a ﬁnite number of lines, which reﬂects the
+celebrated fact that regular cubic surfaces over an algebraically closed ﬁeld always
+contain 27 lines (Theorem 27.1.1), and we will use this “incidence correspondence”
+or “incidence variety” to prove it (§27.4). The statement about quartic surfaces gen-
+eralizes to the Noether-Lefschetz Theorem implying that a very general surface of
+degree d at least 4 contains no curves that are not the intersection of the surface
+with a hypersurface, see [Lef, GH2]. “Very general” means that in the parameter
+space (in this case, the projective space parametrizing surfaces of degree d), the
+statement is true away from a countable union of proper Zariski-closed subsets.
+Like “general”, (which was deﬁned in §9.3.6), “very general” is a weaker version
+of the phrase “almost every”.
+11.3 Codimension one miracles: Krull’s and Hartogs’s Theorems
+In this section, we will explore a number of results related to codimension
+one. We introduce two results that apply in more general situations, and link
+functions and the codimension one points where they vanish: Krull’s Principal
+Ideal Theorem 11.3.3, and Algebraic Hartogs’s Lemma 11.3.11. We will ﬁnd these
+two theorems very useful. For example, Krull’s Principal Ideal Theorem will help
+us compute codimensions, and will show us that codimension can behave oddly,
+and Algebraic Hartogs’s Lemma will give us a useful characterization of unique
+factorization domains (Proposition 11.3.5). The results in this section will require
+(locally) Noetherian hypotheses. They are harder, in that the proofs are technical,
+and don’t shed much light on the uses of the results. Thus it is more important to
+understand how to use these results than to be familiar with their proofs.
+11.3.1. Krull’s Principal Ideal Theorem. In a vector space, a single linear equation
+always cuts out a subspace of codimension 0 or 1 (and codimension 0 occurs only
+when the equation is 0). The Principal Ideal Theorem, due to W. Krull, generalizes
+this linear algebra fact.
+
+
+[[page 316]]
+316
+The Rising Sea: Foundations of Algebraic Geometry
+11.3.2. Krull’s Principal Ideal Theorem (geometric version). — Suppose X is a
+locally Noetherian scheme, and f is a function. The irreducible components of V(f) are
+codimension 0 or 1.
+This is clearly a consequence of the following algebraic statement. You know
+enough to prove it for varieties (see Exercise 11.3.H), which is where we will use
+it most often. The full proof is technical, and included in §11.5 (see §11.5.2) only to
+show you that it isn’t excessively long.
+11.3.3. Krull’s Principal Ideal Theorem (algebraic version). — Suppose A is a
+Noetherian ring, and f ∈A. Then every prime p minimal among those containing f has
+codimension at most 1. If furthermore f is not a zerodivisor, then every such prime p
+containing f has codimension precisely 1.
+For example, locally principal closed subschemes have “codimension 0 or 1”,
+and effective Cartier divisors have “pure codimension 1”. Here is another exam-
+ple, that you could certainly prove directly, without the Principal Ideal Theorem.
+11.3.A. EXERCISE.
+Show that an irreducible homogeneous polynomial in n + 1
+variables over a ﬁeld k describes an integral scheme of dimension n −1 in Pn
+k.
+11.3.B. EXERCISE.
+Suppose (A, m) is a Noetherian local ring, and f ∈m. Show
+that dim A/(f) ≥dim A −1.
+11.3.C. IMPORTANT EXERCISE (TO BE USED REPEATEDLY). This is a cool argument.
+(a) (Hypersurfaces meet everything of dimension at least 1 in projective space, unlike in
+afﬁne space.) Suppose X is a closed subset of Pn
+k of dimension at least 1, and H
+is a nonempty hypersurface in Pn
+k. Show that H meets X. (Hint: note that the
+afﬁne cone over H contains the origin in An+1
+k
+. Apply Krull’s Principal Ideal The-
+orem 11.3.3 to the cone over X.)
+(b) Suppose X "→Pn
+k is a closed subset of dimension r. Show that any codimension
+r linear space meets X. Hint: Reﬁne your argument in (a). (Exercise 11.3.F general-
+izes this to show that any two things in projective space that you would expect to
+meet for dimensional reasons do in fact meet.)
+(c) Show further that there is an intersection of r+1 nonempty hypersurfaces miss-
+ing X. (The key step: show that there is a hypersurface of sufﬁciently high degree
+that doesn’t contain any generic point of X. Show this by induction on the number
+of generic points. To get from m to m + 1: take a hypersurface not vanishing on
+p1, ..., pm. If it doesn’t vanish on pm+1, we are done. Otherwise, call this hyper-
+surface fm+1. Do something similar with m + 1 replaced by i for each 1 ≤i ≤m.
+Then consider ,
+i f1 · · · ^fi · · · fm+1.) If k is inﬁnite, show that there is a codimen-
+sion r + 1 linear subspace missing X. (The key step: show that there is a hyperplane
+not containing any generic point of a component of X.)
+(d) If k is an inﬁnite ﬁeld, show that there is an intersection of r hyperplanes meet-
+ing X in a ﬁnite number of points. (We will see in Exercise 12.4.C that if k = k,
+for “most” choices of these r hyperplanes, this intersection is reduced, and in Ex-
+ercise 18.6.N that the number of points is the “degree” of X. But ﬁrst of course we
+must deﬁne “degree”.)
+
+
+[[page 317]]
+November 18, 2017 draft
+317
+The following exercise has nothing to do with the Principal Ideal Theorem,
+but its solution is similar to that of Exercise 11.3.C(c) (and you may wish to solve
+it ﬁrst).
+11.3.D. EXERCISE.
+Prove Proposition 11.2.13 (prime avoidance). Hint: by induc-
+tion on n. Don’t look in the literature — you might ﬁnd a much longer argument.
+11.3.E. EXERCISE (BOUND ON CODIMENSION OF INTERSECTIONS IN An
+k ).
+Let k
+be a ﬁeld. Suppose X and Y are equidimensional closed subvarieties (possibly
+singular) of codimension m and n respectively in Ad
+k. Show that every component
+of X ∩Y has codimension at most m + n in Ad
+k as follows. Show that the diagonal
+Ad
+k ∼= ∆⊂Ad
+k ×k Ad
+k is a regular embedding of codimension d. (You will quickly
+guess the d equations for ∆.) Figure out how to identify the intersection of X and
+Y in Ad with the intersection of X × Y with ∆in Ad ×k Ad
+k. Then show that locally,
+X∩Y is cut out in X×Y by d equations. Use Krull’s Principal Ideal Theorem 11.3.3.
+You will also need Exercise 11.2.E. (See Exercise 12.2.M for a generalization.)
+11.3.F. FUN EXERCISE (GENERALIZING EXERCISE 11.3.C(B)).
+Suppose X and Y
+are equidimensional subvarieties of Pn of codimensions d and e respectively, and
+d + e ≤n. Show that X and Y intersect. Hint: apply Exercise 11.3.E to the afﬁne
+cones of X and Y. Recall the argument you used in Exercise 11.3.C(a) or (b).
+11.3.G. USEFUL EXERCISE.
+Suppose f is an element of a Noetherian ring A, con-
+tained in no codimension zero or one prime ideals. Show that f is invertible. (Hint:
+if a function vanishes nowhere, it is invertible, by Exercise 4.3.G(b).)
+11.3.4. A useful characterization of unique factorization domains.
+We can use Krull’s Principal Ideal Theorem to prove one of the four useful
+criteria for unique factorization domains, promised in §5.4.6.
+11.3.5. Proposition. — Suppose that A is a Noetherian integral domain. Then A is a
+unique factorization domain if and only if all codimension 1 prime ideals are principal.
+This contains Lemma 11.1.6 and (in some sense) its converse. (In fact this result
+is true even without Noetherian hypotheses, without much more work; see [Ka,
+Thm. 5, p. 4].)
+Proof. One direction is Lemma 11.1.6: if A is a unique factorization domain, then
+all codimension 1 prime ideals are principal. So we assume conversely that all
+codimension 1 prime ideals of A are principal, and we will show that A is a unique
+factorization domain. Now each codimension one prime ideal, being principal, is
+generated by a prime element, which is unique up to multiplication by a unit. All
+prime elements of a ring are irreducible, by the usual argument. (Suppose p ∈A
+is prime, and p = ab, with a, b ∈A \ {0}. Then by primality of the ideal (p),
+either a or b is in (p), say without loss of generality a = kp. Then p = kpb,
+from which 1 = bk, from which b is unit. Thus p is irreducible.) Conversely, if
+a ∈A is irreducible, then by the Principal Ideal Theorem 11.3.3, V(a) contains
+some codimension one point [(p)], so a ∈(p), say a = kp. But by irreducibility of
+a, as p is not a unit, k must be a unit, from which (a) = (p), so a is prime. Thus we
+have shown that the prime elements are the irreducible elements (and incidentally,
+
+
+[[page 318]]
+318
+The Rising Sea: Foundations of Algebraic Geometry
+that they are, up to multiplicative units, in correspondence with the codimension
+one prime ideals).
+Finally, A is a unique factorization domain by the usual argument: each non-
+unit nonzero element can be factored into a ﬁnite number of irreducibles, and
+the uniqueness of such a factorization can be shown using the fact that those irre-
+ducibles are also prime.
+□
+11.3.6. Generalizing Krull to more equations.
+The following generalization of
+Krull’s Principal Ideal Theorem looks like it might follow by induction from Krull,
+but it is more subtle. A proof is given in §11.5.3.
+11.3.7. Krull’s Height Theorem. — Suppose X = Spec A where A is Noetherian,
+and Z is an irreducible component of V(r1, . . . , rℓ), where r1, . . . , rℓ∈A. Then the
+codimension of Z is at most ℓ.
+(As mentioned in §11.1.4, height is another common word for codimension.)
+11.3.H. EXERCISE.
+Prove Krull’s Height Theorem 11.3.7 (and hence Krull’s Prin-
+cipal Ideal Theorem 11.3.3) in the special case where X is an irreducible afﬁne va-
+riety, i.e., if A is ﬁnitely generated domain over some ﬁeld k. Show that dim Z ≥
+dim X −ℓ. Hint: Theorem 11.2.9. It can help to localize A so that Z = V(r1, . . . , rℓ).
+11.3.I. IMPORTANT EXERCISE. Suppose (A, m) is a Noetherian local ring.
+(a) (Noetherian local rings have ﬁnite dimension, promised in Remark 11.1.8) Use Krull’s
+Height Theorem 11.3.7 to prove that if there are g1, ..., gℓsuch that V(g1, . . . , gℓ) =
+{[m]}, then dim A ≤ℓ. Hence show that A has ﬁnite dimension. (For comparison,
+Noetherian rings in general may have inﬁnite dimension, see Exercise 11.1.K.)
+(b) Let d = dim A. Show that there exist g1, . .., gd ∈A such that V(g1, . . . , gd) =
+{[m]}. Hint: use induction on d. Find an equation gd knocking the dimension down
+by 1, i.e., dim A/(gd) = dim A−1. Suppose p1, ... pn correspond to the irreducible
+components of Spec A of dimension d, and qi ⊃pi are prime ideals corresponding
+to irreducible closed subsets of codimension 1 and dimension d −1. Use prime
+avoidance (Proposition 11.2.13) to ﬁnd hi ∈qi \ ∪n
+j=1pj. Let gd = "n
+i=1 hi.
+11.3.8. Deﬁnition. The geometric translation of the above exercise is the following.
+Given a d-dimensional “germ of a reasonable space” around a point p, p can be
+cut out set-theoretically by d equations, and we always need at least d equations.
+These d elements of A are called a system of parameters for the Noetherian local
+ring (A, m).
+11.3.9. ⋆Pathologies of the notion of “codimension”. We can use Krull’s Princi-
+pal Ideal Theorem to produce the example of pathology in the notion of codimen-
+sion promised earlier this chapter. Let A = k[x](x)[t]. In other words, elements
+of A are polynomials in t, whose coefﬁcients are quotients of polynomials in x,
+where no factors of x appear in the denominator. (Warning: A is not k[x, t](x).)
+Clearly, A is an integral domain, so xt −1 is not a zero divisor. You can verify that
+A/(xt −1) ∼= k[x](x)[1/x] ∼= k(x) — “in k[x](x), we may divide by everything but x,
+and now we are allowed to divide by x as well” — so A/(xt −1) is a ﬁeld. Thus
+(xt−1) is not just prime but also maximal. By Krull’s theorem, (xt−1) is codimen-
+sion 1. Thus (0) ⊂(xt −1) is a maximal chain. However, A has dimension at least
+
+
+[[page 319]]
+November 18, 2017 draft
+319
+2: (0) ⊂(t) ⊂(x, t) is a chain of prime ideals of length 2. (In fact, A has dimension
+precisely 2, although we don’t need this fact in order to observe the pathology.)
+Thus we have a codimension 1 prime in a dimension 2 ring that is dimension 0.
+Here is a picture of this partially ordered set of ideals.
+(x, t)
+(t)
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+(xt −1)
+✇✇✇✇✇✇✇✇✇
+(0)
+This example comes from geometry, and it is enlightening to draw a picture, see
+Figure 11.2. Spec k[x](x) corresponds to a “germ” of A1
+k near the origin, and Spec k[x](x)[t]
+corresponds to “this × the afﬁne line”. You may be able to see from the picture
+some motivation for this pathology — V(xt−1) doesn’t meet V(x), so it can’t have
+any specialization on V(x), and there is nowhere else for V(xt −1) to specialize.
+It is disturbing that this misbehavior turns up even in a relatively benign-looking
+ring.
+V(x)
+Spec k[x](x)
+Spec k[x](x)[t]
+V(xt −1)
+FIGURE 11.2. Dimension and codimension behave oddly on the
+surface Spec k[x](x)[t]
+11.3.10. Algebraic Hartogs’s Lemma for Noetherian normal schemes.
+Hartogs’s Lemma in several complex variables states (informally) that a holo-
+morphic function deﬁned away from a codimension two set can be extended over
+
+
+[[page 320]]
+320
+The Rising Sea: Foundations of Algebraic Geometry
+that. We now describe an algebraic analog, for Noetherian normal schemes. (It
+may also be proﬁtably compared to the Second Riemann Extension Theorem.) We
+will use this repeatedly and relentlessly when connecting line bundles and divi-
+sors.
+11.3.11. Algebraic Hartogs’s Lemma. — Suppose A is a integrally closed Noetherian
+integral domain. Then
+A = ∩p codimension 1Ap.
+The equality takes place in K(A); recall that any localization of an integral
+domain A is naturally a subset of K(A) (Exercise 1.3.C). Warning: few people call
+this Algebraic Hartogs’s Lemma. I call it this because it parallels the statement in
+complex geometry.
+One might say that if f ∈K(A) does not lie in Ap where p has codimension
+1, then f has a pole at [p], and if f ∈K(A) lies in pAp where p has codimension 1,
+then f has a zero at [p]. It is worth geometrically interpreting Algebraic Hartogs’s
+Lemma as saying that a rational function on a Noetherian normal scheme with no poles
+is in fact regular (an element of A). Informally: “Noetherian normal schemes have
+the Hartogs property.” (We will properly deﬁne zeros and poles in §12.5.7, see also
+Exercise 12.5.H.)
+One can state Algebraic Hartogs’s Lemma more generally in the case that
+Spec A is a Noetherian normal scheme, meaning that A is a product of Noether-
+ian normal integral domains; the reader may wish to do so.
+Another generalization (and something closer to the “right” statement) is that
+if A is a subring of a ﬁeld K, then the integral closure of A in K is the intersection
+of all valuation rings of K containing A; see [AtM, Cor. 5.22] for explanation and
+proof.
+11.3.12. ⋆⋆Proof. (This proof may be stated completely algebraically, but we state
+it as geometrically as possible, at the expense of making it longer. See [Stacks, tag
+031T] for another proof using Serre’s criterion for normality, which we prove in
+§26.3.) The left side is obviously contained in the right, so assume some x lies in
+every Ap but not in A. As in the proof of Proposition 5.4.2, we measure the failure
+of x to be a function (an element of Spec A) with the “ideal of denominators” I of
+x:
+I := {r ∈A : rx ∈A}.
+(As an important remark not necessary for the proof: it is helpful to interpret the
+ideal of denominators as scheme-theoretically measuring the failure of x to be reg-
+ular, or better, giving a scheme-theoretic structure to the locus where x is not regu-
+lar.) As 1 /∈I, we have I ̸= A. Choose a minimal prime q containing I.
+Our second step in obtaining a contradiction is to focus near the point [q], i.e.,
+focus attention on Aq rather than A, and as a byproduct notice that codim q >
+1. The construction of the ideal of denominators behaves well with respect to
+localization — if p is any prime, then the ideal of denominators of x in Ap is Ip,
+and it again measures “’the failure of Algebraic Hartogs’s Lemma for x,” this time
+in Ap. But Algebraic Hartogs’s Lemma is vacuously true for dimension 1 rings,
+so no codimension 1 prime contains I. Thus q has codimension at least 2. By
+localizing at q, we can assume that A is a local ring with maximal ideal q, and that
+q is the only prime containing I.
+
+
+[[page 321]]
+November 18, 2017 draft
+321
+In the third step, we construct a suitable multiple z of x that is still not a func-
+tion on Spec A, such that multiplying z by anything vanishing at [q] results in a
+function. (Translation: z /∈A, but zq ⊂A.) As q is the only prime containing I,
+√
+I = q (Exercise 3.4.F), so as q is ﬁnitely generated, there is some n with I ⊃qn (do
+you see why?). Take the minimal such n, so I ̸⊃qn−1, and choose any y ∈qn−1 −I.
+Let z = yx. As y /∈I, z /∈A. On the other hand, yq ⊂qn ⊂I, so zq ⊂Ix ⊂A, so zq
+is an ideal of A, completing this step.
+Finally, we have two cases: either there is function vanishing on [q] that, when
+multiplied by z, doesn’t vanish on [q]; or else every function vanishing on [q], mul-
+tiplied by z, still vanishes on [q]. Translation: (i) either zq is contained in q, or (ii) it
+is not.
+(i) If zq ⊂q, then we would have a ﬁnitely generated A-module (namely q)
+with a faithful A[z]-action, forcing z to be integral over A (and hence in A, as A is
+integrally closed) by Exercise 7.2.I, yielding a contradiction.
+(ii) If zq is an ideal of A not contained in the unique maximal ideal q, then it
+must be A! Thus zq = A from which q = A(1/z), from which q is principal. But
+then codim q = dim A ≤dimA/q q/q2 ≤1 (the inequality coming from principality
+of q), contradicting codim q ≥2.
+□
+11.3.13. ⋆Lines on hypersurfaces, part 2.
+(Part 1 was §11.2.17.) We now give a
+geometric application of Krull’s Principal Ideal Theorem 11.3.3, applied through
+Exercise 11.3.C(a). Throughout, we work over an algebraically closed ﬁeld k.
+11.3.J. EXERCISE.
+(a) Suppose
+f(x0, . . . , xn) = fd(x1, . . . , xn) + x0fd−1(x1, . . . , xn) + · · · + xd−1
+0
+f1(x1, . . . , xn)
+is a homogeneous degree d polynomial (so deg fi = i) cutting out a hypersur-
+face X in Pn containing p := [1, 0, . . . , 0]. Show that there is a line through p
+contained in X if and only if f1 = f2 = · · · = fd = 0 has a common zero in
+Pn−1 = Proj k[x1, . . . , xn]. (Hint: given a common zero [a1, . . . , an] ∈Pn−1, show
+that line joining p to [0, a1, . . . , an] is contained in X.)
+(b) If d ≤n −1, show that through any point p ∈X, there is a line contained in X.
+Hint: Exercise 11.3.C(a).
+(c) If d ≥n, show that for “most hypersurfaces” X of degree d in Pn (for all
+hypersurfaces whose corresponding point in the parameter space P(
+n+d
+d )−1 — cf.
+Remark 4.5.3 and Exercise 8.2.K — lies in some nonempty Zariski-open subset),
+“most points p ∈X” (all points in a nonempty dense Zariski-open subset of X)
+have no lines in X passing through them. (Hint: ﬁrst show that there is a single p
+in a single X contained in no line. Chevalley’s Theorem 7.4.2 may help.)
+11.3.14. Remark. A projective (or proper) k-variety X is uniruled if every point p ∈
+X is contained in some P1 ⊂X. (We won’t use this word beyond this remark.) Part
+(b) shows that all hypersurfaces of degree at most n−1 are uniruled. One can show
+(using methods beyond what we know now, see [Ko1, Cor. IV.1.11]) that if char k =
+0, then every smooth hypersurface of degree at least n + 1 in Pn
+k is not uniruled
+(thus making the open set in (c) explicit). Furthermore, smooth hypersurfaces
+of degree n are uniruled, but covered by conics rather than lines. Thus there is
+
+
+[[page 322]]
+322
+The Rising Sea: Foundations of Algebraic Geometry
+a strong difference in how hypersurfaces, behave depending on how the degree
+relates to n + 1. This is true in many other ways as well. Smooth hypersurfaces
+of degree less than n + 1 are examples of Fano varieties; smooth hypersurfaces of
+degree n + 1 are examples of Calabi-Yau varieties (with the possible exception of
+n = 1, depending on the deﬁnition); and smooth hypersurfaces of degree greater
+than n + 1 are examples of general type varieties. We deﬁne these terms in §21.5.5.
+11.4 Dimensions of ﬁbers of morphisms of varieties
+In this section, we show that the dimensions of ﬁbers of morphisms of varieties
+behave in a way you might expect from our geometric intuition. The reason we
+have waited until now to discuss this is because we will use Theorem 11.2.9 (for
+varieties, codimension is the difference of dimensions). We discuss generalizations
+in §11.4.5.
+Recall that a function f from a topological space X to R is upper semicontin-
+uous if for each x ∈R, f−1((−∞, x)) is open. Informally: the function can jump
+“up” upon taking limits. Our upper semicontinuous functions will map to Z, so
+informally functions jump “up” on closed subsets. Similarly, f is lower semicon-
+tinuous if x ∈R, f−1((x, ∞)) is open.
+Before we begin, let’s make sure we are on the same page with respect to our
+intuition. Elimination theory (Theorem 7.4.7) tells us that the projection π: Pn
+A →
+Spec A is closed. We can interpret this as follows. A closed subset X of Pn
+A is cut
+out by a bunch of homogeneous equations in n + 1 variables (over A). The image
+of X is the subset of Spec A where these equations have a common nontrivial solu-
+tion. If we try hard enough, we can describe this by saying that the existence of a
+nontrivial solution (or the existence of a preimage of a point under π: X →Spec A)
+is an “upper semicontinuous” fact. More generally, your intuition might tell you
+that the locus where a number of homogeneous polynomials in n + 1 variables
+over A have a solution space (in Pn
+A) of dimension at least d should be a closed
+subset of Spec A. (As a special case, consider linear equations. The condition for
+m linear equations in n+1 variables to have a solution space of dimension at least
+d + 1 is a closed condition on the coefﬁcients — do you see why, using linear al-
+gebra?) This intuition will be correct, and will use properness in a fundamental
+way (Theorem 11.4.2(b)). We will also make sense of upper semicontinuity in ﬁber
+dimension on the source (Theorem 11.4.2(a)). A useful example to think through
+is the map from the xy-plane to the xz-plane (Spec k[x, y] →Spec k[x, z]), given by
+(x, z) (→(x, xy). (This example also came up in §7.4.1.)
+We begin our substantive discussion with an inequality that holds more gen-
+erally in the locally Noetherian setting.
+11.4.A. KEY EXERCISE (CODIMENSION BEHAVES AS YOU MIGHT EXPECT FOR A
+MORPHISM, OR “FIBER DIMENSIONS CAN NEVER BE LOWER THAN EXPECTED”).
+Suppose π: X →Y is a morphism of locally Noetherian schemes, and p ∈X and
+q ∈Y are points such that q = π(p). Show that
+codimX p ≤codimY q + codimπ−1(q) p
+
+
+[[page 323]]
+November 18, 2017 draft
+323
+(see Figure 11.3). Hint: take a system of parameters (Deﬁnition 11.3.8) for q “in Y”,
+and a system of parameters for p “in π−1(q)”, and use them to ﬁnd codimY q +
+codimπ−1(q) p elements of OX,p cutting out p = {[m]} in Spec OX,p. Use Exer-
+cise 11.3.I.
+FIGURE 11.3. Exercise 11.4.A: the codimension of a point in the
+total space is bounded by the sum of the codimension of the point
+in the ﬁber plus the codimension of the image in the target
+Does Exercise 11.4.A agree with your geometric intuition? You should be able
+to come up with enlightening examples where equality holds, and where equality
+fails. We will see that equality always holds for sufﬁciently nice — ﬂat — mor-
+phisms, see Proposition 24.5.6.
+We now show that the inequality of Exercise 11.4.A is actually an equality over
+“most of Y” if Y is an irreducible variety.
+11.4.1. Theorem. — Suppose π: X →Y is a (necessarily ﬁnite type) morphism of
+irreducible k-varieties, with dim X = m and dim Y = n. Then there exists a nonempty
+open subset U ⊂Y such that for all q ∈U, the ﬁber over q has pure dimension m −n, or
+is empty.
+(Unimportant remark: the empty set technically has pure dimension m −n —
+every irreducible component of the empty set has dimension m−n. This makes
+the statement a bit cleaner.)
+Proof. We begin with three quick reductions. (i) By shrinking Y if necessary, we
+may assume that Y is afﬁne, say Spec B. (ii) We may also assume that X is afﬁne,
+say Spec A. (Reason: cover X with a ﬁnite number of afﬁne open subsets X1, ..., Xa,
+and take the intersection of the U’s for each of the π|Xi.) (iii) If π is not dominant,
+then we are done, as the image misses a dense open subset U of Spec B. So we
+assume now that π is dominant.
+In order to motivate the rest of the argument, we describe our goal. We will
+produce a nonempty distinguished open subset U of Spec B so that π−1(U) →U
+
+
+[[page 324]]
+324
+The Rising Sea: Foundations of Algebraic Geometry
+factors through Am−n
+U
+:= Am−n
+k
+×k U via a ﬁnite surjective morphism:
+(11.4.1.1)
+Spec A
+π
+"
+π−1(U)
+$ #
+open emb.
+(
+ﬁnite surj.
+"
+Am−n
+U
+"
+Spec B
+U
+$ #
+open emb.
+(
+11.4.B. EXERCISE.
+Show that this sufﬁces to prove the Proposition. (Hint: Use
+Exercise 11.4.A, and Theorem 11.2.9 that codimension is the difference of dimen-
+sions for varieties, to show that each component of the ﬁber over a point of U has
+dimension at least m −n. Show that any irreducible variety mapping ﬁnitely to
+Am−n
+κ
+has dimension at most m −n.)
+So we now work to build (11.4.1.1). We begin by noting that we have inclu-
+sions of B into both A and K(B), and from both A and K(B) into K(A). The maps
+from A and K(B) into K(A) both factor through A ⊗B K(B) (whose Spec is the
+generic ﬁber of π), so the maps from both A and K(B) to A ⊗B K(B) must be inclu-
+sions.
+(11.4.1.2)
+K(A)
+A! "
+%
+' (
+R❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+❥
+A ⊗B K(B)
+Is
+s
+s
+s
+s
+s
+s
+s
+s
+s
+B! "
+%
+$!
+7
+K(B)
+$!
+7
+)*
+S✆✆✆✆✆✆✆✆✆✆✆✆✆✆✆✆✆
+Clearly K(A) ⊗B K(B) = K(A) (as A ⊗B K(B) can be interpreted as taking A
+and inverting those nonzero elements of B), and A ⊗B K(B) is a ﬁnitely generated
+algebra over the ﬁeld K(B).
+By transcendence theory (Exercise 11.2.A), K(A) has transcendence degree
+m −n over K(B) (as K(A) has transcendence degree m over k, and K(B) has tran-
+scendence degree n over k). Thus by Noether normalization 11.2.4, we can ﬁnd
+elements t1, . . . , tm−n ∈A ⊗B K(B), algebraically independent over K(B), such
+that A ⊗B K(B) is integral over K(B)[t1, . . . , tm−n].
+Now, we can think of the elements ti ∈A ⊗B K(B) as fractions, with numera-
+tors in A and (nonzero) denominators in B. If f is the product of the denominators
+appearing for each ti, then by replacing B by Bf (replacing Spec B by its distin-
+guished open subset D(f)), we may assume that the ti are all in A. Thus (after
+sloppily renaming Bf as B, and Af as A) we can trim and extend (11.4.1.2) to the
+
+
+[[page 325]]
+November 18, 2017 draft
+325
+following.
+A! "
+% A ⊗B K(B)
+B[t1, . . . , tm−n]! "
+%
+$!
+7
+K(B)[t1, . . . , tm−n]
+$!
+integral
+7
+B! "
+%
+$!
+7
+K(B)
+$!
+7
+Now A is ﬁnitely generated over B, and hence over B[t1, . . . , tm−n], say by
+u1, . . . , uq. Noether normalization implies that each ui satisﬁes some monic equa-
+tion fi(ui) = 0, where fi ∈K(B)[t1, . . . , tm−n][t]. The coefﬁcients of fi are a pri-
+ori fractions in B, but by multiplying by all those denominators, we can assume
+each fi ∈B[t1, . . . , tm−n][t]. Let b ∈B be the product of the leading coefﬁcients
+of all the fi. If U = D(b) (the locus where b is invertible), then over U, the fi
+(can be taken to) have leading coefﬁcient 1, so the ui (in Ab) are integral over
+Bb[t1, . . . , tm−n]. Thus Spec Ab →Spec Bb[t1, . . . , tm−n] is ﬁnite and surjective
+(the latter by the Lying Over Theorem 7.2.5).
+We have now constructed (11.4.1.1), as desired.
+□
+There are a couple of things worth pointing out about the proof. First, this
+result is interesting (and almost exclusively used) for classical varieties over a ﬁeld
+k. But the proof of it uses the theory of varieties over another ﬁeld, notably the
+function ﬁeld K(B). This is an example of how the introduction of generic points
+to algebraic geometry is useful even for considering more “classical” questions.
+Second, the idea of the main part of the argument is that we have a result over
+the generic point (Spec A⊗BK(B) ﬁnite and surjective over afﬁne space over K(B)),
+and we want to “spread it out” to an open neighborhood of the generic point of
+Spec B. We do this by realizing that “ﬁnitely many denominators” appear when
+correctly describing the problem, and inverting those functions. This “spreading
+out” idea is a recurring theme.
+11.4.C. EXERCISE (USEFUL CRITERION FOR IRREDUCIBILITY).
+Suppose π: X →Y
+is a proper morphism to an irreducible variety, and all the ﬁbers of π are nonempty,
+and irreducible of the same dimension. Show that X is irreducible.
+11.4.2. Theorem (upper semicontinuity of ﬁber dimension). — Suppose π: X →Y
+is a morphism of ﬁnite type k-schemes.
+(a) (upper semicontinuity on the source) The dimension of the ﬁber of π at p ∈X (the di-
+mension of the largest component of π−1(π(p)) containing p) is an upper semicontinuous
+function in p (i.e., on X).
+(b) (upper semicontinuity on the target) If furthermore π is closed (e.g., if π is proper), then
+the dimension of the ﬁber of π over q ∈Y is an upper semicontinuous function in q (i.e.,
+on Y).
+You should be able to immediately construct a counterexample to part (b) if
+the closedness hypothesis is dropped. (We also remark that Theorem 11.4.2(b) for
+projective morphisms is done, in a simple way, in Exercise 18.1.B.)
+
+
+[[page 326]]
+326
+The Rising Sea: Foundations of Algebraic Geometry
+Proof. (a) Let Fn be the subset of X consisting of points where the ﬁber dimension
+is at least n. We wish to show that Fn is a closed subset for all n. We argue by
+induction on dim Y. The base case dim Y = 0 is trivial. So we ﬁx Y, and assume the
+result for all smaller-dimensional targets.
+11.4.D. EXERCISE.
+Show that it sufﬁces to prove the result when X and Y are
+integral, and π is dominant.
+Let r = dim X−dim Y be the “relative dimension” of π. If n ≤r, then Fn = X by
+Exercise 11.4.A (combined with Theorem 11.2.9, that codimension is the difference
+of dimensions for varieties).
+If n > r, then let U ⊂Y be the dense open subset of Theorem 11.4.1, where
+“the ﬁber dimension is exactly r”. Then Fn does not meet the preimage of U. By
+replacing Y with Y \U (and X by X\π−1(U)), we are done by the inductive hypoth-
+esis.
+11.4.E. EASY EXERCISE. Prove (b) (using (a)).
+□
+11.4.3. Proposition (“Generically ﬁnite implies generally ﬁnite”). — Suppose
+π: X →Y is a generically ﬁnite morphism of irreducible k-varieties of dimension n. Then
+there is a dense open subset V ⊂Y above which π is ﬁnite.
+(If you wish, you can later relax the irreducibility hypothesis to simply requir-
+ing X and Y to be simply of pure dimension n.)
+Proof. As in the proof of Theorem 11.4.1, we may assume that Y is afﬁne, and that
+π is dominant.
+11.4.F. EXERCISE. Prove the result under the additional assumption that X is afﬁne.
+Hint: follow the appropriate part of the proof of Theorem 11.4.1.
+For the general case, suppose that X = ∪n
+i=1Ui, where the Ui are afﬁne open
+subschemes of X. By Exercise 11.4.F, there are dense open subsets Vi ⊂Y over
+which π|Ui is ﬁnite. By replacing Y by an afﬁne open subset of ∩Vi, we may assume
+that π|Ui is ﬁnite.
+11.4.G. EXERCISE. Show that π is closed. Hint: you will just use that π|Ui is closed,
+and that there are a ﬁnite number of Ui.
+Then X \ U1 is a closed subset, so π(X \ U1) is closed.
+11.4.H. EXERCISE. Show that this closed subset is not all of Y.
+Deﬁne V := Y \ π(X \ U1). Then π is ﬁnite above V: it is the restriction of the
+ﬁnite morphism π|U1 : U1 →Y to the open subset V of the target Y.
+□
+11.4.4. Aside: Semicontinuities.
+Semicontinuity is a recurring theme in algebraic geometry. It is worth keeping
+an eye out for it. Other examples include the following.
+(i) ﬁber dimension (Theorem 11.4.2 above)
+
+
+[[page 327]]
+November 18, 2017 draft
+327
+(ii) the rank of a matrix of functions (because rank drops on closed subsets,
+where various discriminants vanish)
+(iii) the rank of a ﬁnite type quasicoherent sheaf (Exercise 13.7.J)
+(iv) degree of a ﬁnite morphism, as a function of the target (§13.7.5)
+(v) dimension of tangent space at closed points of a variety over an alge-
+braically closed ﬁeld (Exercise 21.2.J)
+(vi) rank of cohomology groups of coherent sheaves, in proper ﬂat families
+(Theorem 28.1.1)
+All but (ii) are upper semicontinuous; (ii) is a lower semicontinuous function.
+11.4.5. ⋆⋆Generalizing results of §11.4 beyond varieties.
+The above arguments
+can be extended to more general situations than varieties. We remain in the locally
+Noetherian situation for safety, until the last sentence of §11.4.6. One fact used
+repeatedly was that codimension is the difference of dimensions (Theorem 11.2.9).
+This holds much more generally; see Remark 11.2.10 on catenary rings. Extensions
+of Theorem 11.4.1 should require that π be ﬁnite type (which was automatic in the
+statement of Theorem 11.4.1, by the Cancellation Theorem 10.1.19 for ﬁnite type
+morphisms). In the proof of Theorem 11.4.1, we use that the dimension of the the
+generic ﬁber of the morphism π: X →Y of irreducible schemes is dim X −dim Y;
+this can be proved using Proposition 24.5.6. The remaining results then readily
+follow without change.
+11.4.6. We make one particular generalization explicit because we will mention
+it later. The ring Z (along with ﬁnitely generated algebras over it, and localiza-
+tions thereof) is excellent in all possible ways, including in the ways needed in
+the previous paragraph, so the argument for upper semicontinuity on the source
+(Theorem 11.4.2(a)) applies without change if the target is the Spec of a ﬁnitely gen-
+erated Z-algebra. Any ﬁnite type morphism of locally Noetherian schemes is lo-
+cally pulled back from a ﬁnite type morphism to the Spec of a ﬁnitely-generated Z-
+algebra (this will essentially be made precise and shown in Exercise 28.2.L), so we
+then have upper semicontinuity of ﬁber dimension on the source for all ﬁnite type
+morphisms of locally Noetherian schemes, and better yet, for all locally ﬁnitely
+presented morphisms.
+11.5 ⋆⋆Proof of Krull’s Principal Ideal and Height Theorems
+The details of this proof won’t matter to us, so you should probably not read
+it. It is included so you can glance at it and believe that the proof is fairly short,
+and that you could read it if you needed to.
+If A is a ring, an A-module is Artinian if it satisﬁes the descending chain con-
+dition for submodules (any inﬁnite descending sequence of submodules must sta-
+bilize, cf. §3.6.14). A ring is Artinian if it is Artinian over itself as a module. The no-
+tion of Artinian rings is very important, but we will get away without discussing
+it much.
+If m is a maximal ideal of A, then any ﬁnite-dimensional (A/m)-vector space
+(interpreted as an A-module) is clearly Artinian, as any descending chain
+M1 ⊃M2 ⊃· · ·
+
+
+[[page 328]]
+328
+The Rising Sea: Foundations of Algebraic Geometry
+must eventually stabilize (as dimA/m Mi is a non-increasing sequence of non-negative
+integers).
+11.5.A. EXERCISE.
+Suppose the maximal ideal m is ﬁnitely generated. Show that
+for any n, mn/mn+1 is a ﬁnite-dimensional (A/m)-vector space. (Hint: show it for
+n = 0 and n = 1. Show surjectivity of Symn m/m2 →mn/mn+1 to bound the
+dimension for general n.) Hence mn/mn+1 is an Artinian A-module.
+11.5.B. EXERCISE.
+Suppose A is a ring with one prime ideal m. Suppose m is
+ﬁnitely generated. Prove that mn = (0) for some n. (Hint: As
+√
+0 is prime, it must
+be m. Suppose m can be generated by r elements, each of which has kth power 0,
+and show that mr(k−1)+1 = 0.)
+11.5.C. EXERCISE. Show that if 0 →M′ →M →M′′ →0 is an exact sequence of
+modules, then M is Artinian if and only if M′ and M′′ are Artinian. (Hint: given
+a descending chain in M, produce descending chains in M′ and M′′.)
+11.5.1. Lemma. — If A is a Noetherian ring with one prime ideal m, then A is Artinian,
+i.e., it satisﬁes the descending chain condition for ideals.
+Proof. As we have a ﬁnite ﬁltration
+A ⊃m ⊃· · · ⊃mn = (0)
+all of whose quotients are Artinian, A is Artinian as well.
+□
+11.5.2. Proof of Krull’s Principal Ideal Theorem 11.3.3.
+Suppose we are given f ∈A,
+with p a minimal prime containing f. By localizing at p, we may assume that A is
+a local ring, with maximal ideal p. Suppose q is another prime strictly contained
+in p.
+(f) + ,
+8❃❃❃❃❃❃❃❃
+p! "
+% A
+q-+
+T⑦
+⑦
+⑦
+⑦
+⑦
+⑦
+⑦
+⑦
+For the ﬁrst part of the theorem, we must show that Aq has dimension 0. The
+second part follows from our earlier work: if any minimal prime ideals are height
+0, f is a zerodivisor, by Remark 5.5.12 (or Theorem 5.5.10(c) and §5.5.3).
+Now p is the only prime ideal containing (f), so A/(f) has one prime ideal. By
+Lemma 11.5.1, A/(f) is Artinian.
+For this proof only, we invoke a useful construction, the nth symbolic power
+of a prime ideal: if A is any ring, and q is any prime ideal, then deﬁne
+q(n) := {r ∈A : rs ∈qn for some s ∈A −q}.
+We return to our particular A and q. We have a descending chain of ideals in
+A
+q(1) ⊃q(2) ⊃· · · ,
+
+
+[[page 329]]
+November 18, 2017 draft
+329
+so we have a descending chain of ideals in A/(f)
+q(1) + (f) ⊃q(2) + (f) ⊃· · ·
+which stabilizes, as A/(f) is Artinian. Say q(n) + (f) = q(n+1) + (f), so
+q(n) ⊂q(n+1) + (f).
+Hence for any g ∈q(n), we can write g = h + af with h ∈q(n+1). Hence af ∈q(n).
+As p is minimal over f, f /∈q, so a ∈q(n). Thus
+q(n) = q(n+1) + (f)q(n).
+As f is in the maximal ideal p, the third version of Nakayama’s Lemma (Exer-
+cise 7.2.G) gives q(n) = q(n+1).
+We now shift attention to the local ring Aq, which we are hoping has dimen-
+sion 0. We have q(n)Aq = q(n+1)Aq (the symbolic power construction clearly com-
+mutes with localization). For any r ∈qnAq ⊂q(n)Aq, there is some s ∈Aq −qAq
+such that rs ∈qn+1Aq. As s is invertible, r ∈qn+1Aq as well. Thus qnAq ⊂
+qn+1Aq, but as qn+1Aq ⊂qnAq, we have qnAq = qn+1Aq.
+By Nakayama’s
+Lemma 7.2.9 (version 2),
+qnAq = 0.
+Finally, any local ring (R, m) such that mn = 0 has dimension 0, as Spec R consists
+of only one point: [m] = V(m) = V(mn) = V(0) = Spec R.
+□
+11.5.3. Proof of Krull’s Height Theorem 11.3.7.
+We argue by induction on n. The
+case n = 1 is Krull’s Principal Ideal Theorem 11.3.3. Assume n > 1. Suppose p is
+a minimal prime containing r1, . .. , rn ∈A. We wish to show that codim p ≤n.
+By localizing at p, we may assume that p is the unique maximal ideal of A. Let
+q ̸= p be a prime ideal of A with no prime between p and q. We shall show that q is
+minimal over an ideal generated by n −1 elements. Then codim q ≤n −1 by the
+inductive hypothesis, so we will be done.
+Now q cannot contain every ri (as V(r1, . . . , rn) = {[p]}), so say r1 /∈q. Then
+V(q, r1) = {[p]}. As each ri ∈p, there is some N such that rN
+i
+∈(q, r1) (Exer-
+cise 3.4.J), so write rN
+i
+= qi + air1 where qi ∈q (2 ≤i ≤n) and ai ∈A. Note
+that
+(11.5.3.1)
+V(r1, q2, . . . , qn) = V(r1, rN
+2 , . . . , rN
+n ) = V(r1, r2, . . . , rn) = {[p]}.
+We shall show that q is minimal among prime ideals containing q2, ..., qn,
+completing the proof. In the ring A/(q2, . . . , qn), V(r1) = {[p]} by (11.5.3.1). By
+Krull’s Principal Ideal Theorem 11.3.3, [p] is codimension at most 1, so [q] must be
+codimension 0 in Spec A/(q2, . . . , qn), as desired.
+□
+
+
+[[page 330]]

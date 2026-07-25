@@ -1,0 +1,1138 @@
+# Some properties of schemes  (pages 153-174)
+
+[[page 153]]
+CHAPTER 5
+Some properties of schemes
+5.1 Topological properties
+We will now deﬁne some useful properties of schemes. As you see each exam-
+ple, you should try these out in speciﬁc examples of your choice, such as particular
+schemes of the form Spec C[x1 . . . , xn]/(f1, . . . , fr).
+The deﬁnitions of connected, connected component, (ir)reducible, irreducible com-
+ponent, quasicompact, generization, specialization, generic point, Noetherian topological
+space, and closed point, were given in §3.6. You should have pictures in your mind
+of each of these notions.
+Exercise 3.6.C shows that An is irreducible (it was easy). This argument “be-
+haves well under gluing”, yielding:
+5.1.A. EASY EXERCISE. Show that Pn
+k is irreducible.
+5.1.B. EXERCISE.
+Exercise 3.7.E showed that there is a bijection between irre-
+ducible closed subsets and points for afﬁne schemes (the map sending a point p to
+the closed subset {p} is a bijection). Show that this is true of schemes in general.
+5.1.C. EASY EXERCISE.
+Prove that if X is a scheme that has a ﬁnite cover X =
+∪n
+i=1 Spec Ai where Ai is Noetherian, then X is a Noetherian topological space
+(§3.6.14). (We will soon call a scheme with such a cover a Noetherian scheme, §5.3.4.)
+Hint: show that a topological space that is a ﬁnite union of Noetherian subspaces
+is itself Noetherian.
+Thus Pn
+k and Pn
+Z are Noetherian topological spaces: we built them by gluing
+together a ﬁnite number of spectra of Noetherian rings.
+5.1.D. EASY EXERCISE. Show that a scheme X is quasicompact if and only if it can
+be written as a ﬁnite union of afﬁne open subschemes. (Hence Pn
+A is quasicompact
+for any ring A.)
+5.1.E. IMPORTANT EXERCISE: QUASICOMPACT SCHEMES HAVE CLOSED POINTS.
+Show that if X is a quasicompact scheme, then every point has a closed point in its
+closure. Show that every nonempty closed subset of X contains a closed point of
+X. In particular, every nonempty quasicompact scheme has a closed point. (Warn-
+ing: there exist nonempty schemes with no closed points — see for example [Liu,
+Exer. 3.27], or [Schw], or Hochster’s thesis [Ho1, Ho2] — so your argument had
+better use the quasicompactness hypothesis!)
+153
+
+
+[[page 154]]
+154
+The Rising Sea: Foundations of Algebraic Geometry
+This exercise will often be used in the following way. If there is some prop-
+erty P of points of a scheme that is “open” (if a point p has P, then there is some
+open neighborhood U of p such that all the points in U have P), then to check if
+all points of a quasicompact scheme have P, it sufﬁces to check only the closed
+points. (A ﬁrst example of this philosophy is Exercise 5.2.D.) This provides a con-
+nection between schemes and the classical theory of varieties — the points of tra-
+ditional varieties are the closed points of the corresponding schemes (essentially
+by the Nullstellensatz, see §3.6.9 and Exercise 5.3.F). In many good situations, the
+closed points are dense (such as for varieties, see §3.6.9 and Exercise 5.3.F again),
+but this is not true in some fundamental cases (see Exercise 3.6.J(b)).
+5.1.1. Quasiseparated schemes. Quasiseparatedness is a weird notion that comes
+in handy for certain people. (Warning: we will later realize that this is really a
+property of morphisms, not of schemes §7.3.1.) Most people, however, can ignore
+this notion, as the schemes they will encounter in real life will all have this prop-
+erty. A topological space is quasiseparated if the intersection of any two quasi-
+compact open subsets is quasicompact. (The motivation for the “separatedness”
+in the name is that it is a weakened version of separated, for which the intersection
+of any two afﬁne open sets is afﬁne, see Proposition 10.1.8.)
+5.1.F. SHORT EXERCISE.
+Show that a scheme is quasiseparated if and only if the
+intersection of any two afﬁne open subsets is a ﬁnite union of afﬁne open subsets.
+5.1.G. EXERCISE.
+Show that afﬁne schemes are quasiseparated. (Possible hint:
+Exercise 5.1.F.)
+We will see that quasiseparatedness will be a useful hypothesis in theorems (in
+conjunction with quasicompactness), and that various interesting kinds of schemes
+(afﬁne, locally Noetherian, separated, see Exercises 5.1.G, 5.3.A, and 10.1.H respec-
+tively) are quasiseparated, and this will allow us to state theorems more succinctly
+(e.g., “if X is quasicompact and quasiseparated” rather than “if X is quasicompact,
+and either this or that or the other thing hold”).
+“Quasicompact and quasiseparated” means something concrete:
+5.1.H. EXERCISE.
+Show that a scheme X is quasicompact and quasiseparated if
+and only if X can be covered by a ﬁnite number of afﬁne open subsets, any two of
+which have intersection also covered by a ﬁnite number of afﬁne open subsets.
+So when you see “quasicompact and quasiseparated” as hypotheses in a the-
+orem, you should take this as a clue that you will use this interpretation, and that
+ﬁniteness will be used in an essential way.
+5.1.I. EASY EXERCISE. Show that all projective A-schemes are quasicompact and
+quasiseparated. (Hint: use the fact that the graded ring in the deﬁnition is ﬁnitely
+generated — those ﬁnite number of generators will lead you to a covering set.)
+5.1.J. EXERCISE (A NONQUASISEPARATED SCHEME).
+Let X = Spec k[x1, x2, . . . ],
+and let U be X −[m] where m is the maximal ideal (x1, x2, . . . ). Take two copies
+of X, glued along U (“afﬁne ∞-space with a doubled origin”, see Example 4.4.5
+and Exercise 4.4.C for “ﬁnite-dimensional” versions). Show that the result is not
+
+
+[[page 155]]
+November 18, 2017 draft
+155
+quasiseparated. Hint: This “open embedding” U ⊂X came up earlier in Exer-
+cise 3.6.G(b) as an example of a nonquasicompact open subset of an afﬁne scheme.
+5.1.2. Dimension.
+One very important topological notion is dimension. (It is
+amazing that this is a topological idea.) But despite being intuitively fundamental,
+it is more difﬁcult, so we postpone it until Chapter 11.
+5.2 Reducedness and integrality
+Recall that one of the alarming things about schemes is that functions are not deter-
+mined by their values at points, and that was because of the presence of nilpotents
+(§3.2.11).
+5.2.1. Deﬁnition. Recall that a ring is said to be reduced if it has no nonzero nilpo-
+tents (§3.2.13). We say that a scheme X is reduced if OX(U) is reduced for every
+open set U of X.
+5.2.A. EXERCISE (REDUCEDNESS IS A stalk-local PROPERTY, I.E., CAN BE CHECKED
+AT STALKS).
+Show that a scheme is reduced if and only if none of the stalks
+have nonzero nilpotents. Hence show that if f and g are two functions (global
+sections of OX) on a reduced scheme that agree at all points, then f = g. (Two
+hints: OX(U) "→"
+p∈U OX,p from Exercise 2.4.A, and the nilradical is intersection
+of all prime ideals from Theorem 3.2.12.)
+5.2.B. EXERCISE.
+If A is a reduced ring, show that Spec A is reduced. Show that
+An
+k and Pn
+k are reduced.
+The scheme Spec k[x, y]/(y2, xy) is nonreduced. When we sketched it in Fig-
+ure 4.4, we indicated that the fuzz represented nonreducedness at the origin. The
+following exercise is a ﬁrst stab at making this precise.
+5.2.C. EXERCISE. Show that
+)
+k[x, y]/(y2, xy)
+*
+x has no nonzero nilpotent elements.
+(Possible hint: show that it is isomorphic to another ring, by considering the geo-
+metric picture. Exercise 3.2.L may give another hint.) Show that the only point of
+Spec k[x, y]/(y2, xy) with a nonreduced stalk is the origin.
+5.2.D. UNIMPORTANT EXERCISE. If X is a quasicompact scheme, show that it suf-
+ﬁces to check reducedness at closed points. Hint: Do not try to show that reduced-
+ness is an open condition (see Remark 5.2.2). Instead show that any nonreduced
+point has a nonreduced closed point in its closure, using Exercise 5.1.E. (This result
+is interesting, but we won’t use it.)
+5.2.2. ⋆Remark.
+Reducedness is not in general an open condition. You may be
+able to identify the underlying topological space of
+X = Spec C[x, y1, y2, . . . ]/(y2
+1, y2
+2, y2
+3, . . . , (x −1)y1, (x −2)y2, (x −3)y3, · · · )
+with that of Spec C[x], and then to show that the nonreduced points of X are pre-
+cisely the closed points corresponding to the positive integers. The complement of
+this set is not Zariski open. (This ring will come up again in §5.5, in the paragraph
+
+
+[[page 156]]
+156
+The Rising Sea: Foundations of Algebraic Geometry
+after the statement of property (B).) However, we will see in Remark 5.5.5 (and
+again in Remark 13.7.2) that if X is a locally Noetherian scheme, then the reduced
+locus is indeed open.
+5.2.3. ⋆Warning for experts.
+If a scheme X is reduced, then from the deﬁnition of
+reducedness, its ring of global sections is reduced. However, the converse is not
+true. You already know enough to verify that if X is the scheme cut out by x2 = 0
+in P2
+k, then Γ(X, OX) ∼= k, and that X is nonreduced. (This example will come up
+again in §18.1.6.)
+5.2.E. EXERCISE.
+Suppose X is quasicompact, and f is a function that vanishes
+at all points of X. Show that there is some n such that fn = 0. Show that this
+may fail if X is not quasicompact. (This exercise is less important, but shows why
+we like quasicompactness, and gives a standard pathology when quasicompact-
+ness doesn’t hold.) Hint: take an inﬁnite disjoint union of Spec An with An :=
+k[ϵ]/(ϵn). This scheme arises again in §8.3.2 (see Figure 8.4 for a picture) and in
+Caution/Example 8.3.11.
+5.2.4. Deﬁnition. A scheme X is integral if it is nonempty, and OX(U) is an integral
+domain for every nonempty open subset U of X.
+5.2.F. IMPORTANT EXERCISE.
+Show that a scheme X is integral if and only if it
+is irreducible and reduced. (Thus we picture integral schemes as: “one piece, no
+fuzz”. Possible hint: Exercise 4.3.G.)
+5.2.G. EXERCISE. Show that an afﬁne scheme Spec A is integral if and only if A is
+an integral domain.
+5.2.H. EXERCISE.
+Suppose X is an integral scheme. Then X (being irreducible)
+has a generic point η. Suppose Spec A is any nonempty afﬁne open subset of
+X. Show that the stalk at η, OX,η is naturally identiﬁed with K(A), the fraction
+ﬁeld of A. This is called the function ﬁeld K(X) of X. It can be computed on any
+nonempty open set of X, as any such open set contains the generic point. The
+reason for the name: we will soon think of this as the ﬁeld of rational functions on
+X (Deﬁnition 5.5.6 and Exercise 5.5.Q).
+5.2.I. EXERCISE. Suppose X is an integral scheme. Show that the restriction maps
+resU,V : OX(U) →OX(V) are inclusions so long as V ̸= ∅. Suppose Spec A is any
+nonempty afﬁne open subset of X (so A is an integral domain). Show that the
+natural map OX(U) →OX,η = K(A) (where U is any nonempty open subset) is an
+inclusion.
+Thus irreducible varieties (an important example of integral schemes deﬁned
+later) have the convenient property that sections over different open sets can be
+considered subsets of the same ring. In particular, restriction maps (except to the
+empty set) are always inclusions, and gluing is easy: functions fi on a cover Ui
+of U (as i runs over an index set) glue if and only if they are the same element of
+K(X). This is one reason why (irreducible) varieties are usually introduced before
+schemes.
+
+
+[[page 157]]
+November 18, 2017 draft
+157
+5.2.5. Caution.
+Integrality is not stalk-local (the disjoint union of two integral
+schemes is not integral, as Spec A # Spec B = Spec(A × B) by Exercise 3.6.A), but
+it almost is, see Exercise 5.3.C.
+5.3 Properties of schemes that can be checked “afﬁne-locally”
+This section is intended to address something tricky in the deﬁnition of schemes.
+We have deﬁned a scheme as a topological space with a sheaf of rings, that can be
+covered by afﬁne schemes. Hence we have all of the afﬁne open sets in the cover,
+but we don’t know how to communicate between any two of them. Somewhat
+more explicitly, if I have an afﬁne cover, and you have an afﬁne cover, and we
+want to compare them, and I calculate something on my cover, there should be
+some way of us getting together, and ﬁguring out how to translate my calcula-
+tion over to your cover. The Afﬁne Communication Lemma 5.3.2 will provide a
+convenient machine for doing this.
+Thanks to this lemma, we can deﬁne a host of important properties of schemes.
+All of these are “afﬁne-local”, in that they can be checked on any afﬁne cover, i.e.,
+a covering by open afﬁne sets. (We state this more formally after the statement of
+the Afﬁne Communication Lemma.) We like such properties because we can check
+them using any afﬁne cover we like. If the scheme in question is quasicompact,
+then we need only check a ﬁnite number of afﬁne open sets.
+5.3.1. Proposition. — Suppose Spec A and Spec B are afﬁne open subschemes of a
+scheme X. Then Spec A ∩Spec B is the union of open sets that are simultaneously distin-
+guished open subschemes of Spec A and Spec B.
+[p]
+Spec A
+Spec B
+Spec Af
+Spec Bg
+FIGURE 5.1. A trick to show that the intersection of two afﬁne
+open sets may be covered by open sets that are simultaneously
+distinguished in both afﬁne open sets
+Proof. (See Figure 5.1.) Given any point p ∈Spec A ∩Spec B, we produce an open
+neighborhood of p in Spec A ∩Spec B that is simultaneously distinguished in both
+Spec A and Spec B. Let Spec Af be a distinguished open subset of Spec A contained
+in Spec A ∩Spec B and containing p. Let Spec Bg be a distinguished open subset
+of Spec B contained in Spec Af and containing p. Then g ∈Γ(Spec B, OX) restricts
+to an element g′ ∈Γ(Spec Af, OX) = Af. The points of Spec Af where g vanishes
+
+
+[[page 158]]
+158
+The Rising Sea: Foundations of Algebraic Geometry
+are precisely the points of Spec Af where g′ vanishes, so
+Spec Bg
+=
+Spec Af \ {[p] : g′ ∈p}
+=
+Spec(Af)g ′.
+If g′ = g′′/fn (g′′ ∈A) then Spec(Af)g ′ = Spec Afg ′′, and we are done.
+□
+The following easy result will be crucial for us.
+5.3.2. Afﬁne Communication Lemma. — Let P be some property enjoyed by some
+afﬁne open subsets of a scheme X, such that
+(i) if an afﬁne open subset Spec A "→X has property P then for any f ∈A,
+Spec Af "→X does too.
+(ii) if (f1, . . . , fn) = A, and Spec Afi "→X has P for all i, then so does Spec A "→
+X.
+Suppose that X = ∪i∈I Spec Ai where Spec Ai has property P. Then every afﬁne open
+subset of X has P too.
+We say such a property is afﬁne-local: a property is afﬁne-local if we can check
+it on any afﬁne cover. (For example, reducedness is an afﬁne-local property. Do
+you understand why?) Note that if U is an open subscheme of X, then U inherits
+any afﬁne-local property of X. Note also that any property that is stalk-local (a
+scheme has property P if and only if all its stalks have property Q) is necessarily
+afﬁne-local (a scheme has property P if and only if all of its afﬁne open sets have
+property R, where an afﬁne scheme has property R if and only if all its stalks have
+property Q). But it is sometimes not so obvious what the right deﬁnition of Q is;
+see for example the discussion of normality in the next section.
+Proof. Let Spec A be an afﬁne subscheme of X. Cover Spec A with a ﬁnite num-
+ber of distinguished open sets Spec Agj, each of which is distinguished in some
+Spec Ai. This is possible by Proposition 5.3.1 and the quasicompactness of Spec A
+(Exercise 3.6.G(a)). By (i), each Spec Agj has P. By (ii), Spec A has P.
+□
+By choosing property P appropriately, we deﬁne some important properties
+of schemes.
+5.3.3. Proposition. — Suppose A is a ring, and (f1, . . . , fn) = A.
+(a) If A is a Noetherian ring, then so is Afi. If each Afi is Noetherian, then so is A.
+(b) Suppose B is a ring, and A is a B-algebra. (Hence Ag is a B-algebra for all
+g ∈A.) If A is a ﬁnitely generated B-algebra, then so is Afi. If each Afi is a
+ﬁnitely generated B-algebra, then so is A.
+We will prove these shortly (§5.3.9). But let’s ﬁrst motivate you to read the
+proof by giving some interesting deﬁnitions and results assuming Proposition 5.3.3
+is true.
+5.3.4. Important Deﬁnition.
+Suppose X is a scheme. If X can be covered by afﬁne
+open sets Spec A where A is Noetherian, we say that X is a locally Noetherian
+scheme. If in addition X is quasicompact, or equivalently can be covered by ﬁnitely
+many such afﬁne open sets, we say that X is a Noetherian scheme. (We will see a
+number of deﬁnitions of the form “if X has this property, we say that it is locally Q;
+if further X is quasicompact, we say that it is Q.”) By Exercise 5.1.C, the underlying
+
+
+[[page 159]]
+November 18, 2017 draft
+159
+topological space of a Noetherian scheme is Noetherian. Hence by Exercise 3.6.T,
+all open subsets of a Noetherian scheme are quasicompact.
+5.3.A. EXERCISE. Show that locally Noetherian schemes are quasiseparated.
+5.3.B. EXERCISE.
+Show that a Noetherian scheme has a ﬁnite number of irre-
+ducible components. (Hint: Proposition 3.6.15.) Show that a Noetherian scheme
+has a ﬁnite number of connected components, each a ﬁnite union of irreducible
+components.
+5.3.C. EXERCISE.
+Show that a Noetherian scheme X is integral if and only if
+X is nonempty and connected and all stalks OX,p are integral domains. Thus in
+“good situations”, integrality is the union of local (stalks are integral domains) and
+global (connected) conditions. Hint: Recall that integral = irreducible + reduced
+(Exercise 5.2.F). If a scheme’s stalks are integral domains, then it is reduced (re-
+ducedness is a stalk-local condition, Exercise 5.2.A). If a scheme X has underlying
+topological space that is Noetherian, then X has ﬁnitely many irreducible compo-
+nents (by the previous exercise); if two of them meet at a point p, then OX,p is
+not an integral domain. (You can readily extend this from Noetherian schemes to
+locally Noetherian schemes, by showing that a connected scheme is irreducible if
+and only if it is nonempty and has a cover by open irreducible subsets. But some
+Noetherian hypotheses are necessary, see [Stacks, tag 0568].
+5.3.5. Unimportant caution. The ring of sections of a Noetherian scheme need not
+be Noetherian, see Exercise 19.11.H.
+5.3.6. Schemes over a given ﬁeld k, or more generally over a given ring A (A-
+schemes).
+You may be particularly interested in working over a particular ﬁeld,
+such as C or Q, or over a ring such as Z. Motivated by this, we deﬁne the notion
+of A-scheme, or scheme over A, where A is a ring, as a scheme where all the
+rings of sections of the structure sheaf (over all open sets) are A-algebras, and
+all restriction maps are maps of A-algebras. (Like some earlier notions such as
+quasiseparatedness, this will later in Exercise 6.3.G be properly understood as a
+“relative notion”; it is the data of a morphism X →Spec A.) Suppose now X is an
+A-scheme. If X can be covered by afﬁne open sets Spec Bi where each Bi is a ﬁnitely
+generated A-algebra, we say that X is locally of ﬁnite type over A, or that it is a
+locally ﬁnite type A-scheme. (This is admittedly cumbersome terminology; it will
+make more sense later, once we know about morphisms in §7.3.12.) If furthermore
+X is quasicompact, X is (of) ﬁnite type over A, or a ﬁnite type A-scheme.
+Note
+that a scheme locally of ﬁnite type over k or Z (or indeed any Noetherian ring) is
+locally Noetherian, and similarly a scheme of ﬁnite type over any Noetherian ring
+is Noetherian. As our key “geometric” examples: (i) Spec C[x1, . . . , xn]/I is a ﬁnite
+type C-scheme; and (ii) Pn
+C is a ﬁnite type C-scheme. (The ﬁeld C may be replaced
+by an arbitrary ring A.)
+5.3.D. EXERCISE.
+(a) (quasiprojective implies ﬁnite type) If X is a quasiprojective A-scheme (Deﬁni-
+tion 4.5.9), show that X is of ﬁnite type over A. If A is furthermore assumed to
+be Noetherian, show that X is a Noetherian scheme, and hence has a ﬁnite number
+of irreducible components.
+
+
+[[page 160]]
+160
+The Rising Sea: Foundations of Algebraic Geometry
+(b) Suppose U is an open subscheme of a projective A-scheme. Show that U is
+locally of ﬁnite type over A. If A is Noetherian, show that U is quasicompact, and
+hence quasiprojective over A, and hence by (a) of ﬁnite type over A. Show this
+need not be true if A is not Noetherian. Better: give an example of an open sub-
+scheme of a projective A-scheme that is not quasicompact, necessarily for some
+non-Noetherian A. (Hint: Silly example 4.5.11.)
+5.3.7. Varieties. We now make a connection to the classical language of varieties.
+An afﬁne scheme that is reduced and of ﬁnite type over k is said to be an afﬁne
+variety (over k), or an afﬁne k-variety. A reduced (quasi)projective k-scheme is
+a (quasi)projective variety (over k), or a (quasi)projective k-variety. (Warning:
+in the literature, it is sometimes also assumed in the deﬁnition of variety that the
+scheme is irreducible, or that k is algebraically closed.)
+5.3.E. EXERCISE.
+(a) Show that Spec k[x1, . . . , xn]/I is an afﬁne k-variety if and only if I ⊂k[x1, . . . , xn]
+is a radical ideal.
+(b) Suppose I ⊂k[x0, . . . , xn] is a radical graded ideal. Show that Proj k[x0, . . . , xn]/I
+is a projective k-variety. (Caution: The example of I = (x2
+0, x0x1, . . . , x0xn) shows
+that Proj k[x0, . . . , xn]/I can be a projective k-variety without I being radical.)
+We will not deﬁne varieties in general until §10.1.7; we will need the notion of
+separatedness ﬁrst, to exclude abominations like the line with the doubled origin
+(Example 4.4.5). But many of the statements we will make in this section about
+afﬁne k-varieties will automatically apply more generally to k-varieties.
+5.3.F. EXERCISE.
+Show that a point of a locally ﬁnite type k-scheme is a closed
+point if and only if the residue ﬁeld of the stalk of the structure sheaf at that point
+is a ﬁnite extension of k. Show that the closed points are dense on such a scheme
+(even though it needn’t be quasicompact, cf. Exercise 5.1.E). Hint: §3.6.9. (Warn-
+ing: closed points need not be dense even on quite reasonable schemes, see Exer-
+cise 3.6.J(b).)
+5.3.8. Deﬁnition.
+The degree of a closed point p of a locally ﬁnite type k-scheme
+(e.g., a variety over k) is the degree of the ﬁeld extension κ(p)/k. For example,
+in A1
+k = Spec k[t], the point [(p(t))] (p(t) ∈k[t] irreducible) is deg p(t). If k is
+algebraically closed, the degree of every closed point is 1.
+5.3.G. ⋆⋆EXERCISE (analytiﬁcation OF COMPLEX VARIETIES).
+(Warning: Any
+discussion of analytiﬁcation will be only for readers who are familiar with the no-
+tion of complex analytic varieties, or willing to develop it on their own in parallel
+with our development of schemes.) Suppose X is a reduced, ﬁnite type C-scheme.
+Deﬁne the corresponding complex analytic prevariety Xan. (The deﬁnition of an
+analytic prevariety is the same as the deﬁnition of a variety without the Haus-
+dorff condition.) Caution: your deﬁnition should not depend on a choice of an
+afﬁne cover of X. (Hint: First explain how to analytify reduced ﬁnite type afﬁne
+C-schemes. Then glue.) Give a bijection between the closed points of X and the
+points of Xan, using the weak Nullstellensatz 3.2.4. (In fact one may construct a
+continuous map of sets Xan →X generalizing Exercise 3.2.I.) In Exercise 6.3.N, we
+will see that analytiﬁcation can be made into a functor. As mentioned there, two
+
+
+[[page 161]]
+November 18, 2017 draft
+161
+nonisomorphic complex varieties can have isomorphic analytiﬁcations, but not if
+they are compact.
+5.3.9. Proof of Proposition 5.3.3.
+We divide each part into (i) and (ii) following the
+statement of the Afﬁne Communication Lemma 5.3.2.
+Proof of Proposition 5.3.3(a). (i) If I1 ⊊I2 ⊊I3 ⊊· · · is a strictly increasing chain
+of ideals of Af, then we can verify that J1 ⊊J2 ⊊J3 ⊊· · · is a strictly increasing
+chain of ideals of A, where
+Jj = {r ∈A : r ∈Ij}
+where r ∈Ij means “the image of r in Af lies in Ij”. (We think of this as Ij ∩A,
+except in general A needn’t inject into Afi.) Clearly Jj is an ideal of A. If x/fn ∈
+Ij+1 \ Ij where x ∈A, then x ∈Jj+1, and x /∈Jj (or else x(1/f)n ∈Ij as well).
+(ii) Suppose I1 ⊊I2 ⊊I3 ⊊· · · is a strictly increasing chain of ideals of A.
+Then for each 1 ≤i ≤n,
+Ii,1 ⊂Ii,2 ⊂Ii,3 ⊂· · ·
+is an increasing chain of ideals in Afi, where Ii,j = Ij ⊗A Afi. It remains to show
+that for each j, Ii,j ⊊Ii,j+1 for some i; the result will then follow.
+5.3.H. EXERCISE.
+Finish the proof of Proposition 5.3.3(a). (Hint: A "→" Afi by
+(4.1.3.1).)
+Proof of Proposition 5.3.3(b). Part (i) is clear: if A is generated over B by r1, ...,
+rn, then Af is generated over B by r1, .. ., rn, 1/f.
+(ii) Here is the idea. As the fi generate A, we can write 1 = , cifi for ci ∈A.
+We have generators of Afi: rij/fkj
+i , where rij ∈A. I claim that {fi}i ∪{ci} ∪{rij}ij
+generate A as a B-algebra. Here is why. Suppose you have any r ∈A. Then in
+Afi, we can write r as some polynomial in the rij’s and fi, divided by some huge
+power of fi. So “in each Afi, we have described r in the desired way”, except for
+this annoying denominator. Now use a “partition of unity” type argument as in
+the proof of Theorem 4.1.2 to combine all of these into a single expression, killing
+the denominator. Show that the resulting expression you build still agrees with
+r in each of the Afi. Thus it is indeed r (by the identity axiom for the structure
+sheaf).
+5.3.I. EXERCISE. Make this argument precise.
+This concludes the proof of Proposition 5.3.3.
+□
+5.4 Normality and factoriality
+5.4.1. Normality.
+We can now deﬁne a property of schemes that says that they are “not too
+far from smooth”, called normality, which will come in very handy. We will see
+later that “locally Noetherian normal schemes satisfy Hartogs’s Lemma” (Alge-
+braic Hartogs’s Lemma 11.3.11 for Noetherian normal schemes): functions deﬁned
+away from a set of codimension 2 extend over that set. (We saw a ﬁrst glimpse of
+
+
+[[page 162]]
+162
+The Rising Sea: Foundations of Algebraic Geometry
+this in §4.4.2.) As a consequence, rational functions that have no poles (certain sets
+of codimension one where the function isn’t deﬁned) are deﬁned everywhere. We
+need deﬁnitions of dimension and poles to make this precise.
+See §12.8.7 and
+§26.3.5 for the fact that “smoothness” (really, “regularity”) implies normality.
+Recall that an integral domain A is integrally closed if the only zeros in K(A)
+to any monic polynomial in A[x] must lie in A itself. The basic example is Z (see
+Exercise 5.4.F for a reason). We say a scheme X is normal if all of its stalks OX,p are
+normal, i.e., are integral domains, and integrally closed in their fraction ﬁelds. (So
+by deﬁnition, normality is a stalk-local property.) As reducedness is a stalk-local
+property (Exercise 5.2.A), normal schemes are reduced.
+5.4.A. EXERCISE.
+Show that integrally closed domains behave well under local-
+ization: if A is an integrally closed domain, and S is a multiplicative subset not
+containing 0, show that S−1A is an integrally closed domain. (Hint: assume that
+xn + an−1xn−1 + · · · + a0 = 0 where ai ∈S−1A has a root in the fraction ﬁeld.
+Turn this into another equation in A[x] that also has a root in the fraction ﬁeld.)
+It is no fun checking normality at every single point of a scheme. Thanks
+to this exercise, we know that if A is an integrally closed domain, then Spec A
+is normal. Also, for quasicompact schemes, normality can be checked at closed
+points, thanks to this exercise, and the fact that for such schemes, any point is a
+generization of a closed point (see Exercise 5.1.E).
+It is not true that normal schemes are integral.
+For example, the disjoint
+union of two normal schemes is normal. Thus Spec k # Spec k ∼= Spec(k × k) ∼=
+Spec k[x]/(x(x −1)) is normal, but its ring of global sections is not an integral do-
+main.
+5.4.B. UNIMPORTANT EXERCISE. Show that a Noetherian scheme is normal if and
+only if it is the ﬁnite disjoint union of integral Noetherian normal schemes. (Hint:
+Exercise 5.3.C.)
+We are close to proving a useful result in commutative algebra, so we may as
+well go all the way.
+5.4.2. Proposition. — If A is an integral domain, then the following are equivalent.
+(i) A is integrally closed.
+(ii) Ap is integrally closed for all prime ideals p ⊂A.
+(iii) Am is integrally closed for all maximal ideals m ⊂A.
+Proof. Exercise 5.4.A shows that integral closedness is preserved by localization, so
+(i) implies (ii). Clearly (ii) implies (iii).
+It remains to show that (iii) implies (i). This argument involves a pretty con-
+struction that we will use again. Suppose A is not integrally closed. We show that
+there is some m such that Am is also not integrally closed. Suppose
+(5.4.2.1)
+xn + an−1xn−1 + · · · + a0 = 0
+(with ai ∈A) has a solution s in K(A) \ A. Let I be the ideal of denominators of s:
+I := {r ∈A : rs ∈A}.
+
+
+[[page 163]]
+November 18, 2017 draft
+163
+(Note that I is clearly an ideal of A.) Now I ̸= A, as 1 /∈I. Thus there is some
+maximal ideal m containing I. Then s /∈Am, so equation (5.4.2.1) in Am[x] shows
+that Am is not integrally closed as well, as desired.
+□
+5.4.C. UNIMPORTANT EXERCISE.
+If A is an integral domain, show that A =
+∩Am, where the intersection runs over all maximal ideals of A. (We won’t use this
+exercise, but it gives good practice with the ideal of denominators.)
+5.4.D. UNIMPORTANT EXERCISE RELATING TO THE IDEAL OF DENOMINATORS.
+One might naively hope from experience with unique factorization domains that
+the ideal of denominators is principal. This is not true. As a counterexample,
+consider our new friend A = k[w, x, y, z]/(wz −xy) (which we ﬁrst met in Exam-
+ple 4.4.12, and which we will later recognize as the cone over the quadric surface),
+and w/y = x/z ∈K(A). Show that the ideal of denominators of this element of
+K(A) is (y, z).
+We will see that the I in the above exercise is not principal (Exercise 12.1.D —
+you may be able to show it directly, using the fact that I is a homogeneous ideal of a
+graded ring). But we will also see that in good situations (Noetherian, normal), the
+ideal of denominators is “pure codimension 1” — this is the content of Algebraic
+Hartogs’s Lemma 11.3.11. In its proof, §11.3.12, we give a geometric interpretation
+of the ideal of denominators.
+5.4.3. Factoriality.
+We deﬁne a notion which implies normality.
+5.4.4. Deﬁnition. If all the stalks of a scheme X are unique factorization domains,
+we say that X is factorial. (Unimportant remark: This is sometimes called locally
+factorial, which may falsely suggest that this notion is afﬁne-local, which it isn’t,
+see Exercise 5.4.N. Another unimportant remark: the locus of points on an afﬁne
+variety over an algebraically closed ﬁeld that are factorial is an open subset, [BGS,
+p. 1].)
+5.4.E. EXERCISE.
+Show that any nonzero localization of a unique factorization
+domain is a unique factorization domain.
+5.4.5. Thus if A is a unique factorization domain, then Spec A is factorial. The
+converse need not hold, see Exercise 5.4.N. In fact, we will see that elliptic curves
+are factorial, yet no afﬁne open set is the Spec of a unique factorization domain,
+§19.11.1. Hence one can show factoriality by ﬁnding an appropriate afﬁne cover,
+but there need not be such a cover of a factorial scheme.
+5.4.6. Remark: How to check if a ring is a unique factorization domain. There are very
+few means of checking that a Noetherian integral domain is a unique factorization
+domain. Some useful ones are: (0) elementary means: rings with a Euclidean
+algorithm such as Z, k[t], and Z[i]; polynomial rings over a unique factorization
+domain, by Gauss’s Lemma (see e.g., [Lan, IV.2.3]).
+(1) Exercise 5.4.E, that the
+localization of a unique factorization domain is also a unique factorization domain.
+(2) height 1 prime ideals are principal (Proposition 11.3.5). (3) normal and Cl = 0
+(Exercise 14.2.T). (4) Nagata’s Lemma (Exercise 14.2.U). (Caution: even if A is a
+
+
+[[page 164]]
+164
+The Rising Sea: Foundations of Algebraic Geometry
+unique factorization domain, A[[x]] need not be; see [Mat2, p. 165]. The ﬁrst such
+example, due to P. Salmon, was A = k(u)[[x, y, z]]/(z2 + x3 + uz6), see [Sa, Dan].)
+5.4.7. Factoriality implies normality. One of the reasons we like factoriality is that it
+implies normality.
+5.4.F. IMPORTANT EXERCISE.
+Show that unique factorization domains are inte-
+grally closed. Hence factorial schemes are normal, and if A is a unique factor-
+ization domain, then Spec A is normal. (However, rings can be integrally closed
+without being unique factorization domains, as we will see in Exercise 5.4.L. An-
+other example is given without proof in Exercise 5.4.N; in that example, Spec of
+the ring is factorial. A variation on Exercise 5.4.L will show that schemes can be
+normal without being factorial, see Exercise 12.1.E.)
+5.4.8. Examples.
+5.4.G. EASY EXERCISE.
+Show that the following schemes are normal: An
+k, Pn
+k,
+Spec Z. (As usual, k is a ﬁeld. Although it is true that if A is integrally closed then
+A[x] is as well — see [Bo, Ch. 5, §1, no. 3, Cor. 2] or [E, Ex. 4.18] — this is not an
+easy fact, so do not use it here.)
+5.4.H. HANDY EXERCISE (YIELDING MANY ENLIGHTENING EXAMPLES LATER). Sup-
+pose A is a unique factorization domain with 2 invertible, and z2 −f is irreducible
+in A[z].
+(a) Show that if f ∈A has no repeated prime factors, then Spec A[z]/(z2 −f) is
+normal.
+Hint: B := A[z]/(z2 −f) is an integral domain, as (z2 −f) is prime
+in A[z]. Suppose we have monic F(T) ∈B[T] so that F(T) = 0 has a root α in
+K(B) \ K(A). Then by replacing F(T) by F(T)F(T), we can assume F(T) ∈A[T].
+Also, α = g + hz where g, h ∈K(A). Now α is the root of Q(T) = 0 for monic
+Q(T) = T 2 −2gT + (g2 −h2f) ∈K(A)[T], so we can factor F(T) = P(T)Q(T) in
+K(A)[T]. By Gauss’s lemma, 2g, g2 −h2f ∈A. Say g = r/2, h = s/t (s and t have
+no common factors, r, s, t ∈A). Then g2 −h2f = (r2t2 −4s2f)/4t2. Then t is
+invertible.
+(b) Show that if f ∈A has repeated prime factors, then Spec A[z]/(z2 −f) is not
+normal.
+5.4.I. EXERCISE. Show that the following schemes are normal:
+(a) Spec Z[x]/(x2−n) where n is a square-free integer congruent to 3 modulo
+4. Caution: the hypotheses of Exercise 5.4.H do not apply, so you will
+have to do this directly. (Your argument may also show the result when 3
+is replaced by 2. A similar argument shows that Z[(1+√n)/2] is integrally
+closed if n ≡1 (mod 4) is square-free.)
+(b) Spec k[x1, . . . , xn]/(x2
+1 + x2
+2 + · · · + x2
+m) where char k ̸= 2, n ≥m ≥3.
+(c) Spec k[w, x, y, z]/(wz −xy) where char k ̸= 2. This is our cone over a
+quadric surface example from Example 4.4.12 and Exercise 5.4.D. Hint:
+Exercise 5.4.J may help. (The result also holds for char k = 2, but don’t
+worry about this.)
+5.4.J. EXERCISE (DIAGONALIZING QUADRATIC FORMS).
+Suppose k is an alge-
+braically closed ﬁeld of characteristic not 2. (The hypothesis that k is algebraically
+
+
+[[page 165]]
+November 18, 2017 draft
+165
+closed is not necessary, so feel free to deal with this more general case.)
+(a) Show that any quadratic form in n variables can be “diagonalized” by chang-
+ing coordinates to be a sum of at most n squares (e.g., uw −v2 = ((u + w)/2)2 +
+(i(u −w)/2)2 + (iv)2), where the linear forms appearing in the squares are linearly in-
+dependent. (Hint: use induction on the number of variables, by “completing the
+square” at each step.)
+(b) Show that the number of squares appearing depends only on the quadratic.
+For example, x2 + y2 + z2 cannot be written as a sum of two squares. (Possible
+approach: given a basis x1, . . . , xn of the linear forms, write the quadratic form as
+) x1
+· · ·
+xn
+*
+M
+⎛
+⎜
+⎝
+x1
+...
+xn
+⎞
+⎟
+⎠
+where M is a symmetric matrix. Determine how M transforms under a change of
+basis, and show that the rank of M is independent of the choice of basis.)
+The rank of the quadratic form is the number of (“linearly independent”)
+squares needed. If the number of squares equals the number of variables, the
+quadratic form is said to be full rank or (of) maximal rank.
+5.4.K. EASY EXERCISE (RINGS CAN BE INTEGRALLY CLOSED BUT NOT UNIQUE
+FACTORIZATION DOMAINS, ARITHMETIC VERSION).
+Show that Z[
+√
+−5] is inte-
+grally closed but not a unique factorization domain. (Hints: Exercise 5.4.I(a) and
+2 × 3 = (1 +
+√
+−5)(1 −
+√
+−5).)
+5.4.L. EASY EXERCISE (RINGS CAN BE INTEGRALLY CLOSED BUT NOT UNIQUE
+FACTORIZATION DOMAINS, GEOMETRIC VERSION).
+Suppose char k ̸= 2. Let
+A = k[w, x, y, z]/(wz −xy), so Spec A is the cone over the smooth quadric surface
+(cf. Exercises 4.4.12 and 5.4.D).
+(a) Show that A is integrally closed. (Hint: Exercises 5.4.I(c) and 5.4.J.)
+(b) Show that A is not a unique factorization domain. (Clearly wz = xy. But why
+are w, x, y, and z irreducible? Hint: A is a graded integral domain. Show that if a
+homogeneous element factors, the factors must be homogeneous.)
+The previous two exercises look similar, but there is a difference. The cone
+over the quadric surface is normal (by Exercise 5.4.L) but not factorial; see Exer-
+cise 12.1.E. On the other hand, Spec Z[
+√
+−5] is factorial — all of its stalks are unique
+factorization domains. (You will later be able to show this by showing that Z[
+√
+−5]
+is a Dedekind domain, §12.5.15, whose stalks are necessarily unique factorization
+domains by Theorem 12.5.8(f).)
+5.4.M. EXERCISE. Suppose A is a k-algebra, and l/k is a ﬁnite extension of ﬁelds.
+(Most likely your proof will not use ﬁniteness; this hypothesis is included to avoid
+distraction by inﬁnite-dimensional vector spaces.) Show that if A ⊗k l is a normal
+integral domain, then A is a normal integral domain as well. (Although we won’t
+need this, a version of the converse is true if l/k is separable, [Gr-EGA, IV2.6.14.2].)
+Hint: ﬁx a k-basis for l, b1 = 1, ..., bd. Explain why 1 ⊗b1, ..., 1 ⊗bd forms a free
+
+
+[[page 166]]
+166
+The Rising Sea: Foundations of Algebraic Geometry
+A-basis for A ⊗k l. Explain why we have injections
+A
+%
+"
+K(A)
+"
+A ⊗k l
+% K(A) ⊗k l.
+Show that K(A) ⊗k l = K(A ⊗k l). (Idea: A ⊗k l ⊂K(A) ⊗k l ⊂K(A ⊗k l). Why
+is K(A) ⊗k l a ﬁeld?) Show that (A ⊗k l) ∩K(A) = A. Now assume P(T) ∈A[T] is
+monic and has a root α ∈K(A), and proceed from there.
+5.4.N. EXERCISE (UFD-NESS IS NOT AFFINE-LOCAL).
+Let A = (Q[x, y]x2+y2)0
+denote the homogeneous degree 0 part of the ring Q[x, y]x2+y2. In other words, it
+consists of quotients f(x, y)/(x2 +y2)n, where f has pure degree 2n. Show that the
+distinguished open sets D(
+x2
+x2+y2 ) and D(
+y2
+x2+y2 ) cover Spec A. (Hint: the sum of
+those two fractions is 1.) Show that A
+x2
+x2+y2 and A
+y2
+x2+y2 are unique factorization
+domains. (Hint: show that both rings are isomorphic to Q[t]t2+1; this is a localiza-
+tion of the unique factorization domain Q[t].) Finally, show that A is not a unique
+factorization domain. Possible hint:
+"
+xy
+x2 + y2
+#2
+=
+"
+x2
+x2 + y2
+# "
+y2
+x2 + y2
+#
+.
+(This is generalized in Exercise 14.2.L . It is also related to Exercise 14.2.Q.)
+Number theorists may prefer the example of Exercise 5.4.K: Z[
+√
+−5] is not a
+unique factorization domain, but it turns out that you can cover it with two afﬁne
+open subsets D(2) and D(3), each corresponding to unique factorization domains.
+(For number theorists: to show that Z[
+√
+−5]2 and Z[
+√
+−5]3 are unique factorization
+domains, ﬁrst show that the class group of Z[
+√
+−5] is Z/2 using the geometry of
+numbers, as in [Ar4, Ch. 11, Thm. 7.9]. Then show that the ideals (1 +
+√
+−5, 2) and
+(1 +
+√
+−5, 3) are not principal, using the usual norm in C.) The ring Z[
+√
+−5] is an
+example of a Dedekind domain, as we will discuss in §12.5.15.
+5.4.9. Remark.
+For an example of k-algebra A that is not a unique factorization
+domain, but becomes one after a certain ﬁeld extension, see Exercise 14.2.N.
+5.5 The crucial points of a scheme that control everything:
+Associated points and primes
+The associated points of a scheme are the few crucial points of the scheme
+that capture essential information about its (sheaf of) functions. There are several
+quite different ways of describing them, most of which are quite algebraic. We will
+take a nonstandard approach, beginning with geometric motivation. Because they
+involve both nilpotents and generic points — two concepts not part of your prior
+geometric intuition — it can take some time to make them “geometric” in your
+head. We will ﬁrst meet them in a motivating example in two ways. We will then
+discuss their key properties. Finally, we give proper (algebraic) deﬁnitions and
+
+
+[[page 167]]
+November 18, 2017 draft
+167
+proofs. As is almost always the case in mathematics, it is much more important to
+remember the properties than it is to remember their proofs.
+There are other approaches to associated points. Most notably, the algebraically
+most central view is via a vitally important algebraic construction, primary decom-
+position, mentioned only brieﬂy in Aside 5.5.13.
+5.5.1. Associated points as “fuzz attractors”. Recall Figure 4.4, our “fuzzy” picture of
+the nonreduced scheme Spec k[x, y]/(y2, xy). When this picture was introduced,
+we mentioned that the “fuzz” at the origin indicated that the nonreduced behav-
+ior was concentrated there. This was justiﬁed in Exercise 5.2.C: the origin is the
+only point where the stalk of the structure sheaf is nonreduced. Thus the different
+levels of reducedness are concentrated along two irreducible closed subsets — the
+origin, and the entire x-axis. Since irreducible closed subsets are in bijection with
+points, we may as well say that the two key points with respect to “levels of nonre-
+ducedness” were the generic point [(y)], and the origin [(x, y)]. These will be the
+associated points of this scheme.
+5.5.2. Better: associated points as generic points of irreducible components of the support
+of sections.
+We now give a seemingly unrelated exercise about the same scheme. Recall
+that the support of a function on a scheme (Deﬁnition 2.4.2) is a closed subset.
+5.5.A. EXERCISE. Suppose f is a function on Spec k[x, y]/(y2, xy) (i.e., f ∈k[x, y]/(y2, xy)).
+Show that Supp f is either the empty set, or the origin, or the entire space.
+The fact that the same closed subsets arise in two different ways is no coinci-
+dence — their generic points are the associated points of Spec k[x, y]/(y2, xy).
+We discuss associated points ﬁrst in the afﬁne case Spec A. We assume that
+A is Noetherian, and we take this as a standing assumption when discussing as-
+sociated points. More generally, we will discuss associated points of M where M
+is a ﬁnitely generated A module (and A is Noetherian). When speaking of rings
+rather than schemes, we speak of associated prime ideals rather than associated points.
+Associated primes and associated points can be deﬁned more generally, and we
+discuss one easy case (the integral case) in Exercise 5.5.Q.
+We now state three essential properties, to be justiﬁed later. The ﬁrst is the
+most important.
+(A) The associated primes/points of M are precisely the generic points of irreducible
+components of the support of some element of M (on Spec A).
+For example, by Exercise 5.5.A, Spec k[x, y]/(y2, xy) has two associated points.
+As another example:
+5.5.B. EXERCISE (ASSUMING (A)). Suppose A is an integral domain. Show that the
+generic point is the only associated point of Spec A.
+(Important note: Exercises 5.5.B–5.5.H require you to work directly from some
+axioms, not from our later deﬁnitions.
+If this troubles you, feel free to work
+through the deﬁnitions, and use the later exercises rather than the geometric ax-
+ioms (A)–(C) to solve these problems. But you may be surprised at how short the
+arguments actually are, assuming the geometric axioms.)
+
+
+[[page 168]]
+168
+The Rising Sea: Foundations of Algebraic Geometry
+We could take (A) as the deﬁnition, although in our rigorous development
+below, we will take a different (but logically equivalent) starting point. (Unimpor-
+tant aside: if A is a ring that is not necessarily Noetherian, then (A) is the deﬁnition
+of a weakly associated prime, see [Stacks, tag 0547].)
+The next property makes (A) more striking.
+(B) M has a ﬁnite number of associated primes/points.
+For example, there are only a ﬁnite number of irreducible closed subsets of
+Spec A, such that the only possible supports of functions of Spec A are unions of
+these. You may ﬁnd this unexpected, although the examples above may have
+prepared you for it. You should interpret this as another example of Noetherian-
+ness forcing some sort of ﬁniteness. (For example, we will see that this generalizes
+“ﬁniteness of irreducible components”, cf. Proposition 3.6.15. And to get an idea of
+what can go wrong without Noetherian hypotheses, you can ponder the scheme of
+Remark 5.2.2.) This gives some meaning to the statement that their generic points
+are the few crucial points of the scheme.
+We will see (in Exercise 5.5.O) that we can completely describe which subsets
+of Spec A are the support of an element of M: precisely those subsets which are
+the closure of a subset of the associated points.
+5.5.3. We immediately see from (A) that if M = A, the generic points of the irreducible
+components of Spec A are associated points of M = A, by considering the function
+1. The other associated points of Spec A are called embedded points. Thus in the
+case of Spec k[x, y]/(y2, xy) (Figure 4.4), the origin is the only embedded point (by
+Exercise 5.5.A).
+5.5.C. EXERCISE (ASSUMING (A)). Show that if A is reduced, Spec A has no em-
+bedded points. Hints: (i) ﬁrst deal with the case where A is integral, i.e., where
+Spec A is irreducible. (ii) Then deal with the general case. If f is a nonzero function
+on a reduced afﬁne scheme, show that Supp f = D(f): the support is the closure
+of the locus where f doesn’t vanish. Show that D(f) is the union of the irreducible
+components meeting D(f), using (i).
+Furthermore, the natural map
+(5.5.3.1)
+M →
+&
+associated p
+Mp
+is an injection. (This is an important property. Once again, the associated points are
+“where all the action happens”.) We show this by showing that the kernel is zero.
+Suppose a function f has a germ of zero at each associated point, so its support
+contains no associated points. It is supported on a closed subset, which by (A)
+must be the union of closures of associated points. Thus it must be supported
+nowhere, and thus be the zero function.
+5.5.4. Unimportant Side Remark. An open subscheme U of a scheme X is said to be
+scheme-theoretically dense if any function on any open set V is 0 if it restricts to
+0 on U ∩V. (We won’t use this phrase after this remark.) If X is locally Noether-
+ian, then you can use the injection (5.5.3.1) (with M = A) to show that an open
+subscheme U ⊂X is scheme-theoretically dense if and only if it contains all the
+associated points of X.
+
+
+[[page 169]]
+November 18, 2017 draft
+169
+5.5.D. EXERCISE (ASSUMING (A)). Suppose m ∈M. Show that Supp m is the
+closure of those associated points of M where m has nonzero germ. (Hint: Supp m
+is a closed set containing the points described, and thus their closure. Why does it
+contain no other points?)
+5.5.E. EXERCISE (ASSUMING (A) AND (B)). Show that the locus on Spec A of points
+[p] where OSpec A,[p] = Ap is nonreduced is the closure of those associated points of
+Spec A whose stalks are nonreduced. (Hint: why do points in the closure of these
+associated points all have nonreduced stalks? Why can’t any other point have a
+nonreduced stalk?)
+5.5.5. Remark. Exercise 5.5.E partially explains the link between associated points
+and fuzzy pictures. (Primary decomposition, see Aside 5.5.13, gives a more ex-
+plicit connection, but we won’t discuss it properly.) Note for future reference that
+once we establish these properties (later in this section), we will have shown that
+if Y is a locally Noetherian scheme, the “reduced locus” of Y is an open subset of
+Y. This fulﬁlls a promise made in Remark 5.2.2.
+(C) An element f of A is a zerodivisor of M (i.e., there exists m ̸= 0 with fm = 0) if
+and only if it vanishes at some associated point of M (i.e., is contained in some associated
+prime of M).
+One direction is clear from the previous properties. (Do you see which?)
+The next property allows us to globalize the construction of associated points
+to arbitrary (locally Noetherian) schemes.
+5.5.F. IMPORTANT EXERCISE (ASSUMING (A)). Show that the deﬁnition in (A) of as-
+sociated primes/points behaves well with respect to localizing: if S is a multiplicative
+subset of A, then the associated primes/points of S−1M are precisely those asso-
+ciated primes/points of M that lie in Spec S−1A, i.e., associated primes of M that
+do not meet S.
+Thus the associated primes/points can be “determined locally”. For example,
+associated points of A can be checked by looking at stalks of the structure sheaf
+(the notion is “stalk-local”). As another example, the associated prime ideals of M
+may be determined by working on a distinguished open cover of Spec A. Thanks
+to Important Exercise 5.5.F, we can (and do) deﬁne the associated points of a lo-
+cally Noetherian scheme X to be those points p ∈X such that, on any afﬁne open
+set Spec A containing p, p corresponds to an associated prime of A. This notion
+is independent of choice of afﬁne open neighborhood Spec A: if p has two afﬁne
+open neighborhoods Spec A and Spec B (say corresponding to prime ideals p ⊂A
+and q ⊂B respectively), then p corresponds to an associated prime of A if and
+only if it corresponds to an associated prime of Ap = OX,p = Bq if and only if it
+corresponds to an associated prime of B, by Important Exercise 5.5.F.
+(Here we are “globalizing” only the special case M = A. Once we deﬁne
+quasicoherent sheaves, we will be able to globalize the case of a general M, see
+§13.6.5.)
+By combining the above properties, we immediately have a number of facts,
+including the following. (i) A Noetherian scheme has ﬁnitely many associated
+points. (ii) Each of the irreducible components of the support of any function
+on a locally Noetherian scheme is the union of the closures of some subset of the
+
+
+[[page 170]]
+170
+The Rising Sea: Foundations of Algebraic Geometry
+associated points. (iii) The generic points of the irreducible components of a locally
+Noetherian scheme are associated points. (The remaining associated points are
+still called embedded points.) (iv) A reduced locally Noetherian scheme has no
+embedded points. (v) The nonreduced locus of a locally Noetherian scheme (the
+locus of points p ∈X where OX,p is nonreduced) is the closure of those associated
+points that have nonreduced stalk.
+Furthermore, recall that one nice property of integral schemes X (such as irre-
+ducible afﬁne varieties) not shared by all schemes is that for any nonempty open
+subset U ⊂X, the natural map Γ(U, OX) →K(X) is an inclusion (Exercise 5.2.I).
+Thus all sections over any nonempty open set, and elements of all stalks, can be
+thought of as lying in a single ﬁeld K(X), which is the stalk at the generic point.
+Associated points allow us to generalize this idea.
+5.5.G. EXERCISE (CF. (5.5.3.1)).
+Assuming the above properties of associated
+points, show that if X is a locally Noetherian scheme, then for any open subset
+U ⊂X, the natural map
+(5.5.5.1)
+Γ(U, OX) →
+&
+associated p in U
+OX,p
+is an injection.
+We can use these properties to reﬁne our ability to visualize schemes in a way
+that captures precise mathematical information. As a ﬁrst check, you should be
+able to understand Figure 5.2. As a second, you should be able to do the following
+exercise.
+FIGURE 5.2.
+This scheme has 6 associated points, of which 3 are
+embedded points. A function is a zerodivisor if it vanishes at any
+of these six points.
+5.5.H. EXERCISE (PRACTICE WITH FUZZY PICTURES). Assume the properties (A)–
+(C) of associated points. Suppose X = Spec C[x, y]/I, and that the associated points
+of X are [(y −x2)], [(x −1, y −1)], and [(x −2, y −2)].
+(a) Sketch X as a subset of A2
+C = Spec C[x, y], including fuzz.
+(b) Do you have enough information to know if X is reduced?
+(c) Do you have enough information to know if x + y −2 is a zerodivisor? How
+
+
+[[page 171]]
+November 18, 2017 draft
+171
+about x + y −3? How about y −x2? (Exercise 5.5.R will verify that such an X
+actually exists.)
+The following exercise shows that “hypersurfaces have no embedded points”.
+(Of course, thanks to Exercise 5.5.C, this is interesting only when the hypersurface
+is nonreduced.)
+5.5.I. EXERCISE.
+Assume the properties (A)–(C) of associated points. If f ∈
+k[x1, . . . , xn] is nonzero, show that A := k[x1, . . . , xn]/(f) has no embedded points.
+Hint: suppose g ∈A is a zerodivisor, and choose a lift g ∈k[x1, . . . , xn] of g. Show
+that g has a common factor with f. (We will use this exercise in §18.6.3. All you
+should use is that k[x1, . . . , xn] is a Noetherian unique factorization domain. We
+will generalize this in §26.2.7.)
+5.5.6. Deﬁnitions: Rational functions.
+A rational function on a locally Noetherian
+scheme is an element of the image of Γ(U, OU) in (5.5.5.1) for some U containing
+all the associated points. Equivalently, the set of rational functions is the colimit
+of OX(U) over all open sets containing the associated points. Or if you prefer, a
+rational function is a function deﬁned on an open set containing all associated
+points, i.e., an ordered pair (U, f), where U is an open set containing all associated
+points, and f ∈Γ(U, OX). Two such data (U, f) and (U′, f′) deﬁne the same rational
+function if and only if the restrictions of f and f′ to U ∩U′ are the same. If X is
+reduced, this is the same as requiring that they are deﬁned on an open set of each
+of the irreducible components.
+For example, on Spec k[x, y]/(y2, xy) (Figure 4.4),
+x−2
+(x−1)(x−3) is a rational func-
+tion, but
+x−2
+x(x−1) is not.
+A rational function has a maximal domain of deﬁnition, because any two ac-
+tual functions on an open set (i.e., sections of the structure sheaf over that open
+set) that agree as “rational functions” (i.e., on small enough open sets containing
+associated points) must be the same function, by the injectivity of (5.5.5.1). We say
+that a rational function f is regular at a point p if p is contained in this maximal do-
+main of deﬁnition (or equivalently, if there is some open set containing p where f
+is deﬁned). For example, on Spec k[x, y]/(y2, xy), the rational function
+x−2
+(x−1)(x−3)
+has domain of deﬁnition consisting of everything but 1 and 3 (i.e., [(x −1)] and
+[(x −3)]), and is regular away from those two points. A rational function is regu-
+lar if it is regular at all points. (Unfortunately, “regular” is an overused word in
+mathematics, and in algebraic geometry in particular.)
+5.5.7. The rational functions form a ring, called the total fraction ring or total
+quotient ring of X. If X = Spec A is afﬁne, then this ring is called the total fraction
+(or quotient) ring of A. If X is integral, the total fraction ring is the function ﬁeld
+K(X) — the stalk at the generic point — so this extends our earlier Deﬁnition 5.2.H
+of K(·).
+5.5.8. Deﬁnition and proofs.
+We ﬁnally deﬁne associated points, and show that they have the desired prop-
+erties (A)–(C) (and their consequences) for locally Noetherian schemes. Because
+the deﬁnition is a useful property to remember (on the same level as (A)–(C)), we
+
+
+[[page 172]]
+172
+The Rising Sea: Foundations of Algebraic Geometry
+dignify it with a letter. We make the deﬁnition in more generality than we will use.
+Suppose M is an A-module, and A is an arbitrary ring.
+(D) A prime p ⊂A is said to be associated to M if p is the annihilator of an element
+m of M (p = {a ∈A : am = 0}).
+5.5.9. Equivalently, p is associated to M if and only if M has a submodule isomor-
+phic to A/p. The set of prime ideals associated to M is denoted Ass M (or AssA M).
+Awkwardly, if I is an ideal of A, the associated prime ideals of the module A/I are
+said to be the associated prime ideals of I. This is not my fault.
+5.5.10. Theorem (properties of associated prime ideals). — Suppose A is a Noe-
+therian ring, and M ̸= 0 is ﬁnitely generated.
+(a) The set Ass M is ﬁnite (property (B)) and nonempty.
+(b) The natural map M →"
+p∈Ass M Mp is an injection (cf. (5.5.3.1)).
+(c) The set of zerodivisors of M is ∪p∈Ass Mp (property (C)).
+(d) (association commutes with localization, cf. Important Exercise 5.5.F) If S is a
+multiplicative set, then
+AssS−1A S−1M = AssA M ∩Spec S−1A
+(= {p ∈AssA M : p ∩S = ∅}).
+We prove Theorem 5.5.10 in a series of exercises.
+5.5.J. IMPORTANT EXERCISE. Suppose M ̸= 0 is an A-module. Show that if I ⊂A
+is maximal among all proper ideals that are annihilators of elements of M, then I
+is prime, and hence I ∈Ass M. Thus if A is Noetherian, then Ass M is nonempty
+(part of Theorem 5.5.10(a)).
+(This is a good excuse to state a general philosophy:
+“Quite generally, proper ideals maximal with respect to some property have an
+uncanny tendency to be prime,” [E, p. 70].)
+5.5.K. EXERCISE.
+Suppose that M is a module over a Noetherian ring A. Show
+that m = 0 if and only if m is 0 in Mp for each of the maximal associated prime
+ideals p of M. (Hint: use the previous exercise.)
+This immediately implies Theorem 5.5.10(b). It also implies Theorem 5.5.10(c):
+Any nonzero element of ∪p∈Ass Mp is clearly a zerodivisor. Conversely, if a annihi-
+lates a nonzero element of M, then a is contained in a maximal annihilator ideal.
+5.5.L. EXERCISE.
+If 0 →M′ →M →M′′ →0 is a short exact sequence of
+A-modules, show that
+Ass M′ ⊂Ass M ⊂Ass M′ ∪Ass M′′.
+(Possible hint for the second containment: if m ∈M has annihilator p, then Am ∼=
+A/p.)
+5.5.M. EXERCISE.
+(a) If M is a ﬁnitely generated module over Noetherian A, show that M has a
+ﬁltration
+0 = M0 ⊂M1 ⊂· · · ⊂Mn = M
+where Mi+1/Mi ∼= A/pi for some prime ideal pi. (If the pi are all maximal, the
+ﬁltration is called a composition series, see Deﬁnition 18.4.7.)
+
+
+[[page 173]]
+November 18, 2017 draft
+173
+(b) Show that the associated prime ideals are among the pi, and thus prove Theo-
+rem 5.5.10(a).
+(c) Show that for each i, Supp A/pi is contained in Supp M, or equivalently, that
+every pi contains an associated prime. Hint: if pi does not contain an associated
+prime, then localize at pi to “make M disappear”. (Caution: non-associated prime
+ideals may be among the pi: take M = A = Z, and witness 0 ⊂2Z ⊂Z.)
+5.5.N. EXERCISE. Prove Theorem 5.5.10(d) as follows.
+(a) Show that
+AssA M ∩Spec S−1A ⊂AssS−1A S−1M.
+(Hint: suppose p ∈AssA M ∩Spec S−1A, with p = Ann m for m ∈M.)
+(b) Suppose q ∈AssS−1A S−1M, which corresponds to p ∈Spec A (i.e., q =
+p(S−1A)). Then q = AnnS−1A m (m ∈S−1M), which yields a nonzero element
+of
+HomS−1A(S−1A/q, S−1M).
+Argue that this group is isomorphic to S−1 HomA(A/p, M) (see Exercise 1.6.G),
+and hence HomA(A/p, M) ̸= 0.
+This concludes the proof of Theorem 5.5.10. The remaining important loose
+end is to understand associated points in terms of support.
+5.5.O. EXERCISE.
+Show that those subsets of Spec A which are the support of an
+element of M are precisely those subsets which are the closure of a subset of the
+associated points. Hint: show that for any associated point p, there is a section
+supported precisely on p. Remark: This can be used to solve Exercise 5.5.P, but
+some people prefer to do Exercise 5.5.P ﬁrst, and obtain this as a consequence.
+5.5.P. IMPORTANT EXERCISE. Suppose A is a Noetherian ring, and M is a ﬁnitely
+generated A-module. Show that associated points/primes of M satisfy property
+(A) as follows.
+(a) Show that every associated point is the generic point of an irreducible
+component of Supp m for some m ∈M. Hint: if p ∈A is associated, then
+p = Ann m for some m ∈M; this is useful in Exercise 5.5.O as well.
+(b) If m ∈M, show that the support of m is the closure of those associated
+points at which m has nonzero germ (cf. Exercise 5.5.D, which relied on
+(A) and (B)). Hint: if p is in the closure of such an associated point, show
+that m has nonzero germ at p. If p is not in the closure of such an asso-
+ciated point, show that m is 0 in Mp by localizing at p, and using Theo-
+rem 5.5.10(b) in the localized ring Ap (using Theorem 5.5.10(d)).
+5.5.11. Loose ends.
+We can easily extend the theory of associated points of schemes to a (very
+special) setting without Noetherian hypotheses: integral domains, and integral
+schemes.
+5.5.Q. EXERCISE (EASY VARIATION: ASSOCIATED POINTS OF INTEGRAL SCHEMES).
+Deﬁne the notion of associated points for integral domains and integral schemes.
+More precisely, take (A) as the deﬁnition, and establish (B) and (C). (Hint: the
+unique associated prime of an integral domain is (0), and the unique associated
+point of an integral scheme is its generic point.) In particular, rational functions
+
+
+[[page 174]]
+174
+The Rising Sea: Foundations of Algebraic Geometry
+on an integral scheme X are precisely elements of the function ﬁeld K(X) (Deﬁni-
+tion 5.2.H).
+Now that we have deﬁned associated points, we can verify that there is an
+example of the form described in Exercise 5.5.H
+5.5.R. EXERCISE.
+Let I = (y −x2)3 ∩(x −1, y −1)15 ∩(x −2, y −2). Show that
+X = Spec C[x, y]/I satisﬁes the hypotheses of Exercise 5.5.H. (Rhetorical question:
+Is there a “smaller” example? Is there a “smallest”?)
+5.5.12. A non-Noetherian remark. By combining §5.5.3 with (C), we see that if A is
+a Noetherian ring, then any element of any minimal prime p is a zerodivisor. This
+is true without Noetherian hypotheses: suppose s ∈p. Then by minimality of p,
+pAp is the unique prime ideal in Ap, so the element s/1 of Ap is nilpotent (because
+it is contained in all prime ideals of Ap, Theorem 3.2.12). Thus for some t ∈A \ p,
+tsn = 0, so s is a zerodivisor. We will use this in Exercise 11.1.G.
+5.5.13. Aside: Primary ideals. The notion of primary ideals and primary decompo-
+sition is important, although we won’t use it. (An ideal I ⊂A in a ring is primary
+if I ̸= A and if xy ∈I implies either x ∈I or yn ∈I for some n > 0.) The associated
+prime ideals of an ideal turn out to be precisely the radicals of ideals in any pri-
+mary decomposition. Primary decomposition was ﬁrst introduced by the world
+chess champion Lasker in 1905, and later axiomatized by Noether in the 1920’s.
+See [E, §3.3], for example, for more on this topic.

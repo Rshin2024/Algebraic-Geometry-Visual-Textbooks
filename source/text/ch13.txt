@@ -1,0 +1,1575 @@
+# Quasicoherent and coherent sheaves  (pages 369-396)
+
+[[page 369]]
+CHAPTER 13
+Quasicoherent and coherent sheaves
+Quasicoherent and coherent sheaves generalize the notion of a vector bundle.
+To motivate them, we ﬁrst discuss vector bundles, and their interpretation as lo-
+cally free sheaves.
+Speaking very informally, a vector bundle V on a geometric space X (such as
+a manifold) is a family of vector spaces continuously parametrized by points of
+X. In other words, for each point p of X, there is a vector space, and these vector
+spaces are glued into a space V so that, as p varies, the vector space above p varies
+continuously. Nontrivial examples to keep in mind are the tangent bundle to a
+manifold, and the M¨obius strip over a circle (interpreted as a line bundle). We
+will make this somewhat more precise in §13.1, but if you have not seen this idea
+before, you shouldn’t be concerned; the main thing we will use this notion for is
+motivation.
+A free sheaf on a ringed space X is an OX-module isomorphic to O⊕I
+X
+where
+the sum is over some index set I. A locally free sheaf on a ringed space X is an
+OX-module locally isomorphic to a free sheaf. This corresponds to the notion of
+a vector bundle (§13.1). Quasicoherent sheaves form a convenient abelian cate-
+gory containing the locally free sheaves that is much smaller than the full category
+of O-modules. Quasicoherent sheaves generalize free sheaves in much the way
+that modules generalize free modules. Coherent sheaves are, roughly speaking, a
+ﬁnite rank version of quasicoherent sheaves, which form a well-behaved abelian
+category containing ﬁnite rank locally free sheaves (or equivalently, ﬁnite rank vec-
+tor bundles). Just as the notion of free modules leads us to the notion of modules
+in general, and ﬁnitely generated modules, the notion of free sheaves will lead us
+inevitably to the notion of quasicoherent sheaves and coherent sheaves. (There is
+a slight ﬁb in comparing ﬁnitely generated modules to coherent sheaves, as you
+will ﬁnd out in §13.6.)
+13.1 Vector bundles and locally free sheaves
+We recall somewhat more precisely the notion of vector bundles on manifolds.
+Arithmetically-minded readers shouldn’t tune out: for example, fractional ideals
+of the ring of integers in a number ﬁeld (deﬁned in §9.7.1) turn out to be an exam-
+ple of a “line bundle on a smooth curve” (Exercise 13.1.M).
+A rank n vector bundle on a manifold M is a map π: V →M with the struc-
+ture of an n-dimensional real vector space on π−1(x) for each point x ∈M, such
+that for every x ∈M, there is an open neighborhood U and a homeomorphism
+φ: U × Rn →π−1(U)
+369
+
+
+[[page 370]]
+370
+The Rising Sea: Foundations of Algebraic Geometry
+over U (so that the diagram
+(13.1.0.1)
+π−1(U)
+π|π−1(U)
+$❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋(
+∼=
+% U × Rn
+projection to ﬁrst factor
+!①①①①①①①①①①
+U
+commutes) that is an isomorphism of vector spaces over each x ∈U. An isomor-
+phism (13.1.0.1) is called a trivialization over U.
+We call n the rank of the vector bundle. A rank 1 vector bundle is called a
+line bundle. (It can also be convenient to be agnostic about the rank of the vector
+bundle, so it can have different ranks on different connected components. It is also
+sometimes convenient to consider inﬁnite-rank vector bundles.)
+13.1.1. Transition functions.
+Given trivializations over U1 and U2, over their
+intersection, the two trivializations must be related by an element T12 of GLn with
+entries consisting of functions on U1 ∩U2. If {Ui} is a cover of M, and we are given
+trivializations over each Ui, then the {Tij} must satisfy the cocycle condition:
+(13.1.1.1)
+Tjk|Ui∩Uj∩Uk ◦Tij|Ui∩Uj∩Uk = Tik|Ui∩Uj∩UK.
+(This implies Tij = T −1
+ji .) The data of the Tij are called transition functions (or
+transition matrices) for the trivialization.
+This is reversible: given the data of a cover {Ui} and transition functions Tij,
+we can recover the vector bundle (up to unique isomorphism) by “gluing together
+the various Ui × Rn along Ui ∩Uj using Tij”.
+13.1.2. The sheaf of sections.
+Fix a rank n vector bundle V →M. The sheaf of
+sections F of V (Exercise 2.2.G) is an OM-module — given any open set U, we can
+multiply a section over U by a function on U and get another section.
+Moreover, given a trivialization over U, the sections over U are naturally iden-
+tiﬁed with n-tuples of functions of U.
+U × Rn
+π
+"
+U
+n-tuple of functions
+K
+Thus given a trivialization, over each open set Ui, we have an isomorphism
+F|Ui ∼= O⊕n
+Ui . We say that such an F is a locally free sheaf of rank n. (A sheaf F
+is free of rank n, or sometimes trivial of rank n, if F ∼= O⊕n.)
+13.1.3. Transition functions for the sheaf of sections. Suppose we have a vector
+bundle on M, along with a trivialization over an open cover Ui. Suppose we
+have a section of the vector bundle over M. (This discussion will apply with M
+replaced by any open subset.) Then over each Ui, the section corresponds to an
+n-tuple functions over Ui, say ⃗si.
+13.1.A. EXERCISE. Show that over Ui ∩Uj, the vector-valued function ⃗si is related
+to ⃗sj by the (same) transition functions: Tij⃗si = ⃗sj. (Don’t do this too quickly —
+make sure your i’s and j’s are on the correct side.)
+
+
+[[page 371]]
+November 18, 2017 draft
+371
+Given a locally free sheaf F with rank n, and a trivializing open neighborhood
+of F (an open cover {Ui} such that over each Ui, F|Ui ∼= O⊕n
+Ui as O-modules), we
+have transition functions Tij ∈GLn(O(Ui ∩Uj)) satisfying the cocycle condition
+(13.1.1.1). Thus the data of a locally free sheaf of rank n is equivalent to the data of
+a vector bundle of rank n. This change of perspective is useful, and is similar to
+an earlier change of perspective when we introduced ringed spaces: understand-
+ing spaces is the same as understanding (sheaves of) functions on the spaces, and
+understanding vector bundles (a type of “space over M”) is the same as under-
+standing functions.
+13.1.4. Deﬁnition. A rank 1 locally free sheaf is called an invertible sheaf. (Unim-
+portant aside: “invertible sheaf” is a heinous term for something that is essentially
+a line bundle. The motivation is that if X is a locally ringed space, and F and G are
+OX-modules with F ⊗OXG ∼= OX, then F and G are invertible sheaves [MO33489].
+Thus in the monoid of OX-modules under tensor product, invertible sheaves are
+the invertible elements. We will never use this fact. People often informally use
+the phrase “line bundle” when they mean “invertible sheaf”. The phrase line sheaf
+has been proposed but has not caught on.)
+13.1.5. Locally free sheaves on schemes.
+We can generalize the notion of locally free sheaves to schemes (or more gen-
+erally, ringed spaces) without change. A locally free sheaf of rank n on a scheme
+X is deﬁned as an OX-module F that is locally a free sheaf of rank n. Precisely,
+there is an open cover {Ui} of X such that for each Ui, F|Ui ∼= O⊕n
+Ui . This open
+cover determines transition functions — the data of a cover {Ui} of X, and func-
+tions Tij ∈GLn(O(Ui ∩Uj)) satisfying the cocycle condition (13.1.1.1) — which in
+turn determine the locally free sheaf. As before, given these data, we can ﬁnd the
+sections over any open set U. Informally, they are sections of the free sheaves over
+each U ∩Ui that agree on overlaps. More formally, for each i, they are
+⃗si =
+⎛
+⎜
+⎝
+si
+1...
+si
+n
+⎞
+⎟
+⎠∈Γ(U ∩Ui, OX)n,
+satisfying Tij⃗si = ⃗sj on U ∩Ui ∩Uj.
+You should think of these as vector bundles, but just keep in mind that they
+are not the “same”, just equivalent notions. We will later (Deﬁnition 17.1.4) deﬁne
+the “total space” of the vector bundle V →X (a scheme over X) in terms of the
+sheaf version of Spec (or more precisely, Spec(Sym V•)). But the locally free sheaf
+perspective will prove to be more useful. As one example: the deﬁnition of a
+locally free sheaf is much shorter than that of a vector bundle.
+As in our motivating discussion, it is sometimes convenient to let the rank vary
+among connected components, or to consider inﬁnite rank locally free sheaves.
+13.1.6. Useful constructions, in the form of a series of important exercises.
+We now give some useful constructions in the form of a series of exercises
+about locally free sheaves on a scheme. They are useful, important, and surpris-
+ingly nontrivial! Two hints: Exercises 13.1.B–13.1.H will apply for ringed spaces
+in general, so you shouldn’t use special properties of schemes. Furthermore, they
+
+
+[[page 372]]
+372
+The Rising Sea: Foundations of Algebraic Geometry
+are all local on X, so you can reduce to the case where the locally free sheaves in
+question are actually free.
+13.1.B. EXERCISE. Suppose F and G are locally free sheaves on X of rank m and
+n respectively. Show that HomOX(F, G ) is a locally free sheaf of rank mn.
+13.1.C. EXERCISE. If E is a locally free sheaf on X of (ﬁnite) rank n, Exercise 13.1.B
+implies that E ∨:= Hom(E , OX) is also a locally free sheaf of rank n. This is called
+the dual of E (cf. §2.3.4). Given transition functions for E , describe transition func-
+tions for E ∨. (Note that if E is rank 1, i.e., invertible, the transition functions
+of the dual are the inverse of the transition functions of the original.) Show that
+E ∼= E ∨∨. (Caution: your argument showing that there is a canonical isomor-
+phism (F ∨)∨∼= F better not also show that there is an isomorphism F ∨∼= F!
+We will see an example in §14.1 of a locally free F that is not isomorphic to its
+dual: the invertible sheaf O(1) on Pn.)
+13.1.D. EXERCISE. If F and G are locally free sheaves, show that F ⊗G is a locally
+free sheaf. (Here ⊗is tensor product as OX-modules, deﬁned in Exercise 2.6.J.) If
+F is an invertible sheaf, show that F ⊗F ∨∼= OX.
+13.1.E. EXERCISE.
+Recall that tensor products tend to be only right-exact in gen-
+eral. Show that tensoring by a locally free sheaf is exact. More precisely, if F is a
+locally free sheaf, and G ′ →G →G ′′ is an exact sequence of OX-modules, then
+so is G ′ ⊗F →G ⊗F →G ′′ ⊗F. (Possible hint: it may help to check exact-
+ness by checking exactness at stalks. Recall that the tensor product of stalks can be
+identiﬁed with the stalk of the tensor product, so for example there is a “natural”
+isomorphism (G ⊗OX F)p ∼= Gp ⊗OX,p Fp, Exercise 2.6.J(b).)
+13.1.F. EXERCISE.
+If E is a locally free sheaf of ﬁnite rank, and F and G are
+OX-modules, show that Hom(F, G ⊗E ) ∼= Hom(F ⊗E ∨, G ). (Possible hint: ﬁrst
+consider the case where E is free.)
+13.1.G. EXERCISE AND IMPORTANT DEFINITION. Show that the invertible sheaves
+on X, up to isomorphism, form an abelian group under tensor product. This is
+called the Picard group of X, and is denoted Pic X.
+13.1.H. EXERCISE. If π: X →Y is a morphism of ringed spaces, and G is a locally
+free sheaf of rank n on Y, ﬁgure out how to deﬁne a “pulled back” locally free
+sheaf of rank n on X, denoted π∗G . Then show that Pic is a contravariant functor
+from the category of ringed spaces to the category Ab of abelian groups.
+Unlike the previous exercises, the next one is speciﬁc to schemes.
+13.1.I. EXERCISE.
+Suppose s is a section of a locally free sheaf F on a scheme X.
+Deﬁne the notion of the subscheme cut out by s = 0, denoted (for obvious reasons)
+V(s). Be sure to check that your deﬁnition is independent of choices! (This exercise
+gives a new solution to Exercise 4.5.P.) Hint: given a trivialization over an open
+set U, s corresponds to a number of functions f1, . . . on U; on U, take the scheme
+cut out by these functions. Alternate hint that avoids coordinates: ﬁgure out how
+to deﬁne it as the largest closed subscheme on which s restricts to 0.
+
+
+[[page 373]]
+November 18, 2017 draft
+373
+13.1.7. Random concluding remarks.
+We deﬁne rational (and regular) sections of a locally free sheaf on a scheme
+X just as we did rational (and regular) functions (see for example §5.5 and §6.5).
+13.1.J. EXERCISE.
+Show that locally free sheaves on locally Noetherian normal
+schemes satisfy “Hartogs’s Lemma”: sections deﬁned away from a set of codimen-
+sion at least 2 extend over that set. (Algebraic Hartogs’s Lemma for Noetherian
+normal schemes is Theorem 11.3.11.)
+13.1.K. EASY EXERCISE.
+Suppose s is a nonzero rational section of an invertible
+sheaf on a locally Noetherian normal scheme. Show that if s has no poles, then s
+is regular. (Hint: Exercise 12.5.H.)
+13.1.8. Remark. Based on your intuition for line bundles on manifolds, you might
+hope that every point has a “small” open neighborhood on which all invertible
+sheaves (or locally free sheaves) are trivial. Sadly, this is not the case. We will
+eventually see (§19.11.1) that for the curve y2 −x3 −x = 0 in A2
+C, every nonempty
+open set has nontrivial invertible sheaves. (This will use the fact that it is an open
+subset of an elliptic curve.)
+13.1.L. ⋆EXERCISE (FOR THOSE WITH SUFFICIENT COMPLEX-ANALYTIC BACKGROUND).
+Recall the analytiﬁcation functor (Exercises 6.3.N and 10.1.F), that takes a complex
+ﬁnite type reduced scheme and produces a complex analytic space.
+(a) If L is an invertible sheaf on a complex (algebraic) variety X, deﬁne (up to
+unique isomorphism) the corresponding invertible sheaf on the complex variety
+Xan.
+(b) Show that the induced map Pic X →Pic Xan is a group homomorphism.
+(c) Show that this construction is functorial: if π: X →Y is a morphism of complex
+varieties, the following diagram commutes:
+Pic Y
+π∗
+%
+"
+Pic X
+"
+Pic Yan
+π∗
+an % Pic Xan
+where the vertical maps are the ones you have deﬁned.
+13.1.M. ⋆EXERCISE (FOR THOSE WITH SUFFICIENT ARITHMETIC BACKGROUND;
+SEE ALSO PROPOSITION 14.2.10 AND §14.2.13).
+Recall the deﬁnition of the ring
+of integers OK in a number ﬁeld K, Remark 9.7.1. A fractional ideal a of OK is
+a nonzero OK-submodule of K such that there is a nonzero a ∈OK such that
+aa ⊂OK. Products of fractional ideals are deﬁned analogously to products of
+ideals in a ring (deﬁned in Exercise 3.4.C): ab consists of (ﬁnite) OK-linear combi-
+nations of products of elements of a and elements of b. Thus fractional ideals form
+a semigroup under multiplication, with OK as the identity. In fact fractional ideals
+of OK form a group.
+(a) Explain how a fractional ideal on a ring of integers in a number ﬁeld
+yields an invertible sheaf. (Although we won’t need this, it is worth not-
+ing that a fractional ideal is the same as an invertible sheaf with a trivial-
+ization at the generic point.)
+
+
+[[page 374]]
+374
+The Rising Sea: Foundations of Algebraic Geometry
+(b) A fractional ideal is principal if it is of the form rOK for some r ∈K×.
+Show that any two that differ by a principal ideal yield the same invert-
+ible sheaf.
+(c) Show that two fractional ideals that yield the same invertible sheaf differ
+by a principal ideal.
+(d) The class group is deﬁned to be the group of fractional ideals modulo
+the principal ideals (i.e., modulo K×). Give an isomorphism of the class
+group with the Picard group of OK.
+(This discussion applies to any Dedekind domain. See Exercise 14.2.S for a follow-
+up.)
+13.1.9. The problem with locally free sheaves.
+Recall that OX-modules form an abelian category: we can talk about kernels,
+cokernels, and so forth, and we can do homological algebra. Similarly, vector
+spaces form an abelian category. But locally free sheaves (i.e., vector bundles),
+along with reasonably natural maps between them (those that arise as maps of
+OX-modules), don’t form an abelian category. As a motivating example in the
+category of differentiable manifolds, consider the map of the trivial line bundle on
+R (with coordinate t) to itself, corresponding to multiplying by the coordinate t.
+Then this map jumps rank, and if you try to deﬁne a kernel or cokernel you will
+get confused.
+This problem is resolved by enlarging our notion of nice OX-modules in a
+natural way, to quasicoherent sheaves.
+OX-modules
+⊃
+quasicoherent sheaves
+⊃
+locally free sheaves
+(abelian category)
+(abelian category)
+(not an abelian category)
+You can turn this into two deﬁnitions of quasicoherent sheaves, equivalent to
+those we will give in §13.2. We want a notion that is local on X of course. So
+we ask for the smallest abelian subcategory of ModOX that is “local” and includes
+vector bundles. It turns out that the main obstruction to vector bundles to be an
+abelian category is the failure of cokernels of maps of locally free sheaves — as
+OX-modules — to be locally free; we could deﬁne quasicoherent sheaves to be
+those OX-modules that are locally cokernels, yielding a description that works
+more generally on ringed spaces, as described in Exercise 13.4.B. You may wish to
+later check that our future deﬁnitions are equivalent to these.
+Similarly, in the locally Noetherian setting, ﬁnite rank locally free sheaves will
+sit in a nice smaller abelian category, that of coherent sheaves.
+quasicoherent sheaves
+⊃
+coherent sheaves
+⊃
+ﬁnite rank locally free sheaves
+(abelian category)
+(abelian category)
+(not an abelian category)
+13.1.10. Remark: Quasicoherent and coherent sheaves on ringed spaces. We will discuss
+quasicoherent and coherent sheaves on schemes, but they can be deﬁned more
+generally (see Exercise 13.4.B for quasicoherent sheaves, and [Se1, Def. 2] for co-
+herent sheaves). Many of the results we state will hold in greater generality, but
+because the proofs look slightly different, we restrict ourselves to schemes to avoid
+distraction.
+
+
+[[page 375]]
+November 18, 2017 draft
+375
+13.2 Quasicoherent sheaves
+We now deﬁne the notion of quasicoherent sheaf. In the same way that a scheme
+is deﬁned by “gluing together rings”, a quasicoherent sheaf over that scheme is
+obtained by “gluing together modules over those rings”. Given an A-module M,
+we deﬁned an O-module (
+M on Spec A long ago (Exercise 4.1.D) — the sections
+over D(f) were Mf.
+13.2.1. Theorem. — Let X be a scheme, and F an OX-module. Suppose P is the property
+of afﬁne open subschemes Spec A of X that F|Spec A ∼= (
+M for some A-module M. Then P
+satisﬁes the two hypotheses of the Afﬁne Communication Lemma 5.3.2.
+We prove this in a moment.
+13.2.2. Deﬁnition.
+If X is a scheme, then an OX-module F is quasicoherent if for
+every afﬁne open subset Spec A ⊂X, F|Spec A ∼= (
+M for some A-module M. By
+Theorem 13.2.1, it sufﬁces to check this for a collection of afﬁne open sets covering
+X. For example, (
+M is a quasicoherent sheaf on Spec A, and all locally free sheaves
+on X are quasicoherent.
+13.2.A. UNIMPORTANT EXERCISE (NOT EVERY OX-MODULE IS A QUASICOHERENT
+SHEAF).
+(a) Suppose X = Spec k[t]. Let F be the skyscraper sheaf supported at the origin
+[(t)], with group k(t) and the usual k[t]-module structure. Show that this is an
+OX-module that is not a quasicoherent sheaf. (More generally, if X is an integral
+scheme, and p ∈X is not the generic point, we could take the skyscraper sheaf at p
+with group the function ﬁeld of X. Except in silly circumstances, this sheaf won’t
+be quasicoherent.) See Exercises 8.1.F and 13.3.I for more (pathological) examples
+of OX-modules that are not quasicoherent.
+(b) Suppose X = Spec k[t]. Let F be the skyscraper sheaf supported at the generic
+point [(0)], with group k(t). Give this the structure of an OX-module. Show that
+this is a quasicoherent sheaf. Describe the restriction maps in the distinguished
+topology of X. (Remark: Your argument will apply more generally, for example
+when X is an integral scheme with generic point η, and F is the skyscraper sheaf
+iη,∗K(X).)
+13.2.B. UNIMPORTANT EXERCISE (NOT EVERY QUASICOHERENT SHEAF IS LOCALLY
+FREE). Use the example of Exercise 13.2.A(b) to show that not every quasicoherent
+sheaf is locally free.
+13.2.C. EXERCISE. Show that every (ﬁnite) rank n vector bundle on A1
+k is trivial of
+rank n. Hint: ﬁnitely generated modules over a principal ideal domain are ﬁnite
+direct sums of cyclic modules, as mentioned in Remark 12.5.14. See the aside in
+§14.2.8 for the difﬁcult generalization to An
+k.
+13.2.3. Proof of Theorem 13.2.1.
+Clearly if Spec A has property P, then so does the
+distinguished open Spec Af: if M is an A-module, then (
+M|Spec Af ∼= <
+Mf as sheaves
+of OSpec Af-modules (both sides agree on the level of distinguished open sets and
+their restriction maps).
+
+
+[[page 376]]
+376
+The Rising Sea: Foundations of Algebraic Geometry
+We next show the second hypothesis of the Afﬁne Communication Lemma 5.3.2.
+Suppose we have modules M1, ..., Mn, where Mi is an Afi-module, along with
+isomorphisms φij : (Mi)fj →(Mj)fi of Afifj-modules, satisfying the cocycle con-
+dition (13.1.1.1). We want to construct an M such that (
+M gives us (
+Mi on D(fi) =
+Spec Afi, or equivalently, isomorphisms ρi : Γ(D(fi), (
+M) →Mi, so that the bottom
+triangle of
+(13.2.3.1)
+M
+⊗Afi
+Vtttttttttt
+⊗Afj
++❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+Mfi
+ρi
+∼
+!①①①①①①①①①
+⊗Afj
++■
+■
+■
+■
+■
+■
+■
+■
+■
+Mfj
+ρj
+∼
+$❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+⊗Afi
+V✉✉✉✉✉✉✉✉✉
+Mi
+⊗Afj
+M❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+Mfifj
+H
+∼
+V✈✈✈✈✈✈✈✈✈
+W
+∼
++❍
+❍
+❍
+❍
+❍
+❍
+❍
+❍
+❍
+Mj
+⊗Afi
+C①①①①①①①①①
+(Mi)fj
+φij
+∼
+% (Mj)fi
+commutes.
+13.2.D. EXERCISE. Why does this sufﬁce to prove the result? In other words, why
+does this imply that F|Spec A ∼= (
+M?
+We already know that M should be Γ(Spec A, F), as F is a sheaf. Consider
+elements of M1 × · · · × Mn that “agree on overlaps”; let this set be M. In other
+words,
+(13.2.3.2)
+0
+% M
+% M1 × · · · × Mn
+γ
+% M12 × M13 × · · · × M(n−1)n
+is an exact sequence (where Mij = (Mi)fj ∼= (Mj)fi, and the map γ is the “differ-
+ence” map). So M is a kernel of a morphism of A-modules, hence an A-module.
+We are left to show that Mi ∼= Mfi (and that this isomorphism satisﬁes (13.2.3.1)).
+(At this point, we may proceed in a number of ways, and the reader may wish to
+ﬁnd their own route rather than reading on.)
+For convenience assume i = 1. Localization is exact (Exercise 1.6.F(a)), so
+tensoring (13.2.3.2) by Af1 yields
+(13.2.3.3)
+0
+% Mf1
+% (M1)f1 × (M2)f1 × · · · × (Mn)f1
+% M12 × · · · × M1n × (M23)f1 × · · · × (M(n−1)n)f1
+is an exact sequence of Af1-modules.
+We now identify many of the modules appearing in (13.2.3.3) in terms of M1.
+First of all, f1 is invertible in Af1, so (M1)f1 is canonically M1. Also, (Mj)f1 ∼=
+(M1)fj via φ1j. Hence if i, j ̸= 1, (Mij)f1 ∼= (M1)fifj via φ1i and φ1j (here the
+cocycle condition is implicitly used). Furthermore, (M1i)f1 ∼= (M1)fi via φ1i.
+Thus we can write (13.2.3.3) as
+(13.2.3.4)
+0
+% Mf1
+% M1 × (M1)f2 × · · · × (M1)fn
+α
+% (M1)f2 × · · · × (M1)fn × (M1)f2f3 × · · · × (M1)fn−1fn
+
+
+[[page 377]]
+November 18, 2017 draft
+377
+By assumption, F|Spec Af1 ∼= <
+M1 for some M1, so by considering the cover
+Spec Af1 = Spec Af1 ∪Spec Af1f2 ∪Spec Af1f3 ∪· · · ∪Spec Af1fn
+(notice the “redundant” ﬁrst term), and identifying sections of F over Spec Af1 in
+terms of sections over the open sets in the cover and their pairwise overlaps, we
+have an exact sequence of Af1-modules
+0
+% M1
+% M1 × (M1)f2 × · · · × (M1)fn
+β
+% (M1)f2 × · · · × (M1)fn × (M1)f2f3 × · · · × (M1)fn−1fn
+which is very similar to (13.2.3.4). Indeed, the ﬁnal map β of the above sequence is
+the same as the map α of (13.2.3.4), so ker α = ker β, i.e., we have an isomorphism
+M1 ∼= Mf1.
+13.2.E. EXERCISE. Finally, show that the bottom triangle of (13.2.3.1) is commuta-
+tive, perhaps by showing that each vertex of the triangle can be identiﬁed with the
+sections of F over Spec Af1f2.
+□
+13.3 Characterizing quasicoherence using the distinguished afﬁne
+base
+Because quasicoherent sheaves are locally of a very special form, in order to
+“know” a quasicoherent sheaf, we need only know what the sections are over every
+afﬁne open set, and how to restrict sections from an afﬁne open set U to a distin-
+guished afﬁne open subset of U. We make this precise by deﬁning what I will call
+the distinguished afﬁne base of the Zariski topology — not a base in the usual sense.
+The point of this discussion is to give a useful characterization of quasicoherence,
+but you may wish to just jump to §13.3.3.
+The open sets of the distinguished afﬁne base are the afﬁne open subsets of
+X. We have already observed that this forms a base. But forget that fact. We like
+distinguished open sets Spec Af "→Spec A, and we don’t really understand open
+embeddings of one random afﬁne open subset in another. So we just remember
+the “nice” inclusions.
+13.3.1. Deﬁnition. The distinguished afﬁne base of a scheme X is the data of the
+afﬁne open sets and the distinguished inclusions.
+In other words, we remember only some of the open sets (the afﬁne open sets),
+and only some of the morphisms between them (the distinguished morphisms). For
+experts: if you think of a topology as a category (the category of open sets), we
+have described a subcategory.
+We can deﬁne a sheaf on the distinguished afﬁne base in the obvious way: we
+have a set (or abelian group, or ring) for each afﬁne open set, and we know how
+to restrict to distinguished open sets. (You should think through the statement of
+the identity and gluability axioms yourself.)
+
+
+[[page 378]]
+378
+The Rising Sea: Foundations of Algebraic Geometry
+Given a sheaf F on X, we get a sheaf on the distinguished afﬁne base. You
+can guess where we are going: we will show that all the information of the sheaf
+is contained in the information of the sheaf on the distinguished afﬁne base.
+As a warm-up, we can recover stalks as follows. (We will be implicitly using
+only the following fact. We have a collection of open subsets, and some inclusions
+among these subsets, such that if we have any p ∈U, V where U and V are in our
+collection of open sets, there is some W containing p, and contained in U and V
+such that W "→U and W "→V are both in our collection of inclusions. In the case
+we are considering here, this is the key Proposition 5.3.1 that given any two afﬁne
+open sets Spec A, Spec B in X, Spec A∩Spec B could be covered by afﬁne open sets
+that were simultaneously distinguished in Spec A and Spec B. In fancy language:
+the category of afﬁne open sets, and distinguished inclusions, forms a ﬁltered set.)
+The stalk Fp is the colimit lim
+−→(f ∈F(U)) where the colimit is over all open
+sets contained in X. We compare this to lim
+−→(f ∈F(U)) where the colimit is over all
+afﬁne open sets, and all distinguished inclusions. You can check that the elements
+of one correspond to elements of the other. (Think carefully about this!)
+13.3.A. EXERCISE. Show that a section of a sheaf on the distinguished afﬁne base
+is determined by the section’s germs.
+13.3.2. Theorem. —
+(a) A sheaf on the distinguished afﬁne base F b determines a unique (up to unique
+isomorphism) sheaf F which when restricted to the afﬁne base is F b. (Hence
+if you start with a sheaf, and take the sheaf on the distinguished afﬁne base, and
+then take the induced sheaf, you get the sheaf you started with.)
+(b) A morphism of sheaves on a distinguished afﬁne base uniquely determines a
+morphism of sheaves.
+(c) An OX-module “on the distinguished afﬁne base” yields an OX-module.
+This proof is identical to our argument of §2.5 showing that sheaves are (es-
+sentially) the same as sheaves on a base, using the “sheaf of compatible germs”
+construction. The main reason for repeating it is to let you see that all that is
+needed is for the open sets to form a ﬁltered set (or in the current case, that the
+category of open sets and distinguished inclusions is ﬁltered).
+For experts: (a) and (b) are describing an equivalence of categories between
+sheaves on the Zariski topology of X and sheaves on the distinguished afﬁne base
+of X.
+Proof. (a) Suppose F b is a sheaf on the distinguished afﬁne base. Then we can
+deﬁne stalks.
+For any open set U of X, deﬁne the sheaf of compatible germs
+F(U)
+:=
+{(fp ∈F b
+p )p∈U : for all p ∈U,
+there exists Up with p ∈Up ⊂U, Fp ∈F b(Up)
+such that Fp
+q = fq for all q ∈Up}
+where each Up is in our base, and Fp
+q means “the germ of Fp at q”. (As usual, those
+who want to worry about the empty set are welcome to.)
+This really is a sheaf: convince yourself that we have restriction maps, identity,
+and gluability, really quite easily.
+
+
+[[page 379]]
+November 18, 2017 draft
+379
+I next claim that if U is in our base, that F(U) = F b(U). We clearly have a
+map F b(U) →F(U). This is an isomorphism on stalks, and hence an isomor-
+phism by Exercise 2.4.E.
+13.3.B. EXERCISE. Prove (b) (cf. Exercise 2.5.C).
+13.3.C. EXERCISE. Prove (c) (cf. Remark 2.5.3).
+The proof of Theorem 13.3.2 is now complete.
+□
+13.3.3. A characterization of quasicoherent sheaves in terms of distinguished
+inclusions.
+We use this perspective to give a useful characterization of quasico-
+herent sheaves among OX-modules. Suppose F is an OX-module, and Spec Af "→
+Spec A ⊂X is a distinguished open subscheme of an afﬁne open subscheme of
+X. Let φ: Γ(Spec A, F) →Γ(Spec Af, F) be the restriction map. The source of φ
+is an A-module, and the target is an Af-module, so by the universal property of
+localization (Exercise 1.3.D), φ naturally factors as:
+Γ(Spec A, F)
+φ
+%
+⊗AAf
+2◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+Γ(Spec Af, F)
+Γ(Spec A, F)f
+α
+X♠
+♠
+♠
+♠
+♠
+♠
+♠
+♠
+♠
+♠
+♠
+♠
+13.3.D. VERY IMPORTANT EXERCISE. Show that an OX-module F is quasicoherent
+if and only if for each such distinguished Spec Af "→Spec A, α is an isomorphism.
+Thus a quasicoherent sheaf is (equivalent to) the data of one module for each
+afﬁne open subset (a module over the corresponding ring), such that the mod-
+ule over a distinguished open set Spec Af is given by localizing the module over
+Spec A. The next exercise shows that this will be an easy criterion to check.
+13.3.E. IMPORTANT EXERCISE (CF. THE QCQS LEMMA 7.3.5).
+Suppose X is a
+quasicompact and quasiseparated scheme (i.e., covered by a ﬁnite number of afﬁne
+open sets, the pairwise intersection of which is also covered by a ﬁnite number of
+afﬁne open sets). Suppose F is a quasicoherent sheaf on X, and let f ∈Γ(X, OX)
+be a function on X. Show that the restriction map
+resXf⊂X : Γ(X, F) →Γ(Xf, F)
+(here Xf is the open subset of X where f doesn’t vanish) is precisely localization. In
+other words show that there is an isomorphism Γ(X, F)f →Γ(Xf, F) making the
+following diagram commute.
+Γ(X, F)
+resXf⊂X
+%
+⊗Γ(X,OX)(Γ(X,OX)f) #▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+Γ(Xf, F)
+Γ(X, F)f
+∼
+;r
+r
+r
+r
+r
+r
+r
+r
+r
+r
+(Hint: Apply the exact functor ⊗Γ(X,OX)Γ(X, OX)f to the exact sequence
+0 →Γ(X, F) →⊕iΓ(Ui, F) →⊕Γ(Uijk, F)
+
+
+[[page 380]]
+380
+The Rising Sea: Foundations of Algebraic Geometry
+where the Ui form a ﬁnite afﬁne cover of X and Uijk form a ﬁnite afﬁne cover of
+Ui ∩Uj.)
+13.3.F. IMPORTANT EXERCISE (COROLLARY TO EXERCISE 13.3.E: PUSHFORWARDS
+OF QUASICOHERENT SHEAVES ARE QUASICOHERENT IN REASONABLE CIRCUM-
+STANCES).
+Suppose π: X →Y is a quasicompact quasiseparated morphism, and
+F is a quasicoherent sheaf on X. Show that π∗F is a quasicoherent sheaf on Y.
+13.3.G. EXERCISE (GOOD PRACTICE: THE SHEAF OF NILPOTENTS).
+If A is a ring,
+and f ∈A, show that N(Af) ∼= N(A)f. Use this to deﬁne/construct the quasicoher-
+ent sheaf of nilpotents on any scheme X. This is an example of an ideal sheaf (of
+OX).
+13.3.H. IMPORTANT EXERCISE (TO BE USED REPEATEDLY). Generalize Exercise 13.3.E
+as follows. Suppose X is a quasicompact quasiseparated scheme, L is an invert-
+ible sheaf on X with section s, and F is a quasicoherent sheaf on X. As in Ex-
+ercise 13.3.E, let Xs be the open subset of X where s doesn’t vanish. Show that
+any section of F over Xs can be interpreted as the quotient of a global section of
+F ⊗OX L ⊗n by sn. In other words, any section of F over Xs can be extended over
+all of X, once you multiply it by a large enough power of s. More precisely: note
+that ⊕n≥0Γ(X, L ⊗n) is a graded ring, and we interpret s as a degree 1 element of it.
+Note also that ⊕n≥0Γ(X, F ⊗OX L ⊗n) is a graded module over this ring. Describe
+a natural map
+))
+⊕n≥0Γ(X, F ⊗OX L ⊗n)
+*
+s
+*
+0 →Γ(Xs, F)
+and show that it is an isomorphism. (Hint: after showing the existence of the
+natural map, show it is an isomorphism in the afﬁne case.)
+13.3.I. LESS IMPORTANT EXERCISE.
+Give a counterexample to show that Exer-
+cise 13.3.E need not hold without the quasicompactness hypothesis. (Possible hint:
+take an inﬁnite disjoint union of afﬁne schemes. The key idea is that inﬁnite direct
+products do not commute with localization.)
+13.3.4. ⋆⋆Grothendieck topologies.
+The distinguished afﬁne base isn’t a topol-
+ogy in the usual sense — the union of two afﬁne sets isn’t necessarily afﬁne, for
+example. It is however a ﬁrst new example of a generalization of a topology — the
+notion of a site or a Grothendieck topology. We give the deﬁnition to satisfy the
+curious, but we certainly won’t use this notion. (For a clean statement, see [Stacks,
+tag 00VH]; this is intended only as motivation.) The idea is that we should abstract
+away only those notions we need to deﬁne sheaves. We need the notion of open
+set, but it turns out that we won’t even need an underlying set, i.e., we won’t even
+need the notion of points! Let’s think through how little we need. For our discus-
+sion of sheaves to work, we needed to know what the open sets were, and what
+the (allowed) inclusions were, and these should “behave well”, and in particular
+the data of the open sets and inclusions should form a category. (For example,
+the composition of an allowed inclusion with another allowed inclusion should
+be an allowed inclusion — in the distinguished afﬁne base, a distinguished open
+set of a distinguished open set is a distinguished open set.) So we just require the
+data of this category. At this point, we can already deﬁne presheaf (as just a con-
+travariant functor from this category of “open sets”). We saw this idea earlier in
+Exercise 2.2.A.
+
+
+[[page 381]]
+November 18, 2017 draft
+381
+In order to extend this deﬁnition to that of a sheaf, we need to know more
+information. We want two open subsets of an open set to intersect in an open
+set, so we want the category to be closed under ﬁbered products (cf. Exercise 1.3.O).
+For the identity and gluability axioms, we need to know when some open sets cover
+another, so we also remember this as part of the data of a Grothendieck topology.
+The data of the coverings satisfy some obvious properties. Every open set covers
+itself (i.e., the identity map in the category of open sets is a covering). Coverings pull
+back: if we have a map Y →X, then any cover of X pulls back to a cover of Y. Finally,
+a cover of a cover should be a cover. Such data (satisfying these axioms) is called a
+Grothendieck topology or a site. (There are useful variants of this deﬁnition in the
+literature. Again, we are following [Stacks].) We can deﬁne the notion of a sheaf
+on a Grothendieck topology in the usual way, with no change. A topos is a scary
+name for a category of sheaves of sets on a Grothendieck topology.
+Grothendieck topologies are used in a wide variety of contexts in and near
+algebraic geometry. ´Etale cohomology (using the ´etale topology), a generalization
+of Galois cohomology, is a central tool, as are more general ﬂat topologies, such
+as the smooth topology. The deﬁnition of a Deligne-Mumford or Artin stack uses
+the ´etale and smooth topology, respectively. Tate developed a good theory of non-
+archimedean analytic geometry over totally disconnected ground ﬁelds such as Qp
+using a suitable Grothendieck topology. Work in K-theory (related for example to
+Voevodsky’s work) uses exotic topologies.
+13.4 Quasicoherent sheaves form an abelian category
+Morphisms from one quasicoherent sheaf on a scheme X to another are de-
+ﬁned to be just morphisms as OX-modules. In this way, the quasicoherent sheaves
+on a scheme X form a category, denoted QCohX. (By deﬁnition it is a full subcat-
+egory of ModOX.) We now show that quasicoherent sheaves on X form an abelian
+category.
+When you show that something is an abelian category, you have to check
+many things, because the deﬁnition has many parts. However, if the objects you
+are considering lie in some ambient abelian category, then it is much easier. You
+have seen this idea before: there are several things you have to do to check that
+something is a group. But if you have a subset of group elements, it is much easier
+to check that it forms a subgroup.
+You can look at back at the deﬁnition of an abelian category, and you will see
+that in order to check that a subcategory is an abelian subcategory, it sufﬁces to
+check only the following:
+(i) 0 is in the subcategory
+(ii) the subcategory is closed under ﬁnite sums
+(iii) the subcategory is closed under kernels and cokernels
+In our case of QCohX ⊂ModOX, the ﬁrst two are cheap: 0 is certainly quasico-
+herent, and the subcategory is closed under ﬁnite sums: if F and G are sheaves
+on X, and over Spec A, F ∼= (
+M and G ∼= 3N, then F ⊕G = #
+M ⊕N (do you see
+why?), so F ⊕G is a quasicoherent sheaf.
+
+
+[[page 382]]
+382
+The Rising Sea: Foundations of Algebraic Geometry
+We now check (iii), using the characterization of Important Exercise 13.3.D.
+Suppose α: F →G is a morphism of quasicoherent sheaves. Then on any afﬁne
+open set U, where the morphism is given by β: M →N, deﬁne (ker α)(U) = ker β
+and (coker α)(U) = coker β. Then these behave well under inversion of a single
+element: if
+0 →K →M →N →P →0
+is exact, then so is
+0 →Kf →Mf →Nf →Pf →0,
+from which (ker β)f ∼= ker(βf) and (coker β)f ∼= coker(βf). Thus both of these
+deﬁne quasicoherent sheaves. Moreover, by checking stalks, they are indeed the
+kernel and cokernel of α (exactness can be checked stalk-locally). Thus the quasi-
+coherent sheaves indeed form an abelian category.
+13.4.A. EXERCISE. Show that a sequence of quasicoherent sheaves F →G →H
+on X is exact if and only if it is exact on every open set in any given afﬁne cover
+of X. (In particular, taking sections over an afﬁne open Spec A is an exact functor
+from the category of quasicoherent sheaves on X to the category of A-modules.
+Recall that taking sections is only left-exact in general, see §2.6.F.) In particular, we
+may check injectivity or surjectivity of a morphism of quasicoherent sheaves by
+checking on an afﬁne cover of our choice.
+Caution: If 0 →F →G →H →0 is an exact sequence of quasicoherent
+sheaves, then for any open set
+0 →F(U) →G (U) →H (U)
+is exact, and exactness on the right is guaranteed to hold only if U is afﬁne. (To set
+you up for cohomology: whenever you see left-exactness, you expect to eventually
+interpret this as a start of a long exact sequence. So we are expecting H1’s on the
+right, and now we expect that H1(Spec A, F) = 0. This will indeed be the case.)
+13.4.1. Warning for those already familiar with vector bundles.
+Morphisms of vector
+bundles are more restrictive than morphisms of quasicoherent sheaves that hap-
+pen to be locally free sheaves. A locally free subsheaf of a locally free sheaf does
+not always yield a subvector bundle of a vector bundle. The archetypal example
+is the exact sequence of quasicoherent sheaves on A1
+k = Spec k[t] corresponding to
+the following exact sequence of k[t]-modules:
+(13.4.1.1)
+0 →tk[t] →k[t] →k →0.
+The locally free sheaf <
+tk[t] is a subsheaf of <
+k[t], but it does not correspond to a
+“subvector bundle”; the cokernel is not a vector bundle. (This example came up in
+§13.1.9.)
+13.4.B. LESS IMPORTANT EXERCISE (CONNECTION TO ANOTHER DEFINITION, AND
+QUASICOHERENT SHEAVES ON RINGED SPACES IN GENERAL).
+Show that an OX-
+module F on a scheme X is quasicoherent if and only if there exists an open cover
+by Ui such that on each Ui, F|Ui is isomorphic to the cokernel of a map of two
+free sheaves:
+O⊕I
+Ui →O⊕J
+Ui →F|Ui →0
+is exact. We have thus connected our deﬁnitions to the deﬁnition given at the very
+start of the chapter. This is the deﬁnition of a quasicoherent sheaf on a ringed space
+
+
+[[page 383]]
+November 18, 2017 draft
+383
+in general. It is useful in many circumstances, for example in complex analytic
+geometry.
+13.5 Module-like constructions
+In a similar way, basically any nice construction involving modules extends
+to quasicoherent sheaves. (One exception: the Hom of two A-modules is an A-
+module, but the Hom of two quasicoherent sheaves is quasicoherent only in “rea-
+sonable” circumstances, see Exercise 13.7.A. The failure of “niceness” is the failure
+of Hom to commute with localization — see the aside in Exercise 13.7.A(a) for an
+example.)
+13.5.1. Locally free sheaves from free modules.
+13.5.A. EXERCISE (POSSIBLE HELP FOR LATER PROBLEMS).
+(a) Suppose
+(13.5.1.1)
+0 →F ′ →F →F ′′ →0
+is a short exact sequence of quasicoherent sheaves on X. Suppose U = Spec A is
+an afﬁne open set where F ′, F ′′ are free, say F ′|Spec A = 3A⊕a, F ′′|Spec A = 3A⊕b.
+(Here a and b are assumed to be ﬁnite for convenience, but this is not necessary,
+so feel free to generalize to the inﬁnite rank case.) Show that F is also free on
+Spec A, and that 0 →F ′ →F →F ′′ →0 can be interpreted as coming from the
+tautological exact sequence 0 →A⊕a →A⊕(a+b) →A⊕b →0. (As a consequence,
+given an exact sequence of quasicoherent sheaves (13.5.1.1) where F ′ and F ′′ are
+locally free, F must also be locally free.)
+(b) In the ﬁnite rank case, show that given an open covering by trivializing afﬁne
+open sets (of the form described in (a)), the transition functions (really, matrices) of
+F may be interpreted as block upper triangular matrices, where the top left a × a
+blocks are transition functions for F ′, and the bottom b × b blocks are transition
+functions for F ′′.
+13.5.B. EXERCISE.
+Suppose (13.5.1.1) is a short exact sequence of quasicoherent
+sheaves on X. By Exercise 13.5.A(a), if F ′ and F ′′ are locally free, then F is too.
+(a) If F and F ′′ are locally free of ﬁnite rank, show that F ′ is too. Hint: Reduce
+to the case X = Spec A and F and F ′′ free. Interpret the map φ: F →F ′′ as
+an n × m matrix M with values in A, with m the rank of F and n the rank of
+F ′′. For each point p of X, show that there exist n columns {c1, . . . , cn} of M that
+are linearly independent at p and hence near p (as linear independence is given
+by nonvanishing of the appropriate n × n determinant). Thus X can be covered
+by distinguished open subsets in bijection with the choices of n columns of M.
+Restricting to one subset and renaming columns, reduce to the case where the
+determinant of the ﬁrst n columns of M is invertible. Then change coordinates on
+A⊕m = F(Spec A) so that M with respect to the new coordinates is the identity
+matrix in the ﬁrst n columns, and 0 thereafter. Finally, in this case interpret F ′ as
+#
+A⊕(m−n).
+(b) If F ′ and F are both locally free, show that F ′′ need not be. (Hint: consider
+
+
+[[page 384]]
+384
+The Rising Sea: Foundations of Algebraic Geometry
+(13.4.1.1), which we will soon interpret as the closed subscheme exact sequence
+(13.5.4.1) for a point on A1.)
+13.5.2. Tensor products. Another important example is tensor products.
+13.5.C. EXERCISE.
+If F and G are quasicoherent sheaves, show that F ⊗G is a
+quasicoherent sheaf described by the following information: If Spec A is an afﬁne
+open, and Γ(Spec A, F) = M and Γ(Spec A, G ) = N, then Γ(Spec A, F ⊗G ) =
+M⊗AN, and the restriction map Γ(Spec A, F ⊗G ) →Γ(Spec Af, F ⊗G ) is precisely
+the localization map M ⊗A N →(M ⊗A N)f ∼= Mf ⊗Af Nf. (We are using the
+algebraic fact that (M ⊗A N)f ∼= Mf ⊗Af Nf. You can prove this by universal
+property if you want, or by using the explicit construction.)
+Note that thanks to the machinery behind the distinguished afﬁne base, sheaﬁ-
+ﬁcation is taken care of. This is a feature we will use often: constructions involv-
+ing quasicoherent sheaves that involve sheaﬁﬁcation for general sheaves don’t re-
+quire sheaﬁﬁcation when considered on the distinguished afﬁne base. Along with
+the fact that injectivity, surjectivity, kernels and so on may be computed on afﬁne
+opens, this is the reason that it is particularly convenient to think about quasico-
+herent sheaves in terms of afﬁne open sets.
+Given a section s of F and a section t of G , we have a section s ⊗t of F ⊗G .
+If F is an invertible sheaf, this section is often denoted st.
+13.5.3. Tensor algebra constructions.
+For the next exercises, recall the following. If M is an A-module, then the
+tensor algebra T •(M) is a noncommutative algebra, graded by Z≥0, deﬁned as
+follows. T 0(M) = A, T n(M) = M ⊗A · · · ⊗A M (where n terms appear in the
+product), and multiplication is what you expect.
+The symmetric algebra Sym• M is a symmetric algebra, graded by Z≥0, de-
+ﬁned as the quotient of T •(M) by the (two-sided) ideal generated by all elements
+of the form x⊗y−y⊗x for all x, y ∈M. Thus Symn M is the quotient of M⊗· · ·⊗M
+by the relations of the form m1 ⊗· · · ⊗mn −m′
+1 ⊗· · · ⊗m′
+n where (m′
+1, . . . , m′
+n)
+is a rearrangement of (m1, . . . , mn).
+The exterior algebra ∧•M is deﬁned to be the quotient of T •M by the (two-
+sided) ideal generated by all elements of the form x ⊗x for all x ∈M. Expanding
+(a+b)⊗(a+b), we see that a⊗b = −b⊗a in ∧2M. This implies that if 2 is invertible
+in A (e.g., if A is a ﬁeld of characteristic not 2), ∧nM is the quotient of M⊗· · ·⊗M
+by the relations of the form m1 ⊗· · · ⊗mn −(−1)sgn(σ)mσ(1) ⊗· · · ⊗mσ(n) where
+σ is a permutation of {1, . . . , n}. The exterior algebra is a “skew-commutative” A-
+algebra.
+Better: both Sym and ∧can be deﬁned by universal properties. For exam-
+ple, any map of A-modules M⊗n →N that is symmetric in the n entries factors
+uniquely through Symn
+A(M).
+It is most correct to write T •
+A(M), Sym•
+A(M), and ∧•
+A(M), but the “base ring”
+A is usually omitted for convenience.
+13.5.D. EXERCISE. Suppose F is a quasicoherent sheaf. Deﬁne the quasicoherent
+sheaves T nF, Symn F, and ∧nF. (One possibility: describe them on each afﬁne
+open set, and use the characterization of Important Exercise 13.3.D.) If F is locally
+
+
+[[page 385]]
+November 18, 2017 draft
+385
+free of rank m, show that T nF, Symn F, and ∧nF are locally free, and ﬁnd their
+ranks. (Remark: These constructions can be deﬁned for O-modules on an arbitrary
+ringed space.) We note that in this case, ∧rank FF is denoted det F, and is called
+the determinant (line) bundle or (both better and worse) the determinant locally
+free sheaf.
+You can also deﬁne the sheaf of noncommutative algebras T •F, the sheaf
+of commutative algebras Sym• F, and the sheaf of skew-commutative algebras
+∧•F.
+13.5.E. EXERCISE.
+Suppose 0 →F ′ →F →F ′′ →0 is an exact sequence of
+locally free sheaves. Show that for any r, there is a ﬁltration of Symr F
+Symr F = G 0 ⊃G 1 ⊃· · · ⊃G r ⊃G r+1 = 0
+with subquotients
+G p/G p+1 ∼= (Symp F ′) ⊗(Symr−p F ′′).
+(Here are two different possible hints for this and Exercise 13.5.F: (1) Interpret
+the transition matrices for F as block upper triangular, with two blocks, where
+one diagonal block gives the transition matrices for F ′, and the other gives the
+transition matrices for F ′′ (cf. Exercise 13.5.1.1(b)). Then appropriately interpret
+the transition matrices for Symr F as block upper triangular, with r + 1 blocks. (2)
+It sufﬁces to consider a small enough afﬁne open set Spec A, where F ′, F, F ′′ are
+free, and to show that your construction behaves well with respect to localization
+at an element f ∈A. In such an open set, the sequence is 0 →A⊕p →A⊕(p+q) →
+A⊕q →0 by the Exercise 13.5.A. Let e1, . .. , ep be the standard basis of A⊕p, and
+f1, ..., fq be the the standard basis of A⊕q. Let e′
+1, ..., e′
+p be denote the images of
+e1, ..., ep in A⊕(p+q). Let f′
+1, ..., f′
+q be any lifts of f1, . . . , fq to A⊕(p+q). Note that
+f′
+i is well-deﬁned modulo e′
+1, .. ., e′
+p. Note that
+Symr F|Spec A ∼= ⊕r
+i=0 Symi F ′|Spec A ⊗OSpec A Symr−i F ′′|Spec A.
+Show that G p := ⊕r
+i=p Symi F ′|Spec A⊗OSpec ASymr−i F ′′|Spec A gives a well-deﬁned
+(locally free) subsheaf that is independent of the choices made, e.g., of the basis e1,
+..., ep , f1, ..., fq, and the lifts f′
+1, . .. , f′
+q.)
+13.5.F. USEFUL EXERCISE. Suppose 0 →F ′ →F →F ′′ →0 is an exact sequence
+of locally free sheaves. Show that for any r, there is a ﬁltration of ∧rF:
+∧rF = G 0 ⊃G 1 ⊃· · · ⊃G r ⊃G r+1 = 0
+with subquotients
+G p/G p+1 ∼= (∧pF ′) ⊗(∧r−pF ′′)
+for each p. In particular, if the sheaves have ﬁnite rank, then det F = (det F ′) ⊗
+(det F ′′).
+13.5.G. EXERCISE.
+Suppose F is locally free of rank n. Describe a map ∧rF ×
+∧n−rF →∧nF that induces an isomorphism ∧rF →(∧n−rF)∨⊗∧nF. This is
+called a perfect pairing of vector bundles. (If you know about perfect pairings of
+vector spaces, do you see why this is a generalization?) You might use this later in
+showing duality of Hodge numbers of regular varieties over algebraically closed
+ﬁelds, Exercise 21.5.L.
+
+
+[[page 386]]
+386
+The Rising Sea: Foundations of Algebraic Geometry
+13.5.H. EXERCISE (DETERMINANT LINE BUNDLES BEHAVE WELL IN EXACT SEQUENCES).
+Suppose 0 →F1 →· · · →Fn →0 is an exact sequence of ﬁnite rank locally free
+sheaves on X. Show that “the alternating product of determinant bundles is triv-
+ial”:
+det(F1) ⊗det(F2)∨⊗det(F3) ⊗det(F4)∨⊗· · · ⊗det(Fn)(−1)n ∼= OX.
+(Hint: break the exact sequence into short exact sequences. Use Exercise 13.5.B(a)
+to show that they are short exact sequences of ﬁnite rank locally free sheaves. Then
+use Exercise 13.5.F.)
+13.5.4. Important: Quasicoherent sheaves of ideals correspond to closed sub-
+schemes. Recall that if i: X "→Y is a closed embedding, then we have a surjection
+of sheaves on Y: OY
+% % i∗OX (§8.1). (The i∗is often omitted, as we are consid-
+ering the sheaf on X as being a sheaf on Y.) The kernel IX/Y is a “sheaf of ideals”
+in Y: for each open subset U of Y, the sections form an ideal in the ring of functions
+on U.
+Compare (hard) Exercise 8.1.H and the characterization of quasicoherent sheaves
+given in (possibly hard) Exercise 13.3.D. You will see that a sheaf of ideals is qua-
+sicoherent if and only if it comes from a closed subscheme. (An example of a
+non-quasicoherent sheaf of ideals was given in Exercise 8.1.F.) We call
+(13.5.4.1)
+0 →IX/Y →OY →i∗OX →0
+the closed subscheme exact sequence corresponding to X "→Y. See (13.4.1.1) for
+an example.
+13.5.5. Torsion-free sheaves (a stalk-local condition) and torsion sheaves. An A-
+module M is said to be torsion-free if am = 0 implies that either a is a zerodivisor
+in A or m = 0.
+In the case where A is an integral domain, which is basically the only context in
+which we will use this concept, the deﬁnition of torsion-freeness can be restated as
+am = 0 only if a = 0 or m = 0. In this case, the torsion submodule of M, denoted
+Mtors, consists of those elements of M annihilated by some nonzero element of
+A. (If A is not an integral domain, this construction needn’t yield an A-module.)
+Clearly M is torsion-free if and only if Mtors = 0. We say a module M over an
+integral domain A is torsion if M = Mtors; this is equivalent to M ⊗A K(A) = 0.
+If X is a scheme, then an OX-module F is said to be torsion-free if Fp is a
+torsion-free OX,p-module for all p. (Caution: [Gr-EGA] calls this “strictly torsion-
+free”.)
+13.5.6. Deﬁnition: torsion quasicoherent sheaves on reduced schemes. Motivated by the
+deﬁnition of Mtors above, we say that a quasicoherent sheaf on a reduced scheme is
+torsion if its stalk at the generic point of every irreducible component is 0. We will
+mainly use this for coherent sheaves on regular curves, where this notion is very
+simple indeed (see Exercise 13.7.G(b)), but in the literature it comes up in more
+general situations.
+13.6 Finite type and coherent sheaves
+
+
+[[page 387]]
+November 18, 2017 draft
+387
+Here are three natural ﬁniteness conditions on an A-module M. In the case
+when A is a Noetherian ring, which is the case that almost all of you will ever care
+about, they are all the same.
+The ﬁrst is the most naive: a module could be ﬁnitely generated. In other
+words, there is a surjection A⊕p →M →0.
+The second is reasonable too. It could be ﬁnitely presented — it could have a
+ﬁnite number of generators with a ﬁnite number of relations: there exists a ﬁnite
+presentation, i.e., an exact sequence
+A⊕q →A⊕p →M →0.
+13.6.A. EXERCISE (“FINITELY PRESENTED IMPLIES ALWAYS FINITELY PRESENTED”).
+Suppose M is a ﬁnitely presented A-module, and φ: A⊕p ′ →M is any surjection.
+Show that ker φ is ﬁnitely generated. Hint: Write M as the quotient of A⊕p by
+a ﬁnitely generated module K. Figure out how to map the short exact sequence
+0 →K →A⊕p →M →0 to the exact sequence 0 →ker φ →A⊕p ′ →M →0, and
+use the Snake Lemma (Example 1.7.5).
+13.6.1. The third notion is frankly a bit surprising. We say that an A-module M is
+coherent if (i) it is ﬁnitely generated, and (ii) whenever we have a map A⊕p →M
+(not necessarily surjective!), the kernel is ﬁnitely generated.
+13.6.2. Proposition. — If A is Noetherian, then these three deﬁnitions are the same.
+Proof. Clearly coherent implies ﬁnitely presented, which in turn implies ﬁnitely
+generated. So suppose M is ﬁnitely generated. Take any A⊕p
+α
+% M . Then
+ker α is a submodule of a ﬁnitely generated module over A, and is thus ﬁnitely
+generated by Exercise 3.6.X. Thus M is coherent.
+□
+Hence most people can think of these three notions as the same thing.
+13.6.3. Proposition. — The coherent A-modules form an abelian subcategory of the
+category of A-modules.
+The proof in general is given in §13.8 in a series of short exercises. You should
+try them only if you are particularly curious.
+Proof if A is Noetherian. Recall from our discussion at the start of §13.4 that we must
+check three things:
+(i) The 0-module is coherent.
+(ii) The category of coherent modules is closed under ﬁnite sums.
+(iii) The category of coherent modules is closed under kernels and cokernels.
+The ﬁrst two are clear. For (iii), suppose that f: M →N is a map of ﬁnitely gen-
+erated modules. Then coker f is ﬁnitely generated (it is the image of N), and ker f
+is too (it is a submodule of a ﬁnitely generated module over a Noetherian ring,
+Exercise 3.6.X).
+□
+13.6.B. ⋆EASY EXERCISE (ONLY IMPORTANT FOR NON-NOETHERIAN PEOPLE). Show
+A is coherent as an A-module if and only if the notion of ﬁnitely presented agrees
+with the notion of coherent.
+
+
+[[page 388]]
+388
+The Rising Sea: Foundations of Algebraic Geometry
+13.6.C. EXERCISE.
+If f ∈A, show that if M is a ﬁnitely generated (resp. ﬁnitely
+presented, coherent) A-module, then Mf is a ﬁnitely generated (resp. ﬁnitely pre-
+sented, coherent) Af-module. (The “coherent” case is the tricky one.)
+13.6.D. EXERCISE.
+If (f1, . . . , fn) = A, and Mfi is a ﬁnitely generated (resp.
+ﬁnitely presented, coherent) Afi-module for all i, then M is a ﬁnitely generated
+(resp. ﬁnitely presented, coherent) A-module. Hint for the ﬁnitely presented case:
+Exercise 13.6.A.
+13.6.4. Deﬁnition.
+A quasicoherent sheaf F is ﬁnite type (resp. ﬁnitely pre-
+sented, coherent) if for every afﬁne open Spec A, Γ(Spec A, F) is a ﬁnitely gen-
+erated (resp. ﬁnitely presented, coherent) A-module. Note that coherent sheaves
+are always ﬁnite type, and that on a locally Noetherian scheme, all three notions
+are the same (by Proposition 13.6.2). Proposition 13.6.3 implies that the coherent
+sheaves on X form an abelian category, which we denote CohX.
+Thanks to the Afﬁne Communication Lemma 5.3.2, and the two previous ex-
+ercises 13.6.C and 13.6.D, it sufﬁces to check “ﬁnite typeness” (resp. ﬁnite presen-
+tation, coherence) on the open sets in a single afﬁne cover. Notice that ﬁnite rank
+locally free sheaves are always ﬁnite type, and if OX is coherent, ﬁnite rank locally
+free sheaves on X are coherent. (If OX is not coherent, then coherence is a pretty
+useless notion on X.)
+13.6.5. Associated points of coherent sheaves.
+Our discussion of associated points
+in §5.5 immediately implies a notion of associated point for a coherent sheaf on
+a locally Noetherian scheme, with all the good properties described in §5.5. (The
+afﬁne case was done there, and the only obstacle to generalizing them to coher-
+ent sheaves was that we didn’t know what coherent sheaves were.) The phrase
+associated point of a locally Noetherian scheme X (without explicit mention of
+a coherent sheaf) means “associated point of OX”, and similarly for embedded
+points.
+13.6.6. Why coherence? Proposition 13.6.3 is a good motivation for the deﬁnition of
+coherence: it gives a small (in a non-technical sense) abelian category in which we
+can think about vector bundles.
+There are two sorts of people who should care about the details of this deﬁ-
+nition, rather than living in a Noetherian world where coherent means ﬁnite type.
+Complex geometers should care. They consider complex-analytic spaces with the
+classical topology. One can deﬁne the notion of coherent OX-module in a way
+analogous to this (see [Se1, Def. 2]). Then Oka’s Theorem states that the structure
+sheaf of Cn (hence of any complex manifold) is coherent, and this is very hard (see
+[GR, §2.5] or [Rem, §7.2]).
+The second sort of people who should care are the sort of arithmetic people
+who may need to work with non-Noetherian rings, see §3.6.21, or work in non-
+archimedean analytic geometry.
+Warning: it is not uncommon in the later literature to incorrectly deﬁne co-
+herent as ﬁnitely generated. Please only use the correct deﬁnition, as the wrong
+deﬁnition causes confusion. Besides doing this for the reason of honesty, it will
+also help you see what hypotheses are actually necessary to prove things. And
+
+
+[[page 389]]
+November 18, 2017 draft
+389
+that always helps you remember what the proofs are — and hence why things are
+true.
+13.7 Pleasant properties of ﬁnite type and coherent sheaves
+We begin with an exercise that Hom behaves reasonably if the source is coher-
+ent.
+13.7.A. EXERCISE.
+(a) Suppose F is a coherent sheaf on X, and G is a quasicoherent sheaf on X. Show
+that Hom(F, G ) is a quasicoherent sheaf. Hint: Describe it on afﬁne open sets, and
+show that it behaves well with respect to localization with respect to f. To show
+that HomA(M, N)f ∼= HomAf(Mf, Nf), use Exercise 1.6.G. Up to here, you need
+only the fact that F is ﬁnitely presented. (Aside: For an example of quasicoherent
+sheaves F and G on a scheme X such that Hom(F, G ) is not quasicoherent, let A
+be a discrete valuation ring with uniformizer t, let X = Spec A, let F = (
+M and
+G = 3N with M = ⊕∞
+i=1A and N = A. Then Mt = ⊕∞
+i=1At, and of course Nt = At.
+Consider the homomorphism φ: Mt →Nt sending 1 in the ith factor of Mt to
+1/ti. Then φ is not the localization of any element of HomA(M, N).)
+(b) If further G is coherent and OX is coherent, show that Hom(F, G ) is also coher-
+ent.
+(c) Suppose F is a coherent sheaf on X, and G is a quasicoherent sheaf on X.
+Show that Hom(F, ·) is a left-exact covariant functor QCohX →QCohX, and that
+Hom(·, G ) is a left-exact contravariant functor CohX →QCohX (cf. Exercise 2.6.H).
+(In fact left-exactness has nothing to do with coherence or quasicoherence — it is
+true even for OX-modules, as remarked in §2.6.4. But the result is easier in the
+category of quasicoherent sheaves.)
+13.7.1. Duals of coherent sheaves.
+From Exercise 13.7.A(b), assuming OX is coher-
+ent, if F is coherent, its dual F ∨:= Hom(F, OX) (see §2.3.4) is too. This gen-
+eralizes the notion of duals of vector bundles in Exercise 13.1.C. Your argument
+there generalizes to show that there is always a natural “double dual” morphism
+F →(F ∨)∨. Unlike in the vector bundle case, this is not always an isomor-
+phism. (For an example, let F be the coherent sheaf associated to k[t]/(t) on
+A1 = Spec k[t], and show that F ∨= 0.) Coherent sheaves for which the “dou-
+ble dual” morphism is an isomorphism are called reﬂexive sheaves, but we won’t
+use this notion. The canonical map F ⊗F ∨→OX is called the trace map — can
+you see why?
+13.7.B. EXERCISE. Suppose F is a ﬁnite rank locally free sheaf, and G is a quasico-
+herent sheaf. Describe an isomorphism Hom(F, G ) ∼= F ∨⊗G . (This holds more
+generally if G is an O-module, but we won’t use that, so you may as well prove
+the simpler result given in this exercise.)
+13.7.C. EXERCISE. Suppose
+(13.7.1.1)
+0 →F →G →H →0
+
+
+[[page 390]]
+390
+The Rising Sea: Foundations of Algebraic Geometry
+is an exact sequence of quasicoherent sheaves on a scheme X, where H is a locally
+free quasicoherent sheaf, and suppose E is a quasicoherent sheaf. By left-exactness
+of Hom (Exercise 2.6.H),
+0 →Hom(H , E ) →Hom(G , E ) →Hom(F, E ) →0
+is exact except possibly on the right. Show that it is also exact on the right. (Hint:
+this is local, so you can assume that X is afﬁne, say Spec A, and H = $
+A⊕n, so
+(13.7.1.1) can be written as 0 →M →N →A⊕n →0. Show that this exact
+sequence splits, so we can write N = M ⊕A⊕n in a way that respects the exact
+sequence.) In particular, if F, G , H , and OX are all coherent, and H is locally
+free, then we have an exact sequence of coherent sheaves
+0 →H ∨→G ∨→F ∨→0.
+13.7.D. EXERCISE (THE SUPPORT OF A FINITE TYPE QUASICOHERENT SHEAF IS
+CLOSED).
+Suppose F is a sheaf of abelian groups. Recall Deﬁnition 2.4.2 of
+the support of a section s of F, and the deﬁnition (cf. Exercise 2.7.F(b)) of the sup-
+port of F.
+(Support is a stalk-local notion, and hence behaves well with respect
+to restriction to open sets, or to stalks. Warning: Support is where the germ(s) are
+nonzero, not where the value(s) are nonzero.) Show that the support of a ﬁnite type
+quasicoherent sheaf on a scheme X is a closed subset. (Hint: Reduce to the case X
+afﬁne. Choose a ﬁnite set of generators of the corresponding module.) Show that
+the support of a quasicoherent sheaf need not be closed. (Hint: If A = C[t], then
+C[t]/(t−a) is an A-module supported at a. Consider ⊕a∈CC[t]/(t−a). Be careful:
+this example won’t work if ⊕is replaced by ".)
+13.7.2. Remark.
+In particular, if X is a locally Noetherian scheme, the sheaf of
+nilpotents (Exercise 13.3.G) is coherent and hence ﬁnite type, and thus has closed
+support. This makes precise the statement promised in §4.2.1, that in good (Noe-
+therian) situations, the fuzz on a scheme is supported on a closed subset. Also, as
+promised in Remark 5.2.2, if X is a locally Noetherian scheme, the reduced locus
+forms an open subset. (We already knew all of this as of Remark 5.5.5, but now we
+know it twice as well.)
+We next come to a geometric interpretation of Nakayama’s Lemma, which is
+why Nakayama’s Lemma should be considered a geometric fact (with an algebraic
+proof).
+13.7.E. USEFUL EXERCISE: GEOMETRIC NAKAYAMA (GENERATORS OF A FIBER
+GENERATE A FINITE TYPE QUASICOHERENT SHEAF NEARBY).
+Suppose X is a
+scheme, and F is a ﬁnite type quasicoherent sheaf. Show that if U ⊂X is an open
+neighborhood of p ∈X and a1, . . . , an ∈F(U) so that their images a1|p, ..., an|p
+generate the ﬁber F|p (deﬁned as Fp ⊗κ(p), §4.3.7), then there is an afﬁne open
+neighborhood p ∈Spec A ⊂U of p such that “a1|Spec A, . . . , an|Spec A generate
+F|Spec A” in the following senses:
+(i) a1|Spec A, . . . , an|Spec A generate F(Spec A) as an A-module;
+(ii) for any q ∈Spec A, a1, . . . , an generate the stalk Fq as an OX,q-module
+(and hence for any q ∈Spec A, the ﬁbers a1|q, . . . , an|q generate the ﬁber
+F|q as a κ(q)-vector space).
+
+
+[[page 391]]
+November 18, 2017 draft
+391
+In particular, if Fp ⊗κ(p) = 0, then there exists an open neighborhood V of p such
+that F|V = 0.
+13.7.F. USEFUL EXERCISE (LOCAL FREENESS OF A FINITELY PRESENTED SHEAF IS
+A STALK-LOCAL PROPERTY; AND FREE STALKS IMPLY LOCAL FREENESS NEARBY).
+Suppose F is a ﬁnitely presented sheaf on a scheme X. Show that if Fp is a free
+OX,p-module for some p ∈X, then F is locally free in some open neighborhood
+of p. Hence F is locally free if and only if Fp is a free OX,p-module for all p ∈X.
+Hint: Find an open neighborhood U of p, and n elements of F(U) that generate
+Fp. Using Geometric Nakayama, Exercise 13.7.E, show that the sections generate
+Fq for all q in some open neighborhood Y of p in U. Thus you have described a
+surjection O⊕n
+Y
+→F|Y. Show that the kernel of this map is ﬁnite type, and hence
+has closed support (say Z ⊂Y), which does not contain p. Thus O⊕n
+Y\Z →F|Y\Z is
+an isomorphism.
+This is enlightening in a number of ways. It shows that for ﬁnitely presented
+sheaves, local freeness is a stalk-local condition. Furthermore, on an integral scheme,
+any coherent sheaf F is automatically free over the generic point (do you see
+why?), so every ﬁnitely presented sheaf on an integral scheme is locally free over
+a dense open subset. And any ﬁnitely presented sheaf that is 0 at the generic point
+of an irreducible scheme is necessarily 0 on a dense open subset. The last two sen-
+tences show the utility of generic points; such statements would have been more
+mysterious in classical algebraic geometry.
+13.7.G. EXERCISE. (Torsion-free and torsion sheaves were deﬁned in §13.5.5.)
+(a) Show that torsion-free coherent sheaves on a regular (hence implicitly locally
+Noetherian) curve are locally free.
+(b) Show that torsion coherent sheaves on a quasicompact regular integral curve
+are supported at a ﬁnite number of closed points.
+(c) Suppose F is a coherent sheaf on a quasicompact (for convenience) regular
+curve. Describe a canonical short exact sequence 0 →Ftors →F →Flf →0,
+where Ftor is a torsion sheaf, and Flf is locally free.
+To answer Exercise 13.7.G, use Useful Exercise 13.7.F (local freeness can be
+checked at stalks) to reduce to the discrete valuation ring case, and recall Re-
+mark 12.5.14, the structure theorem for ﬁnitely generated modules over a princi-
+pal ideal domain A: any such module can be written as the direct sum of principal
+modules A/(a). For discrete valuation rings, this means that the summands are of
+the form A or A/mk. Hence:
+13.7.3. Proposition. — If M is a ﬁnitely generated module over a discrete valuation
+ring, then M is torsion-free if and only if M is free.
+(Exercise 24.2.B is closely related.)
+Proposition 13.7.3 is false without the ﬁnite generation hypothesis: consider
+M = K(A) for a suitably general ring A. It is also false if we give up the “di-
+mension 1” hypothesis: consider (x, y) ⊂C[x, y]. And it is false if we give up
+the “regular” hypothesis: consider (x, y) ⊂C[x, y]/(xy). (These examples require
+some veriﬁcation.) Hence Exercise 13.7.G(a) is false if we give up the “dimension
+1” or “regular” hypothesis.
+
+
+[[page 392]]
+392
+The Rising Sea: Foundations of Algebraic Geometry
+13.7.4. Rank of a quasicoherent sheaf at a point.
+Suppose F is a quasicoherent sheaf on a scheme X, and p is a point of X. The
+vector space F|p := Fp/mFp = Fp ⊗OX,p κ(p) can be interpreted as the ﬁber of
+the sheaf at the point, where m is the maximal ideal of OX,p, and κ(p) is as usual
+the residue ﬁeld OX,p/m at p. A section of F over an open set containing p can be
+said to take on a value at that point, which is an element of this vector space. The
+rank of a quasicoherent sheaf F at a point p is dimκ(p) Fp/mFp (possibly inﬁ-
+nite). More explicitly, on any afﬁne set Spec A where p = [p] and F(Spec A) = M,
+then the rank is dimK(A/p) Mp/pMp. Note that this deﬁnition of rank is consistent
+with the notion of rank of a locally free sheaf. In the locally free case, the rank
+is a (locally) constant function of the point. The converse is sometimes true, see
+Exercise 13.7.K below.
+If X is irreducible, and F is a quasicoherent (usually coherent) sheaf on X,
+then rank F (with no mention of a point) by convention means at the generic
+point. (For example, a rank 0 quasicoherent sheaf on an integral scheme is a torsion
+quasicoherent sheaf, see Deﬁnition 13.5.6.)
+13.7.H. EXERCISE.
+Consider the coherent sheaf F on A1
+k = Spec k[t] correspond-
+ing to the module k[t]/(t). Find the rank of F at every point of A1. Don’t forget
+the generic point!
+13.7.I. EXERCISE. Show that at any point, rank(F ⊕G ) = rank(F) + rank(G ) and
+rank(F ⊗G ) = rank F rank G . (Hint: Show that direct sums and tensor products
+commute with ring quotients and localizations, i.e., (M ⊕N) ⊗R (R/I) ∼= M/IM ⊕
+N/IN, (M ⊗R N) ⊗R (R/I) ∼= (M ⊗R R/I) ⊗R/I (N ⊗R R/I) ∼= M/IM ⊗R/I N/IM,
+etc.)
+If F is a ﬁnite type quasicoherent sheaf, then the rank of F at p is ﬁnite, and
+by Nakayama’s Lemma, the rank is the minimal number of generators of Mp as
+an Ap-module.
+13.7.J. IMPORTANT EXERCISE. If F is a ﬁnite type quasicoherent sheaf on X, show
+that rank(F) is an upper semicontinuous function on X. Hint: generators at a
+point p are generators nearby by Geometric Nakayama’s Lemma, Exercise 13.7.E.
+(The example in Exercise 13.7.D shows the necessity of the ﬁnite type hypothesis.)
+13.7.K. IMPORTANT HARD EXERCISE.
+(a) If X is reduced, F is a ﬁnite type quasicoherent sheaf on X, and the rank is
+constant, show that F is locally free. Then use upper semicontinuity of rank (Ex-
+ercise 13.7.J) to show that ﬁnite type quasicoherent sheaves on an integral scheme
+are locally free on a dense open set. (By examining your proof, you will see that the
+integrality hypothesis can be relaxed. In fact, reducedness is all that is necessary.)
+Hint: Reduce to the case where X is afﬁne. Then show it in an open neighbor-
+hood of an arbitrary point p as follows. Suppose n = rank F. Choose n genera-
+tors of the ﬁber F|p (a basis as an κ(p)-vector space). By Geometric Nakayama’s
+Lemma 13.7.E, we can ﬁnd a smaller open neighborhood p ∈Spec A ⊂X, with
+F|Spec A = (
+M, so that the chosen generators F|p lift to generators m1, ..., mn of
+M. Let φ: A⊕n →M with (r1, . . . , rn) (→, rimi. If ker φ ̸= 0, then suppose
+(r1, . . . , rn) is in the kernel, with r1 ̸= 0. As r1 ̸= 0, there is some p where r1 /∈p —
+here we use the reduced hypothesis. Then r1 is invertible in Ap, so Mp has fewer
+
+
+[[page 393]]
+November 18, 2017 draft
+393
+than n generators, contradicting the constancy of rank.
+(b) Show that part (a) can be false without the condition of X being reduced. (Hint:
+Consider A = k[x]/(x2), M = k.)
+You can use the notion of rank to help visualize ﬁnite type quasicoherent
+sheaves, or even quasicoherent sheaves. For example, I think of a coherent sheaf
+as generalizing a ﬁnite rank vector bundle as follows: to each point there is an
+associated vector space, and although the ranks can jump, they ﬁt together in
+families as well as one might hope. You might try to visualize the example of
+Example 13.7.H. Nonreducedness can ﬁt into the picture as well — how would
+you picture the coherent sheaf on Spec k[ϵ]/(ϵ2) corresponding to k[ϵ]/(ϵ)? How
+about k[ϵ]/(ϵ2) ⊕k[ϵ]/(ϵ)?
+13.7.5. Degree of a ﬁnite morphism at a point. Suppose π: X →Y is a ﬁnite morphism.
+Then π∗OX is a ﬁnite type (quasicoherent) sheaf on Y, and the rank of this sheaf at
+a point p is called the degree of the ﬁnite morphism at p. By Exercise 13.7.J, the
+degree of π is a upper semicontinuous function on Y. The degree can jump: con-
+sider the closed embedding of a point into a line corresponding to k[t] →k given
+by t (→0. It can also be constant in cases that you might initially ﬁnd surprising —
+see Exercise 9.3.3, where the degree is always 2, but the 2 is obtained in a number
+of different ways.
+13.7.L. EXERCISE. Suppose π: X →Y is a ﬁnite morphism. By unwinding the deﬁ-
+nition, verify that the degree of π at p is the dimension of the space of functions of
+the scheme-theoretic preimage of p, considered as a vector space over the residue
+ﬁeld κ(p). In particular, the degree is zero if and only if π−1(p) is empty.
+13.8 ⋆⋆Coherent modules over non-Noetherian rings
+This section is intended for people who might work with non-Noetherian rings,
+or who otherwise might want to understand coherent sheaves in a more general
+setting. Read this only if you really want to!
+Suppose A is a ring. Recall the deﬁnition of when an A-module M is ﬁnitely
+generated, ﬁnitely presented, and coherent. The reason we like coherence is that
+coherent modules form an abelian category. Here are some accessible exercises
+working out why these notions behave well. Some repeat earlier discussion in
+order to keep this section self-contained.
+The notion of coherence of a module is only interesting in the case that a ring is
+coherent over itself. Similarly, coherent sheaves on a scheme X will be interesting
+only when OX is coherent (“over itself”). In this case, coherence is clearly the
+same as ﬁnite presentation. An example where non-Noetherian coherence comes
+up is the ring R⟨x1, . . . , xn⟩of “restricted power series” over a valuation ring R of
+a non-discretely valued K (for example, a completion of the algebraic closure of
+Qp). This is relevant to Tate’s theory of non-archimedean analytic geometry over
+K (which you can read about in [BCDKT], for example). The importance of the
+coherence of the structure sheaf underlines the importance of Oka’s Theorem in
+complex geometry (stated in §13.6.5).
+
+
+[[page 394]]
+394
+The Rising Sea: Foundations of Algebraic Geometry
+13.8.A. EXERCISE.
+Show that coherent implies ﬁnitely presented implies ﬁnitely
+generated. (This was discussed at the start of §13.6.)
+13.8.B. EXERCISE. Show that 0 is coherent.
+Suppose for problems 13.8.C–13.8.I that
+(13.8.0.1)
+0 →M →N →P →0
+is an exact sequence of A-modules. In this series of problems, we will show that if
+two of {M, N, P} are coherent, the third is as well, which will prove very useful.
+13.8.1. Hint †. The following hint applies to several of the problems: try to write
+0
+% A⊕p
+%
+"
+A⊕(p+q)
+%
+"
+A⊕q
+%
+"
+0
+0
+% M
+% N
+% P
+% 0
+and possibly use the Snake Lemma 1.7.5.
+13.8.C. EXERCISE.
+Show that N ﬁnitely generated implies P ﬁnitely generated.
+(You will only need right-exactness of (13.8.0.1).)
+13.8.D. EXERCISE. Show that M, P ﬁnitely generated implies N ﬁnitely generated.
+Possible hint: †. (You will only need right-exactness of (13.8.0.1).)
+13.8.E. EXERCISE.
+Show that N, P ﬁnitely generated need not imply M ﬁnitely
+generated. (Hint: if I is an ideal, we have 0 →I →A →A/I →0.)
+13.8.F. EXERCISE. Show that N coherent, M ﬁnitely generated implies M coherent.
+(You will only need left-exactness of (13.8.0.1).)
+13.8.G. EXERCISE. Show that N, P coherent implies M coherent. Hint for (i) in the
+deﬁnition of coherence (§13.6.1):
+A⊕q
+"
+$●
+●
+●
+●
+●
+●
+●
+●
+A⊕p
+"
+9❈
+❈
+❈
+❈
+❈
+❈
+❈
+❈
+❈
+0
+% M
+"
+% N
+"
+% P
+%
+F❃❃❃❃❃❃❃❃
+0
+0
+0
+0
+(You will only need left-exactness of (13.8.0.1).)
+13.8.H. EXERCISE.
+Show that M ﬁnitely generated and N coherent implies P
+coherent. Hint for (ii) in the deﬁnition of coherence (§13.6.1) : †.
+13.8.I. EXERCISE. Show that M, P coherent implies N coherent. (Hint: †.)
+13.8.J. EXERCISE. Show that a ﬁnite direct sum of coherent modules is coherent.
+
+
+[[page 395]]
+November 18, 2017 draft
+395
+13.8.K. EXERCISE. Suppose M is ﬁnitely generated, N coherent. Then if φ: M →
+N is any map, then show that Im φ is coherent.
+13.8.L. EXERCISE. Show that the kernel and cokernel of maps of coherent modules
+are coherent.
+At this point, we have veriﬁed that coherent A-modules form an abelian sub-
+category of the category of A-modules. (Things you have to check: 0 should be
+in this set; it should be closed under ﬁnite sums; and it should be closed under
+taking kernels and cokernels.)
+13.8.M. EXERCISE.
+Suppose M and N are coherent submodules of the coherent
+module P. Show that M + N and M ∩N are coherent. (Hint: consider the right
+map M ⊕N →P.)
+13.8.N. EXERCISE.
+Show that if A is coherent (as an A-module) then ﬁnitely pre-
+sented modules are coherent. (Of course, if ﬁnitely presented modules are coher-
+ent, then A is coherent, as A is ﬁnitely presented!)
+13.8.O. EXERCISE. If M is ﬁnitely presented and N is coherent, show that Hom(M, N)
+is coherent. (Hint: Hom is left-exact in its ﬁrst argument.)
+13.8.P. EXERCISE. If M is ﬁnitely presented, and N is coherent, show that M ⊗A N
+is coherent.
+13.8.Q. EXERCISE.
+If f ∈A, show that if M is a ﬁnitely generated (resp. ﬁnitely
+presented, coherent) A-module, then Mf is a ﬁnitely generated (resp. ﬁnitely pre-
+sented, coherent) Af-module. (Hint: localization is exact, Exercise 1.6.F(a).) This
+exercise is repeated from Exercise 13.6.C to make this section self-contained.
+13.8.R. EXERCISE. Suppose (f1, . . . , fn) = A. Show that if Mfi is ﬁnitely generated
+for all i, then M is too. (Hint: Say Mfi is generated by mij ∈M as an Afi-module.
+Show that the mij generate M. To check surjectivity ⊕i,jA →M, it sufﬁces to
+check “on D(fi)” for all i.)
+13.8.S. EXERCISE. Suppose (f1, . . . , fn) = A. Show that if Mfi is coherent for all i,
+then M is too. (Hint: if φ: A⊕p →M, then (ker φ)fi = ker(φfi), which is ﬁnitely
+generated for all i. Then apply the previous exercise.)
+
+
+[[page 396]]

@@ -1,0 +1,1283 @@
+# Separated and proper morphisms, and (finally!) varieties  (pages 279-300)
+
+[[page 279]]
+CHAPTER 10
+Separated and proper morphisms, and (ﬁnally!)
+varieties
+10.1 Separated morphisms (and quasiseparatedness done
+properly)
+Separatedness is a fundamental notion. It is the analog of the Hausdorff condition
+for manifolds (see Exercise 10.1.A), and as with Hausdorffness, this geometrically
+intuitive notion ends up being just the right hypothesis to make theorems work.
+Although the deﬁnition initially looks odd, in retrospect it is just perfect.
+10.1.1. Motivation.
+Let’s review why we like Hausdorffness. Recall that a topo-
+logical space is Hausdorff if for every two points x and y, there are disjoint open
+neighborhoods of x and y. The real line is Hausdorff, but the “real line with dou-
+bled origin” (of which Figure 4.6 may be taken as a sketch) is not. Many proofs
+and results about manifolds use Hausdorffness in an essential way. For example,
+the classiﬁcation of compact one-dimensional manifolds is very simple, but if the
+Hausdorff condition were removed, we would have a very wild set.
+So once armed with this deﬁnition, we can cheerfully exclude the line with
+doubled origin from civilized discussion, and we can (ﬁnally) deﬁne the notion of
+a variety, in a way that corresponds to the classical deﬁnition.
+With our motivation from manifolds, we shouldn’t be surprised that all of our
+afﬁne and projective schemes are separated: certainly, in the land of manifolds, the
+Hausdorff condition comes for free for “subsets” of manifolds. (More precisely, if
+Y is a manifold, and X is a subset that satisﬁes all the hypotheses of a manifold
+except possibly Hausdorffness, then Hausdorffness comes for free. Similarly, we
+will see that locally closed embeddings in something separated are also separated:
+combine Exercise 10.1.B and Proposition 10.1.13(a).)
+As an unexpected added bonus, a separated morphism to an afﬁne scheme
+has the property that the intersection of two afﬁne open sets in the source is afﬁne
+(Proposition 10.1.8). This will make ˇCech cohomology work very easily on (quasi-
+compact) schemes (Chapter 18). You might consider this an analog of the fact that
+in Rn, the intersection of two convex sets is also convex. As afﬁne schemes are
+trivial from the point of view of quasicoherent cohomology, just as convex sets in
+Rn have no cohomology, this metaphor is apt.
+A lesson arising from the construction is the importance of the diagonal mor-
+phism. More precisely, given a morphism π: X →Y, good consequences can be
+leveraged from good behavior of the diagonal morphism δπ : X →X ×Y X (the
+279
+
+
+[[page 280]]
+280
+The Rising Sea: Foundations of Algebraic Geometry
+product of the identity morphism X →X with itself), usually through fun diagram
+chases. This lesson applies across many ﬁelds of geometry. (Another nice gift of
+the diagonal morphism: it will give us a good algebraic deﬁnition of differentials,
+in Chapter 21.)
+Grothendieck taught us that one should try to deﬁne properties of morphisms,
+not of objects; then we can say that an object has that property if its morphism to
+the ﬁnal object has that property. We discussed this brieﬂy at the start of Chapter 7.
+In this spirit, separatedness will be a property of morphisms, not schemes.
+10.1.2. Deﬁning separatedness.
+Before we deﬁne separatedness, we make an
+observation about all diagonal morphisms.
+10.1.3. Proposition. — Let π: X →Y be a morphism of schemes. Then the diagonal
+morphism δ: X →X ×Y X is a locally closed embedding.
+We will often use δ to denote a diagonal morphism. The corresponding locally
+closed subscheme of X ×Y X (which we also call the diagonal) will be denoted ∆.
+Proof. We will describe a union of open subsets of X ×Y X covering the image of X,
+such that the image of X is a closed embedding in this union.
+Say Y is covered with afﬁne open sets Vi and X is covered with afﬁne open
+sets Uij, with π: Uij →Vi. Note that Uij ×Vi Uij is an afﬁne open subscheme of
+the product X ×Y X (basically this is how we constructed the product, by gluing
+together afﬁne building blocks). Then the diagonal is covered by these afﬁne open
+subsets Uij ×Vi Uij. (Any point p ∈X lies in some Uij; then δ(p) ∈Uij ×Vi Uij.
+Figure 10.1 may be helpful.) Note that δ−1(Uij ×Vi Uij) = Uij: clearly Uij ⊂
+δ−1(Uij ×Vi Uij), and because pr1 ◦δ = idX (where pr1 is the ﬁrst projection),
+δ−1(Uij ×Vi Uij) ⊂Uij. Finally, we check that Uij →Uij ×Vi Uij is a closed
+embedding. Say Vi = Spec B and Uij = Spec A. Then this corresponds to the
+natural ring map A⊗BA →A (a1⊗a2 (→a1a2), which is obviously surjective.
+□
+The open subsets we described may not cover X ×Y X, so we have not shown
+that δ is a closed embedding.
+10.1.4. Deﬁnition.
+A morphism π: X →Y is separated if the diagonal morphism
+δπ : X →X ×Y X is a closed embedding. An A-scheme X is said to be separated
+over A if the structure morphism X →Spec A is separated. When people say
+that a scheme (rather than a morphism) X is separated, they mean implicitly that
+some “structure morphism” is separated. For example, if they are talking about
+A-schemes, they mean that X is separated over A.
+Thanks to Proposition 10.1.3 (and once you show that a locally closed em-
+bedding whose image is closed is actually a closed embedding), a morphism is
+separated if and only if the diagonal ∆is a closed subset — a purely topological
+condition on the diagonal. This is reminiscent of a deﬁnition of Hausdorff, as the
+next exercise shows.
+10.1.A. UNIMPORTANT EXERCISE (FOR THOSE SEEKING TOPOLOGICAL MOTIVA-
+TION).
+Show that a topological space X is Hausdorff if and only if the diagonal
+is a closed subset of X × X. (The reason separatedness of schemes doesn’t give
+Hausdorffness — i.e., that for any two open points x and y there aren’t necessarily
+disjoint open neighborhoods — is that in the category of schemes, the topological
+
+
+[[page 281]]
+November 18, 2017 draft
+281
+X
+X
+X ×Y X
+FIGURE 10.1. an open neighborhood of the diagonal is covered
+by Uij ×Vi Uij
+space X × X is not in general the product of the topological space X with itself, see
+§9.1.2.)
+10.1.B. IMPORTANT EASY EXERCISE.
+Show locally closed embeddings (and in
+particular open and closed embeddings) are separated. (Hint: Do this by hand.
+Alternatively, show that monomorphisms are separated. Open and closed embed-
+dings are monomorphisms, by Exercise 9.2.G.)
+10.1.C. IMPORTANT EASY EXERCISE. Show that every morphism of afﬁne schemes
+is separated. (Hint: this was essentially done in the proof of Proposition 10.1.3.)
+10.1.D. EXERCISE.
+Show that the line with doubled origin (Example 4.4.5) is not
+separated, by verifying that the image of the diagonal morphism is not closed.
+(Another argument is given below, in Exercise 10.2.C. A fancy argument is given
+in Exercise 12.7.C.)
+We next come to our ﬁrst example of something separated but not afﬁne. The
+following single calculation will imply that all quasiprojective A-schemes are sep-
+arated (once we know that the composition of separated morphisms are separated,
+Proposition 10.1.13).
+10.1.5. Proposition. — The morphism Pn
+A →Spec A is separated.
+We give two proofs. The ﬁrst is by direct calculation. The second requires
+no calculation, and just requires that you remember some classical constructions
+described earlier.
+Proof 1: Direct calculation. We cover Pn
+A ×A Pn
+A with open sets of the form Ui ×A Uj,
+where U0, ..., Un form the “usual” afﬁne open cover. The case i = j was taken
+care of before, in the proof of Proposition 10.1.3. If i ̸= j then
+Ui ×A Uj ∼= Spec A[x0/i, . . . , xn/i, y0/j, . . . , yn/j]/(xi/i −1, yj/j −1).
+
+
+[[page 282]]
+282
+The Rising Sea: Foundations of Algebraic Geometry
+Now the restriction of the diagonal ∆is contained in Ui (as the diagonal morphism
+composed with projection to the ﬁrst factor is the identity), and similarly is con-
+tained in Uj. Thus the diagonal morphism over Ui ×A Uj is Ui ∩Uj →Ui ×A Uj.
+This is a closed embedding, as the corresponding map of rings
+A[x0/i, . . . , xn/i, y0/j, . . . , yn/j] →A[x0/i, . . . , xn/i, x−1
+j/i]/(xi/i −1)
+(given by xk/i (→xk/i, yk/j (→xk/i/xj/i) is clearly a surjection (as each generator
+of the ring on the right is clearly in the image — note that x−1
+j/i is the image of
+yi/j).
+□
+Proof 2: Classical geometry. Note that the diagonal morphism δ: Pn
+A →Pn
+A ×A
+Pn
+A followed by the Segre embedding S : Pn
+A ×A Pn
+A →Pn2+2n (§9.6, a closed
+embedding) can also be factored as the second Veronese embedding ν2 : Pn
+A →
+P(
+n+2
+2 )−1 (§8.2.6) followed by a linear map L: P(
+n+2
+2 )−1 →Pn2+2n (another closed
+embedding, Exercise 8.2.D), both of which are closed embeddings.
+Pn
+A ×A Pn
+A
+S
+cl. emb.
+#▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+Pn
+A
+δ
+l. (?) cl. emb.
+H✉
+✉
+✉
+✉
+✉
+✉
+✉
+✉
+✉
+✉
+ν2
+cl. emb.
++❍
+❍
+❍
+❍
+❍
+❍
+❍
+❍
+❍
+Pn2+2n
+P(
+n+2
+2 )−1
+L
+cl. emb.
+Ir
+r
+r
+r
+r
+r
+r
+r
+r
+r
+Informally, in coordinates:
+([x0, x1, . . . , xn], [x0, x1, . . . , xn])
+S
+#❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+[x0, x1, . . . , xn]
+δ
+JP
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+ν2
+F❂
+❂
+❂
+❂
+❂
+❂
+❂
+❂
+❂
+❂
+❂
+❂
+❂
+⎡
+⎢⎢⎢⎣
+x2
+0,
+x0x1,
+· · ·
+x0xn,
+x1x0,
+x2
+1,
+· · ·
+x1xn,
+...
+...
+...
+...
+xnx0,
+xnx1,
+· · ·
+x2
+n
+⎤
+⎥⎥⎥⎦
+[x2
+0, x0x1, . . . , xn−1xn, x2
+n]
+L
+It
+t
+t
+t
+t
+t
+t
+t
+t
+The composed map Pn
+A may be written as [x0, . . . , xn] (→[x2
+0, x0x1, x0x2, . . . , x2
+n],
+where the subscripts on the right run over all ordered pairs (i, j) where 0 ≤i, j ≤
+n.) This forces δ to send closed sets to closed sets (or else S ◦δ won’t, but L ◦ν2
+does).
+□
+We note for future reference a minor result proved in the course of Proof 1.
+10.1.6. Small Proposition. — If U and V are open subsets of an A-scheme X, then
+∆∩(U ×A V) ∼= U ∩V.
+
+
+[[page 283]]
+November 18, 2017 draft
+283
+Figure 10.2 may help show why this is natural. You could also interpret this
+statement as
+X ×(X×AX) (U ×A V) ∼= U ×X V
+which follows from the magic diagram, Exercise 1.3.S.
+U ∩V ∼= (U × V) ∩∆
+U × X
+X × V
+∆
+U × V
+FIGURE 10.2. Small Proposition 10.1.6
+10.1.7. Important Deﬁnition (ﬁnally!).
+A variety over a ﬁeld k, or k-variety, is
+a reduced, separated scheme of ﬁnite type over k.
+For example, a reduced ﬁnite
+type afﬁne k-scheme is a variety. (Do you see why separatedness holds?) The no-
+tion of variety generalizes our earlier notion of afﬁne variety (§5.3.7) and projective
+variety (§5.3.E, see Proposition 10.1.14). (Notational caution: In some sources, the
+additional condition of irreducibility is imposed. Also, it is often assumed that k
+is algebraically closed.)
+Varieties over k form a category: morphisms of k-varieties are just morphisms
+as k-schemes. We will shortly see (in Exercise 10.1.L) that such morphisms are
+automatically ﬁnite type and separated. (Of course, the category of varieties over
+an algebraically closed ﬁeld k long predates modern scheme theory.)
+A subvariety of a variety X is a reduced locally closed subscheme of X (which
+you can quickly check is a variety itself). An open subvariety of X is an open
+subscheme of X. (Reducedness is automatic in this case.) A closed subvariety of X
+is a reduced closed subscheme of X.
+If you have read the double-starred section on group objects in a category
+(§6.6.4), you will automatically have the notion of a group variety. We will discuss
+this a bit more in §10.3.9.
+10.1.E. EXERCISE (PRODUCTS OF IRREDUCIBLE VARIETIES OVER k ARE IRREDUCIBLE
+VARIETIES).
+Use Exercise 9.4.E and properties of separatedness to show that the
+product of two irreducible k-varieties is an irreducible k-variety.
+
+
+[[page 284]]
+284
+The Rising Sea: Foundations of Algebraic Geometry
+10.1.F. ⋆⋆EXERCISE (COMPLEX ALGEBRAIC VARIETIES YIELD COMPLEX ANALYTIC
+VARIETIES; FOR THOSE WITH SUFFICIENT BACKGROUND).
+Show that the analyti-
+ﬁcation (Exercises 5.3.G and 6.3.N) of a complex algebraic variety is a complex
+analytic variety.
+Here is a very handy consequence of separatedness.
+10.1.8. Proposition. — Suppose X →Spec A is a separated morphism to an afﬁne
+scheme, and U and V are afﬁne open subsets of X. Then U ∩V is an afﬁne open subset of
+X.
+Before proving this, we state a consequence that is otherwise nonobvious. If
+X = Spec A, then the intersection of any two afﬁne open subsets of A is an afﬁne
+open subset. This is certainly not an obvious fact! We know the intersection of two
+distinguished afﬁne open sets is afﬁne (from D(f) ∩D(g) = D(fg)), but we have
+little handle on afﬁne open sets in general.
+Warning: this property does not characterize separatedness. For example, if
+A = Spec k and X is the line with doubled origin over k, then X also has this
+property.
+Proof. By Proposition 10.1.6, (U ×A V) ∩∆∼= U ∩V, where ∆is the diagonal.
+But U ×A V is afﬁne (the ﬁbered product of two afﬁne schemes over an afﬁne
+scheme is afﬁne, Step 1 of our construction of ﬁbered products, Theorem 9.1.1),
+and (U ×A V) ∩∆is a closed subscheme of the afﬁne scheme U ×A V, and hence
+U ∩V is afﬁne.
+□
+10.1.9. Redeﬁnition: Quasiseparated morphisms.
+We say a morphism π: X →Y is quasiseparated if the diagonal morphism
+δπ : X →X ×Y X is quasicompact.
+10.1.G. EXERCISE.
+Show that this agrees with our earlier deﬁnition of quasisepa-
+rated (§7.3.1): show that π: X →Y is quasiseparated if and only if for any afﬁne
+open Spec A of Y, and two afﬁne open subsets U and V of X mapping to Spec A,
+U ∩V is a ﬁnite union of afﬁne open sets. (Possible hint: compare this to Proposi-
+tion 10.1.8. Another possible hint: the magic diagram, Exercise 1.3.S.)
+Here are two large classes of morphisms that are quasiseparated.
+10.1.H. EASY EXERCISE.
+Show that separated morphisms are quasiseparated.
+(Hint: closed embeddings are afﬁne, hence quasicompact.)
+Second, any morphism from a locally Noetherian scheme is quasiseparated,
+see Exercise 7.3.B(b), so (locally) Noetherian people need never worry about this
+issue.
+We now give four quick propositions showing that separatedness and qua-
+siseparatedness behave well, just as many other classes of morphisms did.
+10.1.10. Proposition. — Both separatedness and quasiseparatedness are preserved by
+base change.
+
+
+[[page 285]]
+November 18, 2017 draft
+285
+Proof. Suppose
+W
+"
+% X
+"
+Y
+% Z
+is a Cartesian diagram. We will show that if Y →Z is separated or quasiseparated,
+then so is W →X. Then you can quickly verify that
+W
+δW %
+"
+W ×X W
+"
+Y
+δY
+% Y ×Z Y
+is a Cartesian diagram. (This is true in any category with ﬁbered products.) As the
+property of being a closed embedding is preserved by base change (§9.2 (3)), if δY
+is a closed embedding, so is δW.
+The quasiseparatedness case follows in the identical manner, as quasicompact-
+ness is also preserved by base change (Exercise 9.4.B(a)).
+□
+10.1.11. Proposition. — The condition of being separated is local on the target. Precisely,
+a morphism π: X →Y is separated if and only if for any cover of Y by open subsets Ui,
+π−1(Ui) →Ui is separated for each i.
+10.1.12. Hence afﬁne morphisms are separated, as every morphism of afﬁne schemes
+is separated (Exercise 10.1.C). In particular, ﬁnite morphisms are separated.
+Proof. If π: X →Y is separated, then for any Ui "→Y, π−1(Ui) →Ui is separated, as
+separatedness is preserved by base change (Theorem 10.1.10). Conversely, to check
+if ∆"→X×Y X is a closed subset, it sufﬁces to check this on an open cover of X×Y X.
+Let ρ: X ×Y X →Y be the natural map. We will use the open cover ρ−1(Ui), which
+by construction of the ﬁbered product is π−1(Ui) ×Ui π−1(Ui). As π−1(Ui) →Ui
+is separated, π−1(Ui) →π−1(Ui)×Ui π−1(Ui) is a closed embedding by deﬁnition
+of separatedness.
+□
+10.1.I. EXERCISE.
+Prove that the condition of being quasiseparated is local on
+the target. (Hint: the condition of being quasicompact is local on the target by
+Exercise 7.3.C(a); use a similar argument as in Proposition 10.1.11.)
+10.1.13. Proposition. —
+(a) The condition of being separated is closed under composition. In other words, if π: X →
+Y is separated and ρ: Y →Z is separated, then ρ ◦π: X →Z is separated.
+(b) The condition of being quasiseparated is closed under composition.
+Proof. (a) Let τ = ρ ◦π. We are given that δπ : X "→X ×Y X and δρ : Y "→Y ×Z Y
+are closed embeddings, and we wish to show that δτ : X →X ×Z X is a closed
+
+
+[[page 286]]
+286
+The Rising Sea: Foundations of Algebraic Geometry
+embedding. Consider the diagram
+X! "
+δπ % X ×Y X
+ψ
+%
+"
+X ×Z X
+"
+Y! "
+δρ % Y ×Z Y.
+The square is the magic diagram (Exercise 1.3.S). As δρ is a closed embedding, ψ
+is too (closed embeddings are preserved by base change, §9.2 (3)). Thus ψ ◦δπ is
+a closed embedding (the composition of two closed embeddings is also a closed
+embedding, Exercise 8.1.C).
+(b) The identical argument (with “closed embedding” replaced by “quasicom-
+pact”) shows that the condition of being quasiseparated is closed under composi-
+tion.
+□
+10.1.14. Corollary. — Every quasiprojective A-scheme is separated over A. In particular,
+every reduced quasiprojective k-scheme is a k-variety.
+Proof. Suppose X →Spec A is a quasiprojective A-scheme. The structure mor-
+phism can be factored into an open embedding composed with a closed embed-
+ding followed by Pn
+A →Spec A. Open embeddings and closed embeddings are
+separated (Exercise 10.1.B), and Pn
+A →Spec A is separated (Proposition 10.1.5).
+Compositions of separated morphisms are separated (Proposition 10.1.13), so we
+are done.
+□
+10.1.15. Proposition. — Suppose π: X →Y and π′ : X′ →Y ′ are separated (resp. qua-
+siseparated) morphisms of S-schemes (where S is a scheme). Then the product morphism
+π × π′ : X ×S X′ →Y ×S Y ′ is separated (resp. quasiseparated).
+Proof. Apply Exercise 9.4.F.
+□
+10.1.16. Applications.
+As a ﬁrst application, we deﬁne the graph of a morphism.
+10.1.17. Deﬁnition. Suppose π: X →Y is a morphism of Z-schemes. The morphism
+Γπ : X →X×ZY given by Γπ = (id, π) is called the graph morphism. Then π factors
+as pr2 ◦Γπ, where pr2 is the second projection (see Figure 10.3). The diagram of
+Figure 10.3 is often called the graph of a morphism. (We will discuss graphs of
+rational maps in §10.2.4.)
+10.1.18. Proposition. — The graph morphism Γ is always a locally closed embedding. If
+Y is a separated Z-scheme (i.e., the structure morphism Y →Z is separated), then Γ is a
+closed embedding. If Y is a quasiseparated Z-scheme, then Γ is quasicompact.
+This will be generalized in Exercise 10.1.M.
+
+
+[[page 287]]
+November 18, 2017 draft
+287
+π
+Γπ
+pr1
+pr2
+Y
+X
+X ×Z Y
+FIGURE 10.3. The graph morphism
+Proof by Cartesian diagram. A special case of the magic diagram (Exercise 1.3.S) is:
+(10.1.18.1)
+X
+Γπ
+%
+π
+"
+X ×Z Y
+"
+Y
+δ
+% Y ×Z Y.
+The notions of locally closed embedding and closed embedding are preserved by
+base change, so if the bottom arrow δ has one of these properties, so does the top.
+The same argument establishes the last sentence of Proposition 10.1.18.
+□
+We next come to a strange-looking, but very useful, result. Like the magic
+diagram, this result is unexpectedly ubiquitous.
+10.1.19. Cancellation Theorem for a Property P of Morphisms. — Let P be a class
+of morphisms that is preserved by base change and composition. (Any “reasonable” class
+of morphisms will satisfy this, see §7.1.1.) Suppose
+X
+π
+%
+τ
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+Y
+ρ
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Z
+is a commuting diagram of schemes.
+Suppose that the diagonal morphism δρ : Y →
+Y ×Z Y is in P and τ: X →Z is in P. Then π: X →Y is in P. In particular:
+(i) Suppose that locally closed embeddings are in P. If τ is in P, then π is in P.
+(ii) Suppose that closed embeddings are in P (e.g., P could be ﬁnite morphisms, mor-
+phisms of ﬁnite type, closed embeddings, afﬁne morphisms). If τ is in P and ρ is
+separated, then π is in P.
+
+
+[[page 288]]
+288
+The Rising Sea: Foundations of Algebraic Geometry
+(iii) Suppose that quasicompact morphisms are in P. If τ is in P and ρ is quasisepa-
+rated, then π is in P.
+The following diagram summarizes this important theorem:
+X
+∴∈P
+%
+∈P
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+Y
+δ∈P
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Z
+When you plug in different P, you get very different-looking (and nonobvious)
+consequences, the ﬁrst of which are given in Exercise 10.1.J. (Here are some facts
+you can prove easily, but which can be interpreted as applications of the Cancel-
+lation Theorem in Sets, and which may thus shed light on how the Cancellation
+Theorem works. If π: X →Y and ρ: Y →Z are maps of sets, and ρ ◦π is injective,
+then so is π; and if ρ ◦π is surjective and ρ is injective, then π is surjective.)
+Proof. By the graph Cartesian diagram (10.1.18.1)
+X
+Γπ
+%
+π
+"
+X ×Z Y
+"
+Y
+δρ
+% Y ×Z Y
+we see that the graph morphism Γπ : X →X ×Z Y is in P (Deﬁnition 10.1.17), as P
+is preserved by base change. By the Cartesian square
+X ×Z Y τ ′
+%
+"
+Y
+ρ
+"
+X
+τ
+% Z
+the projection τ′ : X ×Z Y →Y is in P as well. Thus π = τ′ ◦Γπ is in P
+□
+Here now are some fun and useful exercises.
+10.1.J. LESS IMPORTANT EXERCISE. Show that an A-scheme is separated (over A)
+if and only if it is separated over Z. In particular, a complex scheme is separated
+over C if and only if it is separated over Z, so complex geometers and arithmetic
+geometers can discuss separated schemes without confusion.
+10.1.K. EASY EXERCISE. Suppose we have morphisms X
+π
+% Y
+ρ
+% Z .
+(a) Show that if ρ ◦π is a locally closed embedding (resp. locally of ﬁnite type,
+separated), then so is π.
+(b) If ρ◦π is quasicompact, and Y is Noetherian, show that π is quasicompact. Hint:
+Exercise 7.3.B(a).
+(c) If ρ ◦π is quasiseparated, show that π is quasiseparated. Hint: Exercise 7.3.B(b).
+10.1.L. EASY EXERCISE.
+Show that morphisms of k-varieties (i.e., morphisms as
+k-schemes, see §10.1.7) are ﬁnite type and separated.
+
+
+[[page 289]]
+November 18, 2017 draft
+289
+10.1.M. EXERCISE.
+Suppose µ: Z →X is a morphism, and σ: X →Z is a section
+of µ, i.e., µ ◦σ is the identity on X.
+Z
+µ
+"
+X
+σ
+K
+Show that σ is a locally closed embedding. Show that if µ is separated, then σ is
+a closed embedding. (This generalizes Proposition 10.1.18.) Give an example to
+show that σ need not be a closed embedding if µ is not separated.
+10.1.N. LESS IMPORTANT EXERCISE. Suppose P is a class of morphisms such that
+closed embeddings are in P, and P is preserved by ﬁbered product and composi-
+tion. Show that if π: X →Y is in P then πred : Xred →Yred is in P. (Two examples
+are the classes of separated morphisms and quasiseparated morphisms.) Hint:
+Xred
+πred
+@
+%
+#❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+X ×Y Yred
+"
+% Yred
+"
+X
+π
+% Y
+10.1.20. ⋆⋆Universally injective morphisms and the diagonal.
+10.1.O. EASY EXERCISE.
+If π: X →Y and ρ: Y →Z are morphisms, and ρ ◦π is
+universally injective, show that π is universally injective.
+10.1.P. EXERCISE.
+(a) Show that π: X →Y is universally injective if and only if the diagonal mor-
+phism δπ : X →X ×Y X is surjective. (Note that δπ is always injective, as it is a
+locally closed embedding, by Proposition 10.1.3.)
+(b) Show that universally injective morphisms are separated.
+(c) Show that a map between ﬁnite type schemes over an algebraically closed ﬁeld
+k is universally injective if and only if it is injective on closed points.
+10.2 Rational maps to separated schemes
+When we introduced rational maps in §6.5, we promised that in good circum-
+stances, a rational map has a “largest domain of deﬁnition”. We are now ready
+to make precise what “good circumstances” means, in the Reduced-to-Separated
+Theorem 10.2.2.
+We ﬁrst introduce an important result making sense of locus
+where two morphisms with the same source and target “agree”.
+
+
+[[page 290]]
+290
+The Rising Sea: Foundations of Algebraic Geometry
+10.2.A. USEFUL EXERCISE: THE LOCUS WHERE TWO MORPHISMS AGREE. Suppose
+π: X →Y and π′ : X →Y are two morphisms over some scheme Z.
+X
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+%
+π ′
+L
+π
+: Y
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Z
+We can now give meaning to the phrase ’the locus where π and π′ agree’, and
+that in particular there is a largest locally closed subscheme where they agree —
+which is closed if Y is separated over Z. Suppose µ: W →X is some morphism
+(not assumed to be a locally closed embedding). We say that π and π′ agree on µ if
+π ◦µ = π′ ◦µ. Show that there is a locally closed subscheme i: V "→X on which π
+and π′ agree, such that any morphism µ: W →X on which π and π′ agree factors
+uniquely through i, i.e., there is a unique j: W →V such that µ = i ◦j. Show
+further that if Y →Z is separated, then i: V "→X is a closed embedding. Hint:
+deﬁne V to be the following ﬁbered product:
+V
+%
+"
+Y
+δ
+"
+X
+(π,π ′)% Y ×Z Y.
+As δ is a locally closed embedding, V →X is too. Then if µ: W →X is any
+morphism such that π ◦µ = π′ ◦µ, then µ factors through V.
+The fact that the locus where two maps agree can be nonreduced should not
+come as a surprise: consider two maps from A1
+k to itself, π(x) = 0 and π′(x) = x2.
+They agree when x = 0, but the situation is (epsilonically) better than that — they
+should agree even on Spec k[x]/(x2).
+10.2.1. Minor Remarks.
+(i) In the previous exercise, we are describing V "→X by way of a universal
+property. Taking this as the deﬁnition, it is not a priori clear that V is a locally
+closed subscheme of X, or even that it exists.
+(ii) Warning: consider two maps from Spec C to itself over Spec R, the identity
+and complex conjugation. These are both maps from a point to a point, yet they
+do not agree despite agreeing as maps of sets. (If you are not convinced that they
+disagree as morphisms, this might help: after base change Spec C →Spec R, they
+do not agree even as maps of sets.)
+(iii) More generally, the locus where π and π′ agree can be interpreted as fol-
+lows: π and π′ agree at p if π(p) = π′(p) and the two maps of residue ﬁelds are
+the same. (You may enjoying thingking this through as an exercise.)
+10.2.B. EXERCISE: MAPS OF k-VARIETIES ARE DETERMINED BY THE MAPS ON CLOSED
+POINTS.
+Suppose π: X →Y and π′ : X →Y are two morphisms of k-varieties
+that are the same at the level of closed points (i.e., for each closed point p ∈X,
+π(p) = π′(p)). Show that π = π′. (This implies that the functor from the cat-
+egory of “classical varieties over k”, which we won’t deﬁne here, to the cate-
+gory of k-schemes, is fully faithful. Can you generalize this appropriately to non-
+algebraically closed ﬁelds?)
+
+
+[[page 291]]
+November 18, 2017 draft
+291
+10.2.C. LESS IMPORTANT EXERCISE.
+Show that the line with doubled origin X
+(Example 4.4.5) is not separated, by ﬁnding two morphisms π: W →X, π′ : W →
+X whose domain of agreement is not a closed subscheme (cf. Proposition 10.1.3).
+(Another argument was given above, in Exercise 10.1.D. A fancy argument will be
+given in Exercise 12.7.C.)
+We now come to the central result of this section.
+10.2.2. Reduced-to-Separated Theorem. — Two S-morphisms π: U →Z, π′ : U →
+Z from a reduced scheme to a separated S-scheme agreeing on a dense open subset of U are
+the same.
+Proof. Let V be the locus where π and π′ agree. It is a closed subscheme of U (by
+Exercise 10.2.A), which contains a dense open set. But the only closed subscheme
+of a reduced scheme U whose underlying set is dense is all of U.
+□
+10.2.3. Consequence 1. Hence (as X is reduced and Y is separated) if we have two
+morphisms from open subsets of X to Y, say π: U →Y and π′ : V →Y, and they
+agree on a dense open subset Z of U ∩V, then they necessarily agree on U ∩V.
+Consequence 2. A rational map has a largest domain of deﬁnition on which
+π: U ""# Y is a morphism, which is the union of all the domains of deﬁnition.
+In particular, a rational function on a reduced scheme has a largest domain of
+deﬁnition. For example, the domain of deﬁnition of A2
+k ""# P1
+k given by (x, y) (→
+[x, y] has domain of deﬁnition A2
+k \ {(0, 0)} (cf. §6.5.3). This partially extends the
+deﬁnition of the domain of a rational function on a locally Noetherian scheme
+(Deﬁnition 5.5.6). The complement of the domain of deﬁnition is called the locus
+of indeterminacy, and its points are sometimes called fundamental points of the
+rational map, although we won’t use these phrases. (We will see in Exercise 22.4.L
+that a rational map to a projective scheme can be upgraded to an honest morphism
+by “blowing up” a scheme-theoretic version of the locus of indeterminacy.)
+10.2.D. EXERCISE.
+Show that the Reduced-to-Separated Theorem 10.2.2 is false
+if we give up reducedness of the source or separatedness of the target. Here are
+some possibilities. For the ﬁrst, consider the two maps from Spec k[x, y]/(y2, xy)
+to Spec k[t], where we take π given by t (→x and π′ given by t (→x + y; f1 and f2
+agree on the distinguished open set D(x), see Figure 10.4. For the second, consider
+the two maps from Spec k[t] to the line with the doubled origin, one of which
+maps to the “upper half”, and one of which maps to the “lower half”. These two
+morphisms agree on the dense open set D(t), see Figure 10.4.
+FIGURE 10.4. Two different maps to a nonseparated scheme
+agreeing on a dense open set (see Exercise 10.2.D)
+
+
+[[page 292]]
+292
+The Rising Sea: Foundations of Algebraic Geometry
+10.2.4. Graphs of rational maps. (Graphs of morphisms were deﬁned in §10.1.17.) If
+X is reduced and Y is separated, deﬁne the graph Γπ of a rational map π: X ""# Y
+as follows. Let (U, π′) be any representative of this rational map (so π′ : U →Y
+is a morphism). Let Γπ be the scheme-theoretic closure of Γπ ′ "→U × Y "→X × Y,
+where the ﬁrst map is a closed embedding (Proposition 10.1.18), and the second
+is an open embedding. The product here should be taken in the category you are
+working in. For example, if you are working with k-schemes, the ﬁbered product
+should be taken over k.
+10.2.E. EXERCISE.
+Show that the graph of a rational map π: X ""# Y is indepen-
+dent of the choice of representative of π. Hint: Suppose ξ′ : U →Y and ξ: V →Y
+are two representatives of π. Reduce to the case where V is the domain of deﬁni-
+tion of π (§10.2.3), and ξ′ = ξ|U. Reduce to the case V = X. Show an isomorphism
+Γπ ∼= X, and Γξ|U ∼= U. Show that the scheme-theoretic closure of U in X is all of X.
+(Remark: the separatedness of Y is not necessary.)
+In analogy with graphs of morphisms, the following diagram of a graph of a
+rational map π can be useful (cf. Figure 10.3).
+Γπ! "cl. emb.% X × Y
+C①①①①①①①①①
+M❊
+❊
+❊
+❊
+❊
+❊
+❊
+❊
+❊
+X
+7✤
+✤
+✤
+π
+%❴
+❴
+❴
+❴
+❴
+❴
+❴
+❴
+❴
+Y.
+10.2.F. EXERCISE (THE BLOW-UP OF THE PLANE AS THE GRAPH OF A RATIONAL
+MAP).
+Consider the rational map A2
+k ""# P1
+k given by (x, y) (→[x, y]. Show that
+this rational map cannot be extended over the origin. (A similar argument arises in
+Exercise 6.5.I on the Cremona transformation.) Show that the graph of the rational
+map is the morphism (the blow-up) described in Exercise 9.3.F. (When we deﬁne
+blow-ups in general, we will see that they are often graphs of rational maps, see
+Exercise 22.4.M.)
+10.2.5. Variations.
+Variations of the short proof of Theorem 10.2.2 yield other useful results. Ex-
+ercise 10.2.B is one example. The next exercise is another.
+10.2.G. EXERCISE (MAPS TO A SEPARATED SCHEME CAN BE EXTENDED OVER AN
+EFFECTIVE CARTIER DIVISOR IN AT MOST ONE WAY).
+Suppose X is a Z-scheme
+(not necessarily reduced!), and Y is a separated Z-scheme. Suppose further that D
+is an effective Cartier divisor on X. Show that any Z-morphism X \ D →Y can be
+extended in at most one way to a Z-morphism X →Y. (Hint: reduce to the case
+where X = Spec A, and D is the vanishing scheme of t ∈A. Reduce to showing
+that the scheme-theoretic image of D(t) in X is all of X. Show this by showing that
+A →At is an inclusion.)
+As noted in §6.5.2, rational maps can be deﬁned from any X that has associated
+points to any Y. The Reduced-to-Separated Theorem 10.2.2 can be extended to this
+setting, as follows.
+
+
+[[page 293]]
+November 18, 2017 draft
+293
+10.2.H. EXERCISE (THE “ASSOCIATED-TO-SEPARATED THEOREM”).
+Prove that
+two S-morphisms π and π′ from a locally Noetherian scheme U to a separated S-
+scheme Z, agreeing on an open subset containing the associated points of U, are
+the same.
+10.3 Proper morphisms
+Recall that a map of topological spaces (also known as a continuous map!)
+is said to be proper if the preimage of any compact set is compact. Properness of
+morphisms is an analogous property. For example, a variety over C will be proper
+if it is compact in the classical topology (see [Se3, §7]). Alternatively, we will see
+that projective A-schemes are proper over A — so this is a nice property satisﬁed
+by projective schemes, which also is convenient to work with.
+Recall (§7.3.8) that a (continuous) map of topological spaces π: X →Y is closed
+if for each closed subset S ⊂X, π(S) is also closed. A morphism of schemes is
+closed if the underlying continuous map is closed. We say that a morphism of
+schemes π: X →Y is universally closed if for every morphism Z →Y, the induced
+morphism Z×Y X →Z is closed. In other words, a morphism is universally closed
+if it remains closed under any base change. (More generally, if P is some property
+of schemes, then a morphism of schemes is said to be universally P if it remains P
+under any base change.)
+To motivate the deﬁnition of properness for schemes, we remark that a con-
+tinuous map π: X →Y of locally compact Hausdorff spaces which have count-
+able bases for their topologies is universally closed if and only if it is proper (i.e.,
+preimages of compact subsets are compact). You are welcome to prove this as an
+exercise.
+10.3.1. Deﬁnition. A morphism π: X →Y is proper if it is separated, ﬁnite type, and
+universally closed. A scheme X is often said to be proper if some implicit structure
+morphism is proper. For example, a k-scheme X is often described as proper if
+X →Spec k is proper. (A k-scheme is often said to be complete if it is proper. We
+will not use this terminology.) If A is a ring, one often says that an A-scheme is
+proper over A if it is proper over Spec A.
+Let’s try this idea out in practice. We expect that A1
+C →Spec C is not proper,
+because the complex manifold corresponding to A1
+C is not compact. However, note
+that this map is separated (it is a map of afﬁne schemes), ﬁnite type, and (trivially)
+closed. So the “universally” is what matters here.
+10.3.A. EASY EXERCISE.
+Show that A1
+C →Spec C is not proper, by ﬁnding a
+base change that turns this into a non-closed map. Possible hint: Consider a well-
+chosen map such as A1
+C ×C A1
+C →A1
+C or A1
+C ×C P1
+C →P1
+C. (See Figure 19.1 for
+another ﬁnite type, separated, closed morphism that is not proper. Showing that
+morphism is not proper requires more creativity.)
+10.3.2. Example.
+As a ﬁrst example: closed embeddings are proper. They are
+clearly separated, as afﬁne morphisms are separated, §10.1.12. They are ﬁnite type.
+
+
+[[page 294]]
+294
+The Rising Sea: Foundations of Algebraic Geometry
+After base change, they remain closed embeddings (§9.2.2), and closed embed-
+dings are always closed. This easily extends further as follows.
+10.3.3. Proposition. — Finite morphisms are proper.
+Proof. Finite morphisms are separated (as they are afﬁne by deﬁnition, and afﬁne
+morphisms are separated, §10.1.12), and ﬁnite type (basically because ﬁnite mod-
+ules over a ring are automatically ﬁnitely generated). To show that ﬁnite mor-
+phism are closed after any base change, we note that they remain ﬁnite after any
+base change (ﬁniteness is preserved by base change, Exercise 9.4.B(d)), and ﬁnite
+morphisms are closed (Exercise 7.3.M).
+□
+10.3.4. Proposition. —
+(a) The notion of “proper morphism” is stable under base change.
+(b) The notion of “proper morphism” is local on the target (i.e., π: X →Y is proper
+if and only if for any afﬁne open cover Ui →Y, π−1(Ui) →Ui is proper). Note
+that the “only if” direction follows from (a) — consider base change by Ui "→Y.
+(c) The notion of “proper morphism” is closed under composition.
+(d) The product of two proper morphisms is proper: if π: X →Y and π′ : X′ →Y ′
+are proper, where all morphisms are morphisms of Z-schemes, then π×π′ : X×Z
+X′ →Y ×Z Y ′ is proper.
+(e) Suppose
+(10.3.4.1)
+X
+π
+%
+τ
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+Y
+ρ
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Z
+is a commutative diagram, and τ is proper, and ρ is separated. Then π is proper.
+A sample application of (e): a morphism (over Spec k) from a proper k-scheme
+to a separated k-scheme is always proper.
+Proof. (a) The notions of separatedness, ﬁnite type, and universal closedness are
+all preserved by ﬁbered product. (Notice that this is why universal closedness is
+better than closedness — it is automatically preserved by base change!)
+(b) We have already shown that the notions of separatedness and ﬁnite type
+are local on the target. The notion of closedness is local on the target, and hence so
+is the notion of universal closedness.
+(c) The notions of separatedness, ﬁnite type, and universal closedness are all
+preserved by composition.
+(d) By (a) and (c), this follows from Exercise 9.4.F.
+(e) Closed embeddings are proper (Example 10.3.2), so we invoke the Cancel-
+lation Theorem 10.1.19 for proper morphisms.
+□
+
+
+[[page 295]]
+November 18, 2017 draft
+295
+10.3.B. UNIMPORTANT EXERCISE (“IMAGES OF PROPER SCHEMES ARE PROPER”).
+Suppose in the diagram
+X
+π
+%
+τ
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+Y
+ρ
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Z
+that τ is proper and ρ is separated and ﬁnite type. Show that the scheme-theoretic
+image of X under π is a proper Z-scheme. (We won’t use this fact, but it reassures
+us that properness in algebraic geometry behaves like properness in topology.)
+We now come to the most important example of proper morphisms.
+10.3.5. Theorem. — Projective A-schemes are proper over A.
+(As ﬁnite morphisms to Spec A are projective A-schemes, Exercise 7.3.J, The-
+orem 10.3.5 can be used to give a second proof that ﬁnite morphisms are proper,
+Proposition 10.3.3.)
+Proof. The structure morphism of a projective A-scheme X →Spec A factors as
+a closed embedding followed by Pn
+A →Spec A. Closed embeddings are proper
+(Example 10.3.2), and compositions of proper morphisms are proper (Proposi-
+tion 10.3.4), so it sufﬁces to show that Pn
+A →Spec A is proper. We have already
+seen that this morphism is ﬁnite type (Easy Exercise 5.3.D) and separated (Propo-
+sition 10.1.5), so it sufﬁces to show that Pn
+A →Spec A is universally closed. As
+Pn
+A = Pn
+Z ×Z Spec A, it sufﬁces to show that Pn
+X := Pn
+Z ×Z X →X is closed for
+any scheme X. But the property of being closed is local on the target on X, so
+by covering X with afﬁne open subsets, it sufﬁces to show that Pn
+B →Spec B is
+closed for all rings B. This is the Fundamental Theorem of Elimination Theory
+(Theorem 7.4.7).
+□
+10.3.6. Remark: “Reasonable” proper schemes are projective.
+It is not easy to come
+up with an example of an A-scheme that is proper but not projective! Over a ﬁeld,
+all proper curves are projective (see Remark 18.7.2), and all smooth surfaces are
+projective (see [Ba, Thm. 1.28] for a proof of this theorem of Zariski; smoothness
+of course is not yet deﬁned). We will meet a ﬁrst example of a proper but not pro-
+jective variety (a singular threefold) in §16.4.10. We will later see an example of
+a proper nonprojective surface in §19.11.11, and a simpler one in Exercise 20.2.G.
+Once we know about ﬂatness, we will see Hironaka’s example of a proper nonpro-
+jective irreducible smooth threefold over C (§24.7.6).
+10.3.7. Functions on connected reduced proper k-schemes must be constant.
+As an enlightening application of these ideas, we show that if X is a connected
+reduced proper k-scheme where k = k, then Γ(X, OX) = k. The analogous fact
+for connected compact complex manifolds uses the maximum principle. We saw
+this in the special case X = Pn in Exercise 4.4.E; it will be vastly generalized by
+Grothendieck’s Coherence Theorem 18.9.1.
+Suppose f ∈Γ(X, OX) (f is a function on X). This is the same as a map π: X →
+A1
+k (Exercise 6.3.F, discussed further in §6.6.1). Let π′ be the composition of π
+with the open embedding A1 "→P1. By Proposition 10.3.4(e), π′ is proper, and
+
+
+[[page 296]]
+296
+The Rising Sea: Foundations of Algebraic Geometry
+in particular closed. As X is connected, the image of π′ is as well. Thus the set-
+theoretic image of π′ must be either a closed point, or all of P1. But the set-theoretic
+image of π′ lies in A1, so it must be a closed point p (which we identify with an
+element of k).
+By Corollary 8.3.5, the support of the scheme-theoretic image of π is the closed
+point p. By Exercise 8.3.A, the scheme-theoretic image is precisely p (with the
+reduced structure). Thus π can be interpreted as the structure map to Spec k, fol-
+lowed by a closed embedding to A1 identifying Spec k with p. You should be able
+to verify that this is the map to A1 corresponding to the constant function f = p.
+(What are counterexamples if different hypotheses are relaxed?)
+10.3.8. Facts (not yet proved) that may help you correctly think about ﬁniteness.
+The following facts may shed some light on the notion of ﬁniteness. We will
+prove them later.
+A morphism is ﬁnite if and only if it is proper and afﬁne, if and only if it
+is proper and quasiﬁnite (Theorem 29.6.2). We have proved parts of this state-
+ment, but we will only ﬁnish the proof once we know Zariski’s Main Theorem, cf.
+§7.3.15).
+As an application: quasiﬁnite morphisms from proper schemes to separated
+schemes are ﬁnite. Here is why: suppose π: X →Y is a quasiﬁnite morphism over
+Z, where X is proper over Z. Then by the Cancellation Theorem 10.1.19 for proper
+morphisms, X →Y is proper. Hence as π is quasiﬁnite and proper, π is ﬁnite.
+As an explicit example, consider the map π: P1
+k →P1
+k given by [x, y] (→
+[f(x, y), g(x, y)], where f and g are homogeneous polynomials of the same degree
+with no common roots in P1. The ﬁbers are ﬁnite, and π is proper (from the Can-
+cellation Theorem 10.1.19 for proper morphisms, as discussed after the statement
+of Theorem 10.3.4), so π is ﬁnite. This could be checked directly as well, but now
+we can save ourselves the annoyance.
+10.3.9. ⋆⋆Group varieties.
+The rest of §10.3 is double-starred, and we will also
+throughout work in the category of varieties over a ﬁeld k. We brieﬂy discuss group
+varieties, mainly because we can, not because we have anything profound to say.
+We discuss them right now only because properness gives an unexpected conse-
+quence, that proper group varieties are abelian (thanks to the surprisingly simple
+Rigidity Lemma 10.3.12).
+As discussed in §10.1.7, now that we have the category of varieties over k,
+we immediately have the notion of a group variety (thanks to §6.6.4 on group
+objects in any category). An algebraic group (over k) is a smooth group variety.
+Examples include GLn (Exercise 6.6.N(b)), which includes Gm as a special case,
+and SLn (Exercise 6.6.Q).
+10.3.10. Side Remarks (that we won’t prove or use).
+Group varieties are automati-
+cally smooth (hence algebraic groups) in characteristic 0. Group varieties are not
+necessarily smooth in positive characteristic. (Let k be an imperfect ﬁeld of charac-
+teristic p, and choose t ∈k without a pth root in k. Consider the “closed sub-group
+scheme” xp = typ of the “additive group” G2
+a = Spec k[x, y]. This group scheme
+is reduced, but not geometrically reduced; and not smooth, or even regular.) Al-
+gebraic groups are automatically quasiprojective. An algebraic group G is afﬁne
+(as a scheme) if and only if it admits a closed immersion into GLn for some n ≥0,
+
+
+[[page 297]]
+November 18, 2017 draft
+297
+such that G →GLn is a homomorphism of group schemes (Exercise 6.6.N(a)). For
+further discussion on these and other issues, see [P2, §5.2].
+10.3.11. Deﬁnition: Abelian varieties. We can now deﬁne one of the most important
+classes of varieties: abelian varieties. The bad news is that we have no real example
+yet. We will later see elliptic curves as an example (§19.10), but we will not meet
+anything more exotic than that. Still, it is pleasant to know that we can make the
+deﬁnition this early.
+An abelian variety over a ﬁeld k is an algebraic group that is geometrically
+integral and projective (over k). It turns out that the analytiﬁcation of any abelian
+variety over C is a complex torus, i.e., Cn/Λ, where Λ is a lattice (of rank 2n).
+(The key idea: connected compact complex Lie groups are commutative, see Re-
+mark 10.3.14; the universal cover is a simply connected commutative complex Lie
+group, and thus Cn. See [BL, Lem. 1.1.1].)
+We now show that abelian varieties are abelian, i.e., abelian varieties are com-
+mutative algebraic group varieties. (This is less tautological than it sounds! The
+adjective “abelian” is used in two different senses; what they have in common is
+that they are derived from the name of Niels Henrik Abel.) As algebraic groups
+need not be commutative (witness GLn), it is somehow surprising that commuta-
+tivity could be forced by “compactness”.
+The key result is the following fact, beautiful in its own right.
+10.3.12. Rigidity Lemma. — Let X, Y, and Z be varieties, where X is proper and
+geometrically integral, with a rational point p, and Y is irreducible. Let pr: X × Y →Y be
+the projection, and let α: X × Y →Z be any morphism. Suppose q ∈Y is such that α is
+constant on X × {q}; say α(X × {q}) = r ∈Z.
+(a) Then there is a morphism ψ: Y →Z such that α = ψ ◦pr. (In particular, for every
+q′ ∈Y, α is constant on X × {q′}.)
+(b) If α is also constant on {p} × Y, then α is a constant function on all of X × Y.
+Z
+Xq
+"
+% X × Y
+pr
+"
+α
+N③
+③
+③
+③
+③
+③
+③
+③
+③
+q
+% Y
+σp
+K
+ψ
+O
+The hypotheses can be relaxed in a number of ways, but this version sufﬁces
+for our purposes. If you have not read §9.5, where geometric integrality is dis-
+cussed, you need not worry too much; this is automatic if k = k and X is integral
+(Hard Fact 9.5.2). Even if you have read §9.5, it is helpful to ﬁrst read this proof
+under the assumption that k = k, to avoid being distracted from the main idea by
+geometric points. But of course all of §10.3.9 is double-starred, so you shouldn’t
+be reading this anyway.
+10.3.C. EXERCISE.
+Show that the properness hypothesis on X is necessary. (Can
+you make this accord with your intuition?)
+
+
+[[page 298]]
+298
+The Rising Sea: Foundations of Algebraic Geometry
+Proof of the Rigidity Lemma 10.3.12. Deﬁne β: X × Y →Z by β(x, y) = α(p, y).
+(More precisely, if σp is the section of Y →Y →X pulled back from Spec k (→p,
+then β = α◦σp ◦pr.) We will show that β(x, y) = α(x, y). This will imply (a) (take
+ψ = α ◦σp), which in turn immediately implies (b).
+Proposition 9.5.17 (geometrically reduced times reduced is reduced) implies
+that X×Y is reduced. Exercise 9.5.M (geometrically irreducible times irreducible is
+irreducible) implies that X × Y is irreducible. As Z is separated, by Exercise 10.2.A,
+it sufﬁces to show that α = β on a nonempty (hence dense) open subset of X × Y.
+Let U ⊂Z be an afﬁne open neighborhood of r. Then α−1(Z\U) is a closed sub-
+set of X×Y. As the projection pr is proper (using properness of X, and preservation
+of properness under base change, Proposition 10.3.4(a)), we have pr(α−1(Z \ U))
+is closed. Its complement is open, and contains q; let V ⊂Y be an open neighbor-
+hood of q disjoint from pr(α−1(Z \ U)).
+10.3.D. EXERCISE.
+Suppose γ: Spec K →V is a geometric point of V. Show that
+the ﬁber XK over Spec K (or more precisely, over γ) is mapped to a point in Z by
+the restriction αK of α to XK. Hint: review §10.3.7.
+Z
+XK
+αK
+P❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+βK
+P❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+❦
+%
+"
+X × V
+pr
+"
+α|V
+Q
+Spec K
+γ
+% V
+By Exercise 10.2.B (maps of varieties over an algebraically closed ﬁeld are de-
+termined by the map of closed points), αK = βK.
+10.3.E. EXERCISE.
+Use Exercise 10.2.A (the fact that the locus where α = β is
+a closed subscheme — and represents a certain functor) to show that α = β on
+pr−1(V).
+□
+10.3.13. Corollary. —
+Suppose A is an abelian variety, G is a group variety, and
+φ: A →G is any morphism of varieties. Then φ is the composition of a translation
+and a homomorphism.
+Proof. Let eA and eG be the identity points of A and G respectively. Composing
+φ with a translation, we may assume that φ(eA) = eG. Consider the morphism
+α: A×A →G given by α(a1, a2) = φ(a1a2)φ(a1)−1φ(a2)−1. Then α({eA}×A) =
+α(A × {eA}) = {eB}, so by the Rigidity Lemma 10.3.12, α is a constant, and sends
+A × A to eB. Thus φ(a1a2) = φ(a1)φ(a2), so φ is a homomorphism.
+□
+10.3.F. EXERCISE (ABELIAN VARIETIES ARE ABELIAN).
+Show that an abelian va-
+riety is an abelian group variety. Hint: apply Corollary 10.3.13 to the inversion
+morphism i: A →A.
+
+
+[[page 299]]
+November 18, 2017 draft
+299
+10.3.14. Remark. A similar idea is used to show that connected compact complex
+Lie groups are abelian, see for example [BL, Lemm. 1.1.1].
+
+
+[[page 300]]

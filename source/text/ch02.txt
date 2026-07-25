@@ -1,0 +1,1351 @@
+# Sheaves  (pages 71-96)
+
+[[page 71]]
+CHAPTER 2
+Sheaves
+It is perhaps surprising that geometric spaces are often best understood in
+terms of (nice) functions on them. For example, a differentiable manifold that is
+a subset of Rn can be studied in terms of its differentiable functions. Because
+“geometric spaces” can have few (everywhere-deﬁned) functions, a more precise
+version of this insight is that the structure of the space can be well understood
+by considering all functions on all open subsets of the space. This information
+is encoded in something called a sheaf. Sheaves were introduced by Leray in the
+1940’s, and Serre introduced them to algebraic geometry. (The reason for the name
+will be somewhat explained in Remark 2.4.4.) We will deﬁne sheaves and describe
+useful facts about them. We will begin with a motivating example to convince you
+that the notion is not so foreign.
+One reason sheaves are slippery to work with is that they keep track of a huge
+amount of information, and there are some subtle local-to-global issues. There are
+also three different ways of getting a hold of them:
+• in terms of open sets (the deﬁnition §2.2) — intuitive but in some ways
+the least helpful;
+• in terms of stalks (see §2.4.1); and
+• in terms of a base of a topology (§2.5).
+(Some people strongly prefer the espace ´etal´e interpretation, §2.2.11, as well.) Know-
+ing which to use requires experience, so it is essential to do a number of exercises
+on different aspects of sheaves in order to truly understand the concept.
+2.1 Motivating example: The sheaf of differentiable functions
+Consider differentiable functions on the topological space X = Rn (or more
+generally on a differentiable manifold X). The sheaf of differentiable functions on
+X is the data of all differentiable functions on all open subsets on X. We will see
+how to manage these data, and observe some of their properties. On each open set
+U ⊂X, we have a ring of differentiable functions. We denote this ring of functions
+O(U).
+Given a differentiable function on an open set, you can restrict it to a smaller
+open set, obtaining a differentiable function there. In other words, if U ⊂V is an
+inclusion of open sets, we have a “restriction map” resV,U : O(V) →O(U).
+Take a differentiable function on a big open set, and restrict it to a medium
+open set, and then restrict that to a small open set. The result is the same as if you
+restrict the differentiable function on the big open set directly to the small open set.
+71
+
+
+[[page 72]]
+72
+The Rising Sea: Foundations of Algebraic Geometry
+In other words, if U "→V "→W, then the following diagram commutes:
+O(W)
+resW,V
+%
+resW,U
+$❍
+❍
+❍
+❍
+❍
+❍
+❍
+❍
+❍
+O(V)
+resV,U
+!✇✇✇✇✇✇✇✇✇
+O(U)
+Next take two differentiable functions f1 and f2 on a big open set U, and an
+open cover of U by some collection of open subsets {Ui}. (We say {Ui} covers U, or
+is an open cover of U, if U = ∪Ui.) Suppose that f1 and f2 agree on each of these
+Ui. Then they must have been the same function to begin with. In other words, if
+{Ui}i∈I is a cover of U, and f1, f2 ∈O(U), and resU,Ui f1 = resU,Ui f2, then f1 = f2.
+Thus we can identify functions on an open set by looking at them on a covering by
+small open sets.
+Finally, suppose you are given the same U and cover {Ui}, take a differentiable
+function on each of the Ui — a function f1 on U1, a function f2 on U2, and so
+on — and assume they agree on the pairwise overlaps. Then they can be “glued
+together” to make one differentiable function on all of U. In other words, given
+fi ∈O(Ui) for all i, such that resUi,Ui∩Uj fi = resUj,Ui∩Uj fj for all i and j, then
+there is some f ∈O(U) such that resU,Ui f = fi for all i.
+The entire example above would have worked just as well with continuous
+functions, or smooth functions, or just plain functions. Thus all of these classes
+of “nice” functions share some common properties. We will soon formalize these
+properties in the notion of a sheaf.
+2.1.1. The germ of a differentiable function. Before we do, we ﬁrst give another
+deﬁnition, that of the germ of a differentiable function at a point p ∈X. Intuitively,
+it is a “shred” of a differentiable function at p. Germs are objects of the form
+{(f, open U) : p ∈U, f ∈O(U)}
+modulo the relation that (f, U) ∼(g, V) if there is some open set W ⊂U, V contain-
+ing p where f|W = g|W (i.e., resU,W f = resV,W g). In other words, two functions
+that are the same in an open neighborhood of p (but may differ elsewhere) have
+the same germ. We call this set of germs the stalk at p, and denote it Op. Notice
+that the stalk is a ring: you can add two germs, and get another germ: if you have
+a function f deﬁned on U, and a function g deﬁned on V, then f + g is deﬁned on
+U ∩V. Moreover, f + g is well-deﬁned: if ˜f has the same germ as f, meaning that
+there is some open set W containing p on which they agree, and ˜g has the same
+germ as g, meaning they agree on some open W ′ containing p, then ˜f + ˜g is the
+same function as f + g on U ∩V ∩W ∩W ′.
+Notice also that if p ∈U, you get a map O(U) →Op. Experts may already see
+that we are talking about germs as colimits.
+We can see that Op is a local ring as follows. Consider those germs vanishing
+at p, which we denote mp ⊂Op. They certainly form an ideal: mp is closed under
+addition, and when you multiply something vanishing at p by any function, the
+result also vanishes at p. We check that this ideal is maximal by showing that the
+quotient ring is a ﬁeld:
+(2.1.1.1)
+0
+% mp := ideal of germs vanishing at p
+% Op
+f*→f(p)% R
+% 0
+
+
+[[page 73]]
+November 18, 2017 draft
+73
+2.1.A. EXERCISE. Show that this is the only maximal ideal of Op. (Hint: show that
+every element of Op \ mp is invertible.)
+Note that we can interpret the value of a function at a point, or the value of
+a germ at a point, as an element of the local ring modulo the maximal ideal. (We
+will see that this doesn’t work for more general sheaves, but does work for things
+behaving like sheaves of functions. This will be formalized in the notion of a locally
+ringed space, which we will see, brieﬂy, in §6.3.)
+2.1.2. Aside. Notice that mp/m2
+p is a module over Op/mp ∼= R, i.e., it is a real vector
+space. It turns out to be naturally (whatever that means) the cotangent space to
+the smooth manifold at p. This insight will prove handy later, when we deﬁne
+tangent and cotangent spaces of schemes.
+2.1.B. ⋆EXERCISE FOR THOSE WITH DIFFERENTIAL GEOMETRIC BACKGROUND.
+Prove this. (Rhetorical question for experts: what goes wrong if the sheaf of con-
+tinuous functions is substituted for the sheaf of differentiable functions?)
+2.2 Deﬁnition of sheaf and presheaf
+We now formalize these notions, by deﬁning presheaves and sheaves. Presheaves
+are simpler to deﬁne, and notions such as kernel and cokernel are straightforward.
+Sheaves are more complicated to deﬁne, and some notions such as cokernel re-
+quire more thought. But sheaves are more useful because they are in some vague
+sense more geometric; you can get information about a sheaf locally.
+2.2.1. Deﬁnition of sheaf and presheaf on a topological space X.
+To be concrete, we will deﬁne sheaves of sets. However, in the deﬁnition the
+category Sets can be replaced by any category, and other important examples are
+abelian groups Ab, k-vector spaces Veck, rings Rings, modules over a ring ModA,
+and more. (You may have to think more when dealing with a category of objects
+that aren’t “sets with additional structure”, but there aren’t any new complications.
+In any case, this won’t be relevant for us, although people who want to do this
+should start by solving Exercise 2.2.C.) Sheaves (and presheaves) are often written
+in calligraphic font. The fact that F is a sheaf on a topological space X is often
+written as
+F
+X
+2.2.2. Deﬁnition: Presheaf. A presheaf F on a topological space X is the follow-
+ing data.
+• To each open set U ⊂X, we have a set F(U) (e.g., the set of differentiable
+functions in our motivating example). (Notational warning: Several notations are
+in use, for various good reasons: F(U) = Γ(U, F) = H0(U, F). We will use them
+all.) The elements of F(U) are called sections of F over U. (§2.2.11 combined
+
+
+[[page 74]]
+74
+The Rising Sea: Foundations of Algebraic Geometry
+with Exercise 2.2.G gives a motivation for this terminology, although this isn’t so
+important for us.)
+By convention, if the “U” is omitted, it is implicitly taken to be X: “sections of
+F” means “sections of F over X”. These are also called global sections.
+• For each inclusion U "→V of open sets, we have a restriction map resV,U : F(V) →
+F(U) (just as we did for differentiable functions).
+The data is required to satisfy the following two conditions.
+• The map resU,U is the identity: resU,U = idF(U).
+• If U "→V "→W are inclusions of open sets, then the restriction maps com-
+mute, i.e.,
+F(W)
+resW,V
+%
+resW,U
++■
+■
+■
+■
+■
+■
+■
+■
+■
+F(V)
+resV,U
+!✈✈✈✈✈✈✈✈✈
+F(U)
+commutes.
+2.2.A. EXERCISE FOR CATEGORY-LOVERS: “A PRESHEAF IS THE SAME AS A CON-
+TRAVARIANT FUNCTOR”.
+Given any topological space X, we have a “category
+of open sets” (Example 1.2.9), where the objects are the open sets and the mor-
+phisms are inclusions. Verify that the data of a presheaf is precisely the data of a
+contravariant functor from the category of open sets of X to the category of sets.
+(This interpretation is surprisingly useful.)
+2.2.3. Deﬁnition: Stalks and germs.
+We deﬁne the stalk of a presheaf at a point
+in two equivalent ways. One will be hands-on, and the other will be as a colimit.
+2.2.4. Deﬁne the stalk of a presheaf F at a point p to be the set of germs of F at p,
+denoted Fp, as in the example of §2.1.1. Germs correspond to sections over some
+open set containing p, and two of these sections are considered the same if they
+agree on some smaller open set. More precisely: the stalk is
+{(f, open U) : p ∈U, f ∈F(U)}
+modulo the relation that (f, U) ∼(g, V) if there is some open set W ⊂U, V where
+p ∈W and resU,W f = resV,W g. (To explain the agricultural terminology: the
+French name “germe” is meant to suggest a tiny shoot sprouting from a seed, cf.
+“germinate”.)
+2.2.5. A useful equivalent deﬁnition of a stalk is as a colimit of all F(U) over all
+open sets U containing p:
+Fp = lim
+−→F(U).
+The index category is a ﬁltered set (given any two such open sets, there is a third
+such set contained in both), so these two deﬁnitions are the same by Exercise 1.4.D.
+Hence we can deﬁne stalks for sheaves of sets, groups, rings, and other things for
+which colimits exist for directed sets. It is very helpful to keep both deﬁnitions of
+stalk in mind at the same time.
+If p ∈U, and f ∈F(U), then the image of f in Fp is called the germ of f at p.
+(Warning: unlike the example of §2.1.1, in general, the value of a section at a point
+doesn’t make sense.)
+
+
+[[page 75]]
+November 18, 2017 draft
+75
+2.2.6. Deﬁnition: Sheaf.
+A presheaf is a sheaf if it satisﬁes two more axioms.
+Notice that these axioms use the additional information of when some open sets
+cover another.
+Identity axiom. If {Ui}i∈I is an open cover of U, and f1, f2 ∈F(U), and
+resU,Ui f1 = resU,Ui f2 for all i, then f1 = f2.
+(A presheaf satisfying the identity axiom is called a separated presheaf, but
+we will not use that notation in any essential way.)
+Gluability axiom. If {Ui}i∈I is an open cover of U, then given fi ∈F(Ui)
+for all i, such that resUi,Ui∩Uj fi = resUj,Ui∩Uj fj for all i, j, then there is some
+f ∈F(U) such that resU,Ui f = fi for all i.
+In mathematics, deﬁnitions often come paired: “at most one” and “at least
+one”. In this case, identity means there is at most one way to glue, and gluability
+means that there is at least one way to glue.
+(For experts and scholars of the empty set only: an additional axiom some-
+times included is that F(∅) is a one-element set, and in general, for a sheaf with
+values in a category, F(∅) is required to be the ﬁnal object in the category. This
+actually follows from the above deﬁnitions, assuming that the empty product is
+appropriately deﬁned as the ﬁnal object.)
+Example. If U and V are disjoint, then F(U∪V) = F(U)×F(V). Here we use
+the fact that F(∅) is the ﬁnal object.
+The stalk of a sheaf at a point is just its stalk as a presheaf — the same deﬁni-
+tion applies — and similarly for the germs of a section of a sheaf.
+2.2.B. UNIMPORTANT EXERCISE: PRESHEAVES THAT ARE NOT SHEAVES.
+Show
+that the following are presheaves on C (with the classical topology), but not sheaves:
+(a) bounded functions, (b) holomorphic functions admitting a holomorphic square
+root.
+Both of the presheaves in the previous Exercise satisfy the identity axiom. A
+“natural” example failing even the identity axiom is implicit in Remark 2.5.5.
+We now make a couple of points intended only for category-lovers.
+2.2.7. Interpretation in terms of the equalizer exact sequence.
+The two axioms for a
+presheaf to be a sheaf can be interpreted as “exactness” of the “equalizer exact
+sequence”: ·
+% F(U)
+% " F(Ui)
+%% " F(Ui ∩Uj). Identity is exact-
+ness at F(U), and gluability is exactness at " F(Ui). I won’t make this precise,
+or even explain what the double right arrow means. (What is an exact sequence of
+sets?!) But you may be able to ﬁgure it out from the context.
+2.2.C. EXERCISE. The identity and gluability axioms may be interpreted as saying
+that F(∪i∈IUi) is a certain limit. What is that limit?
+Here are a number of examples of sheaves.
+2.2.D. EXERCISE.
+(a) Verify that the examples of §2.1 are indeed sheaves (of differentiable functions,
+or continuous functions, or smooth functions, or functions on a manifold or Rn).
+(b) Show that real-valued continuous functions on (open sets of) a topological
+space X form a sheaf.
+
+
+[[page 76]]
+76
+The Rising Sea: Foundations of Algebraic Geometry
+2.2.8. Important Example: Restriction of a sheaf.
+Suppose F is a sheaf on X, and U
+is an open subset of X. Deﬁne the restriction of F to U, denoted F|U, to be the
+collection F|U(V) = F(V) for all open subsets V ⊂U. Clearly this is a sheaf on
+U. (Unimportant but fun fact: §2.7 will tell us how to restrict sheaves to arbitrary
+subsets.)
+2.2.9. Important Example: the skyscraper sheaf.
+Suppose X is a topological space,
+with p ∈X, and S is a set. Let ip : p →X be the inclusion. Then ip,∗S deﬁned by
+ip,∗S(U) =
+%
+S
+if p ∈U, and
+{e}
+if p /∈U
+forms a sheaf. Here {e} is any one-element set. (Check this if it isn’t clear to you
+— what are the restriction maps?) This is called a skyscraper sheaf, because the
+informal picture of it looks like a skyscraper at p. (Mild caution: this informal pic-
+ture suggests that the only nontrivial stalk of a skyscraper sheaf is at p, which isn’t
+the case. Exercise 13.2.A(b) gives an example, although it certainly isn’t the sim-
+plest one.) There is an analogous deﬁnition for sheaves of abelian groups, except
+ip,∗(S)(U) = {0} if p /∈U; and for sheaves with values in a category more generally,
+ip,∗S(U) should be a ﬁnal object.
+(This notation is admittedly hideous, and the alternative (ip)∗S is equally bad.
+In §2.2.12 we explain this notation.)
+2.2.10. Constant presheaves and constant sheaves. Let X be a topological space, and S
+a set. Deﬁne Spre(U) = S for all open sets U. You will readily verify that Spre forms
+a presheaf (with restriction maps the identity). This is called the constant presheaf
+associated to S. This isn’t (in general) a sheaf. (It may be distracting to say why.
+Lovers of the empty set will insist that the sheaf axioms force the sections over the
+empty set to be the ﬁnal object in the category, i.e., a one-element set. But even if
+we patch the deﬁnition by setting Spre(∅) = {e}, if S has more than one element,
+and X is the two-point space with the discrete topology, i.e., where every subset
+is open, you can check that Spre fails gluability.)
+2.2.E. EXERCISE (CONSTANT SHEAVES).
+Now let F(U) be the maps to S that
+are locally constant, i.e., for any point p in U, there is an open neighborhood of p
+where the function is constant. Show that this is a sheaf. (A better description is
+this: endow S with the discrete topology, and let F(U) be the continuous maps
+U →S.) This is called the constant sheaf (associated to S); do not confuse it with
+the constant presheaf.
+We denote this sheaf S.
+2.2.F. EXERCISE (“MORPHISMS GLUE”).
+Suppose Y is a topological space. Show
+that “continuous maps to Y” form a sheaf of sets on X. More precisely, to each
+open set U of X, we associate the set of continuous maps of U to Y. Show that this
+forms a sheaf. (Exercise 2.2.D(b), with Y = R, and Exercise 2.2.E, with Y = S with
+the discrete topology, are both special cases.)
+2.2.G. EXERCISE. This is a fancier version of the previous exercise.
+(a) (sheaf of sections of a map) Suppose we are given a continuous map µ: Y →X.
+Show that “sections of µ” form a sheaf. More precisely, to each open set U of X,
+associate the set of continuous maps s: U →Y such that µ ◦s = id|U. Show that
+
+
+[[page 77]]
+November 18, 2017 draft
+77
+this forms a sheaf. (For those who have heard of vector bundles, these are a good
+example.) This is motivation for the phrase “section of a sheaf”.
+(b) (This exercise is for those who know what a topological group is. If you don’t
+know what a topological group is, you might be able to guess.) Suppose that Y is
+a topological group. Show that continuous maps to Y form a sheaf of groups.
+2.2.11. ⋆The space of sections (espace ´etal´e) of a (pre)sheaf. Depending on your back-
+ground, you may prefer the following perspective on sheaves. Suppose F is a
+presheaf (e.g., a sheaf) on a topological space X. Construct a topological space F
+along with a continuous map π: F →X as follows: as a set, F is the disjoint union
+of all the stalks of F. This naturally gives a map of sets π: F →X. Topologize F as
+follows. Each s in F(U) determines a subset {(x, sx) : x ∈U} of F. The topology
+on F is the weakest topology such that these subsets are open. (These subsets form
+a base of the topology. For each y ∈F, there is an open neighborhood V of y and
+an open neighborhood U of π(y) such that π|V is a homeomorphism from V to U.
+Do you see why these facts are true?) The topological space F could be thought of
+as the space of sections of F (and in French is called the espace ´etal´e of F). We
+will not discuss this construction at any length, but it can have some advantages:
+(a) It is always better to know as many ways as possible of thinking about a con-
+cept. (b) Pullback has a natural interpretation in this language (mentioned brieﬂy
+in Exercise 2.7.C). (c) Sheaﬁﬁcation has a natural interpretation in this language
+(see Remark 2.4.8).
+2.2.H. IMPORTANT EXERCISE/DEFINITION: THE PUSHFORWARD SHEAF OR DIRECT
+IMAGE SHEAF. Suppose π: X →Y is a continuous map, and F is a presheaf on X.
+Then deﬁne π∗F by π∗F(V) = F(π−1(V)), where V is an open subset of Y. Show
+that π∗F is a presheaf on Y, and is a sheaf if F is. This is called the pushforward
+or direct image of F. More precisely, π∗F is called the pushforward of F by π.
+2.2.12. As the notation suggests, the skyscraper sheaf (Example 2.2.9) can be inter-
+preted as the pushforward of the constant sheaf S on a one-point space p, under
+the inclusion morphism ip : {p} →X.
+Once we realize that sheaves form a category, we will see that the pushforward
+is a functor from sheaves on X to sheaves on Y (Exercise 2.3.B).
+2.2.I. EXERCISE (PUSHFORWARD INDUCES MAPS OF STALKS).
+Suppose π: X →Y
+is a continuous map, and F is a sheaf of sets (or rings or A-modules) on X. If
+π(p) = q, describe the natural morphism of stalks (π∗F)q →Fp. (You can use the
+explicit deﬁnition of stalk using representatives, §2.2.4, or the universal property,
+§2.2.5. If you prefer one way, you should try the other.)
+2.2.13. Important Example: Ringed spaces, and OX-modules.
+Suppose OX is
+a sheaf of rings on a topological space X (i.e., a sheaf on X with values in the
+category of Rings). Then (X, OX) is called a ringed space. The sheaf of rings is
+often denoted by OX, pronounced “oh-X”. This sheaf is called the structure sheaf
+of the ringed space. Sections of the structure sheaf OX over an open subset U
+are called functions on U. (Caution: what we call “functions”, others sometimes call
+“regular functions”. Furthermore, we will later deﬁne “rational functions” on schemes
+in §5.5.6, which are not precisely functions in this sense; they are a particular type of
+“partially-deﬁned function”.)
+
+
+[[page 78]]
+78
+The Rising Sea: Foundations of Algebraic Geometry
+The symbol OX will always refer to the structure sheaf of a ringed space X.
+The restriction OX|U of OX to an open subset U ⊂X is denoted OU. (We will later
+call (U, OU) →(X, OX) an open embedding of ringed spaces, see Deﬁnition 6.2.1.)
+The stalk of OX at a point p is written “OX,p”, because this looks less hideous than
+“OXp”.
+Just as we have modules over a ring, we have OX-modules over a sheaf of
+rings OX. There is only one possible deﬁnition that could go with the name OX-
+module — a sheaf of abelian groups F with the following additional structure.
+For each U, F(U) is an OX(U)-module. Furthermore, this structure should behave
+well with respect to restriction maps: if U ⊂V, then
+(2.2.13.1)
+OX(V) × F(V)
+action %
+resV,U × resV,U
+"
+F(V)
+resV,U
+"
+OX(U) × F(U)
+action % F(U)
+commutes. (You should convince yourself that I haven’t forgotten anything.)
+Recall that the notion of A-module generalizes the notion of abelian group,
+because an abelian group is the same thing as a Z-module. Similarly, the notion of
+OX-module generalizes the notion of sheaf of abelian groups, because the latter is
+the same thing as a Z-module, where Z is the constant sheaf associated to Z. Hence
+when we are proving things about OX-modules, we are also proving things about
+sheaves of abelian groups.
+2.2.J. EXERCISE.
+If (X, OX) is a ringed space, and F is an OX-module, describe
+how for each p ∈X, Fp is an OX,p-module.
+2.2.14. For those who know about vector bundles.
+The motivating example of OX-
+modules is the sheaf of sections of a vector bundle. If (X, OX) is a differentiable
+manifold (so OX is the sheaf of differentiable functions), and π: V →X is a vector
+bundle over X, then the sheaf of differentiable sections σ: X →V is an OX-module.
+Indeed, given a section s of π over an open subset U ⊂X, and a function f on U,
+we can multiply s by f to get a new section fs of π over U. Moreover, if U′ is a
+smaller subset, then we could multiply f by s and then restrict to U′, or we could
+restrict both f and s to U′ and then multiply, and we would get the same answer.
+That is precisely the commutativity of (2.2.13.1).
+2.3 Morphisms of presheaves and sheaves
+2.3.1. Deﬁnitions. Whenever one deﬁnes a new mathematical object, category the-
+ory teaches to try to understand maps between them. We now deﬁne morphisms
+of presheaves, and similarly for sheaves. In other words, we will describe the
+category of presheaves (of sets, abelian groups, etc.) and the category of sheaves.
+A morphism of presheaves of sets (or indeed of presheaves with values in
+any category) on X, φ: F →G , is the data of maps φ(U): F(U) →G (U) for all U
+
+
+[[page 79]]
+November 18, 2017 draft
+79
+behaving well with respect to restriction: if U "→V then
+F(V)
+resV,U
+"
+φ(V) % G (V)
+resV,U
+"
+F(U)
+φ(U) % G (U)
+commutes. (Notice: the underlying space of both F and G is X.)
+Morphisms of sheaves are deﬁned identically: the morphisms from a sheaf F
+to a sheaf G are precisely the morphisms from F to G as presheaves. (Translation:
+The category of sheaves on X is a full subcategory of the category of presheaves on
+X.) If (X, OX) is a ringed space, then morphisms of OX-modules have the obvious
+deﬁnition. (Can you write it down?)
+An example of a morphism of sheaves is the map from the sheaf of differen-
+tiable functions on R to the sheaf of continuous functions. This is a “forgetful
+map”: we are forgetting that these functions are differentiable, and remembering
+only that they are continuous.
+2.3.2. Notation.
+We may as well set some notation: let SetsX, AbX, etc. denote
+the category of sheaves of sets, abelian groups, etc. on a topological space X. Let
+ModOX denote the category of OX-modules on a ringed space (X, OX). Let Setspre
+X ,
+etc. denote the category of presheaves of sets, etc. on X.
+2.3.3. Aside for category-lovers.
+If you interpret a presheaf on X as a contravari-
+ant functor (from the category of open sets), a morphism of presheaves on X is a
+natural transformation of functors (§1.2.21).
+2.3.A. EXERCISE: MORPHISMS OF (PRE)SHEAVES INDUCE MORPHISMS OF STALKS.
+If φ: F →G is a morphism of presheaves on X, and p ∈X, describe an induced
+morphism of stalks φp : Fp →Gp. Translation: taking the stalk at p induces a
+functor SetsX →Sets. (Your proof will extend in obvious ways. For example, if φ
+is a morphism of OX-modules, then φp is a map of OX,p-modules.)
+2.3.B. EXERCISE.
+Suppose π: X →Y is a continuous map of topological spaces
+(i.e., a morphism in the category of topological spaces). Show that pushforward
+gives a functor π∗: SetsX →SetsY. Here Sets can be replaced by other categories.
+(Watch out for some possible confusion: a presheaf is a functor, and presheaves
+form a category. It may be best to forget that presheaves are functors for now.)
+2.3.C. IMPORTANT EXERCISE AND DEFINITION: “SHEAF Hom”. Suppose F and
+G are two sheaves of sets on X. (In fact, it will sufﬁce that F is a presheaf.) Let
+Hom(F, G ) be the collection of data
+Hom(F, G )(U) := Mor(F|U, G |U).
+(Recall the notation F|U, the restriction of the sheaf to the open set U, Exam-
+ple 2.2.8.) Show that this is a sheaf of sets on X. (To avoid a common confusion:
+the right side does not say Mor(F(U), G (U)).) This sheaf is called “sheaf Hom”.
+(Strictly speaking, we should reserve Hom for when we are in an additive cate-
+gory, so this should possibly be called “sheaf Mor”. But the terminology “sheaf
+Hom” is too established to uproot.)
+It will be clear from your construction that,
+
+
+[[page 80]]
+80
+The Rising Sea: Foundations of Algebraic Geometry
+like Hom, Hom is a contravariant functor in its ﬁrst argument and a covariant func-
+tor in its second argument.
+Warning: Hom does not commute with taking stalks. More precisely: it is
+not true that Hom(F, G )p is isomorphic to Hom(Fp, Gp). (Can you think of a
+counterexample? There is at least a map from one of these to the other — in which
+direction?)
+2.3.4. We will use many variants of the deﬁnition of Hom. For example, if F and
+G are sheaves of abelian groups on X, then HomAbX(F, G ) is deﬁned by taking
+HomAbX(F, G )(U) to be the maps as sheaves of abelian groups F|U →G |U. (Note
+that HomAbX(F, G ) has the structure of a sheaf of abelian groups in a natural way.)
+Similarly, if F and G are OX-modules, we deﬁne HomModOX (F, G ) in the analo-
+gous way (and it is an OX-module). Obnoxiously, the subscripts AbX and ModOX
+are often dropped (here and in the literature), so be careful which category you are
+working in! We call HomModOX(F, OX) the dual of the OX-module F, and denote
+it F ∨.
+2.3.D. UNIMPORTANT EXERCISE (REALITY CHECK).
+(a) If F is a sheaf of sets on X, then show that Hom({p}, F) ∼= F, where {p}
+is the constant sheaf associated to the one element set {p}.
+(b) If F is a sheaf of abelian groups on X, then show that HomAbX(Z, F) ∼= F
+(an isomorphism of sheaves of abelian groups).
+(c) If F is an OX-module, then show that HomModOX (OX, F) ∼= F (an iso-
+morphism of OX-modules).
+A key idea in (b) and (c) is that 1 “generates” (in some sense) Z (in (b)) and OX (in
+(c)).
+2.3.5. Presheaves of abelian groups (and even “presheaf OX-modules”) form an
+abelian category.
+We can make module-like constructions using presheaves of abelian groups
+on a topological space X. (Throughout this section, all (pre)sheaves are of abelian
+groups.) For example, we can clearly add maps of presheaves and get another map
+of presheaves: if φ, ψ: F →G , then we deﬁne the map φ + ψ by (φ + ψ)(V) =
+φ(V) + ψ(V). (There is something small to check here: that the result is indeed a
+map of presheaves.) In this way, presheaves of abelian groups form an additive
+category (Deﬁnition 1.6.1: the morphisms between any two presheaves of abelian
+groups form an abelian group; there is a 0-object; and one can take ﬁnite products).
+For exactly the same reasons, sheaves of abelian groups also form an additive
+category.
+If φ: F →G is a morphism of presheaves, deﬁne the presheaf kernel kerpre φ
+by (kerpre φ)(U) := ker φ(U).
+
+
+[[page 81]]
+November 18, 2017 draft
+81
+2.3.E. EXERCISE.
+Show that kerpre φ is a presheaf. (Hint: if U "→V, deﬁne the
+restriction map by chasing the following diagram:
+0
+% kerpre φ(V)
+∃!
+"
+% F(V)
+resV,U
+"
+% G (V)
+resV,U
+"
+0
+% kerpre φ(U)
+% F(U)
+% G (U)
+You should check that the restriction maps compose as desired.)
+Deﬁne the presheaf cokernel cokerpre φ similarly. It is a presheaf by essentially
+the same (dual) argument.
+2.3.F. EXERCISE: THE COKERNEL DESERVES ITS NAME. Show that the presheaf cok-
+ernel satisﬁes the universal property of cokernels (Deﬁnition 1.6.3) in the category
+of presheaves.
+Similarly, kerpre φ →F satisﬁes the universal property for kernels in the cate-
+gory of presheaves.
+It is not too tedious to verify that presheaves of abelian groups form an abelian
+category, and the reader is free to do so. The key idea is that all abelian-categorical
+notions may be deﬁned and veriﬁed “open set by open set”. We needn’t worry
+about restriction maps — they “come along for the ride”. Hence we can deﬁne
+terms such as subpresheaf, image presheaf (or presheaf image), and quotient
+presheaf (or presheaf quotient), and they behave as you would expect. You con-
+struct kernels, quotients, cokernels, and images open set by open set. Homological
+algebra (exact sequences and so forth) works, and also “works open set by open
+set”. In particular:
+2.3.G. EASY EXERCISE. Show (or observe) that for a topological space X with open
+set U, F (→F(U) gives a functor from presheaves of abelian groups on X, Abpre
+X ,
+to abelian groups, Ab. Then show that this functor is exact.
+2.3.H. EXERCISE.
+Show that a sequence of presheaves 0 →F1 →F2 →· · · →
+Fn →0 is exact if and only if 0 →F1(U) →F2(U) →· · · →Fn(U) →0 is exact
+for all U.
+The above discussion essentially carries over without change to presheaves
+with values in any abelian category. (Think this through if you wish.)
+However, we are interested in more geometric objects, sheaves, where things
+can be understood in terms of their local behavior, thanks to the identity and glu-
+ing axioms. We will soon see that sheaves of abelian groups also form an abelian
+category, but a complication will arise that will force the notion of sheaﬁﬁcation on
+us. Sheaﬁﬁcation will be the answer to many of our prayers. We just haven’t yet
+realized what we should be praying for.
+To begin with, sheaves AbX form an additive category, as described in the ﬁrst
+paragraph of §2.3.5.
+Kernels work just as with presheaves:
+
+
+[[page 82]]
+82
+The Rising Sea: Foundations of Algebraic Geometry
+2.3.I. IMPORTANT EXERCISE. Suppose φ: F →G is a morphism of sheaves. Show
+that the presheaf kernel kerpre φ is in fact a sheaf. Show that it satisﬁes the uni-
+versal property of kernels (Deﬁnition 1.6.3). (Hint: the second question follows
+immediately from the fact that kerpre φ satisﬁes the universal property in the cate-
+gory of presheaves.)
+Thus if φ is a morphism of sheaves, we deﬁne
+ker φ := kerpre φ.
+The problem arises with the cokernel.
+2.3.J. IMPORTANT EXERCISE.
+Let X be C with the classical topology, let Z be the
+constant sheaf on X associated to Z, OX the sheaf of holomorphic functions, and
+F the presheaf of functions admitting a holomorphic logarithm. Describe an exact
+sequence of presheaves on X:
+0
+% Z
+% OX
+% F
+% 0
+where Z →OX is the natural inclusion and OX →F is given by f (→exp(2πif).
+(Be sure to verify exactness.) Show that F is not a sheaf. (Hint: F does not satisfy
+the gluability axiom. The problem is that there are functions that don’t have a log-
+arithm but locally have a logarithm.) This will come up again in Example 2.4.10.
+We will have to put our hopes for understanding cokernels of sheaves on hold
+for a while. We will ﬁrst learn to understand sheaves using stalks.
+2.4 Properties determined at the level of stalks, and sheaﬁﬁcation
+2.4.1. Properties determined by stalks.
+We now come to the second way of
+understanding sheaves mentioned at the start of the chapter. In this section, we
+will see that lots of facts about sheaves can be checked “at the level of stalks”. This
+isn’t true for presheaves, and reﬂects the local nature of sheaves. We will see that
+sections and morphisms are determined “by their stalks”, and the property of a
+morphism being an isomorphism may be checked at stalks. (The last one is the
+trickiest.)
+2.4.A. IMPORTANT EASY EXERCISE (sections are determined by germs).
+Prove
+that a section of a sheaf of sets is determined by its germs, i.e., the natural map
+(2.4.1.1)
+F(U) →
+&
+p∈U
+Fp
+is injective. Hint 1: you won’t use the gluability axiom, so this is true for separated
+presheaves. Hint 2: it is false for presheaves in general, see Exercise 2.4.F, so you
+will use the identity axiom. (Your proof will also apply to sheaves of groups, rings,
+etc. — to categories of “sets with additional structure”. The same is true of many
+exercises in this section.)
+2.4.2. Deﬁnition: support of a section. This motivates a concept we will ﬁnd useful
+later. Suppose F is a sheaf (or indeed separated presheaf) of abelian groups on X,
+
+
+[[page 83]]
+November 18, 2017 draft
+83
+and s is a global section of F. Then let the support of s, denoted Supp(s), be the
+points p of X where s has a nonzero germ:
+Supp(s) := {p ∈X : sp ̸= 0 in Fp}.
+We think of this as the subset of X where “the section s lives” — the complement is
+the locus where s is the 0-section. We could deﬁne this even if F is a presheaf, but
+without the inclusion of Exercise 2.4.A, we could have the strange situation where
+we have a nonzero section that “lives nowhere” (because it is 0 “near every point”,
+i.e., is 0 in every stalk).
+2.4.B. EXERCISE (THE SUPPORT OF A SECTION IS CLOSED).
+Show that Supp(s) is
+a closed subset of X.
+Exercise 2.4.A suggests an important question: which elements of the right
+side of (2.4.1.1) are in the image of the left side?
+2.4.3. Important deﬁnition.
+We say that an element "
+p∈U sp of the right side
+"
+p∈U Fp of (2.4.1.1) consists of compatible germs if for all p ∈U, there is some
+representative
+(Up open in U, ˜sp ∈F(Up))
+for sp (where p ∈Up ⊂U) such that the germ of ˜sp at all q ∈Up is sq. Equiv-
+alently, there is an open cover {Ui} of U, and sections fi ∈F(Ui), such that if
+p ∈Ui, then sp is the germ of fi at p. Clearly any section s of F over U gives a
+choice of compatible germs for U.
+2.4.C. IMPORTANT EXERCISE.
+Prove that any choice of compatible germs for a
+sheaf of sets F over U is the image of a section of F over U. (Hint: you will use
+gluability.)
+We have thus completely described the image of (2.4.1.1), in a way that we
+will ﬁnd useful.
+2.4.4. Remark. This perspective motivates the agricultural terminology “sheaf”: it
+is (the data of) a bunch of stalks, bundled together appropriately.
+Now we throw morphisms into the mix. Recall Exercise 2.3.A: morphisms of
+(pre)sheaves induce morphisms of stalks.
+2.4.D. EXERCISE (morphisms are determined by stalks).
+If φ1 and φ2 are mor-
+phisms from a presheaf of sets F to a sheaf of sets G that induce the same maps
+on each stalk, show that φ1 = φ2. Hint: consider the following diagram.
+(2.4.4.1)
+F(U)
+%
+"
+G (U)
+#"
+"
+"
+p∈U Fp
+% "
+p∈U Gp
+2.4.E. TRICKY EXERCISE (isomorphisms are determined by stalks). Show that a
+morphism of sheaves of sets is an isomorphism if and only if it induces an isomor-
+phism of all stalks. Hint: Use (2.4.4.1). Once you have injectivity, show surjectivity,
+perhaps using Exercise 2.4.C, or gluability in some other way; this is more subtle.
+
+
+[[page 84]]
+84
+The Rising Sea: Foundations of Algebraic Geometry
+Note: this question does not say that if two sheaves have isomorphic stalks, then
+they are isomorphic.
+2.4.F. EXERCISE.
+(a) Show that Exercise 2.4.A is false for general presheaves.
+(b) Show that Exercise 2.4.D is false for general presheaves.
+(c) Show that Exercise 2.4.E is false for general presheaves.
+(General hint for ﬁnding counterexamples of this sort: consider a 2-point space
+with the discrete topology.)
+2.4.5. Sheaﬁﬁcation.
+Every sheaf is a presheaf (and indeed by deﬁnition sheaves on X form a full
+subcategory of the category of presheaves on X). Just as groupiﬁcation (§1.5.3)
+gives an abelian group that best approximates an abelian semigroup, sheaﬁﬁca-
+tion gives the sheaf that best approximates a presheaf, with an analogous univer-
+sal property. (One possible example to keep in mind is the sheaﬁﬁcation of the
+presheaf of holomorphic functions admitting a square root on C with the classical
+topology. See also the exponential exact sequence, Exercise 2.4.10.)
+2.4.6. Deﬁnition. If F is a presheaf on X, then a morphism of presheaves sh: F →
+F sh on X is a sheaﬁﬁcation of F if F sh is a sheaf, and for any sheaf G , and
+any presheaf morphism g: F →G , there exists a unique morphism of sheaves
+f: F sh →G making the diagram
+F
+sh %
+g
+9❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+F sh
+f
+"
+G
+commute.
+We still have to show that it exists. The following two exercises require exis-
+tence (which we will show shortly), but not the details of the construction.
+2.4.G. EXERCISE.
+Show that sheaﬁﬁcation is unique up to unique isomorphism,
+assuming it exists. Show that if F is a sheaf, then the sheaﬁﬁcation is id : F
+% F .
+(This should be second nature by now.)
+2.4.H. EASY EXERCISE (SHEAFIFICATION IS A FUNCTOR).
+Assume for now that
+sheaﬁﬁcation exists. Use the universal property to show that for any morphism of
+presheaves φ: F →G , we get a natural induced morphism of sheaves φsh : F sh →
+G sh. Show that sheaﬁﬁcation is a functor from presheaves on X to sheaves on X.
+2.4.7. Construction. We next show that any presheaf of sets (or groups, rings, etc.)
+has a sheaﬁﬁcation. Suppose F is a presheaf. Deﬁne F sh by deﬁning F sh(U) as
+the set of “compatible germs” of the presheaf F over U. Explicitly:
+F sh(U)
+:=
+{(fp ∈Fp)p∈U : for all p ∈U, there exists an open
+neighborhood V of p, contained in U,
+and s ∈F(V) with sq = fq for all q ∈V}.
+Here sq means the germ of s at q — the image of s in the stalk Fq.
+
+
+[[page 85]]
+November 18, 2017 draft
+85
+2.4.I. EASY EXERCISE.
+Show that F sh (using the tautological restriction maps)
+forms a sheaf.
+2.4.J. EASY EXERCISE. Describe a natural map of presheaves sh: F →F sh.
+2.4.K. EXERCISE. Show that the map sh satisﬁes the universal property of sheaﬁ-
+ﬁcation (Deﬁnition 2.4.6). (This is easier than you might fear.)
+2.4.L. USEFUL EXERCISE, NOT JUST FOR CATEGORY-LOVERS. Show that the sheaﬁ-
+ﬁcation functor is left-adjoint to the forgetful functor from sheaves on X to presheaves
+on X. This is not difﬁcult — it is largely a restatement of the universal property.
+But it lets you use results from §1.6.12, and can “explain” why you don’t need to
+sheaﬁfy when taking kernel (why the presheaf kernel is already the sheaf kernel),
+and why you need to sheaﬁfy when taking cokernel and (soon, in Exercise 2.6.J)
+⊗.
+2.4.M. EXERCISE.
+Show F →F sh induces an isomorphism of stalks. (Possible
+hint: Use the concrete description of the stalks. Another possibility once you read
+Remark 2.7.3: judicious use of adjoints.)
+As a reality check, you may want to verify that “the sheaﬁﬁcation of a constant
+presheaf is the corresponding constant sheaf” (see §2.2.10): if X is a topological
+space and S is a set, then (Spre)sh may be naturally identiﬁed with S.
+2.4.8. ⋆Remark.
+The “space of sections” (or “espace ´etal´e”) construction (§2.2.11)
+yields a different-sounding description of sheaﬁﬁcation which may be preferred
+by some readers. The main idea is identical: if F is a presheaf, let F be the space of
+sections (or espace ´etal´e) of F. You may wish to show that if F is a presheaf, the
+sheaf of sections of F →X (deﬁned in Exercise 2.2.G(a)) is the sheaﬁﬁcation of F.
+Exercise 2.2.E may be interpreted as an example of this construction. The “space
+of sections” construction of the sheaﬁﬁcation is essentially the same as Construc-
+tion 2.4.7.
+2.4.9. Subsheaves and quotient sheaves.
+We now discuss subsheaves and quotient sheaves from the perspective of
+stalks.
+2.4.N. EXERCISE.
+Suppose φ: F →G is a morphism of sheaves of sets on a
+topological space X. Show that the following are equivalent.
+(a) φ is a monomorphism in the category of sheaves.
+(b) φ is injective on the level of stalks: φp : Fp →Gp is injective for all p ∈X.
+(c) φ is injective on the level of open sets: φ(U): F(U) →G (U) is injective
+for all open U ⊂X.
+(Possible hints: for (b) implies (a), recall that morphisms are determined by stalks,
+Exercise 2.4.D. For (a) implies (c), use the “indicator sheaf” with one section over
+every open set contained in U, and no section over any other open set.) If these
+conditions hold, we say that F is a subsheaf of G (where the “inclusion” φ is
+sometimes left implicit).
+(You may later wish to extend your solution to Exercise 2.4.N to show that for
+any morphism of presheaves, if all maps of sections are injective, then all stalk maps
+
+
+[[page 86]]
+86
+The Rising Sea: Foundations of Algebraic Geometry
+are injective. And furthermore, if φ: F →G is a morphism from a separated
+presheaf to an arbitrary presheaf, then injectivity on the level of stalks implies
+that φ is a monomorphism in the category of presheaves. This is useful in some
+approaches to Exercise 2.6.C.)
+2.4.O. EXERCISE. Continuing the notation of the previous exercise, show that the
+following are equivalent.
+(a) φ is an epimorphism in the category of sheaves.
+(b) φ is surjective on the level of stalks: φp : Fp →Gp is surjective for all
+p ∈X.
+(Possible hint: use a skyscraper sheaf.)
+If these conditions hold, we say that G is a quotient sheaf of F.
+Thus monomorphisms and epimorphisms — subsheaﬁness and quotient sheaﬁness —
+can be checked at the level of stalks.
+Both exercises generalize readily to sheaves with values in any reasonable cat-
+egory, where “injective” is replaced by “monomorphism” and “surjective” is re-
+placed by “epimorphism”.
+Notice that there was no part (c) to Exercise 2.4.O, and Example 2.4.10 shows
+why. (But there is a version of (c) that implies (a) and (b): surjectivity on all open
+sets in the base of a topology implies that the corresponding map of sheaves is an
+epimorphism, Exercise 2.5.E.)
+2.4.10. Example (cf. Exercise 2.3.J). Let X = C with the classical topology, and deﬁne
+OX to be the sheaf of holomorphic functions, and O∗
+X to be the sheaf of invertible
+(nowhere zero) holomorphic functions. This is a sheaf of abelian groups under
+multiplication. We have maps of sheaves
+(2.4.10.1)
+0
+% Z
+×2πi % OX
+exp % O∗
+X
+% 1
+where Z is the constant sheaf associated to Z. (You can ﬁgure out what the sheaves
+0 and 1 mean; they are isomorphic, and are written in this way for reasons that may
+be clear.) We will soon interpret this as an exact sequence of sheaves of abelian
+groups (the exponential exact sequence, see Exercise 2.6.E), although we don’t yet
+have the language to do so.
+2.4.P. ENLIGHTENING EXERCISE.
+Show that exp: OX
+% O∗
+X describes O∗
+X as
+a quotient sheaf of OX. Find an open set on which this map is not surjective.
+This is a great example to get a sense of what “surjectivity” means for sheaves:
+nowhere vanishing holomorphic functions have logarithms locally, but they need
+not globally.
+2.5 Recovering sheaves from a “sheaf on a base”
+Sheaves are natural things to want to think about, but hard to get our hands on.
+We like the identity and gluability axioms, but they make proving things trickier
+than for presheaves. We have discussed how we can understand sheaves using
+
+
+[[page 87]]
+November 18, 2017 draft
+87
+stalks (using “compatible germs”). We now introduce a second way of getting a
+hold of sheaves, by introducing the notion of a sheaf on a base. Warning: this way
+of understanding an entire sheaf from limited information is confusing. It may
+help to keep sight of the central insight that this partial information is enough
+to understand germs, and the notion of when they are compatible (with nearby
+germs).
+First, we deﬁne the notion of a base of a topology. Suppose we have a topo-
+logical space X, i.e., we know which subsets Ui of X are open. Then a base of
+a topology is a subcollection of the open sets {Bj} ⊂{Ui}, such that each Ui is a
+union of the Bj. Here is one example that you have seen early in your mathemati-
+cal life. Suppose X = Rn. Then the way the classical topology is often ﬁrst deﬁned
+is by deﬁning open balls Br(x) = {y ∈Rn : |y −x| < r}, and declaring that any
+union of open balls is open. So the balls form a base of the classical topology — we
+say they generate the classical topology. As an application of how we use them, to
+check continuity of some map π: X →Rn, you need only think about the pullback
+of balls on Rn — part of the traditional δ-ϵ deﬁnition of continuity.
+Now suppose we have a sheaf F on a topological space X, and a base {Bi} of
+open sets on X. Then consider the information
+({F(Bi)}, {resBi,Bj : F(Bi) →F(Bj)}),
+which is a subset of the information contained in the sheaf — we are only paying
+attention to the information involving elements of the base, not all open sets.
+We can recover the entire sheaf from this information. This is because we can
+determine the stalks from this information, and we can determine when germs are
+compatible.
+2.5.A. IMPORTANT EXERCISE. Make this precise. How can you recover a sheaf F
+from this partial information?
+This suggests a notion, called a sheaf on a base. A sheaf of sets (or abelian
+groups, rings, . ..) on a base {Bi} is the following. For each Bi in the base, we have
+a set F(Bi). If Bi ⊂Bj, we have maps resBj,Bi : F(Bj) →F(Bi), with resBi,Bi =
+idF(Bi). (Things called “B” are always assumed to be in the base.) If Bi ⊂Bj ⊂Bk,
+then resBk,Bi = resBj,Bi ◦resBk,Bj. So far we have deﬁned a presheaf on a base
+{Bi}.
+We also require the base identity axiom: If B = ∪Bi, then if f, g ∈F(B) are
+such that resB,Bi f = resB,Bi g for all i, then f = g.
+We require the base gluability axiom too: If B = ∪Bi, and we have fi ∈
+F(Bi) such that fi agrees with fj on any basic open set contained in Bi ∩Bj (i.e.,
+resBi,Bk fi = resBj,Bk fj for all Bk ⊂Bi ∩Bj) then there exists f ∈F(B) such that
+resB,Bi f = fi for all i.
+2.5.1. Theorem. — Suppose {Bi} is a base on X, and F is a sheaf of sets on this base.
+Then there is a sheaf F extending F (with isomorphisms F(Bi) ∼= F(Bi) agreeing with
+the restriction maps). This sheaf F is unique up to unique isomorphism.
+Proof. We will deﬁne F as the sheaf of compatible germs of F.
+Deﬁne the stalk of a presheaf F on a base at p ∈X by
+Fp = lim
+−→F(Bi)
+
+
+[[page 88]]
+88
+The Rising Sea: Foundations of Algebraic Geometry
+where the colimit is over all Bi (in the base) containing p.
+We will say a family of germs in an open set U is compatible near p if there is a
+section s of F over some Bi containing p such that the germs over Bi are precisely
+the germs of s. More formally, deﬁne
+F(U)
+:=
+{(fp ∈Fp)p∈U : for all p ∈U, there exists B with p ∈B ⊂U, s ∈F(B),
+with sq = fq for all q ∈B}
+where each B is in our base.
+This is a sheaf (for the same reasons that the sheaf of compatible germs was,
+cf. Exercise 2.4.I).
+I next claim that if B is in our base, the natural map F(B) →F(B) is an isomor-
+phism.
+2.5.B. EXERCISE. Verify that F(B) →F(B) is an isomorphism, likely by showing
+that it is injective and surjective (or else by describing the inverse map and verify-
+ing that it is indeed inverse). Possible hint: elements of F(B) are determined by
+stalks, as are elements of F(B).
+It will be clear from your solution to Exercise 2.5.B that the restriction maps
+for F are the same as the restriction maps of F (for elements of the base).
+Finally, you should verify to your satisfaction that F is indeed unique up to
+unique isomorphism. (First be sure that you understand what this means!)
+□
+Theorem 2.5.1 shows that sheaves on X can be recovered from their “restriction
+to a base”. It is clear from the argument (and in particular the solution to the
+Exercise 2.5.B) that if F is a sheaf and F is the corresponding sheaf on the base B,
+then for any p ∈X, Fp is naturally isomorphic to Fp.
+Theorem 2.5.1 is a statement about objects in a category, so we should hope for
+a similar statement about morphisms.
+2.5.C. IMPORTANT EXERCISE: MORPHISMS OF SHEAVES CORRESPOND TO MOR-
+PHISMS OF SHEAVES ON A BASE.
+Suppose {Bi} is a base for the topology of X. A
+morphism F →G of sheaves on the base is a collection of maps F(Bk) →G(Bk)
+such that the diagram
+F(Bi)
+%
+resBi,Bj
+"
+G(Bi)
+resBi,Bj
+"
+F(Bj)
+% G(Bj)
+commutes for all Bj "→Bi.
+(a) Verify that a morphism of sheaves is determined by the induced morphism of
+sheaves on the base.
+(b) Show that a morphism of sheaves on the base gives a morphism of the induced
+sheaves. (Possible hint: compatible stalks.)
+2.5.2. Remark. The above constructions and arguments describe an equivalence of
+categories (§1.2.21) between sheaves on X and sheaves on a given base of X. There
+is no new content to this statement, but you may wish to think through what it
+means. What are the functors in each direction? Why aren’t their compositions
+the identity?
+
+
+[[page 89]]
+November 18, 2017 draft
+89
+2.5.3. Remark. It will be useful to extend these notions to OX-modules (see for ex-
+ample Exercise 13.3.C). You will readily be able to verify that there is a correspon-
+dence (really, equivalence of categories) between OX-modules and “OX-modules
+on a base”. Rather than working out the details, you should just informally think
+through the main points: what is an “OX-module on a base”? Given an OX-module
+on a base, why is the corresponding sheaf naturally an OX-module? Later, if you
+are forced at gunpoint to ﬁll in details, you will be able to.
+2.5.D. IMPORTANT EXERCISE.
+Suppose X = ∪Ui is an open cover of X, and we
+have sheaves Fi on Ui along with isomorphisms φij : Fi|Ui∩Uj →Fj|Ui∩Uj (with
+φii the identity) that agree on triple overlaps, i.e., φjk ◦φij = φik on Ui ∩Uj ∩Uk
+(this is called the cocycle condition, for reasons we ignore).
+Show that these
+sheaves can be glued together into a sheaf F on X (unique up to unique isomor-
+phism), such that Fi ∼= F|Ui, and the isomorphisms over Ui ∩Uj are the obvious
+ones. (Thus we can “glue sheaves together”, using limited patching information.)
+Warning: we are not assuming this is a ﬁnite cover, so you cannot use induction.
+For this reason this exercise can be perplexing. (You can use the ideas of this sec-
+tion to solve this problem, but you don’t necessarily need to. Hint: As the base,
+take those open sets contained in some Ui. Small observation: the hypothesis on
+φii is extraneous, as it follows from the cocycle condition.)
+2.5.4. Important remark.
+We will repeatedly see the theme of constructing some
+object by gluing, in many different contexts. Keep an eye out for it! In each case,
+we carefully consider what information we need in order to glue.
+2.5.5. Remark for experts. Exercise 2.5.D almost says that the “set” of sheaves forms
+a sheaf itself, but not quite. Making this precise leads one to the notion of a stack.
+2.5.E. UNIMPORTANT EXERCISE.
+Suppose a morphism of sheaves F →G on a
+base {Bi} is surjective for all Bi (i.e., F(Bi) →G(Bi) is surjective for all i). Show
+that the corresponding morphism of sheaves (not on the base) is surjective (or more
+precisely: an epimorphism). The converse is not true, unlike the case for injectivity.
+This gives a useful sufﬁcient criterion for “surjectivity”: a morphism of sheaves is
+an epimorphism (“surjective”) if it is surjective for sections on a base. You may
+enjoy trying this out with Example 2.4.10 (dealing with holomorphic functions in
+the classical topology on X = C), showing that the exponential map exp: OX →O∗
+X
+is surjective, using the base of contractible open sets.
+2.6 Sheaves of abelian groups, and OX-modules, form abelian
+categories
+We are now ready to see that sheaves of abelian groups, and their cousins, OX-
+modules, form abelian categories. In other words, we may treat them similarly to
+vector spaces, and modules over a ring. In the process of doing this, we will see
+that this is much stronger than an analogy; kernels, cokernels, exactness, and so
+forth can be understood at the level of stalks (which are just abelian groups), and
+the compatibility of the germs will come for free.
+
+
+[[page 90]]
+90
+The Rising Sea: Foundations of Algebraic Geometry
+The category of sheaves of abelian groups on a topological space X is clearly an
+additive category (Deﬁnition 1.6.1). In order to show that it is an abelian category,
+we must begin by showing that any morphism φ: F →G has a kernel and a
+cokernel. We have already seen that φ has a kernel (Exercise 2.3.I): the presheaf
+kernel is a sheaf, and is a kernel in the category of sheaves.
+2.6.A. EXERCISE.
+Show that the stalk of the kernel is the kernel of the stalks: for
+all p ∈X, there is a natural isomorphism
+(ker(F →G ))p ∼= ker(Fp →Gp).
+We next address the issue of the cokernel. Now φ: F →G has a cokernel in
+the category of presheaves; call it Hpre (where the subscript is meant to remind us
+that this is a presheaf). Let sh : Hpre →H be its sheaﬁﬁcation. Recall that the
+cokernel is deﬁned using a universal property: it is the colimit of the diagram
+(2.6.0.1)
+F
+"
+φ
+% G
+0
+in the category of presheaves (cf. (1.6.3.1) and the comment thereafter).
+2.6.1. Proposition. — The composition G →H is the cokernel of φ in the category of
+sheaves.
+Proof. We show that it satisﬁes the universal property. Given any sheaf E and a
+commutative diagram
+F
+"
+φ
+% G
+"
+0
+% E
+We construct
+F
+"
+φ
+% G
+?
+"
+0
+@❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+% Hpre
+sh
+% H
+E
+We show that there is a unique morphism H →E making the diagram commute.
+As Hpre is the cokernel in the category of presheaves, there is a unique morphism
+of presheaves Hpre →E making the diagram commute. But then by the universal
+property of sheaﬁﬁcation (Deﬁnition 2.4.6), there is a unique morphism of sheaves
+H →E making the diagram commute.
+□
+2.6.B. EXERCISE.
+Show that the stalk of the cokernel is naturally isomorphic to
+the cokernel of the stalk.
+
+
+[[page 91]]
+November 18, 2017 draft
+91
+We have now deﬁned the notions of kernel and cokernel, and veriﬁed that they
+may be checked at the level of stalks. We have also veriﬁed that the properties of
+a morphism being a monomorphism or epimorphism are also determined at the
+level of stalks (Exercises 2.4.N and 2.4.O). Hence we have proved the following:
+2.6.2. Theorem. — Sheaves of abelian groups on a topological space X form an abelian
+category.
+That’s all there is to it — what needs to be proved has been shifted to the stalks,
+where everything works because stalks are abelian groups!
+And we see more: all structures coming from the abelian nature of this cate-
+gory may be checked at the level of stalks. For example:
+2.6.C. EXERCISE. Suppose φ: F →G is a morphism of sheaves of abelian groups.
+Show that the image sheaf im φ is the sheaﬁﬁcation of the image presheaf. (You
+must use the deﬁnition of image in an abelian category. In fact, this gives the
+accepted deﬁnition of image sheaf for a morphism of sheaves of sets.) Show that
+the stalk of the image is the image of the stalk.
+As a consequence, exactness of a sequence of sheaves may be checked at the
+level of stalks. In particular:
+2.6.D. IMPORTANT EXERCISE (CF. EXERCISE 2.3.A). Show that taking the stalk of
+a sheaf of abelian groups is an exact functor. More precisely, if X is a topological
+space and p ∈X is a point, show that taking the stalk at p deﬁnes an exact functor
+AbX →Ab.
+2.6.E. EXERCISE. Check that the exponential exact sequence (2.4.10.1) is exact.
+2.6.F. EXERCISE: LEFT-EXACTNESS OF THE FUNCTOR OF “SECTIONS OVER U”. Sup-
+pose U ⊂X is an open set, and 0 →F →G →H is an exact sequence of sheaves
+of abelian groups. Show that
+0 →F(U) →G (U) →H (U)
+is exact. (You should do this “by hand”, even if you realize there is a very fast
+proof using the left-exactness of the “forgetful” right adjoint to the sheaﬁﬁcation
+functor.) Show that the section functor need not be exact: show that if 0 →F →
+G →H →0 is an exact sequence of sheaves of abelian groups, then
+0 →F(U) →G (U) →H (U) →0
+need not be exact. (Hint: the exponential exact sequence (2.4.10.1). But feel free to
+make up a different example.)
+2.6.G. EXERCISE: LEFT-EXACTNESS OF PUSHFORWARD. Suppose 0 →F →G →
+H is an exact sequence of sheaves of abelian groups on X. If π: X →Y is a contin-
+uous map, show that
+0 →π∗F →π∗G →π∗H
+is exact. (The previous exercise, dealing with the left-exactness of the global sec-
+tion functor can be interpreted as a special case of this, in the case where Y is a
+point.)
+
+
+[[page 92]]
+92
+The Rising Sea: Foundations of Algebraic Geometry
+2.6.H. EXERCISE: LEFT-EXACTNESS OF Hom (CF. EXERCISE 1.6.F(C) AND (D)). Sup-
+pose F is a sheaf of abelian groups on a topological space X. Show that Hom(F, ·)
+is a left-exact covariant functor AbX →AbX. Show that Hom(·, F) is a left-exact
+contravariant functor AbX →AbX.
+2.6.3. OX-modules.
+2.6.I. EXERCISE. Show that if (X, OX) is a ringed space, then OX-modules form an
+abelian category. (There is a fair bit to check, but there aren’t many new ideas.)
+2.6.4. Many facts about sheaves of abelian groups carry over to OX-modules with-
+out change, because a sequence of OX-modules is exact if and only if the under-
+lying sequence of sheaves of abelian groups is exact. You should be able to easily
+check that all of the statements of the earlier exercises in §2.6 also hold for OX-
+modules, when modiﬁed appropriately. For example (Exercise 2.6.H), HomOX(·, ·)
+is a left-exact contravariant functor in its ﬁrst argument and a left-exact covariant
+functor in its second argument.
+We end with a useful construction using some of the ideas in this section.
+2.6.J. IMPORTANT EXERCISE: TENSOR PRODUCTS OF OX-MODULES.
+(a) Suppose OX is a sheaf of rings on X. Deﬁne (categorically) what we should
+mean by tensor product of two OX-modules. Give an explicit construction, and
+show that it satisﬁes your categorical deﬁnition. Hint: take the “presheaf tensor
+product” — which needs to be deﬁned — and sheaﬁfy. Note: ⊗OX is often written
+⊗when the subscript is clear from the context. (An example showing sheaﬁﬁca-
+tion is necessary will arise in Example 14.1.1.)
+(b) Show that the tensor product of stalks is the stalk of the tensor product. (If you
+can show this, you may be able to make sense of the phrase “colimits commute
+with tensor products”.)
+2.6.5. Conclusion.
+Just as presheaves are abelian categories because all abelian-
+categorical notions make sense open set by open set, sheaves are abelian categories
+because all abelian-categorical notions make sense stalk by stalk.
+2.7 The inverse image sheaf
+We next describe a notion that is fundamental, but rather intricate. We will
+not need it for some time, so this may be best left for a second reading. Suppose
+we have a continuous map π: X →Y. If F is a sheaf on X, we have deﬁned
+the pushforward or direct image sheaf π∗F, which is a sheaf on Y. There is also a
+notion of inverse image sheaf. (We will not call it the pullback sheaf, reserving that
+name for a later construction for quasicoherent sheaves, §16.3.) This is a covariant
+functor π−1 from sheaves on Y to sheaves on X. If the sheaves on Y have some
+additional structure (e.g., group or ring), then this structure is respected by π−1.
+2.7.1. Deﬁnition by adjoint: elegant but abstract. We deﬁne the inverse image π−1 as
+the left adjoint to π∗.
+This isn’t really a deﬁnition; we need a construction to show that the adjoint
+exists. Note that we then get canonical maps π−1π∗F →F (associated to the
+
+
+[[page 93]]
+November 18, 2017 draft
+93
+identity in MorY(π∗F, π∗F)) and G →π∗π−1G (associated to the identity in
+MorX(π−1G , π−1G )).
+π−1G
+③③③③③③③③③
+% F
+❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦
+X
+π
+"
+G
+②②②②②②②②②
+% π∗F
+❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦❦
+Y
+2.7.2. Construction: concrete but ugly. Deﬁne the temporary notation
+π−1
+preG (U) =
+lim
+−→
+V⊃π(U)
+G (V).
+(Recall the explicit description of colimit: sections of π−1
+pre over U are sections on
+open sets containing π(U), with an equivalence relation. Note that π(U) won’t be
+an open set in general.)
+2.7.A. EXERCISE.
+Show that this deﬁnes a presheaf on X. Show that it needn’t
+form a sheaf. (Hint: map 2 points to 1 point.)
+Now deﬁne the inverse image of G
+by π−1G := (π−1
+preG )sh. Note that π−1
+is a functor from sheaves on Y to sheaves on X. The next exercise shows that
+π−1 is indeed left-adjoint to π∗. But you may wish to try the later exercises ﬁrst,
+and come back to Exercise 2.7.B at another time. (For the later exercises, try to
+give two proofs, one using the universal property, and the other using the explicit
+description.)
+2.7.B. IMPORTANT TRICKY EXERCISE. If π: X →Y is a continuous map, and F is
+a sheaf on X and G is a sheaf on Y, describe a bijection
+MorX(π−1G , F) ↔MorY(G , π∗F).
+Observe that your bijection is “natural” in the sense of the deﬁnition of adjoints
+(i.e., functorial in both F and G ). Thus Construction 2.7.2 satisﬁes the universal
+property of Deﬁnition 2.7.1. Possible hint: Show that both sides agree with the
+following third construction, which we denote MorYX(G , F). A collection of maps
+φVU : G (V) →F(U) (as U runs through all open sets of X, and V runs through all
+open sets of Y containing π(U)) is said to be compatible if for all open U′ ⊂U ⊂X
+and all open V ′ ⊂V ⊂Y with π(U) ⊂V, π(U′) ⊂V ′, the diagram
+(2.7.2.1)
+G (V)
+φVU %
+resV,V ′
+"
+F(U)
+resU,U ′
+"
+G (V ′)
+φV ′U ′% F(U′)
+commutes. Deﬁne MorYX(G , F) to be the set of all compatible collections φ =
+{φVU}.
+
+
+[[page 94]]
+94
+The Rising Sea: Foundations of Algebraic Geometry
+2.7.3. Remark (“stalk and skyscraper are an adjoint pair”). As a special case, if X is a
+point p ∈Y, we see that π−1G is the stalk Gp of G , and maps from the stalk Gp to
+a set S are the same as maps of sheaves on Y from G to the skyscraper sheaf with
+set S supported at p. You may prefer to prove this special case by hand directly
+before solving Exercise 2.7.B, as it is enlightening. (It can also be useful — can you
+use it to solve Exercises 2.4.M and 2.4.O?)
+2.7.C. EXERCISE.
+Show that the stalks of π−1G are the same as the stalks of G .
+More precisely, if π(p) = q, describe a natural isomorphism Gq
+∼% (π−1G )p .
+(Possible hint: use the concrete description of the stalk, as a colimit. Recall that
+stalks are preserved by sheaﬁﬁcation, Exercise 2.4.M. Alternatively, use adjoint-
+ness.) This, along with the notion of compatible germs, may give you a simple
+way of thinking about (and perhaps visualizing) inverse image sheaves. (Those
+preferring the “espace ´etal´e” or “space of sections” perspective, §2.2.11, can check
+that the pullback of the “space of sections” is the “space of sections” of the pull-
+back.)
+2.7.D. EXERCISE (EASY BUT USEFUL). If U is an open subset of Y, i: U →Y is the
+inclusion, and G is a sheaf on Y, show that i−1G is naturally isomorphic to G |U
+(the restriction of G to U, §2.2.8).
+2.7.E. EXERCISE. Show that π−1 is an exact functor from sheaves of abelian groups
+on Y to sheaves of abelian groups on X (cf. Exercise 2.6.D). (Hint: exactness can be
+checked on stalks, and by Exercise 2.7.C, the stalks are the same.) Essentially the
+same argument will show that π−1 is an exact functor from OY-modules (on Y) to
+(π−1OY)-modules (on X), but don’t bother writing that down. (Remark for experts:
+π−1 is a left adjoint, hence right-exact by abstract nonsense, as discussed in §1.6.12.
+Left-exactness holds because colimits of abelian groups over ﬁltered index sets are
+exact, Exercise 1.6.K.)
+2.7.F. EXERCISE.
+(a) Suppose Z ⊂Y is a closed subset, and i: Z "→Y is the inclusion. If F is a sheaf
+of sets on Z, then show that the stalk (i∗F)q is a one element-set if q /∈Z, and Fq
+if q ∈Z.
+(b) Deﬁnition (cf. Deﬁnition 2.4.2, the support of a section): Deﬁne the support of a
+sheaf G of sets, denoted Supp G , as the locus where the stalks are not the one-
+element set:
+Supp G := {p ∈X : |Gp| ̸= 1}.
+(More generally, if the sheaf has value in some category, the support consists of
+points where the stalk is not the ﬁnal object. For a sheaf G of abelian groups,
+the support consists of points with nonzero stalks — Supp G = {p ∈X : Gp ̸=
+0} — or equivalently is the union of supports of sections over all open sets, see
+Deﬁnition 2.4.2.)
+Suppose Supp G ⊂Z where Z is closed. Show that the natural
+map G →i∗i−1G is an isomorphism. Thus a sheaf supported on a closed subset
+can be considered a sheaf on that closed subset. (“Support of a sheaf” is a useful
+notion, and will arise again in §13.7.D.)
+
+
+[[page 95]]
+November 18, 2017 draft
+95
+The ﬁnal exercise of this section may be best left for later, when you will realize
+why you care about it. (We will start to use it in Chapter 23 — more precisely, in
+Exercise 23.4.F.)
+2.7.G. EXERCISE (EXTENSION BY ZERO π!: AN OCCASIONAL left adjoint TO π−1).
+In addition to always being a left adjoint, π−1 can sometimes be a right adjoint.
+Suppose i: U "→Y is an inclusion of an open set into Y. Deﬁne the extension of i
+by zero i! : ModOU →ModOY as follows. Suppose F is an OU-module. For open
+W ⊂Y, deﬁne (ipre
+!
+F)(W) = F(W) if W ⊂U, and 0 otherwise (with the obvious
+restriction maps). This is clearly a presheaf OY-module. Deﬁne i! as (ipre
+!
+)sh. Note
+that i!F is an OY-module, and that this deﬁnes a functor. (The symbol “!” is read
+as “shriek”. I have no idea why, but I suspect it is because people often shriek
+when they see it. Thus “i!” is read as “i-lower-shriek”.)
+(a) Show that ipre
+!
+F need not be a sheaf. (We won’t need this, but it may give some
+insight into why this is called “extension by zero”. Possible source for an example:
+continuous functions on R.)
+(b) For q ∈Y, show that (i!F)q = Fq if q ∈U, and 0 otherwise.
+(c) Show that i! is an exact functor.
+(d) If G is an OY-module, describe an inclusion i!i−1G "→G . (Interesting remark
+we won’t need: Let Z be the complement of U, and j: Z →Y the natural inclusion.
+Then there is a short exact sequence
+0 →i!i−1G →G →j∗j−1G →0.
+This is best checked by describing the maps, then checking exactness at stalks.)
+(e) Show that (i!, i−1) is an adjoint pair, so there is a natural bijection HomOY(i!F, G ) ↔
+HomOU(F, G |U) for any OU-module F and OY-module G . (In particular, the sec-
+tions of G over U can be identiﬁed with HomOY(i!OU, G ).)
+
+
+[[page 96]]

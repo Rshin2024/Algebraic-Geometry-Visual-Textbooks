@@ -1,0 +1,508 @@
+# Quasicoherent sheaves and projective A-schemes  (pages 411-420)
+
+[[page 411]]
+CHAPTER 15
+Quasicoherent sheaves and projective A-schemes
+The ﬁrst two sections of this chapter are relatively straightforward, and the
+last two are trickier.
+15.1 The quasicoherent sheaf corresponding to a graded module
+We now describe quasicoherent sheaves on a projective A-scheme. Recall that
+a projective A-scheme is produced from the data of Z≥0-graded ring S•, with S0 =
+A, and S+ is a ﬁnitely generated ideal (a “ﬁnitely generated graded ring over A”,
+§4.5.6). The resulting scheme is denoted Proj S•.
+Suppose M• is a graded S•-module, graded by Z. (While reading the next sec-
+tion, you may wonder why we don’t grade by Z≥0. You will see that it doesn’t
+matter. A Z-grading will make things cleaner when we produce an M• from a
+quasicoherent sheaf on Proj S•.) We deﬁne the quasicoherent sheaf <
+M• as follows.
+(I will avoid calling it (
+M, as this might cause confusion with the afﬁne case; but
+<
+M• is not graded in any way.) For each homogeneous f of positive degree, we deﬁne
+a quasicoherent sheaf #
+M•(f) on the distinguished open D(f) = {p : f(p) ̸= 0} by
+#
+((M•)f)0 — note that ((M•)f)0 is an ((S•)f)0-module, and recall that D(f) is iden-
+tiﬁed with Spec((S•)f)0 (Exercise 4.5.F). As in (4.5.7.1), the subscript 0 means “the
+0-graded piece”. We have obvious isomorphisms of the restriction of #
+M•(f) and
+#
+M•(g) to D(fg), satisfying the cocycle conditions. (Think through this yourself, to
+be sure you agree with the word “obvious”!) By Exercise 2.5.D, these sheaves glue
+together to a single sheaf <
+M• on Proj S•. We then discard the temporary notation
+#
+M•(f).
+The O-module <
+M• is clearly quasicoherent, because it is quasicoherent on each
+D(f), and quasicoherence is local.
+15.1.A. EXERCISE.
+Give an isomorphism between the stalk of <
+M• at a point cor-
+responding to homogeneous prime p ⊂S• and ((M•)p)0. (Remark: You can use
+this exercise to give an alternate deﬁnition of <
+M• in terms of “compatible stalks”,
+cf. Exercise 4.5.M.)
+Given a map of graded modules φ: M• →N•, we get an induced map of
+sheaves <
+M• →(
+N•. Explicitly, over D(f), the map M• →N• induces (M•)f →
+(N•)f, which induces φf : ((M•)f)0 →((N•)f)0; and this behaves well with re-
+spect to restriction to smaller distinguished open sets, i.e., the following diagram
+411
+
+
+[[page 412]]
+412
+The Rising Sea: Foundations of Algebraic Geometry
+commutes.
+((M•)f)0
+φf
+%
+"
+((N•)f)0
+"
+((M•)fg)0
+φfg % ((N•)fg)0.
+Thus ∼is a functor from the category of graded S•-modules to the category of
+quasicoherent sheaves on Proj S•.
+15.1.B. EASY EXERCISE. Show that ∼is an exact functor. (Hint: everything in the
+construction is exact.)
+15.1.C. EXERCISE.
+Show that if M• and M′
+• agree in high enough degrees, then
+<
+M• ∼= <
+M′•. Then show that the map from graded S•-modules (up to isomorphism)
+to quasicoherent sheaves on Proj S• (up to isomorphism) is not a bijection. (Really:
+show this isn’t an equivalence of categories.)
+Exercise 15.1.C shows that ∼isn’t an isomorphism (or equivalence) of cate-
+gories, but it is close. The relationship is akin to that between presheaves and
+sheaves, and the sheaﬁﬁcation functor (see §15.4).
+15.1.D. EXERCISE.
+Describe a map of S0-modules M0 →Γ(Proj S•, <
+M•). (This
+foreshadows the “saturation map” of §15.4.5 that takes a graded module to its
+saturation, see Exercise 15.4.C.)
+15.1.1. Example: Homogeneous ideals of S• give closed subschemes of Proj S•.
+Recall that a homogeneous ideal I• ⊂S• yields a closed subscheme Proj S•/I• "→
+Proj S•. For example, suppose S• = k[w, x, y, z], so Proj S• ∼= P3. The ideal I• =
+(wz −xy, x2 −wy, y2 −xz) yields our old friend, the twisted cubic (deﬁned in
+Exercise 8.2.A)
+15.1.E. EXERCISE.
+Show that if the functor ∼is applied to the exact sequence of
+graded S•-modules
+0 →I• →S• →S•/I• →0
+we obtain the closed subscheme exact sequence (13.5.4.1) for Proj S•/I• "→Proj S•.
+All closed subschemes of Proj S• arise in this way; we saw this in Exercise 8.2.C,
+and will see it again in a different way in Exercise 15.4.H.
+15.1.2. Remark.
+If M• is ﬁnitely generated (resp. ﬁnitely presented, coherent),
+then so is <
+M•, [Ro, (4.4.11)]. We will not need this fact.
+15.2 Invertible sheaves (line bundles) on projective A-schemes
+Suppose M• is a graded S•-module. Deﬁne the graded module M(n)• by
+M(n)m := Mn+m. Thus the quasicoherent sheaf #
+M(n)• satisﬁes
+Γ(D(f), #
+M(n)•) = ((M•)f)n
+
+
+[[page 413]]
+November 18, 2017 draft
+413
+where here the subscript means we take the nth graded piece. (These subscripts
+are admittedly confusing!)
+15.2.A. EXERCISE.
+If S• = A[x0, . . . , xm], so Proj S• = Pm
+A , show #
+S(n)• ∼= O(n)
+using transition functions (cf. §14.1). (Recall from §14.1.2 that the global sections
+of O(n) should be identiﬁed with the homogeneous degree n polynomials in x0,
+..., xm. Can you see that in the context of this exercise?)
+15.2.1. Deﬁnition.
+Motivated by this, if S• is a graded ring generated in degree 1,
+we deﬁne OProj S•(n) (or simply O(n), where S• is implicit) by #
+S(n)•.
+15.2.B. IMPORTANT EXERCISE. If S• is generated in degree 1, show that OProj S•(n)
+is an invertible sheaf.
+If S• is generated in degree 1, and F is a quasicoherent sheaf on Proj S•, deﬁne
+F(n) := F ⊗O(n). This is often called twisting F by O(n), or twisting F by n.
+More generally, if L is an invertible sheaf, then F ⊗L is often called twisting F
+by L .
+15.2.C. EXERCISE.
+If S• is generated in degree 1, show that <
+M•(n) ∼=
+#
+M(n)•.
+(Hereafter, we can be cavalier with the placement of the “dot” in such situations.)
+15.2.D. EXERCISE. If S• is generated in degree 1, show that O(m + n) ∼= O(m) ⊗
+O(n).
+15.2.2. Unimportant remark. Even if S• is not generated in degree 1, then by Exer-
+cise 6.4.G, Sd• is generated in degree 1 for some d. In this case, we may deﬁne the
+invertible sheaves O(dn) for n ∈Z. This does not mean that we can’t deﬁne O(1);
+this depends on S•. For example, if S• is the polynomial ring k[x, y] with the usual
+grading, except without linear terms (so S• = k[x2, xy, y2, x3, x2y, xy2, y3]), then
+S2• and S3• are both generated in degree 1, meaning that we may deﬁne O(2) and
+O(3). There is good reason to call their “difference” O(1).
+15.3 Globally generated and base-point-free line bundles
+We now come to a topic that is harder, but that will be important. Throughout
+this section, S• will be a ﬁnitely generated graded ring over A, generated in degree
+1. We will prove the following result.
+15.3.1. Theorem. — Any ﬁnite type quasicoherent sheaf F on Proj S• can be presented
+in the form
+⊕ﬁniteO(−n) →F →0.
+Because we can work with the line bundles O(−n) in a hands-on way, this
+result will give us great control over all coherent sheaves (and in particular, vector
+bundles) on Proj S•. As just a ﬁrst example, it will allow us to show that every
+coherent sheaf on a projective k-scheme has a ﬁnite-dimensional space of global
+sections (Corollary 18.1.5). (This fact will grow up to be the fact that the higher
+
+
+[[page 414]]
+414
+The Rising Sea: Foundations of Algebraic Geometry
+pushforwards of coherent sheaves under proper morphisms are also coherent, see
+Theorem 18.8.1(d) and Grothendieck’s Coherence Theorem 18.9.1.)
+Rather than proceeding directly to a proof, we use this as an excuse to intro-
+duce notions that are useful in wider circumstances (global generation, base-point-
+freeness, ampleness), and their interrelationships. But ﬁrst we use it as an excuse to
+mention an important classical result.
+15.3.2. The Hilbert Syzygy Theorem.
+Given any coherent sheaf F on Pn
+k, Theorem 15.3.1 gives the existence of a
+surjection φ: ⊕ﬁnite O(−m) →F →0. The kernel of the surjection is also coherent,
+so iterating this construction, we can construct an inﬁnite resolution of F by a
+direct sum of line bundles:
+· · · ⊕ﬁnite O(m2,j) →⊕ﬁniteO(m1,j) →⊕ﬁniteO(m0,j) →F →0.
+The Hilbert Syzygy Theorem states that there is in fact a ﬁnite resolution, of length
+at most n. (The Hilbert Syzygy Theorem in fact states more.) Because we won’t
+use this, we don’t give a proof, but [E] (especially [E, Thm. 1.13] and the links
+thereafter) has an excellent discussion. (Hilbert’s original statement, and the dis-
+cussion in [E], is about graded modules. The connection to the statement here on
+coherent sheaves is provided by the exactness of the functor ∼, Exercise 15.1.B.)
+See the comments after Theorem 3.6.17 for the original history of this result.
+15.3.3. Globally generated sheaves.
+Suppose X is a scheme, and F is an O-
+module. The most important deﬁnition of this section is the following: F is glob-
+ally generated (or generated by global sections) if it admits a surjection from a
+free sheaf on X:
+O⊕I
+% % F .
+Here I is some index set. The global sections in question are the images of the |I|
+sections corresponding to 1 in the various summands of O⊕I
+X ; those images gener-
+ate the stalks of F. We say F is ﬁnitely globally generated (or generated by a
+ﬁnite number of global sections) if the index set I can be taken to be ﬁnite.
+More deﬁnitions in more detail: we say that F is globally generated at a point
+p (or sometimes generated by global sections at p) if we can ﬁnd φ: O⊕I →F
+that is surjective on stalks at p:
+O⊕I
+p
+φp % % Fp.
+(It would be more precise to say that the stalk of F at p is generated by global
+sections of F.) The key insight is that global generation at p means that every
+germ at p is a linear combination (over the local ring OX,p) of germs of global
+sections.
+Note that F is globally generated if it is globally generated at all points p. (Rea-
+son: Exercise 2.4.E showed that isomorphisms can be checked on the level of stalks.
+An easier version of the same argument shows that surjectivity can also be checked
+on the level of stalks.) Notice that we can take a single index set for all of X, by
+taking the union of all the index sets for each p.
+15.3.A. EASY EXERCISE (REALITY CHECK).
+Show that every quasicoherent sheaf
+on every afﬁne scheme is globally generated. Show that every ﬁnite type quasi-
+coherent sheaf on every afﬁne scheme is generated by a ﬁnite number of global
+
+
+[[page 415]]
+November 18, 2017 draft
+415
+sections. (Hint for both: for any A-module M, there is a surjection onto M from a
+free A-module.)
+Clearly if F and G are globally generated, then so is F ⊕G is as well (and
+similarly for ﬁnitely globally generated, generated at a point p, etc.). Similarly for
+tensor product:
+15.3.B. EASY EXERCISE (GLOBALLY GENERATED ⊗GLOBALLY GENERATED IS GLOB-
+ALLY GENERATED).
+Show that if quasicoherent sheaves F and G are globally
+generated at a point p, then so is F ⊗G .
+15.3.C. EASY BUT IMPORTANT EXERCISE. Suppose F is a ﬁnite type quasicoherent
+sheaf on X.
+(a) Show that F is globally generated at p if and only if “the ﬁber of F is generated
+by global sections at p”, i.e., the map from global sections to the ﬁber Fp/mFp is
+surjective, where m is the maximal ideal of OX,p. (Hint: Geometric Nakayama,
+Exercise 13.7.E.)
+(b) Show that if F is globally generated at p, then “F is globally generated near
+p”: there is an open neighborhood U of p such that F is globally generated at
+every point of U.
+(c) Suppose further that X is a quasicompact scheme. Show that if F is globally
+generated at all closed points of X, then F is globally generated at all points of X.
+(Note that nonempty quasicompact schemes have closed points, Exercise 5.1.E.)
+15.3.D. EASY EXERCISE.
+If F is a ﬁnite type quasicoherent sheaf on X, and X is
+quasicompact, show that F is globally generated if and only if it is generated by a
+ﬁnite number of global sections.
+15.3.E. EASY EXERCISE.
+An invertible sheaf L on X is globally generated if and
+only if for any point p ∈X, there is a global section of L not vanishing at p. (See
+Theorem 16.4.1 for why we care.)
+15.3.4. Deﬁnitions.
+If L is an invertible sheaf on X, then those points where all
+global sections of L vanish are called the base points of L , and the set of base
+points is called the base locus of L ; it is a closed subset of X. (We can reﬁne this to
+a closed subscheme: by taking the scheme-theoretic intersection of the vanishing
+loci of the sections of L , we obtain the scheme-theoretic base locus.) The com-
+plement of the base locus is the base-point-free locus. If L has no base points,
+it is base-point-free. By the previous discussion, (i) the base-point-free locus is
+an open subset of X, and (ii) L is generated by global sections if and only if it is
+base-point-free. By Exercise 15.3.B, the tensor of two base-point-free line bundles
+is base-point-free.
+(Remark: We will see in Exercise 18.2.I that if X is a k-scheme, and L is an
+invertible sheaf on X, and K/k is any ﬁeld extension, then L is base-point-free if
+and only if it is “base-point-free after base change to K”. You could reasonably
+prove this now.)
+15.3.5. Base-point-free line bundles and maps to projective space. The main reason we
+care about the deﬁnitions above is the following. Recall Exercise 6.3.M(a), which
+shows that n + 1 functions on a scheme X with no common zeros yield a map to
+Pn. This notion generalizes.
+
+
+[[page 416]]
+416
+The Rising Sea: Foundations of Algebraic Geometry
+15.3.F. EASY EXERCISE (A VITALLY IMPORTANT CONSTRUCTION).
+Suppose s0,
+..., sn are n + 1 global sections of an invertible sheaf L on a scheme X, with no
+common zero. Deﬁne a corresponding map to Pn:
+X
+[s0,...,sn] % Pn
+Hint: If U is an open subset on which L is trivial, choose a trivialization, then
+translate the si into functions using this trivialization, and use Exercise 6.3.M(a) to
+obtain a morphism U →Pn. Then show that all of these maps (for different U and
+different trivializations) “agree”, using Exercise 6.3.M(b).
+(In Theorem 16.4.1, we will see that this yields all maps to projective space.)
+Note that this exercise as written “works over Z” (as all morphisms are “over”
+the ﬁnal object in the category of schemes), although many readers will just work
+over a particular base such as a given ﬁeld k. Here is some convenient classical
+language which is used in this case.
+15.3.6. Deﬁnitions. A linear series on a k-scheme X is a k-vector space V (usually
+ﬁnite-dimensional), an invertible sheaf L , and a linear map λ: V →Γ(X, L ). Such
+a linear series is often called “V”, with the rest of the data left implicit. If the map
+λ is an isomorphism, it is called a complete linear series, and is often written |L |.
+The language of base points (Deﬁnition 15.3.4) readily translates to this situation.
+For example, given a linear series, any point x ∈X on which all elements of the
+linear series V vanish, we say that x is a base point of V. If V has no base points,
+we say that it is base-point-free. The set of base points is called the base locus
+of the linear series. One can similarly deﬁne the scheme-theoretic base locus (or
+base scheme, although this phrase can have another meaning) of the linear series.
+As a reality check, you should understand why an n + 1-dimensional linear
+series on a k-scheme X with base-point-free locus U deﬁnes a morphism U →Pn
+k.
+15.3.7. Serre’s Theorem A. We are now able to state a celebrated result of Serre.
+15.3.8. Serre’s Theorem A. — Suppose S• is generated in degree 1, and ﬁnitely gener-
+ated over A = S0. Let F be any ﬁnite type quasicoherent sheaf on Proj S•. Then there
+exists some n0 such that for all n ≥n0, F(n) is ﬁnitely globally generated.
+We could now prove Serre’s Theorem A directly, but will continue to use this
+as an excuse to introduce more ideas; it will be a consequence of Theorem 16.6.2.
+15.3.9. Proof of Theorem 15.3.1 assuming Serre’s Theorem A (Theorem 15.3.8). Suppose
+we have m global sections s1, ..., sm of F(n) that generate F(n). This gives a
+map
+⊕mO
+% F(n)
+given by (f1, . . . , fm) (→f1s1 + · · · + fmsm on any open set. Because these global
+sections generate F(n), this is a surjection. Tensoring with O(−n) (which is exact,
+as tensoring with any locally free sheaf is exact, Exercise 13.1.E) gives the desired
+result.
+□
+15.4 Quasicoherent sheaves and graded modules
+
+
+[[page 417]]
+November 18, 2017 draft
+417
+(This section answers some fundamental questions, but it is surprisingly tricky.
+You may wish to skip this section, or at least the proofs, on ﬁrst reading, unless you
+have a particular need for them.)
+Throughout this section, S• is a ﬁnitely generated graded algebra generated
+in degree 1, so in particular we have the invertible sheaf O(n) for all n by Exer-
+cise 15.2.B. Also, throughout, M• is a graded S•-module, and F is a quasicoherent
+sheaf on Proj S•.
+We know how to get quasicoherent sheaves on Proj S• from graded S•-modules.
+We will now see that we can get them all in this way. We will deﬁne a functor Γ•
+from (the category of) quasicoherent sheaves on Proj S• to (the category of) graded
+S•-modules that will attempt to reverse the ∼construction. They are not quite in-
+verses, as ∼can turn two different graded modules into the same quasicoherent
+sheaf (see for example Exercise 15.1.C). But we will see a natural isomorphism
+#
+Γ•(F) ∼= F. In fact Γ•(<
+M•) is a better (“saturated”) version of M•, and there is a
+saturation functor M• →Γ•(<
+M•) that is akin to groupiﬁcation and sheaﬁﬁcation
+— it is adjoint to the forgetful functor from saturated graded modules to graded
+modules. And thus we come to the fundamental relationship between ∼and Γ•:
+they are an adjoint pair.
+graded S•-modules
+∼
+*❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥
+saturate
+_
+QCohProj S•
+equivalence
+Γ•
+0❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+saturated graded S•-modules
+forget
+`
+We now make some of this precise, but as little as possible to move forward. In
+particular, we will show that every quasicoherent sheaf on a projective A-scheme
+arises from a graded module (Corollary 15.4.3), and we will see a new approach to
+Exercise 8.2.C, that every closed subscheme of Proj S• arises from a homogeneous
+ideal I• ⊂S• (Exercise 15.4.H).
+15.4.1. Deﬁnition of Γ•. When you do Essential Exercise 14.1.C (on global sections
+of OPm
+k (n)), you will suspect that in good situations,
+Mn ∼= Γ(Proj S•, (
+M(n)•).
+Motivated by this, we deﬁne
+Γn(F) := Γ(Proj S•, F(n)).
+15.4.A. EXERCISE. Describe a morphism of S0-modules Mn →Γ(Proj S•, #
+M(n)•),
+extending the n = 0 case of Exercise 15.1.D.
+15.4.B. EXERCISE. Show that Γ•(F) is a graded S•-module. (Hint: consider Sn →
+Γ(Proj S•, O(n)).)
+15.4.C. EXERCISE.
+Show that the map M• →Γ•(<
+M•) arising from the previous
+two exercises is a map of S•-modules. We call this the saturation map.
+
+
+[[page 418]]
+418
+The Rising Sea: Foundations of Algebraic Geometry
+15.4.D. EXERCISE.
+(a) Show that the saturation map need not be injective, nor need it be surjective.
+(Hint: S• = k[x], M• = k[x]/(x2) or M• = xk[x].)
+(b) On the other hand, show that if S• is a ﬁnitely generated graded ring over a ﬁeld
+S0 = k, and M• is ﬁnitely generated, then the saturation map is an isomorphism
+in large degree. In other words, show that there exists an n0 such that Mn →
+Γ(Proj S•, #
+M(n)•), is an isomorphism for n ≥n0.
+15.4.E. EXERCISE.
+Show that Γ• is a functor from QCohProj S• to the category of
+graded S•-modules. In other words, if F →G is a morphism of quasicoherent
+sheaves on Proj S•, describe the natural map Γ•F →Γ•G , and show that such
+maps respect the identity and composition. Thus the saturation map can be better
+called the saturation functor.
+15.4.2. ⋆The reverse map. Now that we have deﬁned the saturation map M• →
+Γ•<
+M•, we will describe a map <
+Γ•F →F. While subtler to deﬁne, it will have the
+advantage of being an isomorphism.
+15.4.F. EXERCISE. Deﬁne the natural map <
+Γ•F →F as follows. First describe the
+map on sections over D(f). Note that sections of the left side are of the form m/fn
+where m ∈Γn deg f(F), and m/fn = m′/fn ′ if there is some N with fN(fn ′m −
+fnm′) = 0. Sections on the right are implicitly described in Exercise 13.3.H. Show
+that your map behaves well on overlaps D(f) ∩D(g) = D(fg).
+15.4.G. TRICKY EXERCISE.
+Show that the natural map <
+Γ•F →F is an isomor-
+phism, by showing that it is an isomorphism of sections over D(f) for any f. First
+show surjectivity, using Exercise 13.3.H to show that any section of F over D(f) is
+of the form m/fn where m ∈Γn deg f(F). Then verify that it is injective.
+15.4.3. Corollary. — Every quasicoherent sheaf on a projective A-scheme arises from the
+∼construction.
+15.4.H. EXERCISE (ANOTHER APPROACH TO EXERCISE 8.2.C).
+Show that each
+closed subscheme of Proj S• arises from a homogeneous ideal I• ⊂S•. (Hint: Sup-
+pose Z is a closed subscheme of Proj S•. Consider the exact sequence 0 →IZ →
+OProj S• →OZ →0. Apply Γ•, and then ∼. Be careful: Γ• is left-exact, but not
+necessarily exact.) This fulﬁlls promises made in Exercises 8.2.B and 15.1.E.
+For the ﬁrst time, we see that every closed subscheme of a projective scheme is
+cut out by homogeneous equations. This is the analog of the fact that every closed
+subscheme of an afﬁne scheme is cut out by equations. It is disturbing that it is so
+hard to prove this fact. (For comparison, this was easy on the level of the Zariski
+topology — see Exercise 4.5.H(c).)
+15.4.I. ⋆⋆EXERCISE (Γ• AND ∼ARE ADJOINT FUNCTORS). Describe a natural bijec-
+tion Hom(M•, Γ•F) ∼= Hom(<
+M•, F), as follows.
+(a) Show that maps M• →Γ•F are the “same” as maps ((M•)f)0 →((Γ•F)f)0
+as f varies through S+, that are “compatible” as f varies, i.e., if D(g) ⊂
+
+
+[[page 419]]
+November 18, 2017 draft
+419
+D(f), there is a commutative diagram
+((M•)f)0
+%
+"
+((Γ•F)f)0
+"
+((M•)g)0
+% ((Γ•F)g)0
+More precisely, give a bijection between Hom(M•, Γ•F) and the set of
+compatible maps
+$
+Hom((M•)f)0 →((Γ•F)f)0
+%
+f∈S+.
+(b) Describe a bijection between the set of compatible maps (Hom((M•)f)0 →
+((Γ•F)f)0)f∈S+ and the set of compatible maps Γ(D(f), <
+M•) →Γ(D(f), F).
+15.4.4. The special case M• = S•. We have a saturation map S• →Γ•(
+S•, which is a
+map of S•-modules. But Γ•(
+S• has the structure of a graded ring (basically because
+we can multiply sections of O(m) by sections of O(n) to get sections of O(m + n),
+see Exercise 15.2.D).
+15.4.J. EXERCISE.
+Show that the map of graded rings S• →Γ•(
+S• induces (via the
+construction of Essential Exercise 6.4.A) an isomorphism Proj Γ•(
+S• →Proj S•, and
+under this isomorphism, the respective O(1)’s are identiﬁed.
+This addresses the following question: to what extent can we recover S• from
+(Proj S•, O(1))? The answer is: we cannot recover S•, but we can recover its “sat-
+uration”. And better yet: given a projective A-scheme π: X →Spec A, along with
+O(1), we obtain it as a Proj of a graded algebra in a canonical way, via
+X ∼= Proj (⊕n≥0Γ(X, O(n))) .
+There is one last worry you might have, which is assuaged by the following
+exercise.
+15.4.K. EXERCISE.
+Suppose S• is a ﬁnitely generated graded ring over a ﬁeld k,
+so X = Proj S• is a projective k-scheme. Show that (⊕n≥0Γ(X, O(n))) is a ﬁnitely
+generated k-algebra. (Hint: S• and (⊕n≥0Γ(X, O(n))) agree in sufﬁciently high
+degrees, by Exercise 15.4.D.)
+15.4.5. ⋆⋆Saturated S•-modules.
+We end with a remark: different graded S•-
+modules give the same quasicoherent sheaf on Proj S•, but the results of this sec-
+tion show that there is a “best” (= saturated) graded module for each quasico-
+herent sheaf, and there is a map from each graded module to its “best” version,
+M• →Γ•<
+M•. A module for which this is an isomorphism (a “best” module) is
+called saturated. We won’t use this term later.
+This “saturation” map M• →Γ•<
+M• is analogous to the sheaﬁﬁcation map,
+taking presheaves to sheaves. For example, the saturation of the saturation equals
+the saturation.
+There is a bijection between saturated quasicoherent sheaves of ideals on Proj S•
+and closed subschemes of Proj S•.
+
+
+[[page 420]]

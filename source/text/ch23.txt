@@ -1,0 +1,1541 @@
+# Derived functors  (pages 621-644)
+
+[[page 621]]
+CHAPTER 23
+Derived functors
+C¸ a me semble extrˆemement plaisant de ﬁcher comme ¸ca beaucoup de choses, pas drˆoles
+quand on les prend s´epar´ement, sous le grand chapeau des foncteurs d´eriv´es.
+I ﬁnd it very agreeable to stick all sorts of things, which are not much fun when taken
+individually, together under the heading of derived functors.
+— A. Grothendieck, letter to J.-P. Serre, February 18, 1955 [GrS, p. 6]
+In this chapter, we discuss derived functors, introduced by Grothendieck in
+his celebrated “Tˆohoku article” [Gr1], and their applications to sheaves. For qua-
+sicoherent sheaves on quasicompact separated schemes, derived functor cohomol-
+ogy will agree with ˇCech cohomology (§23.5). ˇCech cohomology will sufﬁce for
+most of our purposes, and is quite down to earth and computable, but derived
+functor cohomology is worth seeing. First, it will apply much more generally in
+algebraic geometry (e.g., ´etale cohomology) and elsewhere, although this is be-
+yond the scope of this book. Second, it will easily provide us with some useful
+notions, such as the Ext functors and the Leray spectral sequence. But derived
+functors can be intimidating the ﬁrst time you see them, so feel free to just skim
+the main results, and to return to them later.
+23.1 The Tor functors
+We begin with a warm-up: the case of Tor. This is a hands-on example, but if
+you understand it well, you will understand derived functors in general. Tor will
+be useful to prove facts about ﬂatness, which we will discuss in §24.3. Tor is short
+for “torsion” (see Remark 24.3.1).
+If you have never seen this notion before, you may want to just remember its
+properties. But I will prove everything anyway — it is surprisingly easy.
+The idea behind Tor is as follows. Whenever we see a right-exact functor, we
+always hope that it is the end of a long exact sequence. Informally, given a short
+exact sequence
+(23.1.0.1)
+0
+% N′
+% N
+% N′′
+% 0,
+621
+
+
+[[page 622]]
+622
+The Rising Sea: Foundations of Algebraic Geometry
+we hope M ⊗A N′ →M ⊗A N →M ⊗A N′′ →0 will extend to a long exact
+sequence
+(23.1.0.2)
+· · ·
+% TorA
+i (M, N′)
+% TorA
+i (M, N)
+% TorA
+i (M, N′′)
+% · · ·
+% TorA
+1 (M, N′)
+% TorA
+1 (M, N)
+% TorA
+1 (M, N′′)
+% M ⊗A N′
+% M ⊗A N
+% M ⊗A N′′
+% 0.
+More precisely, we are hoping for covariant functors TorA
+i (M, ·) from A-modules to
+A-modules (functoriality giving 2/3 of the morphisms in (23.1.0.2)), with TorA
+0 (M, N) ≡
+M⊗AN, and natural connecting homomorphisms δ: TorA
+i+1(M, N′′) →TorA
+i (M, N′)
+for every short exact sequence (23.1.0.1) giving the long exact sequence (23.1.0.2).
+(“Natural” means: given a morphism of short exact sequences, the natural square
+you would write down involving the δ-morphism must commute.)
+It turns out to be not too hard to make this work, and this will also motivate
+derived functors. Let’s now deﬁne TorA
+i (M, N).
+Take any resolution R of N by free modules:
+· · ·
+% A⊕n2
+% A⊕n1
+% A⊕n0
+% N
+% 0.
+More precisely, build this resolution from right to left. Start by choosing generators
+of N as an A-module, giving us A⊕n0 →N →0. Then choose generators of the
+kernel, and so on. Note that we are not requiring the ni to be ﬁnite (although
+we could, if N is a ﬁnitely generated module and A is Noetherian). Truncate the
+resolution, by stripping off the last term N (replacing →N →0 with →0). Then
+tensor with M (which does not preserve exactness). Note that M ⊗(A⊕ni) =
+M⊕ni, as tensoring with M commutes with arbitrary direct sums (Exercise 1.3.M).
+Let TorA
+i (M, N)R be the homology of this complex at the ith stage (i ≥0). The
+subscript R reminds us that our construction depends on the resolution, although
+we will soon see that it is independent of R.
+We make some quick observations.
+• TorA
+0 (M, N)R ∼= M ⊗A N, canonically. Reason: as tensoring is right-exact,
+and A⊕n1 →A⊕n0 →N →0 is exact, we have that M⊕n1 →M⊕n0 →M ⊗A
+N →0 is exact, and hence that the homology of the truncated complex M⊕n1 →
+M⊕n0 →0 is M ⊗A N.
+• If M ⊗· is exact (i.e., M is ﬂat, §1.6.11), then TorA
+i (M, N)R = 0 for all i > 0.
+(This characterizes ﬂatness, see Exercise 23.1.D.)
+Now given two modules N and N′ and resolutions R and R ′ of N and N′, we
+can “lift” any morphism N →N′ to a morphism of the two resolutions:
+· · ·
+% A⊕ni
+%
+"
+· · ·
+% A⊕n1
+%
+"
+A⊕n0
+%
+"
+N
+"
+% 0
+· · ·
+% A⊕n ′
+i
+% · · ·
+% A⊕n ′
+1
+% A⊕n ′
+0
+% N′
+% 0
+
+
+[[page 623]]
+November 18, 2017 draft
+623
+We do this inductively on i. Here we use the freeness of A⊕ni: if a1, . . . , ani are
+generators of A⊕ni, to lift the map b: A⊕ni →A⊕n ′
+i−1 (the composition of the
+differential A⊕ni →A⊕ni−1 with the previously constructed A⊕ni−1 →A⊕n ′
+i−1)
+to c: A⊕ni →A⊕n ′
+i, we arbitrarily lift b(aj) from A⊕n ′
+i−1 to A⊕n ′
+i, and declare
+this to be c(aj). (Warning for people who care about such things: we are using the
+Axiom of Choice here.)
+Denote the choice of lifts by R →R ′. Now truncate both complexes (remove
+column N →N′) and tensor with M. Maps of complexes induce maps of homol-
+ogy (Exercise 1.6.D), so we have described maps (a priori depending on R →R ′)
+TorA
+i (M, N)R →TorA
+i (M, N′)R ′.
+We say two maps of complexes f: C• →C′
+• and g: C• →C′
+• are homotopic if
+there is a sequence of maps w: Ci →C′
+i+1 such that f −g = dw + wd.
+23.1.A. EXERCISE. Show that two homotopic maps give the same map on homol-
+ogy.
+23.1.B. CRUCIAL EXERCISE. Show that any two lifts R →R ′ are homotopic.
+We now pull these observations together. (Be sure to digest these completely!)
+(1) We get a map of A-modules TorA
+i (M, N)R →TorA
+i (M, N′)R ′, independent
+of the lift R →R ′.
+(2) Hence for any two resolutions R and R ′ of an A-module N, we get a
+canonical isomorphism TorA
+i (M, N)R ∼= TorA
+i (M, N)R ′. Here’s why. Choose lifts
+R →R ′ and R ′ →R. The composition R →R ′ →R is homotopic to the iden-
+tity (as it is a lift of the identity map N →N). Thus if fR→R ′ : TorA
+i (M, N)R →
+TorA
+i (M, N)R ′ is the map induced by R →R ′, and similarly fR ′→R is the map
+induced by R ′ →R, then fR ′→R ◦fR→R ′ is the identity, and similarly fR→R ′ ◦
+fR ′→R is the identity.
+(3) Hence TorA
+i (M, ·) doesn’t depend on the choice of resolution. It is a covari-
+ant functor ModA →ModA.
+23.1.1. Remark. Note that if N is a free module, then TorA
+i (M, N) = 0 for all M and
+all i > 0, as N has the trivial resolution 0 →N →N →0 (it is “its own resolution”).
+Finally, we get long exact sequences:
+23.1.2. Proposition. — For any short exact sequence (23.1.0.1) we get a long exact
+sequence of Tor’s (23.1.0.2).
+
+
+[[page 624]]
+624
+The Rising Sea: Foundations of Algebraic Geometry
+Proof. Given a short exact sequence (23.1.0.1), choose resolutions of N′ and N′′.
+Then use these to get a resolution for N as follows.
+(23.1.2.1)
+0
+"
+0
+"
+0
+"
+· · ·
+% A⊕n ′
+1
+"
+% A⊕n ′
+0
+"
+% N′
+"
+% 0
+· · ·
+% A⊕(n ′
+1+n ′′
+1 )
+"
+% A⊕(n ′
+0+n ′′
+0 )
+"
+% N
+"
+% 0
+· · ·
+% A⊕n ′′
+1
+"
+% A⊕n ′′
+0
+"
+% N′′
+"
+% 0
+0
+0
+0
+The map A⊕(n ′
+i+1+n ′′
+i+1) →A⊕(n ′
+i+n ′′
+i ) is the composition A⊕n ′
+i+1 →A⊕n ′
+i "→
+A⊕(n ′
+i+n ′′
+i ) along with a lift of A⊕n ′′
+i+1 →A⊕n ′′
+i to A⊕(n ′
+i+n ′′
+i ) ensuring that the
+middle row is a complex.
+23.1.C. EXERCISE. Verify that it is possible to choose such a lift of A⊕n ′′
+i+1 →A⊕n ′′
+i
+to A⊕(n ′
+i+n ′′
+i ).
+Hence the middle row of (23.1.2.1) is exact (not just a complex), using the long
+exact sequence in cohomology (Theorem 1.6.6), and the fact that the top and bot-
+tom rows are exact. Thus the middle row is a resolution, and (23.1.2.1) is a short
+exact sequence of resolutions. (This is sometimes called the horseshoe construction,
+as the ﬁlling in of the middle row looks like ﬁlling in the middle of a horseshoe.)
+It may be helpful to notice that the columns other than the “N-column” are all “di-
+rect sum exact sequences”, and the horizontal maps in the middle row are “block
+upper triangular”.
+Then truncate (removing the right column 0 →N′ →N →N′′ →0), tensor
+with M (obtaining a short exact sequence of complexes) and take cohomology,
+yielding the desired long exact sequence.
+□
+23.1.D. EXERCISE.
+Show that the following are equivalent conditions on an A-
+module M.
+(i) M is ﬂat.
+(ii) TorA
+i (M, N) = 0 for all i > 0 and all A-modules N.
+(iii) TorA
+1 (M, N) = 0 for all A-modules N.
+23.1.3. Caution.
+Given that free modules are immediately seen to be ﬂat, you
+might think that Exercise 23.1.D implies Remark 23.1.1. This would follow if we
+knew that TorA
+i (M, N) ∼= TorA
+i (N, M), which is clear for i = 0 (as ⊗is symmetric),
+but we won’t know this about Tori when i > 0 until Exercise 23.3.A.
+23.1.E. EXERCISE. Show that the connecting homomorphism δ constructed above
+is independent of all of choices (of resolutions, etc.). Try to do this with as little
+
+
+[[page 625]]
+November 18, 2017 draft
+625
+annoyance as possible. (Possible hint: given two sets of choices used to build
+(23.1.2.1), build a map — a three-dimensional diagram — from one version of
+(23.1.2.1) to the other version.)
+23.1.F. UNIMPORTANT EXERCISE.
+Show that TorA
+i (M, ·) is an additive functor
+(Deﬁnition 1.6.1). (We won’t use this later, so feel free to skip it.)
+We have thus established the foundations of Tor.
+23.2 Derived functors in general
+23.2.1. Projective resolutions. We used very little about free modules in the above
+construction of Tor — in fact we used only that free modules are projective, i.e.,
+those modules P such that for any surjection M
+% % N , it is possible to lift any
+morphism P →N to P →M:
+(23.2.1.1)
+P
+1❆
+❆
+❆
+❆
+❆
+❆
+❆
+❆
+exists
+"✤
+✤
+✤
+M
+% % N
+(As noted in §23.1, this uses the axiom of choice.) Equivalently, Hom(P, ·) is an
+exact functor (recall that Hom(Q, ·) is always left-exact for any Q). More gener-
+ally, the same idea yields the deﬁnition of a projective object in any abelian cate-
+gory.
+Hence by following through our entire argument with projective modules
+replacing free modules throughout, (i) we can compute TorA
+i (M, N) by taking any
+projective resolution of N, and (ii) TorA
+i (M, N) = 0 for any projective A-module
+N.
+23.2.A. EXERCISE.
+Show that an object P is projective if and only if every short
+exact sequence 0 →Q →R →P →0 splits. Hence show that an A-module P is
+projective if and only if P is a direct summand of a free module.
+23.2.B. EXERCISE.
+Show that projective modules are ﬂat. Hint: Exercise 23.2.A.
+Be careful if you want to use Exercise 23.1.D; see Caution 23.1.3. (In fact, ﬁnitely
+generated projective modules over local rings are even free, see Remark 24.4.6.)
+23.2.2. Deﬁnition: Derived functors.
+The above description was low-tech, but immediately generalizes drastically.
+All we are using is that M ⊗A · is a right-exact functor, and that for any A-module
+N, we can ﬁnd a surjection P
+% % N from a projective module. In general, if F
+is any right-exact covariant functor from the category of A-modules to any abelian
+category, this construction will deﬁne a sequence of functors LiF such that L0F = F
+and the LiF’s give a long exact sequence. We can make this more general still. We
+say that an abelian category has enough projectives if for any object N there is a
+surjection onto it from a projective object. Then if F is any right-exact covariant
+functor from an abelian category with enough projectives to any abelian category,
+then we can deﬁne the left derived functors to F, denoted LiF (i ≥0). You should
+
+
+[[page 626]]
+626
+The Rising Sea: Foundations of Algebraic Geometry
+reread §23.1 and see that throughout we only use the fact we have a projective
+resolution (repeatedly lifting maps as in (23.2.1.1)), as well as the fact that F sends
+products to products (a consequence of additivity of the functor, see Remark 1.6.2)
+to show that F applied to (23.1.2.1) preserves the exactness of the columns.
+23.2.C. EXERCISE. The notion of an injective object in an abelian category is dual
+to the notion of a projective object.
+(a) State precisely the deﬁnition of an injective object.
+(b) Deﬁne derived functors for (i) covariant left-exact functors (these are called
+right derived functors), (ii) contravariant left-exact functors (also called right de-
+rived functors), and (iii) contravariant right-exact functors (these are called left
+derived functors), making explicit the necessary assumptions of the category hav-
+ing enough injectives or projectives.
+23.2.3. Notation.
+Recall from Deﬁnition 23.2.2 that if F is a right-exact functor, its
+(left) derived functors are denoted LiF (i ≥0, with L0F = F). Similarly, if F is a left-
+exact functor, its (right-) derived functors are denoted RiF. The i is a superscript,
+to indicate that the long exact sequence is “ascending in i”.
+23.2.4. The Ext functors.
+23.2.D. EASY EXERCISE (AND DEFINITION): Ext FUNCTORS FOR A-MODULES, FIRST
+VERSION.
+As Hom(·, N) is a contravariant left-exact functor in ModA, which
+has enough projectives, deﬁne Exti
+A(M, N) as the ith right derived functor of
+Hom(·, N), applied to M. State the corresponding long exact sequence for Ext-
+modules.
+23.2.E. EASY EXERCISE (AND DEFINITION): Ext FUNCTORS FOR A-MODULES, SEC-
+OND VERSION. The category ModA has enough injectives (see §23.2.5). As Hom(M, ·)
+is a covariant left-exact functor in ModA, deﬁne Exti
+A(M, N) as the ith right derived
+functor of Hom(M, ·), applied to N. State the corresponding long exact sequence
+for Ext-modules.
+We seem to have a problem with the previous two exercises: we have deﬁned
+Exti(M, N) twice, and we have two different long exact sequences! Fortunately,
+these two deﬁnitions of Ext agree (see Exercise 23.3.B), and two long exact se-
+quences for Ext are better than one.
+23.2.F. EASY EXERCISE.
+Use the deﬁnition of Ext in Exercise 23.2.D to show that
+if A is a Noetherian ring, and M and N are ﬁnitely generated A-modules, then
+Exti
+A(M, N) is a ﬁnitely generated A-module.
+Ext-functors (for sheaves) will play a key role in the proof of Serre duality, see
+§30.2.
+23.2.5. ⋆The category of A-modules has enough injectives.
+We will need the
+fact that ModA has enough injectives, but the details of the proof won’t come up
+again, so feel free to skip this discussion.
+
+
+[[page 627]]
+November 18, 2017 draft
+627
+23.2.G. EXERCISE.
+Suppose Q is an A-module, such that for every ideal I ⊂A,
+every homomorphism I →Q extends to A →Q. Show that Q is an injective A-
+module. Hint: suppose N ⊂M is an inclusion of A-modules, and we are given
+β: N →Q. We wish to show that β extends to M →Q. Use the Axiom of Choice
+to show that among those A-modules N′ with N ⊂N′ ⊂M, such that β extends
+to N′, there is a maximal one. If this N′ is not M, give an extension of β to N′+Am,
+where m ∈M \ N′, obtaining a contradiction.
+23.2.H. EASY EXERCISE (USING THE AXIOM OF CHOICE, IN THE GUISE OF ZORN’S
+LEMMA).
+Show that a Z-module (i.e., abelian group) Q is injective if and only if
+it is divisible (i.e., for every q ∈Q and n ∈Z̸=0, there is q′ ∈Q with nq′ = q).
+Hence show that any quotient of an injective Z-module is also injective.
+23.2.I. EXERCISE.
+Show that the category of Z-modules ModZ = Ab has enough
+injectives. (Hint: if M is a Z-module, then write it as the quotient of a free Z-
+module F by some K. Show that M is contained in the divisible group (F⊗Z Q)/K.)
+23.2.J. EXERCISE. Suppose Q is an injective Z-module, and A is a ring. Show that
+HomZ(A, Q) is an injective A-module. Hint: First describe the A-module structure
+on HomZ(A, Q). You will only use the fact that Z is a ring, and that A is an algebra
+over that ring.
+23.2.K. EXERCISE. Show that ModA has enough injectives. Hint: suppose M is an
+A-module. By Exercise 23.2.I, we can ﬁnd an inclusion of Z-modules M "→Q where
+Q is an injective Z-module. Describe a sequence of inclusions of A-modules
+M "→HomZ(A, M) "→HomZ(A, Q).
+(The A-module structure on HomZ(A, M) is via the A-action on the left argument
+A, not via the A-action on the right argument M.) The right term is injective by
+the previous Exercise 23.2.J.
+23.2.6. ⋆Universal δ-functors.
+(This discussion is best skipped on a ﬁrst reading; you should move directly
+to §23.3.) We now describe a more general variant of derived functors, as you may
+use them in the discussion of Serre duality in Chapter 30. The advantage of the
+notion of universal δ-functor is that we can apply it even in cases where A does
+not have enough injectives.
+Abstracting key properties of derived functors, we deﬁne the data of a (coho-
+mological) δ-functor, from an abelian category A to another abelian category B.
+A δ-functor is a collection of additive functors T i : A →B (where T i is taken to
+be 0 if i < 0), along with morphisms δi : T i(A′′) →T i+1(A′) for each short exact
+sequence
+(23.2.6.1)
+0 →A′ →A →A′′ →0
+in A , satisfying two properties:
+(i) (short exact sequences yield long exact sequences) For each short exact se-
+quence (23.2.6.1), the sequence
+· · ·
+% T i−1(A′′) δi−1 % T i(A′)
+% T i(A)
+% T i(A′′)
+δi % T i+1(A′)
+% · · ·
+
+
+[[page 628]]
+628
+The Rising Sea: Foundations of Algebraic Geometry
+(where the unlabeled maps come from the covariance of the T i) is exact.
+In particular, T 0 is left-exact.
+(ii) (functoriality of (i)) For each morphism of short exact sequences in A
+0
+% a′
+"
+% a
+%
+"
+a′′
+"
+% 0
+0
+% A′
+% A
+% A′′
+% 0
+(where the squares commute), the δi’s give a commutative diagram
+T i(a′′)
+δi %
+"
+T i+1(a′)
+"
+T i(A′′)
+δi % T i+1(A′)
+(where the vertical arrows come from the covariance of T i and T i+1).
+Derived functor cohomology is clearly an example of a δ-functor; ˇCech coho-
+mology of sheaves on quasicompact separated schemes is another. (You can make
+these statements precise if you wish.)
+23.2.L. EXERCISE. Figure out the right deﬁnition of morphism of δ-functors A →
+B. (It should then be clear that the δ-functors from A to B form a category.)
+23.2.7. Deﬁnition.
+A (cohomological) δ-functor (T i, δi) is universal if for any
+other δ-functor (T ′i, δ′i), and any natural transformation of functors α: T 0 →T ′0,
+there is a unique morphism of δ-functors (T i, δi) →(T ′i, δ′i) extending α. By
+universal property nonsense (and Exercise 23.2.L), given any covariant left-exact
+functor F: A →B, there is at most one universal δ-functor (T i, δi) extending F
+(i.e., with a natural isomorphism T 0 ∼= F). The key fact about universal δ-functors
+is the following.
+23.2.8. Theorem. — Suppose (T i, δi) is a covariant δ-functor from A to B, and for all
+A ∈A , there exists a monomorphism A →J with T iJ = 0 for all i > 0. Then (T i, δi) is
+universal.
+23.2.M. ⋆⋆EXERCISE.
+Prove Theorem 23.2.8. Partial hint: motivated by Corol-
+lary 23.2.10 below, follow our discussion of derived functors. Better hint (because
+this exercise is hard): follow the hints in [Weib, Exercise 2.4.5], or follow the proof
+of [Lan, Ch. XX, Thm. 7.1].
+23.2.9. Remark.
+An additive functor F: A →B is said to be effaceable if for
+every A ∈A , there is a monomorphism A →J with F(J) = 0. The hypotheses
+of Theorem 23.2.8 can be weakened to require only that T i is effaceable for each
+i > 0, and you are welcome to prove that instead. (Indeed, [Weib, Exercise 2.4.5],
+[Lan, Ch. XX, Thm. 7.1], and the original source [Gr1, II.2.2.1] deal with this case.)
+We give the statement of Theorem 23.2.8 for simplicity, as we will only use this
+version.
+23.2.10. Corollary. — If A has enough injectives, and F is a left-exact covariant functor
+A →B, then the RiF (with the δi that accompany them) form a universal δ-functor.
+
+
+[[page 629]]
+November 18, 2017 draft
+629
+Proof. Each element of A admits a monomorphism into an injective element; this is
+just the deﬁnition of “enough injectives” (Exercise 23.2.C). Higher derived functors
+of an injective elements I are always 0: just compute the higher derived functor by
+taking the injective resolution of I “by itself”.
+□
+23.3 Derived functors and spectral sequences
+A number of useful facts can be easily proved using spectral sequences. By
+doing these exercises, you will lose any fear of spectral sequence arguments in
+similar situations, as you will realize they are all the same.
+Before you read this section, you should read §1.7 on spectral sequences.
+23.3.1. Symmetry of Tor.
+23.3.A. EXERCISE (SYMMETRY OF Tor). Show that there is an isomorphism TorA
+i (M, N) ∼=
+TorA
+i (N, M). (Hint: take a free resolution of M and a free resolution of N. Take
+their “product” to somehow produce a double complex. Use both orientations of
+the obvious spectral sequence and see what you get.)
+On a related note:
+23.3.B. EXERCISE.
+Show that the two deﬁnitions of Exti(M, N) given in Exer-
+cises 23.2.D and 23.2.E agree.
+23.3.2. Derived functors can be computed using acyclic resolutions.
+Suppose
+F: A →B is a right-exact additive functor of abelian categories, and that A has
+enough projectives. (In other words, the hypotheses ensure the existence of left
+derived functors of F. Analogous facts will hold with the other types of derived
+functors, Exercise 23.2.C(b).) We say that A ∈A is F-acyclic (or just acyclic if the
+F is clear from context) if LiF A = 0 for i > 0.
+The following exercise is a good opportunity to learn a useful trick (Hint 23.3.3).
+23.3.C. EXERCISE.
+Show that you can also compute the derived functors of an
+objects B of A using acyclic resolutions (not just projective resolutions), i.e., by
+taking a resolution
+· · ·
+% A2
+% A1
+% A0
+% B
+% 0
+by F-acyclic objects Ai, truncating, applying F, and taking homology. Hence Tori(M, N)
+can be computed with a ﬂat resolution of M or N.
+
+
+[[page 630]]
+630
+The Rising Sea: Foundations of Algebraic Geometry
+23.3.3. Hint for Exercise 23.3.C (and a useful trick: building a “projective resolution of a
+complex”). Show that you can construct a double complex
+(23.3.3.1)
+...
+"
+...
+"
+...
+"
+...
+"
+· · ·
+% P2,1
+"
+% P1,1
+"
+% P0,1
+"
+% P1
+"
+% 0
+· · ·
+% P2,0
+"
+% P1,0
+"
+% P0,0
+"
+% P0
+"
+% 0
+· · ·
+% A2
+"
+% A1
+"
+% A0
+"
+% B
+"
+% 0
+0
+0
+0
+0
+where the rows and columns are exact and the P?’s are projective. Do this by
+constructing the P?’s inductively from the bottom right. Remove the bottom row,
+and the right-most nonzero column, and then apply F, to obtain a new double
+complex. Use a spectral sequence argument to show that (i) the double complex
+has homology equal to LiF B, and (ii) the homology of the double complex agrees
+with the construction given in the statement of the exercise. If this is too confusing,
+read more about the Cartan-Eilenberg resolution below.
+23.3.4. The Grothendieck composition-of-functors spectral sequence.
+Suppose A , B, and C are abelian categories, F: A →B and G: B →C are a
+left-exact additive covariant functors, and A and B have enough injectives. Thus
+right derived functors of F, G, and G ◦F exist. A reasonable question is: how are
+they related?
+23.3.5. Theorem (Grothendieck composition-of-functors spectral sequence). —
+Suppose F: A →B and G: B →C are left-exact additive covariant functors, and
+A and B have enough injectives. Suppose further that F sends injective elements of A
+to G-acyclic elements of B. Then for each X ∈A , there is a spectral sequence with
+→Ep,q
+2
+= RqG(RpF(X)) converging to Rp+q(G ◦F)(X).
+We will soon see the Leray spectral sequence as an application (Theorem 23.4.5).
+There is more one might want to extract from the proof of Theorem 23.3.5. For
+example, although E0 page of the spectral sequence will depend on some choices
+(of injective resolutions), the E2 page will be independent of choice. For our appli-
+cations, we won’t need this reﬁnement.
+We will have to work to establish Theorem 23.3.5, so the proof is possibly best
+skipped on a ﬁrst reading.
+23.3.6. ⋆Proving Theorem 23.3.5.
+Before we give the proof (in §23.3.8), we begin with some preliminaries to mo-
+tivate it. In order to discuss derived functors applied to X, we choose an injective
+
+
+[[page 631]]
+November 18, 2017 draft
+631
+resolution of X:
+0
+% X
+% I0
+% I1
+% · · · .
+To compute the derived functors RpF(X), we apply F to the injective resolution I•:
+0
+% F(I0)
+% F(I1)
+% F(I2)
+% · · · .
+Note that F(Ip) is G-acyclic, by hypothesis of Theorem 23.3.5. If we were to follow
+our nose, we might take simultaneous injective resolutions I•,• of the terms in the
+above complex F(I•) (the “dual” of Hint 23.3.3 — note that only the columns are
+required to be exact), and apply G, and consider the resulting double complex:
+(23.3.6.1)
+...
+...
+...
+0
+% G(I0,2)
+%
+7
+G(I1,2)
+%
+7
+G(I2,2)
+%
+7
+· · ·
+0
+% G(I0,1)
+%
+7
+G(I1,1)
+%
+7
+G(I2,1)
+%
+7
+· · ·
+0
+% G(I0,0)
+%
+7
+G(I1,0)
+%
+7
+G(I2,0)
+%
+7
+· · ·
+0
+7
+0
+7
+0
+7
+23.3.D. EXERCISE. Consider the spectral sequence with upward orientation, start-
+ing with (23.3.6.1) as page E0. Show that Ep,q
+2
+is Rp(G ◦F)(X) if q = 0, and 0
+otherwise.
+We now see half of the terms in the conclusion of Theorem 23.3.5; we are
+halfway there. To complete the proof, we would want to consider another spectral
+sequence, with rightward orientation, but we need to know more about (23.3.6.1);
+we will build it more carefully.
+23.3.7. Cartan-Eilenberg resolutions.
+
+
+[[page 632]]
+632
+The Rising Sea: Foundations of Algebraic Geometry
+Suppose · · · →Cp−1 →Cp →Cp+1 →· · · is a complex in an abelian category
+B. We will build an injective resolution of C•
+(23.3.7.1)
+...
+...
+...
+0
+% I0,2
+%
+7
+I1,2
+%
+7
+I2,2
+%
+7
+· · ·
+0
+% I0,1
+%
+7
+I1,1
+%
+7
+I2,1
+%
+7
+· · ·
+0
+% I0,0
+%
+7
+I1,0
+%
+7
+I2,0
+%
+7
+· · ·
+0
+% C0
+%
+7
+C1
+%
+7
+C2
+%
+7
+· · ·
+0
+7
+0
+7
+0
+7
+satisfying some further properties.
+We ﬁrst deﬁne some notation for functions on a complex.
+• Let Zp(K•) be the kernel of the pth differential of a complex K•.
+• Let Bp+1(K•) be the image of the pth differential of a complex K•. (The
+superscript is chosen so that Bp+1(K•) ⊂Kp+1.)
+• As usual, let Hp(K•) be the homology at the pth step of a complex K•.
+For each p, we have complexes
+(23.3.7.2)
+...
+...
+...
+Zp(I•,1)
+7
+Bp(I•,1)
+7
+Hp(I•,1)
+7
+Zp(I•,0)
+7
+Bp(I•,0)
+7
+Hp(I•,0)
+7
+Zp(C•)
+7
+Bp(C•)
+7
+Hp(C•)
+7
+0
+7
+0
+7
+0
+7
+We will construct (23.3.7.1) so that the three complexes (23.3.7.2) are all injective
+resolutions (of their ﬁrst nonzero terms). We begin by choosing injective resolu-
+tions Bp,∗of Bp(C•) and Hp,∗of Hp(C•); these will eventually be the last two lines
+of (23.3.7.2).
+
+
+[[page 633]]
+November 18, 2017 draft
+633
+23.3.E. EXERCISE. Describe an injective resolution Zp,∗of Zp(C•) (the ﬁrst line of
+(23.3.7.2)) making the following diagram a short exact sequence of complexes.
+(23.3.7.3)
+...
+...
+...
+0
+% Bp,1
+%
+7
+Zp,1
+%
+7
+Hp,1
+%
+7
+0
+0
+% Bp,0
+%
+7
+Zp,0
+%
+7
+Hp,0
+%
+7
+0
+0
+% Bp(C•)
+%
+7
+Zp(C•)
+%
+7
+Hp(C•)
+%
+7
+0
+0
+7
+0
+7
+0
+7
+Hint: the “dual” problem was solved in (23.1.2.1), by a “horseshoe construction”.
+23.3.F. EXERCISE. Describe an injective resolution Ip,∗of Cp making the following
+diagram a short exact sequence of complexes.
+(23.3.7.4)
+...
+...
+...
+0
+% Zp,1
+%
+7
+Ip,1
+%
+7
+Bp+1,1
+%
+7
+0
+0
+% Zp,0
+%
+7
+Ip,0
+%
+7
+Bp+1,0
+%
+7
+0
+0
+% Zp(C•)
+%
+7
+Cp
+%
+7
+Bp+1(C•)
+%
+7
+0
+0
+7
+0
+7
+0
+7
+(The hint for the previous problem applies again. We remark that the ﬁrst nonzero
+columns of (23.3.7.3) and (23.3.7.4) appeared in (1.6.5.3).)
+23.3.G. EXERCISE/DEFINITION. Build an injective resolution (23.3.7.1) of C• such
+that Zp,∗= Zp(I•,∗), Bp,∗= Bp(I•,∗), Hp,∗= Hp(I•,∗), so the three complexes
+(23.3.7.2) are injective resolutions. This is called a Cartan-Eilenberg resolution of
+C•.
+23.3.8. Proof of the Grothendieck spectral sequence, Theorem 23.3.5. We pick up where
+we left off before our digression on Cartan-Eilenberg resolutions. Choose an injec-
+tive resolution I• of X. Apply the functor F, then take a Cartan-Eilenberg resolution
+I•,• of FI•, and then apply G, to obtain (23.3.6.1).
+
+
+[[page 634]]
+634
+The Rising Sea: Foundations of Algebraic Geometry
+Exercise 23.3.D describes what happens when we take (23.3.6.1) as E0 in a
+spectral sequence with upward orientation. So we now consider the rightward
+orientation.
+From our construction of the Cartan-Eilenberg resolution, we have injective
+resolutions (23.3.7.2), and short exact sequences
+(23.3.8.1)
+0
+% Bp(I•,q)
+% Zp(I•,q)
+% Hp(I•,q)
+% 0
+(23.3.8.2)
+0
+% Zp(I•,q)
+% Ip,q
+% Bp+1(I•,q)
+% 0
+of injective objects (from the columns of (23.3.7.3) and (23.3.7.4)). This means that
+both are split exact sequences (the central term can be expressed as a direct sum of
+the outer two terms), so upon application of G, both exact sequences remain exact.
+Applying the left-exact functor G to
+0
+% Zp(I•,q)
+% Ip,q
+% Ip+1,q,
+we ﬁnd that GZp(I•,q) = ker(GIp,q →GIp+1,q). But this kernel is the deﬁnition
+of Zp(GI•,q), so we have an induced isomorphism GZp(I•,q) = Zp(GI•,q) (“G
+and Zp commute”). From the exactness of (23.3.8.2) upon application of G, we see
+that GBp+1(I•,q) = Bp+1(GI•,q) (both are coker(GZp(I•,q) →GIp,q)). From the
+exactness of (23.3.8.1) upon application of G, we see that GHp(I•,q) = Hp(GI•,q)
+(both are coker(GBp(I•,q) →GZp(I•,q)) — so “G and Hp commute”).
+We return to considering the rightward-oriented spectral sequence with (23.3.6.1)
+as E0. Taking cohomology in the rightward direction, we ﬁnd Ep,q
+1
+= Hp(GI•,q) =
+GHp(I•,q) (as G and Hp commute). Now Hp(I•,q) is an injective resolution of
+(RpF)(X) (the last resolution of (23.3.7.2)). Thus when we compute E2 by using the
+vertical arrows, we ﬁnd Ep,q
+2
+= RqG(RpF(X)).
+You should now verify yourself that this (combined with Exercise 23.3.D) con-
+cludes the proof of Theorem 23.3.5.
+□
+23.4 Derived functor cohomology of O-modules
+We wish to apply the machinery of derived functors to deﬁne cohomology of
+quasicoherent sheaves on a scheme X. Rather than working in the category QCohX,
+for a number of reasons it is simpler to work in the larger category ModOX (but see
+Unimportant Remark 23.5.7).
+23.4.1. Theorem. — Suppose (X, OX) is a ringed space. Then the category of OX-
+modules ModOX has enough injectives.
+As a side beneﬁt (of use to others more than us), taking OX = Z, we see that
+the category of sheaves of abelian groups on a ﬁxed topological space have enough
+injectives.
+
+
+[[page 635]]
+November 18, 2017 draft
+635
+23.4.2. Proof.
+We prove Theorem 23.4.1 in a series of exercises, following Gode-
+ment, [GrS, p. 27-28]. Suppose F is an OX-module. We will exhibit an injec-
+tion F "→Q ′ into an injective OX-module. For each p ∈X, choose an inclu-
+sion Fp "→Qp into an injective OX,p-module (possible as the category of OX,p-
+modules has enough injectives, Exercise 23.2.K).
+23.4.A. EXERCISE.
+Show that the skyscraper sheaf Qp := ip,∗Qp, with module
+Qp at point p ∈X, is an injective OX-module. (You can cleverly do this by abstract
+nonsense, using Exercise 23.5.B, but it is just as quick to do it by hand.)
+23.4.B. EASY EXERCISE.
+Show that the direct product (possibly inﬁnite) of injec-
+tive objects in an abelian category is also injective.
+By the previous two exercises, Q ′ := "
+p∈X Qp is an injective OX-module.
+23.4.C. EASY EXERCISE.
+By considering stalks, show that the natural map F →
+Q ′ is an injection.
+This completes the proof of Theorem 23.4.1.
+□
+We can now make a number of deﬁnitions.
+23.4.3. Deﬁnition.
+If (X, OX) is a ringed space, and F is an OX-module, deﬁne
+Hi(X, F) as RiΓ(X, F). If furthermore π: (X, OX) →(Y, OY) is a map of ringed
+spaces, we have higher pushforwards (or derived pushforwards) Riπ∗: ModOX →
+ModOY.
+We have deﬁned these notions earlier in special cases, for quasicoherent sheaves
+on quasicompact separated schemes (for Hi), or for quasicompact separated mor-
+phisms of schemes (for Riπ∗), in Chapter 18. We will soon (§23.5) show that these
+older deﬁnitions agree with Deﬁnition 23.4.3. Thus the derived functor deﬁnition
+applies much more generally than our ˇCech deﬁnition. But it is worthwhile to note
+that almost everything we use will come out of the ˇCech deﬁnition. A notable ex-
+ception is the Leray spectral sequence, which we now discuss.
+23.4.4. The Leray spectral sequence.
+23.4.5. Theorem (Leray spectral sequence). — Suppose π: (X, OX) →(Y, OY) is a
+morphism of ringed spaces. Show that for any OX-module F, there is a spectral sequence
+with E2 term given by Hq(Y, Rpπ∗F) abutting to Hp+q(X, F).
+This is an immediate consequence of the Grothendieck composition-of-functors
+spectral sequence (Theorem 23.3.5) once we prove that the pushforward of an in-
+jective O-module is an acyclic O-module. We do this now.
+23.4.6. Deﬁnition.
+We make an intermediate deﬁnition that is independently im-
+portant. A sheaf F on a topological space is ﬂasque (also sometimes called ﬂabby)
+if all restriction maps are surjective, i.e., if resU⊂V : F(V) →F(U) is surjective for
+all U ⊂V.
+23.4.D. EXERCISE. Suppose (X, OX) is a ringed space.
+(a) Show that if
+(23.4.6.1)
+0 →F ′ →F →F ′′ →0
+
+
+[[page 636]]
+636
+The Rising Sea: Foundations of Algebraic Geometry
+is an exact sequence of OX-modules, and F ′ is ﬂasque, then (23.4.6.1) is exact on
+sections over any open set U, i.e. 0 →F ′(U) →F(U) →F ′′(U) →0 is exact.
+(b) Given an exact sequence (23.4.6.1), if F ′ is ﬂasque, show that F is ﬂasque if
+and only if F ′′ is ﬂasque.
+23.4.E. EASY EXERCISE (PUSHFORWARD OF FLASQUES ARE FLASQUE).
+(a) Suppose π: X →Y is a continuous map of topological spaces, and F is a ﬂasque
+sheaf of sets on X. Show that π∗F is a ﬂasque sheaf on Y.
+(b) Suppose π: (X, OX) →(Y, OY) is a morphism of ringed spaces, and F is a
+ﬂasque OX-module. Show that π∗F is a ﬂasque OY-module.
+23.4.F. EXERCISE (INJECTIVE SHEAVES ARE FLASQUE). Suppose (X, OX) is a ringed
+space, and Q is an injective OX-module. Show that Q is ﬂasque. Hint: If U ⊂
+V ⊂X, then describe an injection of OX-modules 0 →(iV)!OV →(iU)!OU, where
+iU : U "→X and iV : V "→X are the obvious open embeddings. Apply the exact
+contravariant functor Hom(·, Q). (The morphisms (iV)! and (iU)! are extensions
+by zero, see Exercise 2.7.G. Now might be a good time to do that Exercise.)
+23.4.G. EXERCISE (FLASQUE IMPLIES Γ-ACYCLIC).
+Suppose F is a ﬂasque OX-
+module. Show that F is Γ-acyclic (that Hi(X, F) = 0 for i > 0, §23.3.2) as follows.
+As ModOX has enough injectives, choose an inclusion of F into some injective I ,
+and call its cokernel G :
+0 →F →I →G →0.
+Then I is ﬂasque by Exercise 23.4.F, so G is ﬂasque by Exercise 23.4.D(b). Take the
+long exact sequence in (derived functor) cohomology, and show that H1(X, F) = 0.
+Your argument works for any ﬂasque sheaf F, so H1(X, G ) = 0 as well. Show that
+H2(X, F) = 0. Turn this into an induction.
+Thus if π: X →Y is a morphism of ringed spaces, and I is an injective OX-
+module, then I is ﬂasque (Exercise 23.4.F), so π∗I is ﬂasque (Exercise 23.4.E(b)),
+so π∗I is acyclic for the functor Γ (Exercise 23.4.G), so this completes the proof of
+the Leray spectral sequence (Theorem 23.4.5).
+□
+23.4.H. EXERCISE.
+Extend the Leray spectral sequence (Theorem 23.4.5) to deal
+with a composition of higher pushforwards for
+(X, OX)
+π
+% (Y, OY)
+ρ
+% (Z, OZ).
+23.4.7. ⋆⋆The category of OX-modules need not have enough projectives.
+In
+contrast to Theorem 23.4.1, the category of OX-modules need not have enough
+projectives. For example, let X be P1
+k with the Zariski-topology (in fact we will
+need very little about X — only that it is not an Alexandrov space), but take OX to
+be the constant sheaf Z. We will see that ModOX — i.e., the category of sheaves of
+abelian groups on X — does not have enough projectives. If ModOX had enough
+projectives, then there would be a surjection ψ: P →Z from a projective sheaf. Fix
+a closed point q ∈X. We will show that the map on stalks ψq : Pq →Zq is the zero
+map, contradicting the surjectivity of ψ. For each open subset U of X, denote by ZU
+the extension to X of the constant sheaf associated to Z on U by 0 (Exercise 2.7.G
+— ZU(V) = Z if V ⊂U, and ZU(V) = 0 otherwise). For each open neighborhood
+
+
+[[page 637]]
+November 18, 2017 draft
+637
+V of q, let W be a strictly smaller open neighborhood. Consider the surjection
+ZX−q ⊕ZW →Z. By projectivity of P, the surjection ψ lifts to P →ZX−q ⊕ZW.
+The map P(V) →Z(V) factors through ZX−q(V) ⊕ZW(V) = 0, and hence must be
+the zero map. Thus the map ψq : Pq →Zq map is zero as well (do you see why?)
+as desired.
+23.5 ˇCech cohomology and derived functor cohomology agree
+We next prove that ˇCech cohomology and derived functor cohomology agree,
+where the former is deﬁned.
+23.5.1. Theorem. — Suppose X is a quasicompact separated scheme, and F is a quasico-
+herent sheaf. Then the ˇCech cohomology of F agrees with the derived functor cohomology
+of F.
+This statement is not as precise as it should be. We would want to know that
+this isomorphism is functorial in F, and that it respects long exact sequences (so
+the connecting homomorphism deﬁned for ˇCech cohomology agrees with that for
+derived functor cohomology). There is also an important extension to higher push-
+forwards. We leave these issues for the end of this section, §23.5.5
+In case you are curious: so long as it is deﬁned appropriately, ˇCech cohomol-
+ogy agrees with derived functor cohomology in a wide variety of circumstances
+outside of scheme theory (if the underlying topological space is paracompact), but
+not always (see [Gr1, §3.8] for a counterexample). Remark 23.5.6 is also related.
+The central idea in the proof (albeit with a twist) is a spectral sequence argu-
+ment in the same style as those of §23.3, and uses two “cohomology-vanishing”
+ingredients, one for each orientation of the spectral sequence.
+(A) If (X, OX) is a ringed space, Q is an injective OX-module, and X = ∪iUi is
+a ﬁnite open cover, then Q has no ith ˇCech cohomology with respect to this cover
+for i > 0.
+(B) If X is an afﬁne scheme, and F is a quasicoherent sheaf on X, then (RiΓ)(F) =
+0 for i > 0.
+Translation: (A) says that building blocks of derived functor cohomology have
+no ˇCech cohomology, and (B) says that building blocks of ˇCech cohomology have
+no derived functor cohomology.
+23.5.A. PRELIMINARY EXERCISE.
+Suppose (X, OX) is a ringed space, Q is an
+injective O-module, and i: U "→X is an open subset. Show that Q|U is injective
+on U. Hint: use the fact that i−1 has an exact left adjoint i! (extension by zero), see
+Exercise 2.7.G, and the following diagrams.
+0
+% A
+"
+% B
+?
+b
+0
+% i!A
+"
+% i!B
+?
+C
+Q|U
+Q
+In the course of Exercise 23.5.A, you will have proved the following fact, which
+we shall use again in Exercise 30.3.C. (You can also use it to solve Exercise 23.4.A.)
+
+
+[[page 638]]
+638
+The Rising Sea: Foundations of Algebraic Geometry
+23.5.B. EXERCISE (RIGHT ADJOINTS TO EXACT FUNCTORS PRESERVE INJECTIVES).
+Show that if (F, G) is an adjoint pair of additive functors between abelian cate-
+gories, and F is exact, then G sends injective elements to injective elements.
+23.5.2. Proof of Theorem 23.5.1, assuming (A) and (B). As with the facts proved in
+§23.3, we take the only approach that is reasonable: we choose an injective resolu-
+tion 0 →F →Q• of F and a ˇCech cover of X, mix these two types of information
+in a double complex, and toss it into our spectral sequence machine (§1.7). More
+precisely, choose a ﬁnite afﬁne open cover X = ∪iUi and an injective resolution
+0 →F →Q0 →Q1 →· · · .
+Consider the double complex
+(23.5.2.1)
+...
+...
+...
+...
+0
+7
+% ⊕iQ2(Ui)
+7
+% ⊕i,jQ2(Uij)
+7
+% ⊕i,j,kQ2(Uijk)
+7
+% · · ·
+0
+7
+% ⊕iQ1(Ui)
+7
+% ⊕i,jQ1(Uij)
+7
+% ⊕i,j,kQ1(Uijk)
+7
+% · · ·
+0
+7
+% ⊕iQ0(Ui)
+7
+% ⊕i,jQ0(Uij)
+7
+% ⊕i,j,kQ0(Uijk)
+7
+% · · ·
+0
+%
+7
+0
+%
+7
+0
+%
+7
+0
+%
+7
+· · ·
+We take this as the E0 term in a spectral sequence. First, we use the rightward
+ﬁltration. As higher ˇCech cohomology of injective O-modules is 0 (assumption
+(A)), we get 0’s everywhere except in “column 0”, where we get Qi(X) in row i:
+...
+...
+...
+...
+0
+7
+Q2(X)
+7
+0
+7
+0
+7
+· · ·
+0
+7
+Q1(X)
+7
+0
+7
+0
+7
+· · ·
+0
+7
+Q0(X)
+7
+0
+7
+0
+7
+· · ·
+0
+7
+0
+7
+0
+7
+0
+7
+
+
+[[page 639]]
+November 18, 2017 draft
+639
+Then we take cohomology in the vertical direction, and we get derived functor
+cohomology of F on X on the E2 page:
+...
+...
+...
+...
+0
+R2Γ(X, F)
+0
+0
+· · ·
+0
+R1Γ(X, F)
+0
+0
+· · ·
+0
+Γ(X, F)
+=✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺
+0
+=✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺
+0
+K✲✲✲✲✲✲✲✲✲✲✲✲✲✲✲
+· · ·
+0
+=✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺
+0
+=✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺
+0
+K✲✲✲✲✲✲✲✲✲✲✲✲✲✲✲
+We then start over on the E0 page, and this time use the ﬁltration corresponding
+to choosing the upward arrow ﬁrst. By Proposition 23.5.A, Qi|UJ is injective on
+UJ, so we are computing the derived functor cohomology of F on UJ. Then the
+higher derived functor cohomology of F on UJ is 0 (assumption (B)), so all entries
+are 0 except possibly on row 0. Thus the E1 term is:
+(23.5.2.2)
+0
+% 0
+% 0
+% 0
+% · · ·
+0
+% 0
+% 0
+% 0
+% · · ·
+0
+% ⊕iΓ(Ui, F)
+% ⊕i,jΓ(Uij, F)
+% ⊕i,j,kΓ(Uijk, F)
+% · · ·
+0
+% 0
+% 0
+% 0
+% · · ·
+Row 0 is precisely the ˇCech complex of F, so the spectral sequence converges at
+the E2 term, yielding the ˇCech cohomology. Since one orientation yields derived
+functor cohomology and one yields ˇCech cohomology, we are done.
+□
+So it remains to show (A) and (B).
+23.5.3. Ingredient (A): injectives have no ˇCech cohomology.
+23.5.C. EXERCISE.
+Suppose X = ∪jUj is a ﬁnite cover of X by open sets, and
+F is a ﬂasque sheaf (Deﬁnition 23.4.6) on X. Show that the ˇCech complex for F
+with respect to ∪n
+j=1Uj has no cohomology in positive degree, i.e., that it is exact
+except in degree 0 (where it has cohomology F(X), by the sheaf axioms). Hint:
+use induction on n. Consider the short exact sequence of complexes (18.2.4.2) (see
+
+
+[[page 640]]
+640
+The Rising Sea: Foundations of Algebraic Geometry
+also (18.2.3.1)). The corresponding long exact sequence will immediately give the
+desired result for i > 1, and ﬂasqueness will be used for i = 1.
+Thus ﬂasque sheaves have no ˇCech cohomology, so injective O-modules in
+particular (Exercise 23.4.F) have none. This is all we need for our algebro-geometric
+applications, but to show you how general this machinery is, we give an entertain-
+ing application.
+23.5.D. UNIMPORTANT EXERCISE (PERVERSE PROOF OF INCLUSION-EXCLUSION
+THROUGH COHOMOLOGY OF SHEAVES).
+The inclusion-exclusion principle is
+(equivalent to) the following: suppose that X is a ﬁnite set, and Ui (1 ≤i ≤n)
+are ﬁnite sets covering X. As usual, deﬁne UI = ∩i∈IUi for I ⊂{1, . . . , n}. Then
+|X| =
+.
+|Ui| −
+.
+|I|=2
+|U|I|| +
+.
+|I|=3
+|U|I|| −
+.
+|I|=4
+|U|I|| + · · · .
+Prove this by endowing X with the discrete topology, showing that the constant
+sheaf Q is ﬂasque, considering the ˇCech complex computing Hi(X, Q) using the
+cover {Ui}, and using Exercise 1.6.B.
+23.5.4. ⋆Ingredient (B): quasicoherent sheaves on afﬁne schemes have no de-
+rived functor cohomology.
+We show the following statement by induction on k. Suppose X is an afﬁne
+scheme, and F is a quasicoherent sheaf on X. Then RiΓ(X, F) = 0 for 0 < i ≤k.
+The result is vacuously true for k = 0; so suppose we know the result for all
+0 < k′ < k (with X replaced by any afﬁne scheme). Suppose α ∈RkΓ(X, F). We
+wish to show that α = 0. Choose an injective resolution by OX-modules
+...
+Q1
+d1
+7
+Q0
+d0
+7
+F
+7
+0
+7
+Then α has a representative α′ in Qk(X) = Γ(X, Qk), such that dα′ = 0. Because
+the injective resolution is exact, α′ is locally a boundary. In other words, in the
+open neighborhood of any point p ∈X, there is an open set Vp such that α|Vp =
+dα′ for some α′ ∈Qk−1(Vp). (Be sure you see why this is true! Recall that taking
+cokernel of a map of sheaves requires sheaﬁﬁcation, see Proposition 2.6.1.) By
+shrinking Vp if necessary, we can assume Vp is afﬁne. By the quasicompactness
+of X, we can choose a ﬁnite number of the Vp’s that cover X. Rename these as Ui,
+so we have an afﬁne cover X. Consider the ˇCech cover of X with respect to this
+
+
+[[page 641]]
+November 18, 2017 draft
+641
+afﬁne cover (not the afﬁne cover you might have thought we would use — that of
+X by itself — but instead an afﬁne cover tailored for our particular α). Consider
+the double complex (23.5.2.1), as the E0 term in a spectral sequence.
+First consider the rightward orientation. As in the argument in §23.5.2, the
+spectral sequence converges at E2, where we get 0 everywhere, except that the
+derived functor cohomology appears in the 0th column.
+Next, start over again, choosing the upward ﬁltration. On the E1 page, row
+0 is the ˇCech complex, as in (23.5.2.2). All the rows between 1 and k −1 are 0
+by our inductive hypothesis, but we don’t yet know anything about the higher
+rows. Because we are interested in the kth derived functor, we focus on the kth
+antidiagonal (Ep,k−p
+•
+). The only possibly nonzero terms in this antidiagonal are
+Ek,0
+1
+and E0,k
+1 . We look ﬁrst at the term on the bottom row Ek,0
+1
+= "
+|I|=k Γ(UI, F),
+which is part of the ˇCech complex:
+· · · →
+&
+|I|=k−1
+Γ(UI, F) →
+&
+|I|=k
+Γ(UI, F) →
+&
+|I|=k+1
+Γ(UI, F) →· · · .
+But we have already veriﬁed that the ˇCech cohomology of a quasicoherent sheaf
+on an afﬁne scheme vanishes — this is the one spot where we use the quasicoher-
+ence of F. Thus this term vanishes by the E2 page (i.e., Ek,0
+i
+= 0 for i ≥2).
+So the only term of interest in the kth antidiagonal of E1 is E0,k
+1 , which is the
+homology of
+(23.5.4.1)
+&
+i
+Qk−1(Ui) →
+&
+i
+Qk(Ui) →
+&
+i
+Qk+1(Ui),
+which is "
+i RkΓ(Ui, F) (using Preliminary Exercise 23.5.A which stated that the
+Qj|Ui are injective on Ui, so they can be used to compute Rk(Γ(Ui, F)). So E0,k
+2
+is
+the homology of
+0 →
+&
+i
+RkΓ(Ui, F) →
+&
+i,j
+RkΓ(Uij, F)
+and thereafter all differentials to and from the E0,k
+•
+terms will be 0, as the sources
+and targets of those arrows will be 0. Consider now our lift of α′ of our original
+class α ∈RkΓ(X, F) to "
+i RkΓ(Ui, F). Its image in the homology of (23.5.4.1) is
+zero — this was how we chose our cover Ui to begin with! Thus α = 0 as desired,
+completing our proof.
+□
+23.5.E. ⋆⋆EXERCISE.
+The proof is not quite complete. We have a class α ∈
+RkΓ(X, F), and we have interpreted RkΓ(X, F) as
+ker
+⎛
+⎝&
+i
+RkΓ(Ui, F) →
+&
+i,j
+RkΓ(Uij, F)
+⎞
+⎠.
+We have two maps RkΓ(X, F) →RkΓ(Ui, F), one coming from the natural restric-
+tion (under which we can see that the image of α is zero), and one coming from the
+actual spectral sequence machinery. Verify that they are the same map. (Possible
+hint: with the ﬁltration used, the E0,k
+∞term is indeed the quotient of the homology
+of the double complex, so the map goes the right way.)
+23.5.5. ⋆Tying up loose ends.
+
+
+[[page 642]]
+642
+The Rising Sea: Foundations of Algebraic Geometry
+23.5.F. IMPORTANT EXERCISE. State and prove the generalization of Theorem 23.5.1
+to higher pushforwards Riπ∗, where π: X →Y is a quasicompact separated mor-
+phism of schemes.
+23.5.G. EXERCISE.
+Show that the isomorphism of Theorem 23.5.1 is functorial in
+F, i.e., given a morphism F →G , the diagram
+Hi(X, F) (
+%
+"
+RiΓ(X, F)
+"
+Hi(X, G ) (
+% RiΓ(X, G )
+commutes, where the horizontal arrows are the isomorphisms of Theorem 23.5.1,
+and the vertical arrows come from functoriality of Hi and RiΓ. (Hint: “spectral
+sequences are functorial in E0”, which can be easily seen from the construction,
+although we haven’t said it explicitly. See Remark 1.7.8, on the functoriality of
+spectral sequences.)
+23.5.H. EXERCISE. Show that the isomorphisms of Theorem 23.5.1 induce isomor-
+phisms of long exact sequences.
+23.5.6. Remark.
+If you wish, you can use the above argument to prove the fol-
+lowing theorem of Leray. Suppose we have a sheaf of abelian groups F on a
+topological space X, and some covering {Ui} of X such that the (derived functor)
+cohomology of F in positive degree vanishes on every ﬁnite intersection of the Ui.
+Then the cohomology of F can be calculated by the ˇCech cohomology of the cover
+{Ui}; there is no need to pass to the inductive limit of all covers, as is the case for
+ˇCech cohomology in general.
+23.5.7. Unimportant Remark: Working in QCohX rather than ModOX. In our deﬁnition
+of derived functors of quasicoherent sheaves on X, we could have tried to work in
+the category of quasicoherent sheaves QCohX itself, rather than in the larger cat-
+egory ModOX. There are several reasons why this would require more effort. It
+is not hard to show that QCohX has enough injectives if X is Noetherian (see for
+example [Ha1, Exer. III.3.6(a)]). Because we don’t have “extension by zero” (Exer-
+cise 2.7.G) in QCoh, the proofs that injective quasicoherent sheaves on an open set
+U restrict to injective quasicoherent sheaves on smaller open subsets V (the analog
+of Exercise 23.5.A) and that injective quasicoherent sheaves are ﬂasque (the analog
+of Exercise 23.4.F) are harder. You can use this to show that Hi and Riπ∗computed
+in QCoh are the same as those computed in ModO (once you make the statements
+precise). It is true that injective elements of QCohX (X Noetherian) are injective in
+ModOX, but this requires work (see [Mur, Prop. 68]).
+It is true that QCohX has enough injectives for any scheme X, but this is much
+harder, see [EE]. And as is clear from the previous paragraph, “enough injectives”
+is only the beginning of what we want.
+23.5.8. Unimportant Remark. Theorem 23.5.1 implies that if π: X →Y is quasicom-
+pact and separated, then Riπ∗sends QCohX to QCohY (by showing an isomorphism
+with ˇCech cohomology). If X and Y are Noetherian, the hypothesis “separated” can
+be relaxed to “quasiseparated”, using the ideas of Unimportant Remark 23.5.7. But
+
+
+[[page 643]]
+November 18, 2017 draft
+643
+because morphisms from a Noetherian scheme are automatically quasiseparated
+(Easy Exercise 7.3.B(b)), we can then remove the redundant “quasiseparated” as-
+sumption. This sounds exciting, but it is not nearly as useful as the separated case,
+because without ˇCech cohomology, it is hard to compute anything.
+
+
+[[page 644]]

@@ -1,0 +1,1036 @@
+# Closed embeddings and related notions  (pages 225-246)
+
+[[page 225]]
+CHAPTER 8
+Closed embeddings and related notions
+8.1 Closed embeddings and closed subschemes
+The scheme-theoretic analog of closed subsets has a surprisingly different ﬂa-
+vor from the analog of open sets (open embeddings). However, just as open em-
+beddings (the scheme-theoretic version of open set) are locally modeled on open
+sets U ⊂Y, the analog of closed subsets also has a local model. This was foreshad-
+owed by our understanding of closed subsets of Spec B as roughly corresponding
+to ideals. If I ⊂B is an ideal, then Spec B/I "→Spec B is a morphism of schemes,
+and we have checked that on the level of topological spaces, this describes Spec B/I
+as a closed subset of Spec B, with the subspace topology (Exercise 3.4.I). This mor-
+phism is our “local model” of a closed embedding.
+8.1.1. Deﬁnition.
+A morphism π: X →Y is a closed embedding (or closed im-
+mersion) if it is an afﬁne morphism, and for every afﬁne open subset Spec B ⊂Y,
+with π−1(Spec B) ∼= Spec A, the map B →A is surjective (i.e., of the form B →B/I,
+our desired local model). (“Embedding” is preferable to “immersion”, because the
+differential geometric notion of immersion is closer to what algebraic geometers
+call unramiﬁed, which we will deﬁne in §21.6.) The symbol "→often is used to in-
+dicate that a morphism is a closed embedding (or more generally, a locally closed
+embedding, §8.1.2).
+If X is a subset of Y (and π on the level of sets is the inclusion), we say that
+X is a closed subscheme of Y. The difference between a closed embedding and a
+closed subscheme is confusing and unimportant; the same issue for open embed-
+dings/subschemes was discussed in §7.1.1. In case it helps: a closed embedding is
+the same thing as an isomorphism with a closed subscheme.
+8.1.A. EXERCISE.
+Show that a closed embedding identiﬁes the topological space
+of X with a closed subset of the topological space of Y. (Caution: The closed em-
+beddings Spec k[x]/(x) "→Spec k[x] and Spec k[x]/(x2) "→Spec k[x] show that the
+closed subset does not determine the closed subscheme. The “inﬁnitesimal” infor-
+mation, or “fuzz”, is lost.)
+8.1.B. EASY EXERCISE. Show that closed embeddings are ﬁnite morphisms, hence
+of ﬁnite type.
+8.1.C. EASY EXERCISE. Show that the composition of two closed embeddings is a
+closed embedding.
+225
+
+
+[[page 226]]
+226
+The Rising Sea: Foundations of Algebraic Geometry
+8.1.D. EXERCISE.
+Show that the property of being a closed embedding is afﬁne-
+local on the target.
+8.1.E. EXERCISE.
+Suppose B →A is a surjection of rings. Show that the induced
+morphism Spec A →Spec B is a closed embedding. (Our deﬁnition would be a
+terrible one if this were not true!)
+A closed embedding π: X "→Y determines an ideal sheaf on Y, as the kernel
+IX/Y of the map of OY-modules
+OY →π∗OX.
+An ideal sheaf on Y is what it sounds like: it is a sheaf of ideals. It is a sub-
+OY-module I of OY. On each open subset, it gives an ideal I (U) of the ring
+OY(U).
+We thus have an exact sequence (of OY-modules) 0 →IX/Y →OY →
+π∗OX →0. (On Spec B, the epimorphism OY →π∗OX is the surjection B →A of
+Deﬁnition 8.1.1.)
+Thus for each afﬁne open subset Spec B "→Y, we have an ideal I(B) ⊂B, and
+we can recover X from this information: the I(B) (as Spec B "→Y varies over the
+afﬁne open subsets) deﬁnes an O-module on the base, hence an OY-module on
+Y, and the cokernel of I "→OY is π∗OX. It will be useful to understand when
+the information of the I(B) (for all afﬁne opens Spec B "→Y) actually determines
+a closed subscheme. Our life is complicated by the fact that the answer is “not
+always”, as shown by the following example.
+8.1.F. UNIMPORTANT EXERCISE. Let X = Spec k[x](x), the germ of the afﬁne line at
+the origin, which has two points, the closed point and the generic point η. Deﬁne
+I (X) = {0} ⊂OX(X) = k[x](x), and I (η) = k(x) = OX(η). Show that this sheaf
+of ideals does not correspond to a closed subscheme. (Possible approach: do the
+next exercise ﬁrst.)
+The next exercise gives a necessary condition.
+8.1.G. EXERCISE.
+Suppose IX/Y is a sheaf of ideals corresponding to a closed
+embedding X "→Y. Suppose Spec B "→Y is an afﬁne open subscheme, and f ∈B.
+Show that the natural map I(B)f →I(Bf) is an isomorphism. (First state what the
+“natural map” is!)
+It is an important and useful fact that this is also sufﬁcient:
+8.1.H. ESSENTIAL (HARD) EXERCISE: A USEFUL CRITERION FOR WHEN IDEALS IN
+AFFINE OPEN SETS DEFINE A CLOSED SUBSCHEME. Suppose Y is a scheme, and for
+each afﬁne open subset Spec B of Y, I(B) ⊂B is an ideal. Suppose further that for
+each afﬁne open subset Spec B "→Y and each f ∈B, restriction of functions from
+B →Bf induces an isomorphism I(Bf) ∼= I(B)f. Show that these data arise from a
+(unique) closed subscheme X "→Y by the above construction. In other words, the
+closed embeddings Spec B/I "→Spec B glue together in a well-deﬁned manner to
+obtain a closed embedding X "→Y.
+This is a hard exercise, so as a hint, here are three different ways of proceed-
+ing; some combination of them may work for you. Approach 1. For each afﬁne
+open Spec B, we have a closed subscheme Spec B/I "→Spec B. (i) For any two
+afﬁne open subschemes Spec A and Spec B, show that the two closed subschemes
+
+
+[[page 227]]
+November 18, 2017 draft
+227
+Spec A/I(A) "→Spec A and Spec B/I(B) "→Spec B restrict to the same closed sub-
+scheme of their intersection. (Hint: cover their intersection with open sets simulta-
+neously distinguished in both afﬁne open sets, Proposition 5.3.1.) Thus for exam-
+ple we can glue these two closed subschemes together to get a closed subscheme
+of Spec A ∪Spec B. (ii) Use Exercise 4.4.A on gluing schemes (or the ideas therein)
+to glue together the closed embeddings in all afﬁne open subschemes simultane-
+ously. You will only need to worry about triple intersections. Approach 2. (i) Use
+the data of the ideals I(B) to deﬁne a sheaf of ideals I "→O. (ii) For each afﬁne
+open subscheme Spec B, show that I (Spec B) is indeed I(B), and (O/I )(Spec B)
+is indeed B/I(B), so the data of I recovers the closed subscheme on each Spec B
+as desired. Approach 3. (i) Describe X ﬁrst as a subset of Y. (ii) Check that X is
+closed. (iii) Deﬁne the sheaf of functions OX on this subset, perhaps using compat-
+ible germs. (iv) Check that this resulting ringed space is indeed locally the closed
+subscheme given by Spec B/I "→Spec B.
+We will see (in §13.5.4) that closed subschemes correspond to quasicoherent
+sheaves of ideals; the mathematical content of this statement will turn out to be
+precisely Exercise 8.1.H.
+8.1.I. IMPORTANT EXERCISE/DEFINITION: THE VANISHING SCHEME.
+(a) Suppose Y is a scheme, and s ∈Γ(Y, OY). Deﬁne the closed subscheme cut out
+by s. We call this the vanishing scheme V(s) of s, as it is the scheme-theoretic
+version of our earlier (set-theoretical) version of V(s) (§3.4). (Hint: on afﬁne open
+Spec B, we just take Spec B/(sB), where sB is the restriction of s to Spec B. Use
+Exercise 8.1.H to show that this yields a well-deﬁned closed subscheme.)
+(b) If u is an invertible function, show that V(s) = V(su).
+(c) If S is a set of functions, deﬁne V(S).
+8.1.J. IMPORTANT EXERCISE.
+(a) In analogy with closed subsets, deﬁne the notion of a ﬁnite union of closed
+subschemes of X, and an arbitrary (not necessarily ﬁnite) intersection of closed
+subschemes of X. (Exercise 8.1.H may help.) Hint: If X is afﬁne, then you might
+expect that the union of closed subschemes corresponding to I1 and I2 would be
+the closed subscheme corresponding to either I1 ∩I2 or I1I2 — but which one? We
+would want the union of a closed subscheme with itself to be itself, so the right
+choice is I1 ∩I2.
+(b) Describe the scheme-theoretic intersection of V(y −x2) and V(y) in A2. See
+Figure 4.5 for a picture. (For example, explain informally how this corresponds
+to two curves meeting at a single point with multiplicity 2 — notice how the 2 is
+visible in your answer. Alternatively, what is the nonreducedness telling you —
+both its “size” and its “direction”?) Describe their scheme-theoretic union.
+(c) Show that the underlying set of a ﬁnite union of closed subschemes is the ﬁnite
+union of the underlying sets, and similarly for arbitrary intersections.
+(d) Describe the scheme-theoretic intersection of V(y2 −x2) and V(y) in A2. Draw
+a picture. (Did you expect the intersection to have multiplicity one or multiplicity
+two?) Hence show that if X, Y, and Z are closed subschemes of W, then (X ∩Z) ∪
+(Y ∩Z) ̸= (X∪Y)∩Z in general. In particular, not all properties of intersection and
+union carry over from sets to schemes.
+
+
+[[page 228]]
+228
+The Rising Sea: Foundations of Algebraic Geometry
+8.1.K. ⋆HARD EXERCISE (NOT USED LATER).
+In the literature, the usual def-
+inition of a closed embedding is a morphism π: X →Y such that π induces a
+homeomorphism of the underlying topological space of X onto a closed subset of
+the topological space of Y, and the induced map π♯: OY →π∗OX of sheaves on Y
+is surjective. (By “surjective” we mean that the ring homomorphism on stalks is
+surjective.) Show that this deﬁnition agrees with the one given above. (To show
+that our deﬁnition involving surjectivity on the level of afﬁne open sets implies
+this deﬁnition, you can use the fact that surjectivity of a morphism of sheaves can
+be checked on a suitably chosen base, Exercise 2.5.E.)
+We have now deﬁned the analog of open subsets and closed subsets in the
+land of schemes. Their deﬁnition is slightly less “symmetric” than in the classical
+topological setting: the “complement” of a closed subscheme is a unique open
+subscheme, but there are many “complementary” closed subschemes to a given
+open subscheme in general. (We will soon deﬁne one that is “best”, that has a
+reduced structure, §8.3.9.)
+8.1.2. Locally closed embeddings and locally closed subschemes.
+Now that we have deﬁned analogs of open and closed subsets, it is natural to
+deﬁne the analog of locally closed subsets. Recall that locally closed subsets are
+intersections of open subsets and closed subsets. Hence they are closed subsets of
+open subsets, or equivalently open subsets of closed subsets. The analog of these
+equivalences will be a little problematic in the land of schemes.
+We say a morphism π: X →Y is a locally closed embedding (or locally closed
+immersion) if π can be factored into
+X
+ρ
+% Z
+τ
+% Y
+where ρ is a closed embedding and τ is an open embedding. For example, the
+morphism Spec k[t, t−1] →Spec k[x, y] given by (x, y) (→(t, 0) is a locally closed
+embedding (Figure 8.1). The symbol "→is often used to indicate that a morphism
+is a locally closed embedding.
+FIGURE 8.1. The locally closed embedding Spec k[t, t−1]
+→
+Spec k[x, y] (t (→(t, 0) = (x, y), i.e., (x, y) →(t, 0))
+
+
+[[page 229]]
+November 18, 2017 draft
+229
+(Warning: The term immersion is often used instead of locally closed embedding
+or locally closed immersion, but this is unwise terminology, for reasons that already
+arose for closed embeddings in Deﬁnition 8.1.1: The differential geometric notion
+of immersion is closer to what algebraic geometers call unramiﬁed, which we will
+deﬁne in §21.6. Also, the naked term embedding should be avoided, because it is
+needlessly imprecise.)
+If X is a subset of Y (and π on the level of sets is the inclusion), we say X is a
+locally closed subscheme of Y.
+8.1.L. EASY EXERCISE.
+Show that locally closed embeddings are locally of ﬁnite
+type.
+At this point, you could deﬁne the intersection of two locally closed embed-
+dings in a scheme X (which will also be a locally closed embedding in X). But
+it would be awkward, as you would have to show that your construction is in-
+dependent of the factorizations of each locally closed embedding into a closed
+embedding and an open embedding. Instead, we wait until Exercise 9.2.C, when
+recognizing the intersection as a ﬁbered product will make this easier.
+Clearly an open subscheme U of a closed subscheme V of X can be interpreted
+as a closed subscheme of an open subscheme: as the topology on V is induced
+from the topology on X, the underlying set of U is the intersection of some open
+subset U′ on X with V. We can take V ′ = V ∩U′, and then V ′ →U′ is a closed
+embedding, and U′ →X is an open embedding.
+It is not clear that a closed subscheme V ′ of an open subscheme U′ can be
+expressed as an open subscheme of a closed subscheme V. In the category of
+topological spaces, we would take V as the closure of V ′, so we are now motivated
+to deﬁne the analogous construction, which will give us an excuse to introduce
+several related ideas, in §8.3. We will then resolve this issue in good cases (e.g., if
+X is Noetherian) in Exercise 8.3.C.
+We formalize our discussion in an exercise.
+8.1.M. EXERCISE. Suppose V →X is a morphism. Consider three conditions:
+(i) V is the intersection of an open subscheme of X and a closed subscheme
+of X (you will have to deﬁne the meaning of “intersection” here, see Ex-
+ercise 7.1.B, or else see the hint below).
+(ii) V is an open subscheme of a closed subscheme of X, i.e., it factors into an
+open embedding followed by a closed embedding.
+(iii) V is a closed subscheme of an open subscheme of X, i.e., V is a locally
+closed embedding.
+Show that (i) and (ii) are equivalent, and both imply (iii). (Remark: (iii) does not
+always imply (i) and (ii), see the pathological example [Stacks, tag 01QW].) Hint:
+It may be helpful to think of the problem as follows. You might hope to think of a
+locally closed embedding as a ﬁbered diagram
+V! "
+open emb.
+%
+" #
+closed emb.
+"
+K" #
+closed emb.
+"
+U! "
+open emb.
+% X.
+
+
+[[page 230]]
+230
+The Rising Sea: Foundations of Algebraic Geometry
+Interpret (i) as the existence of the diagram. Interpret (ii) as this diagram minus
+the lower left corner. Interpret (iii) as the diagram minus the upper right corner.
+8.1.N. EXERCISE. Show that the composition of two locally closed embeddings is
+a locally closed embedding. (Hint: you might use (ii) implies (iii) in the previous
+exercise.)
+8.1.3. Unimportant remark. It may feel odd that in the deﬁnition of a locally closed
+embedding, we had to make a choice (as a composition of a closed embedding
+followed by an open embedding, rather than vice versa), but this type of issue
+comes up earlier: a subquotient of a group can be deﬁned as the quotient of a sub-
+group, or a subgroup of a quotient. Which is the right deﬁnition? Or are they the
+same? (Hint: compositions of two subquotients should certainly be a subquotient,
+cf. Exercise 8.1.N.)
+8.2 More projective geometry
+We now interpret closed embeddings in terms of graded rings. Don’t worry;
+most of the annoying foundational discussion of graded rings is complete, and we
+now just take advantage of our earlier work.
+8.2.1. Example: Closed embeddings in projective space Pn
+A. Recall the deﬁnition
+of projective space Pn
+A given in §4.4.10 (and the terminology deﬁned there). Any
+homogeneous polynomial f in x0, . . . , xn deﬁnes a closed subscheme. (Thus even if
+f doesn’t make sense as a function, its vanishing scheme still makes sense.) On
+the open set Ui, the closed subscheme is V(f(x0/i, . . . , xn/i)), which we privately
+think of as V(f(x0, . . . , xn)/xdeg f
+i
+). On the overlap
+Ui ∩Uj = Spec A[x0/i, . . . , xn/i, x−1
+j/i]/(xi/i −1),
+these functions on Ui and Uj don’t exactly agree, but they agree up to a nonva-
+nishing scalar, and hence cut out the same closed subscheme of Ui ∩Uj (Exer-
+cise 8.1.I(b)):
+f(x0/i, . . . , xn/i) = xdeg f
+j/i f(x0/j, . . . , xn/j).
+Similarly, a collection of homogeneous polynomials in A[x0, . . . , xn] cuts out a
+closed subscheme of Pn
+A. (Exercise 8.2.C will show that all closed subschemes of
+Pn
+A are of this form.)
+8.2.2. Deﬁnition.
+As usual, let k be a ﬁeld. A closed subscheme of Pn
+k cut out
+by a single (nonzero, homogeneous) equation is called a hypersurface (in Pn
+k). Of
+course, a hypersurface is not cut out by a single global function on Pn
+k: there are
+no nonconstant global functions (Exercise 4.4.E). The degree of a hypersurface is
+the degree of the polynomial. (Implicit in this is that this notion can be determined
+from the subscheme itself. You may have the tools to prove this now, but we won’t
+formally prove it until Exercise 18.6.H.) A hypersurface of degree 1 (resp. degree
+2, 3, .. . ) is called a hyperplane (resp. quadric, cubic, quartic, quintic, sextic,
+septic, octic, . ..hypersurface). If n = 2, hypersurfaces are called curves; a degree
+1 hypersurface is called a line, and a degree 2 hypersurface is called a conic curve,
+
+
+[[page 231]]
+November 18, 2017 draft
+231
+or a conic for short. If n = 3, a hypersurface is called a surface. (In Chapter 11, we
+will justify the terms curve and surface.)
+8.2.A. EXERCISE.
+(a) Show that wz = xy, x2 = wy, y2 = xz describes an irreducible subscheme in
+P3
+k. In fact it is a curve, a notion we will deﬁne once we know what dimension
+is. This curve is called the twisted cubic. (The twisted cubic is a good nontrivial
+example of many things, so you should make friends with it as soon as possible.
+It implicitly appeared earlier in Exercise 3.6.F.)
+(b) Show that the twisted cubic is isomorphic to P1
+k.
+We now extend this discussion to projective schemes in general.
+8.2.B. EXERCISE. Suppose that S•
+% % R• is a surjection of graded rings. Show
+that the domain of the induced morphism (Exercise 6.4.A) is Proj R•, and that the
+induced morphism Proj R• →Proj S• is a closed embedding.
+8.2.C. EXERCISE (CONVERSE TO EXERCISE 8.2.B). Suppose that X "→Proj S• is
+a closed embedding in a projective A-scheme (where S• is a ﬁnitely generated
+graded A-algebra). Show that X is projective by describing it as Proj(S•/I), where
+I is a homogeneous ideal, of “projective functions” vanishing on X. Many ﬁnd this
+easier if S• is generated in degree 1, and this case is the most important, so you
+may wish to deal only with this case. (Another approach to this problem is given
+in Exercise 15.4.H.)
+8.2.D. EXERCISE.
+Show that an injective linear map of k-vector spaces V "→
+W induces a closed embedding PV "→PW. (This is another justiﬁcation for the
+deﬁnition of PV in Example 4.5.12 in terms of the dual of V.)
+8.2.3. Deﬁnition.
+The closed subscheme deﬁned in Exercise 8.2.D is called a lin-
+ear space. Once we know about dimension, we will call this closed subscheme a
+linear space of dimension dim V −1 = dim PV. More explicitly, a linear space of
+dimension n in PN is any closed subscheme cut out by N −n k-linearly indepen-
+dent homogeneous linear polynomials in x0, ..., xN. A linear space of dimension
+1 (resp. 2, n, dim PW −1) is called a line (resp. plane, n-plane, hyperplane).
+(If
+the linear map in the previous exercise is not injective, then the hypothesis (6.4.0.1)
+of Exercise 6.4.A fails.)
+8.2.E. EXERCISE (A SPECIAL CASE OF B´EZOUT’S THEOREM).
+Suppose X ⊂Pn
+k is
+a degree d hypersurface cut out by f = 0, and ℓis a line not contained in X. A
+very special case of B´ezout’s Theorem (Exercise 18.6.K) implies that X and ℓmeet
+with multiplicity d, “counted correctly”. Make sense of this, by restricting the
+homogeneous degree d polynomial f to the line ℓ, and using the fact that a degree
+d polynomial in k[x] has d roots, counted properly. (If it makes you feel better,
+assume k = k.)
+8.2.F. EXERCISE.
+Show that the map of graded rings k[w, x, y, z] →k[s, t] given
+by (w, x, y, z) (→(s3, s2t, st2, t3) induces a closed embedding P1
+k "→P3
+k, which
+yields an isomorphism of P1
+k with the twisted cubic (deﬁned in Exercise 8.2.A —
+in fact, this will solve Exercise 8.2.A(b)). Doing this in a hands-on way will set
+
+
+[[page 232]]
+232
+The Rising Sea: Foundations of Algebraic Geometry
+you up well for the general Veronese construction of §8.2.6; see Exercise 8.2.J for a
+generalization.
+8.2.4. A particularly nice case: when S• is generated in degree 1.
+Suppose S• is a ﬁnitely generated graded ring generated in degree 1. Then
+S1 is a ﬁnitely generated S0-module, and the irrelevant ideal S+ is generated in
+degree 1 (cf. Exercise 4.5.D(a)).
+8.2.G. EXERCISE. Show that if S• is generated (as an A-algebra) in degree 1 by n+1
+elements x0, . . . , xn, then Proj S• may be described as a closed subscheme of Pn
+A as
+follows. Consider A⊕(n+1) as a free module with generators t0, ..., tn associated
+to x0, ..., xn. The surjection of
+Sym• )
+A⊕(n+1)*
+= A[t0, t1, . . . , tn]
+% % S•
+ti ✤
+% xi
+implies S• = A[t0, t1, . . . tn]/I, where I is a homogeneous ideal. (In particular,
+Proj S• can always be interpreted as a closed subscheme of some Pn
+A if S• is ﬁnitely
+generated in degree 1. Then using Exercises 6.4.D and 6.4.G, you can remove the
+hypothesis of generation in degree 1.)
+This is analogous to the fact that if R is a ﬁnitely generated A-algebra, then
+choosing n generators of R as an algebra is the same as describing Spec R as a
+closed subscheme of An
+A. In the afﬁne case this is “choosing coordinates”; in the
+projective case this is “choosing projective coordinates”.
+Recall (Exercise 4.4.F) that if k is algebraically closed, then we can interpret the
+closed points of Pn as the lines through the origin in (n + 1)-space. The following
+exercise states this more generally.
+8.2.H. EXERCISE.
+Suppose S• is a ﬁnitely generated graded ring over an alge-
+braically closed ﬁeld k, generated in degree 1 by x0, ..., xn, inducing closed em-
+beddings Proj S• "→Pn and Spec S• "→An+1. Give a bijection between the closed
+points of Proj S• and the “lines through the origin” in Spec S• ⊂An+1.
+8.2.5. A second proof that ﬁnite morphisms are closed. This interpretation of Proj S• as
+a closed subscheme of projective space (when it is generated in degree 1) yields the
+following second proof of the fact (shown in Exercise 7.3.M) that ﬁnite morphisms
+are closed. Suppose π: X →Y is a ﬁnite morphism. The question is local on the
+target, so it sufﬁces to consider the afﬁne case Y = Spec B. It sufﬁces to show that
+π(X) is closed. Then by Exercise 7.3.J, X is a projective B-scheme, and hence by the
+Fundamental Theorem of Elimination Theory 7.4.7, its image is closed.
+8.2.6. Important classical construction: The Veronese embedding.
+Suppose S• = k[x, y], so Proj S• = P1
+k. Then S2• = k[x2, xy, y2] ⊂k[x, y] (see
+§6.4.4 on the Veronese subring). We identify this subring as follows.
+8.2.I. EXERCISE. Let u = x2, v = xy, w = y2. Show that S2• ∼= k[u, v, w]/(uw−v2),
+by mapping u, v, w to x2, xy, y2, respectively.
+
+
+[[page 233]]
+November 18, 2017 draft
+233
+We have a graded ring generated by three elements in degree 1. Thus we think
+of it as sitting “in” P2, via the construction of §8.2.G. This can be interpreted as “P1
+as a conic in P2”.
+8.2.7. Thus if k is algebraically closed of characteristic not 2, using the fact that
+we can diagonalize quadratics (Exercise 5.4.J), the conics in P2, up to change of
+coordinates, come in only a few ﬂavors: sums of 3 squares (e.g., our conic of the
+previous exercise), sums of 2 squares (e.g., y2−x2 = 0, the union of 2 lines), a single
+square (e.g., x2 = 0, which looks set-theoretically like a line, and is nonreduced),
+and 0 (perhaps not a conic at all). Thus we have proved: any plane conic (over an
+algebraically closed ﬁeld of characteristic not 2) that can be written as the sum of
+three nonzero squares is isomorphic to P1. (See Exercise 6.5.F for a closely related
+fact.)
+We now soup up this example.
+8.2.J. EXERCISE.
+We continue to take S• = k[x, y]. Show that Proj Sd• is given by
+the equations that
+" y0
+y1
+· · ·
+yd−1
+y1
+y2
+· · ·
+yd
+#
+is rank 1 (i.e., that all the 2 × 2 minors vanish). This is called the degree d rational
+normal curve “in” Pd. You did the twisted cubic case d = 3 in Exercises 8.2.A and
+8.2.F.
+8.2.8. Deﬁnition.
+More generally, if S• = k[x0, . . . , xn], then Proj Sd• ⊂PN−1
+(where N is the dimension of the vector space of homogeneous degree d polyno-
+mials in x0, ..., xn) is called the d-uple embedding or d-uple Veronese embed-
+ding. (Combining Exercise 6.4.E with Exercise 8.2.G shows that Proj S• →PN−1 is
+a closed embedding.)
+8.2.K. COMBINATORIAL EXERCISE (CF. REMARK 4.5.3). Show that N =
+)n+d
+d
+*
+.
+8.2.L. UNIMPORTANT EXERCISE.
+Find six linearly independent quadratic equa-
+tions vanishing on the Veronese surface Proj S2• where S• = k[x0, x1, x2], which
+sits naturally in P5. (You needn’t show that these equations generate all the equa-
+tions cutting out the Veronese surface, although this is in fact true.) Possible hint:
+use the identity
+det
+⎛
+⎝
+x0x0
+x0x1
+x0x2
+x1x0
+x1x1
+x1x2
+x2x0
+x2x1
+x2x2
+⎞
+⎠= 0.
+8.2.9. Rulings on the quadric surface. We return to rulings on the quadric surface,
+which ﬁrst appeared in the optional (starred) section §4.4.12.
+8.2.M. USEFUL GEOMETRIC EXERCISE: THE RULINGS ON THE QUADRIC SURFACE
+wz = xy.
+This exercise is about the lines on the quadric surface X given by
+wz −xy = 0 in P3
+k (where the projective coordinates on P3
+k are ordered w, x, y, z).
+This construction arises all over the place in nature.
+(a) Suppose a0 and b0 are given elements of k, not both zero. Make sense of the
+statement: as [c, d] varies in P1, [a0c, b0c, a0d, b0d] is a line in the quadric surface.
+(This describes “a family of lines parametrized by P1”, although we can’t yet make
+
+
+[[page 234]]
+234
+The Rising Sea: Foundations of Algebraic Geometry
+this precise.) Find another family of lines. These are the two rulings of the smooth
+quadric surface.
+(b) Show that through every k-valued point of the quadric surface X, there passes
+one line from each ruling.
+(c) Show there are no other lines. (There are many ways of proceeding. At risk
+of predisposing you to one approach, here is a germ of an idea. Suppose L is a
+line on the quadric surface, and [1, x, y, z] and [1, x′, y′, z′] are distinct points on
+it. Because they are both on the quadric, z = xy and z′ = x′y′. Because all of L
+is on the quadric, (1 + t)(z + tz′) −(x + tx′)(y + ty′) = 0 for all t. After some
+algebraic manipulation, this translates into (x −x′)(y −y′) = 0. How can this be
+made watertight? Another possible approach uses B´ezout’s Theorem, in the form
+of Exercise 8.2.E.)
+FIGURE 8.2. One of the two rulings on the quadric surface V(wz−
+xy) ⊂P3. One ruling contains the line V(w, x), and the other
+contains the line V(w, y).
+Hence by Exercise 5.4.J, if we are working over an algebraically closed ﬁeld
+of characteristic not 2, we have shown that all rank 4 quadric surfaces have two
+rulings of lines. (In Example 9.6.2, we will recognize this quadric as P1 × P1.)
+8.2.10. Side Remark.
+The existence of these two rulings is the ﬁrst chapter of a
+number of important and beautiful stories. The second chapter is often the fol-
+lowing. If k is an algebraically closed ﬁeld, then a “maximal rank” (Exercise 5.4.J)
+quadric hypersurface X of dimension m contains no linear spaces of dimension
+greater than m/2. (We will see in Exercise 12.3.D that the maximal rank quadric
+hypersurfaces are the “smooth” quadrics.) If m = 2a + 1, then X contains an ir-
+reducible
+)a+2
+2
+*
+-dimensional family of a-planes. If m = 2a, then X contains two
+irreducible
+)a+1
+2
+*
+-dimensional families of a-planes, and furthermore two a-planes
+
+
+[[page 235]]
+November 18, 2017 draft
+235
+Λ and Λ′ are in the same family if and only if dim(Λ ∩Λ′) ≡a (mod 2). These
+families of linear spaces are also called rulings. (For more information, see [GH1,
+§6.1, p. 735, Prop.].) You already know enough to think through the examples of
+m = 0, 1, and 2. The case m = 3 is discussed in Exercise 16.7.K.
+8.2.11. Weighted projective space.
+If we put a nonstandard weighting on the
+variables of k[x1, . . . , xn] — say we give xi degree di — then Proj k[x1, . . . , xn] is
+called weighted projective space P(d1, d2, . . . , dn).
+8.2.N. EXERCISE.
+Show that P(m, n) is isomorphic to P1. Show that P(1, 1, 2) ∼=
+Proj k[u, v, w, z]/(uw −v2). Hint: do this by looking at the even-graded parts of
+k[x0, x1, x2], cf. Exercise 6.4.D. (This is a projective cone over a conic curve. Over a
+ﬁeld of characteristic not 2, it is isomorphic to the traditional cone x2 + y2 = z2 in
+P3, see Figure 8.3.)
+FIGURE 8.3. The cone x2 + y2 = z2.
+8.2.12. Afﬁne and projective cones.
+If S• is a ﬁnitely generated graded ring, then the afﬁne cone of Proj S• is
+Spec S•. Caution: this terminology is not ideal, as this construction depends on S•,
+not just on Proj S•. As motivation, consider the graded ring S• = C[x, y, z]/(z2 −
+x2 −y2). Figure 8.3 is a sketch of Spec S•. (Here we draw the “real picture” of
+z2 = x2 + y2 in R3.) It is a cone in the traditional sense; the origin (0, 0, 0) is the
+“cone point”.
+This gives a useful way of picturing Proj (even over arbitrary rings, not just
+C). Intuitively, you could imagine that if you discarded the origin, you would
+get something that would project onto Proj S•. The following exercise makes that
+precise.
+8.2.O. EXERCISE. If Proj S• is a projective scheme over a ﬁeld k, describe a natural
+morphism Spec S• \ V(S+) →Proj S•. (Can you see why V(S+) is a single point,
+and should reasonably be called the origin?)
+This readily generalizes to the following exercise, which again motivates the
+terminology “irrelevant”.
+8.2.P. EASY EXERCISE. If S• is a ﬁnitely generated graded ring over a base ring A,
+describe a natural morphism Spec S• \ V(S+) →Proj S•.
+
+
+[[page 236]]
+236
+The Rising Sea: Foundations of Algebraic Geometry
+In fact, it can be made precise that Proj S• is the quotient (by the multiplicative
+group of scalars) of the afﬁne cone minus the origin.
+8.2.13. Deﬁnition. The projective cone of Proj S• is Proj S•[T], where T is a new vari-
+able of degree 1. For example, the cone corresponding to the conic Proj k[x, y, z]/(z2−
+x2 −y2) is Proj k[x, y, z, T]/(z2 −x2 −y2). The projective cone is sometimes called
+the projective completion of Spec S•.
+(Note: this depends on S•, not just on
+Proj S•.)
+8.2.Q. LESS IMPORTANT EXERCISE (CF. §4.5.1).
+Show that the “projective cone”
+Proj S•[T] of Proj S• has a closed subscheme isomorphic to Proj S• (informally, cor-
+responding to T = 0), whose complement (the distinguished open set D(T)) is
+isomorphic to the afﬁne cone Spec S•.
+This construction can be usefully pictured as the afﬁne cone union some points
+“at inﬁnity”, and the points at inﬁnity form the Proj. (The reader may wish to start
+with Figure 8.3, and try to visualize the conic curve “at inﬁnity”, and then compare
+this visualization to Figure 4.9.)
+We have thus completely described the algebraic analog of the classical picture
+of §4.5.1.
+8.3 The (closed sub)scheme-theoretic image
+We now deﬁne a series of notions that are all of the form “the smallest closed
+subscheme such that something or other is true”. One example will be the notion
+of scheme-theoretic closure of a locally closed embedding, which will allow us
+to interpret locally closed embeddings in three equivalent ways (open subscheme
+intersect closed subscheme; open subscheme of closed subscheme; and closed sub-
+scheme of open subscheme — cf. Exercise 8.1.M).
+8.3.1. Scheme-theoretic image.
+We start with the notion of scheme-theoretic image. Set-theoretic images are
+badly behaved in general (§7.4.1), and even with reasonable hypotheses such as
+those in Chevalley’s Theorem 7.4.2, things can be confusing. For example, there is
+no reasonable way to impose a scheme structure on the image of A2
+k →A2
+k given
+by (x, y) (→(x, xy). It will be useful (e.g., Exercise 8.3.C) to deﬁne a notion of
+a closed subscheme of the target that “best approximates” the image. This will
+incorporate the notion that the image of something with nonreduced structure
+(“fuzz”) can also have nonreduced structure. As usual, we will need to impose
+reasonable hypotheses to make this notion behave well (see Theorem 8.3.4 and
+Corollary 8.3.5).
+8.3.2. Deﬁnition.
+Suppose i: Z "→Y is a closed subscheme, giving an exact se-
+quence 0 →IZ/Y →OY →i∗OZ →0. We say that the image of π: X →Y lies
+in Z if the composition IZ/Y →OY →π∗OX is zero. Informally, locally, functions
+vanishing on Z pull back to the zero function on X. If the image of π lies in some
+subschemes Zj (as j runs over some index set), it clearly lies in their intersection
+(cf. Exercise 8.1.J(a) on intersections of closed subschemes). We then deﬁne the
+scheme-theoretic image of π, a closed subscheme of Y, as the “smallest closed
+
+
+[[page 237]]
+November 18, 2017 draft
+237
+subscheme containing the image”, i.e., the intersection of all closed subschemes
+containing the image. In particular (and in our ﬁrst examples), if Y is afﬁne, the
+scheme-theoretic image is cut out by functions on Y that are 0 when pulled back to
+X.
+Example 1. Consider π: Spec k[ϵ]/(ϵ2) →Spec k[x] = A1
+k given by x (→ϵ.
+Then the scheme-theoretic image of π is given by Spec k[x]/(x2) (the polynomials
+pulling back to 0 are precisely multiples of x2). Thus the image of the fuzzy point
+still has some fuzz.
+Example 2. Consider π: Spec k[ϵ]/(ϵ2) →Spec k[x] = A1
+k given by x (→0. Then
+the scheme-theoretic image is given by Spec k[x]/(x): the image is reduced. In this
+picture, the fuzz is “collapsed” by π.
+Example 3. Consider π: Spec k[t, t−1] = A1 −{0} →A1 = Spec k[u] given by
+u (→t. Any function g(u) which pulls back to 0 as a function of t must be the
+zero-function. Thus the scheme-theoretic image is everything. The set-theoretic
+image, on the other hand, is the distinguished open set A1 −{0}. Thus in not-too-
+pathological cases, the underlying set of the scheme-theoretic image is not the set-
+theoretic image. But the situation isn’t terrible: the underlying set of the scheme-
+theoretic image must be closed, and indeed it is the closure of the set-theoretic
+image. We might imagine that in reasonable cases this will be true, and in even
+nicer cases, the underlying set of the scheme-theoretic image will be set-theoretic
+image. We will later see that this is indeed the case (§8.3.6).
+But sadly pathologies can sometimes happen in, well, pathological situations.
+Example 4 (see Figure 8.4). Let X = # Spec k[ϵn]/((ϵn)n) (a scheme which
+appeared in the hint to Exercise 5.2.E) and Y = Spec k[x], and deﬁne X →Y by
+x →ϵn on the nth component of X. If a function g(x) on Y pulls back to 0 on
+X, then its Taylor expansion is 0 to order n (by examining the pullback to the
+nth component of X) for all n, so g(x) must be 0. (This argument will be vastly
+generalized in Exercise 12.9.A(b).) Thus the scheme-theoretic image is V(0) on Y,
+i.e., Y itself, while the set-theoretic image is easily seen to be just the origin (the
+closed point 0). (This morphism implicitly arises in Caution/Example 8.3.11.)
+FIGURE 8.4. Yuck (Example 4 of Deﬁnition 8.3.2)
+
+
+[[page 238]]
+238
+The Rising Sea: Foundations of Algebraic Geometry
+8.3.3. Criteria for computing scheme-theoretic images afﬁne-locally. Example 4 clearly
+is weird though, and we can show that in “reasonable circumstances” such pathol-
+ogy doesn’t occur.
+In the special case where the target Y is afﬁne (which covers Examples 1 through
+3), say Y = Spec B, almost by deﬁnition the scheme-theoretic image of π : X →Y is
+cut out by the ideal I ⊂B of functions on Y which pull back to zero on X.
+It would be great to use this to compute the scheme-theoretic image afﬁne
+by afﬁne (afﬁne-locally).
+On the afﬁne open set Spec B ⊂Y, deﬁne the ideal
+I(B) ⊂B of functions which pull back to 0 on X. Formally, I(B) := ker(B →
+Γ(Spec B, π∗(OX)). Then if for each such B, and each g ∈B, I(B) ⊗B Bg →I(Bg)
+is an isomorphism, then we will have deﬁned the scheme-theoretic image as a
+closed subscheme (see Exercise 8.1.H). Clearly each function on Spec B that van-
+ishes when pulled back to π−1(Spec B) also vanishes when restricted to D(g) and
+then pulled back to π−1(D(g)). So the question is: given a function r/gn on D(g)
+that pulls back to zero on π−1(D(g)), is it true that for some m, rgm = 0 when
+pulled back to π−1(Spec B)? Here are three cases where the answer is “yes”. (I
+would like to add a picture here, but I can’t think of one that would enlighten
+more people than it would confuse. So you should try to draw one that suits you.)
+For each afﬁne in the source, there is some m which works. There is one that works
+for all afﬁnes in a cover (i) if m = 1 always works, or (ii) if there are only a ﬁnite
+number of afﬁnes in the cover.
+(i) The answer is yes if π−1(Spec B) is reduced: we simply take m = 1 (as r
+vanishes on Spec Bg and g vanishes on V(g), so rg vanishes on Spec B = Spec Bg ∪
+V(g).)
+(ii) The answer is also yes if π−1(Spec B) is afﬁne, say Spec A: if r′ = π♯r and
+g′ = π♯g in A, then if r′ = 0 on D(g′), then there is an m such that r′(g′)m = 0 (as
+the statement r′ = 0 in D(g′) means precisely this fact — the functions on D(g′)
+are Ag ′).
+(ii)’ More generally, the answer is yes if π−1(Spec B) is quasicompact: cover
+π−1(Spec B) with ﬁnitely many afﬁne open sets. For each one there will be some
+mi so that rgmi = 0 when pulled back to this open set. Then let m = max(mi).
+(We see again that quasicompactness is our friend!)
+In conclusion, we have proved the following (subtle) theorem.
+8.3.4. Theorem. — Suppose π: X →Y is a morphism of schemes. If X is reduced or π
+is quasicompact, then the scheme-theoretic image of π may be computed afﬁne-locally: on
+Spec A ⊂Y, it is cut out by the functions (elements of A) that pull back to the function 0
+(on π−1(Spec A)).
+8.3.5. Corollary. —
+Under the hypotheses of Theorem 8.3.4, the closure of the set-
+theoretic image of π is the underlying set of the scheme-theoretic image.
+(Example 4 above shows that we cannot excise these hypotheses.)
+8.3.6. In particular, if the set-theoretic image is closed (e.g., if π is ﬁnite or projec-
+tive), the set-theoretic image is the underlying set of the scheme-theoretic image,
+as promised in Example 3 above.
+
+
+[[page 239]]
+November 18, 2017 draft
+239
+8.3.7. Proof of Corollary 8.3.5.
+The set-theoretic image is in the underlying set
+of the scheme-theoretic image. (Check this!) The underlying set of the scheme-
+theoretic image is closed, so the closure of the set-theoretic image is contained in
+the underlying set of the scheme-theoretic image. On the other hand, if U is the
+complement of the closure of the set-theoretic image, π−1(U) = ∅. Under these
+hypotheses, the scheme theoretic image can be computed locally, so the scheme-
+theoretic image is the empty set on U.
+□
+We conclude with a few stray remarks.
+8.3.A. EASY EXERCISE.
+If X is reduced, show that the scheme-theoretic image of
+π: X →Y is also reduced.
+More generally, you might expect there to be no unnecessary nonreduced
+structure on the image not forced by nonreduced structure on the source. We
+make this precise in the locally Noetherian case, when we can talk about associ-
+ated points.
+8.3.B. ⋆UNIMPORTANT EXERCISE.
+If π: X →Y is a quasicompact morphism of
+locally Noetherian schemes, show that the associated points of the image sub-
+scheme are a subset of the image of the associated points of X. (The example of
+#
+a∈C Spec C[t]/(t −a) →Spec C[t] shows what can go wrong if you give up qua-
+sicompactness — note that reducedness of the source doesn’t help.) Hint: reduce
+to the case where X and Y are afﬁne. (Can you develop your geometric intuition
+so that this becomes plausible to you?)
+8.3.8. Scheme-theoretic closure of a locally closed subscheme.
+We deﬁne the scheme-theoretic closure of a locally closed embedding π: X →
+Y as the scheme-theoretic image of π. (A shorter phrase for this is schematic closure,
+although this more elegant nomenclature has not caught on.)
+8.3.C. EXERCISE.
+If a locally closed embedding V →X is quasicompact (e.g., if
+V is Noetherian, Exercise 7.3.B(a)), or if V is reduced, show that (iii) implies (i)
+and (ii) in Exercise 8.1.M. Thus in this fortunate situation, a locally closed embed-
+ding can be thought of in three different ways, whichever is convenient. (Hint:
+Corollary 8.3.5.)
+8.3.D. UNIMPORTANT EXERCISE, USEFUL FOR INTUITION. If π: X →Y is a locally
+closed embedding into a locally Noetherian scheme (so X is also locally Noether-
+ian), then the associated points of the scheme-theoretic closure are (naturally in
+bijection with) the associated points of X. (Hint: Exercise 8.3.B.) Informally, we get
+no nonreduced structure on the scheme-theoretic closure not “forced by” that on
+X.
+8.3.9. The (reduced) subscheme structure on a closed subset.
+Suppose Xset is a closed subset of a scheme Y. Then we can deﬁne a canonical
+scheme structure X on Xset that is reduced. We could describe it as being cut out
+by those functions whose values are zero at all the points of Xset. On the afﬁne
+open set Spec B of Y, if the set Xset corresponds to the radical ideal I = I(Xset)
+(recall the I(·) function from §3.7), the scheme X corresponds to Spec B/I. You can
+quickly check that this behaves well with respect to any distinguished inclusion
+
+
+[[page 240]]
+240
+The Rising Sea: Foundations of Algebraic Geometry
+Spec Bf "→Spec B. We could also consider this construction as an example of a
+scheme-theoretic image in the following crazy way: let W be the scheme that is a
+disjoint union of all the points of Xset, where the point corresponding to p in Xset
+is Spec of the residue ﬁeld of OY,p. Let ρ: W →Y be the “canonical” map sending
+“p to p”, and giving an isomorphism on residue ﬁelds. Then the scheme structure
+on X is the scheme-theoretic image of ρ. A third deﬁnition: it is the smallest closed
+subscheme whose underlying set contains Xset.
+8.3.E. EXERCISE. Show that all three deﬁnitions are the same.
+This construction is called the (induced) reduced subscheme structure on the
+closed subset Xset. (Vague exercise: Make a deﬁnition of the reduced subscheme
+structure precise and rigorous to your satisfaction.)
+8.3.F. EXERCISE. Show that the underlying set of the induced reduced subscheme
+X →Y is indeed the closed subset Xset. Show that X is reduced.
+8.3.10. Reduced version of a scheme.
+In the main interesting case where Xset is all of Y, we obtain a reduced closed
+subscheme Yred →Y, called the reduction of Y. On the afﬁne open subset Spec B "→
+Y, Yred "→Y corresponds to the nilradical N(B) of B. The reduction of a scheme is
+the “reduced version” of the scheme, and informally corresponds to “shearing off
+the fuzz”.
+An alternative equivalent deﬁnition: on the afﬁne open subset Spec B "→Y,
+the reduction of Y corresponds to the ideal N(B) ⊂B of nilpotents. As for any
+f ∈B, N(B)f = N(Bf), by Exercise 8.1.H this deﬁnes a closed subscheme.
+8.3.G. EXERCISE. Show that this alternative deﬁnition is indeed equivalent to the
+actual one.
+8.3.11. ⋆Caution/Example. It is not true that for every open subset U ⊂Y, Γ(U, OYred)
+is Γ(U, OY) modulo its nilpotents. For example, on Y = # Spec k[x]/(xn), the
+function x is not nilpotent, but is 0 on Yred, as it is “locally nilpotent”. This may
+remind you of Example 4 after Deﬁnition 8.3.2.
+8.3.12. Scheme-theoretic support of a quasicoherent sheaf.
+Similar ideas are
+used in the deﬁnition of the scheme-theoretic support of a quasicoherent sheaf,
+see Exercise 18.9.B.
+8.4 Effective Cartier divisors, regular sequences and regular
+embeddings
+We now introduce regular embeddings, an important class of locally closed
+embeddings. Locally closed embeddings of regular schemes in regular schemes
+are one important example of regular embeddings (Exercise 12.2.L(b)). Effective
+Cartier divisors, basically the codimension 1 case, will turn out to be repeatedly
+useful as well — to see how useful, notice how often it appears in the index. We
+begin with this case.
+
+
+[[page 241]]
+November 18, 2017 draft
+241
+8.4.1. Locally principal closed subschemes, and effective Cartier divisors. (The
+motivating example to keep in mind of a locally principal closed subscheme is the
+closed subscheme cut out by x2 = 0 in P2, deﬁned in Example 8.2.1.) A closed sub-
+scheme is locally principal if on each open set in a small enough open cover it is
+cut out by a single equation (i.e., by a principal ideal, hence the terminology). More
+speciﬁcally, a locally principal closed subscheme is a closed embedding π: X →Y
+for which there is an open cover {Ui : i ∈I} of Y for which for each i, the restricted
+morphism π−1(Ui) →Ui is (isomorphic as a Ui-scheme to) the closed subscheme
+V(si) of Ui for some si ∈Γ(Ui, OX). In particular, if π: X →Y is a locally principal
+closed subscheme, then the open cover of Y can be chosen to be afﬁne opens: Sim-
+ply cover each open set Ui by open afﬁnes, and restrict each si to each afﬁne open
+subset.
+For example, hypersurfaces in Pn
+k (Deﬁnition 8.2.2) are locally principal: each
+homogeneous polynomial in n + 1 variables deﬁnes a locally principal closed
+subscheme of Pn
+A. (Warning: unlike “local principality”, “principality” is not an
+afﬁne-local condition, see §19.11.10! Also, the example of a projective hypersur-
+face, §8.2.1, shows that a locally principal closed subscheme need not be cut out by
+a globally-deﬁned function.)
+If the ideal sheaf is locally generated near every point by a function that is
+not a zerodivisor, we call the closed subscheme an effective Cartier divisor. More
+precisely: if π: X →Y is a closed embedding, and there is a cover Y by afﬁne
+open subsets Spec Ai ⊂Y, and there exist non-zerodivisors ti ∈Ai with V(ti) =
+X|Spec Ai (scheme-theoretically — i.e., the ideal sheaf of X over Spec Ai is generated
+by ti), then we say that X is an effective Cartier divisor on Y. (We will not explain
+the origin of the phrase, as it is not relevant for this point of view.)
+8.4.A. EXERCISE.
+Suppose t ∈A is a non-zerodivisor. Show that t is a non-
+zerodivisor in Ap for each prime p.
+8.4.2. Caution.
+If D is an effective Cartier divisor on an afﬁne scheme Spec A,
+it is not necessarily true that D = V(t) for some t ∈A (see Exercise 14.2.M —
+§19.11.10 gives a different ﬂavor of example). In other words, the condition of a
+closed subscheme being an effective Cartier divisor can be veriﬁed on an afﬁne
+cover, but cannot be checked on an arbitrary afﬁne cover — it is not an afﬁne-local
+condition in this obvious a way.
+8.4.B. EXERCISE.
+Suppose X is a locally Noetherian scheme, and t ∈Γ(X, OX) is
+a function on it. Show that t (or more precisely the closed subscheme V(t)) is an
+effective Cartier divisor if and only if it doesn’t vanish on any associated point of
+X.
+8.4.C. UNIMPORTANT EXERCISE. Suppose V(t) = V(t′) "→Spec A is an effective
+Cartier divisor, with t and t′ non-zerodivisors in A. Show that t is an invertible
+function times t′.
+The idea of an effective Cartier divisor leads us to the notion of regular se-
+quences. (We will close the loop in Exercise 8.4.H, where we will interpret effective
+Cartier divisors on any reasonable scheme as regular embeddings of codimension
+1.)
+
+
+[[page 242]]
+242
+The Rising Sea: Foundations of Algebraic Geometry
+8.4.3. Regular sequences.
+The notion of “regular sequence”, like so much else, is due to Serre, [Se2]. The
+deﬁnition of regular sequence is the algebraic version of the following geometric
+idea: locally, we take an effective Cartier divisor (a non-zerodivisor); then an ef-
+fective Cartier divisor on that; then an effective Cartier divisor on that; and so on,
+a ﬁnite number of times. A little care is necessary; for example, we might want
+this to be independent of the order of the equations imposed, and this is true only
+when we say this in the right way.
+We make the deﬁnition of regular sequence for a ring A, and more generally
+for an A-module M.
+8.4.4. Deﬁnition.
+If M is an A-module, a sequence x1, . . . , xr ∈A is called an M-
+regular sequence (or a regular sequence for M) if the following two conditions
+are satisﬁed.
+(i) For each i, xi is not a zerodivisor for M/(x1, . . . , xi−1)M. (The case i =
+1 should be interpreted as: “x1 is not a zerodivisor of M.” Recall that
+zerodivisors were deﬁned in Exercise 1.3.C.)
+(ii) We have a proper inclusion (x1, . . . , xr)M ⊊M.
+In the case most relevant to us, when M = A, this should be seen as a reason-
+able approximation of a “complete intersection”, and indeed we will use this as
+the deﬁnition (§8.4.7). An A-regular sequence is just called a regular sequence.
+8.4.D. EXERCISE.
+If M is an A-module, show that an M-regular sequence con-
+tinues to satisfy condition (i) of the Deﬁnition 8.4.4 of regular sequence upon any
+localization.
+8.4.E. EXERCISE.
+If x, y is an M-regular sequence, show that xN, y is an M-
+regular sequence. Hint: the difﬁcult part is showing that y is not a zerodivisor of
+M/(xNM). Show this by induction on N. If y is a zerodivisor of M/(xNM), then
+ym ≡0 (mod xN) for some m ∈M \ xNM. Hence ym = xNk for some k ∈M.
+Use the fact that x, y is a regular sequence to show that m is a multiple of x. (Your
+argument will easily extend to show more generally that if x1, ..., xn is a regular
+sequence, and a1, ..., an ∈Z+, then xa1
+1 , ..., xan
+n
+is a regular sequence.)
+8.4.5. Interesting example.
+We now give an example ([E, Example 17.3]) showing
+that the order of a regular sequence matters. Suppose A = k[x, y, z]/(x−1)z, so X =
+Spec A is the union of the z = 0 plane and the x = 1 plane — X is reduced and has
+two components (see Figure 8.5). You can readily verify that x is a non-zerodivisor
+of A (x = 0 misses one component of X, and doesn’t vanish entirely on the other),
+and that the corresponding effective Cartier divisor X′ = Spec k[x, y, z]/(x, z) (on
+X) is integral. Then (x −1)y gives an effective Cartier divisor on X′ (it doesn’t
+vanish entirely on X′), so x, (x−1)y is a regular sequence for A. However, (x−1)y is
+not a non-zerodivisor of A, as it does vanish entirely on one of the two components.
+Thus (x −1)y, x is not a regular sequence. The reason that reordering the regular
+sequence x, (x−1)y ruins regularity is clear: there is a locus on which (x−1)y isn’t
+effective Cartier, but it disappears if we enforce x = 0 ﬁrst. The problem is one of
+“nonlocality” — “near” x = y = z = 0 there is no problem. This may motivate
+the fact that in the (Noetherian) local situation, this problem disappears. We now
+make this precise.
+
+
+[[page 243]]
+November 18, 2017 draft
+243
+FIGURE 8.5. Order matters in a regular sequence (in the “non-
+local” situation), for silly reasons
+8.4.6. Theorem. — Suppose (A, m) is a Noetherian local ring, and M is a ﬁnitely
+generated A-module. Then any M-regular sequence (x1, . . . , xr) in m remains a regular
+sequence upon any reordering.
+(In [Di], Dieudonn´e gives a half-page example showing that Noetherian hy-
+potheses are necessary in Theorem 8.4.6.)
+Before proving Theorem 8.4.6 (in Exercise 8.4.F), we prove the ﬁrst nontrivial
+case, when r = 2. This discussion is secretly a baby case of the Koszul complex.
+Suppose x, y ∈m, and x, y is an M-regular sequence. Translation: x ∈m is a
+non-zerodivisor on M, and y ∈m is a non-zerodivisor on M/xM.
+Consider the double complex
+(8.4.6.1)
+M
+×(−x)% M
+M
+×y
+7
+×x % M
+×y
+7
+where the bottom left is considered to be in position (0, 0). (The only reason for
+the minus sign in the top row is solely our arbitrary preference for anti-commuting
+rather than commuting squares in §1.7.1, but it really doesn’t matter.)
+We compute the cohomology of the total complex using a (simple) spectral
+sequence, beginning with the rightward orientation. (The gratuitous use of spec-
+tral sequences here, as in many of our other applications, is overkill; we do this
+partially in order to get practice with the machine.) On the ﬁrst page, we have
+(0 : (x))
+M/xM
+(0 : (x))
+×y
+7
+M/xM
+×y
+7
+The entries (0 : (x)) in the ﬁrst column are 0, as x is a non-zerodivisor on M. Taking
+homology in the vertical direction to obtain the second page, we ﬁnd
+(8.4.6.2)
+0
+M/(x, y)M
+0
+0
+
+
+[[page 244]]
+244
+The Rising Sea: Foundations of Algebraic Geometry
+using the fact that y is a non-zerodivisor on M/xM. The sequence clearly con-
+verges here. Thus the original double complex (8.4.6.1) only has nonzero cohomol-
+ogy in degree 2, where it is M/(x, y)M.
+Now we run the spectral sequence on (8.4.6.1) using the upward orientation.
+The ﬁrst page of the sequence is:
+M/yM
+×(−x)% M/yM
+(0 : (y))
+×x % (0 : (y))
+The sequence must converge to (8.4.6.2) after the next step. From the top row, we
+see that multiplication by x must be injective on M/yM, so x is a non-zerodivisor
+on M/yM. From the bottom row, multiplication by x gives an isomorphism of
+(0 : (y)) with itself. As x ∈m, by version 2 of Nakayama’s Lemma (Lemma 7.2.9),
+this implies that (0 : (y)) = 0, so y is a non-zerodivisor on M. Thus we have shown
+that y, x is a regular sequence on M — the r = 2 case of Theorem 8.4.6.
+8.4.F. EASY EXERCISE.
+Prove Theorem 8.4.6. (Hint: show it ﬁrst in the case of
+a reordering where only two adjacent xi are swapped, using the r = 2 case just
+discussed.) Where are the Noetherian hypotheses used?
+8.4.7. Regular embeddings.
+Suppose π: X "→Y is a locally closed embedding. We say that π is a regular
+embedding (of codimension r) at a point p ∈X if in the local ring OY,p, the ideal
+of X is generated by a regular sequence (of length r). We say that π is a regular
+embedding (of codimension r) if it is a regular embedding (of codimension r) at
+all p ∈X. (Another reasonable name for a regular embedding might be “local
+complete intersection”. Unfortunately, “local complete intersection morphism”,
+or “lci morphism”, is already used for a related notion, see [Stacks, tag 068E].)
+Our terminology uses the word “codimension”, which we have not deﬁned as
+a word on its own. The reason for using this word will become clearer once you
+meet Krull’s Principal Ideal Theorem 11.3.3 and Krull’s Height Theorem 11.3.7.
+8.4.G. EXERCISE (THE CONDITION OF A LOCALLY CLOSED EMBEDDING BEING A
+REGULAR EMBEDDING IS OPEN). Show that if a locally closed embedding π: X "→
+Y of locally Noetherian schemes is a regular embedding at p, then it is a regular
+embedding in some open neighborhood of p in X. Hint: reduce to the case where
+π is a closed embedding, and then where Y (hence X) is afﬁne — say Y = Spec B,
+X = Spec B/I, and p = [p] — and there are f1, . . . , fr such that in OY,p, the images
+of the fi are a regular sequence generating Ip. We wish to show that (f1, . . . , fr) = I
+“in an open neighborhood of p”. Prove the following fact in algebra: if I and J are
+ideals of a Noetherian ring A, and p ⊂A is a prime ideal such that Ip = Jp, show
+that there exists a ∈A \ p such that Ia = Ja in Aa. To do this, show that it sufﬁces
+to consider the special case I ⊂J, by considering I ∩J and J instead of I and J. To
+show this special case, let K = J/I, a ﬁnitely generated module, and show that if
+Kp = 0 then Ka = 0 for some a ∈A \ p.
+Hence if X is quasicompact, then to check that a closed embedding π is a regu-
+lar embedding it sufﬁces to check at closed points of X.
+
+
+[[page 245]]
+November 18, 2017 draft
+245
+Exercise 12.1.F(b) will show that not all closed embeddings are regular embed-
+dings.
+8.4.H. EXERCISE.
+Show that a closed embedding X "→Y of locally Noetherian
+schemes is a regular embedding of codimension 1 if and only if X is an effective
+Cartier divisor on Y. Unimportant remark: the Noetherian hypotheses can be re-
+placed by requiring OY to be coherent, and essentially the same argument applies.
+It is interesting to note that “effective Cartier divisor” implies “regular embedding
+of codimension 1” always, but that the converse argument requires Noetherian(-
+like) assumptions. (See [MO129242] for a counterexample to the converse.)
+8.4.8. Deﬁnition.
+A codimension r complete intersection in a scheme Y is a
+closed subscheme X that can be written as the scheme-theoretic intersection of r
+effective Cartier divisors D1, ..., Dr, such that at every point p ∈X, the equa-
+tions corresponding to D1, ..., Dr form a regular sequence. The phrase complete
+intersection means “codimension r complete intersection for some r”.
+
+
+[[page 246]]

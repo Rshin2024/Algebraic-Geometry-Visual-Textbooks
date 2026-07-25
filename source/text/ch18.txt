@@ -1,0 +1,2434 @@
+# Cech cohomology of quasicoherent sheaves  (pages 465-504)
+
+[[page 465]]
+CHAPTER 18
+ˇCech cohomology of quasicoherent sheaves
+This topic is surprisingly simple and elegant. You may think cohomology
+must be complicated, and that this is why it appears so late in the book. But you
+will see that we need very little background. After deﬁning schemes, we could
+have immediately deﬁned quasicoherent sheaves, and then deﬁned cohomology,
+and veriﬁed that it had many useful properties.
+18.1 (Desired) properties of cohomology
+Rather than immediately deﬁning cohomology of quasicoherent sheaves, we
+ﬁrst discuss why we care, and what properties it should have.
+As Γ(X, ·) is a left-exact functor, if 0 →F →G →H →0 is a short exact
+sequence of quasicoherent sheaves on a scheme X, then
+0 →F(X) →G (X) →H (X)
+is exact. We dream that this sequence continues to the right, giving a long exact
+sequence. More explicitly, there should be some covariant functors Hi (i ≥0) from
+quasicoherent sheaves on X to groups such that H0 is the global section functor Γ,
+and so that there is a “long exact sequence in cohomology”.
+(18.1.0.1)
+0
+% H0(X, F)
+% H0(X, G )
+% H0(X, H )
+% H1(X, F)
+% H1(X, G )
+% H1(X, H )
+% · · ·
+(In general, whenever we see a left-exact or right-exact functor, we should hope
+for this, and in good cases our dreams will come true. The machinery behind this
+usually involves derived functors, which we will discuss in Chapter 23.)
+Before deﬁning cohomology groups of quasicoherent sheaves explicitly, we
+ﬁrst describe their important properties, which are in some ways more important
+than the formal deﬁnition. The boxed properties will be the important ones.
+Suppose X is a separated and quasicompact A-scheme. For each quasicoherent
+sheaf F on X, we will deﬁne A-modules Hi(X, F). In particular, if A = k, they are
+k-vector spaces. In this case, we deﬁne hi(X, F) = dimk Hi(X, F) (where k is left
+implicit on the left side).
+(i) Each Hi is a covariant functor QCohX →ModA .
+465
+
+
+[[page 466]]
+466
+The Rising Sea: Foundations of Algebraic Geometry
+(ii) The functor H0 is identiﬁed with functor Γ:
+H0(X, F) = Γ(X, F), and
+the covariance of (i) for i = 0 is just the usual covariance for Γ (F →G induces
+Γ(X, F) →Γ(X, G )).
+(iii) If 0 →F →G →H →0 is a short exact sequence of quasicoherent
+sheaves on X, then we have a long exact sequence (18.1.0.1). The maps Hi(X, F) →
+Hi(X, G ) come from covariance, and similarly for Hi(X, G ) →Hi(X, H ). The con-
+necting homomorphisms Hi(X, H ) →Hi+1(X, F) will have to be deﬁned.
+(iv) If π: X →Y is any morphism of quasicompact separated A-schemes, and
+F is a quasicoherent sheaf on X, then there is a natural morphism Hi(Y, π∗F) →Hi(X, F)
+extending Γ(Y, π∗F) →Γ(X, F). (Note that π is quasicompact and separated
+by the Cancellation Theorem 10.1.19 for quasicompact and separated morphisms,
+taking Z = Spec A in the statement of the Cancellation Theorem, so π∗F is in-
+deed a quasicoherent sheaf by Exercise 13.3.F.) We will later see this as part of a
+larger story, the Leray spectral sequence (Theorem 23.4.5). If G is a quasicoherent
+sheaf on Y, then setting F := π∗G and using the adjunction map G →π∗π∗G
+and covariance of (ii) gives a natural pullback map Hi(Y, G ) →Hi(X, π∗G ) (via
+Hi(Y, G ) →Hi(Y, π∗π∗G ) →Hi(X, π∗G )) extending Γ(Y, G ) →Γ(X, π∗G ). In this
+way, Hi is a “contravariant functor in the space”.
+(v) If π: X →Y is an afﬁne morphism, and F is a quasicoherent sheaf on X,
+the natural map of (iv) is an isomorphism:
+Hi(Y, π∗F)
+∼
+% Hi(X, F) . When
+π is a closed embedding and Y = PN
+A, this isomorphism translates calculations on
+arbitrary projective A-schemes to calculations on PN
+A.
+(vi) (afﬁne cover cohomology vanishing) If X can be covered by n afﬁne open sets,
+then Hi(X, F) = 0 for i ≥n for all F. In particular, on afﬁne schemes, all higher
+(i > 0) quasicoherent cohomology groups vanish. The vanishing of H1 in this case,
+along with the long exact sequence (iii) implies that Γ is an exact functor for quasi-
+coherent sheaves on afﬁne schemes, something we already knew (Exercise 13.4.A).
+It is also true that if dim X = n, then Hi(X, F) = 0 for all i > n and for all F (di-
+mensional cohomology vanishing). We will prove this for projective A-schemes
+(Theorem 18.2.6) and even quasiprojective A-schemes (Exercise 22.4.T). See §18.2.7
+for discussion of the general case.
+18.1.1. Side Remark: the cohomological criterion for afﬁneness. The converse to “afﬁne
+cover cohomology vanishing” (vi) in the case when n = 1 is Serre’s cohomological
+criterion for afﬁneness, [GW, Thm. 12.35]: any quasicompact quasiseparated scheme
+X, such that Hi(X, F) = 0 for all i > 0 and all quasicoherent F, must be afﬁne. (In
+fact, it sufﬁces that H1 of every quasicoherent sheaf of ideals vanishes.) We will
+not use this, and thus will not prove it.
+18.1.2. Let’s get back to our list.
+(vii) The functor Hi behaves well under direct sums, and more generally un-
+der ﬁltered colimits: Hi(X, lim
+−→Fj) = lim
+−→Hi(X, Fj).
+(viii) We will also identify the cohomology of all O(m) on Pn
+A:
+18.1.3. Theorem. —
+
+
+[[page 467]]
+November 18, 2017 draft
+467
+• H0(Pn
+A, OPn
+A(m)) is a free A-module of rank
+)n+m
+m
+*
+if m ≥0.
+• Hn(Pn
+A, OPn
+A(m)) is a free A-module of rank
+)
+−m−1
+−n−m−1
+*
+if m ≤−n −1.
+• Hi(Pn
+A, OPn
+A(m)) = 0 otherwise.
+We have already shown the ﬁrst statement in Essential Exercise 14.1.C.
+Theorem 18.1.3 has a number of features that will be the ﬁrst appearances of
+facts that we will prove later.
+• The cohomology of these bundles vanish in degree above n ((vi) above,
+“afﬁne cover cohomology vanishing”)
+• These cohomology groups are always ﬁnitely generated A-modules. This
+will be true for all coherent sheaves on projective A-schemes (Theorem 18.1.4(i)),
+and indeed (with more work) on proper A-schemes (Grothendieck’s Co-
+herence Theorem 18.9.1).
+• The top cohomology group vanishes for m > −n −1. (We will later see
+this as an example of Kodaira vanishing, see §21.5.7.)
+• The top cohomology group is one-dimensional for m = −n −1 if A = k.
+This is the ﬁrst appearance of the dualizing sheaf.
+• There is a natural duality
+Hi(Pn, O(m)) × Hn−i(Pn, O(−n −1 −m)) →Hn(Pn, O(−n −1))
+This is the ﬁrst appearance of Serre duality. (For the case n = 1, see Exam-
+ple 18.5.4.)
+• The alternating sum ,(−1)ihi(Pn, O(m)) is a polynomial in m. This is a
+ﬁrst example of a Hilbert polynomial.
+Before proving these facts, let’s ﬁrst use them to prove interesting things, as
+motivation.
+By Theorem 15.3.1, for any coherent sheaf F on Pn
+A we can ﬁnd a surjection
+O(m)⊕j →F, which yields the exact sequence
+(18.1.3.1)
+0 →G →O(m)⊕j →F →0
+for some coherent sheaf G . We can use this to prove the following.
+18.1.4. Theorem. — (i) For any coherent sheaf F on a projective A-scheme X where A
+is Noetherian, Hi(X, F) is a coherent (ﬁnitely generated) A-module.
+(ii) (Serre vanishing) Furthermore, for m ≫0, Hi(X, F(m)) = 0 for all i > 0 (even
+without Noetherian hypotheses).
+(A slightly fancier version of Serre vanishing will be given in Theorem 18.8.G.)
+Proof. Because cohomology of a closed scheme can be computed on the ambient
+space ((v) above), we may immediately reduce to the case X = Pn
+A.
+
+
+[[page 468]]
+468
+The Rising Sea: Foundations of Algebraic Geometry
+(i) Consider the long exact sequence:
+0
+% H0(Pn
+A, G )
+% H0(Pn
+A, O(m)⊕j)
+% H0(Pn
+A, F)
+%
+H1(Pn
+A, G )
+% H1(Pn
+A, O(m)⊕j)
+% H1(Pn
+A, F)
+% · · ·
+· · ·
+% Hn−1(Pn
+A, G )
+% Hn−1(Pn
+A, O(m)⊕j)
+% Hn−1(Pn
+A, F)
+%
+Hn(Pn
+A, G )
+% Hn(Pn
+A, O(m)⊕j)
+% Hn(Pn
+A, F)
+% 0
+The exact sequence ends here because Pn
+A is covered by n + 1 afﬁne open sets ((vi)
+above, “afﬁne cover cohomology vanishing”). Then Hn(Pn
+A, O(m)⊕j) is ﬁnitely
+generated by Theorem 18.1.3, hence Hn(Pn
+A, F) is ﬁnitely generated for all coher-
+ent sheaves F. Hence in particular, Hn(Pn
+A, G ) is ﬁnitely generated. As Hn−1(Pn
+A, O(m)⊕j)
+is ﬁnitely generated, and Hn(Pn
+A, G ) is too, we have that Hn−1(Pn
+A, F) is ﬁnitely
+generated for all coherent sheaves F. We continue inductively downwards.
+(ii) Twist (18.1.3.1) by O(N) for N ≫0. Then
+Hn(Pn
+A, O(m + N)⊕j) = ⊕jHn(Pn
+A, O(m + N)) = 0
+(by (vii) above), so Hn(Pn
+A, F(N)) = 0. Translation: for any coherent sheaf, its top
+cohomology vanishes once you twist by O(N) for N sufﬁciently large. Hence this
+is true for G as well. Hence from the long exact sequence, Hn−1(Pn
+A, F(N)) = 0
+for N ≫0. As in (i), we induct downwards, until we get that H1(Pn
+A, F(N)) = 0.
+(The induction stops here, as it is not true that H0(Pn
+A, O(m + N)⊕j) = 0 for large
+N — quite the opposite.)
+□
+In particular, we have proved the following, that we would have cared about
+even before we knew about cohomology.
+18.1.5. Corollary. — Any projective k-scheme has a ﬁnite-dimensional space of global
+sections. More generally, if A is Noetherian and F is a coherent sheaf on a projective
+A-scheme, then H0(X, F) is a coherent A-module.
+(We will generalize this in Theorem 18.8.1.) I want to emphasize how remark-
+able this proof is. It is a question about global sections, i.e., H0, which we think
+of as the most down to earth cohomology group, yet the proof is by downward
+induction for Hn, starting with n large.
+Corollary 18.1.5 is true more generally for proper k-schemes, not just projec-
+tive k-schemes (Grothendieck’s Coherence Theorem 18.9.1).
+Here are some important consequences. They can also be shown directly, with-
+out the use of cohomology, but with much more elbow grease.
+18.1.6.
+As a partial converse, if h0(X, OX) = 1, then X is connected (why?), but
+need not be reduced: witness the subscheme in P2 cut out by x2 = 0. (For experts:
+the geometrically connected hypothesis is necessary, as X = Spec C is a projective
+integral R-scheme, with h0(X, OX) = 2. Similarly, a nontrivial purely inseparable
+
+
+[[page 469]]
+November 18, 2017 draft
+469
+ﬁeld extension can be used to show that the geometrically reduced hypothesis is
+also necessary.)
+18.1.A. CRUCIAL EXERCISE (PUSHFORWARDS OF COHERENT SHEAVES BY PROJEC-
+TIVE MORPHISMS ARE COHERENT).
+Suppose π: X →Y is a projective morphism
+of locally Noetherian schemes. Show that the pushforward of a coherent sheaf
+on X is a coherent sheaf on Y. (See Grothendieck’s Coherence Theorems 18.8.1
+and 18.9.1 for generalizations.)
+Finite morphisms are afﬁne (from the deﬁnition) and projective (17.3.C). We
+can now show that this is a characterization of ﬁniteness.
+18.1.7. Corollary. — Suppose Y is locally Noetherian. Then a morphism π: X →Y is
+projective and afﬁne if and only if π is ﬁnite.
+We will see in Exercise 18.9.A that the projective hypotheses can be relaxed to
+proper.
+Proof. We already know that ﬁnite morphisms are afﬁne (by deﬁnition) and projec-
+tive (Exercise 17.3.C), so we show the converse. Suppose π is projective and afﬁne.
+By Exercise 18.1.A, π∗OX is coherent and hence ﬁnite type.
+□
+The following result was promised in §17.3.5, and has a number of useful con-
+sequences.
+18.1.8. Theorem (projective + ﬁnite ﬁbers = ﬁnite). — Suppose π: X →Y with Y
+Noetherian. Then π is projective and has ﬁnite ﬁbers if and only if it is ﬁnite. Equivalently,
+π is projective and quasiﬁnite if and only if it is ﬁnite.
+(Recall that quasiﬁnite = ﬁnite ﬁbers + ﬁnite type. But projective includes ﬁnite
+type.) It is true more generally that (with Noetherian hypotheses) proper + ﬁnite
+ﬁbers = ﬁnite, see Theorem 29.6.2.
+Proof. We show π is ﬁnite near a point q ∈Y. Fix an afﬁne open neighborhood
+Spec A of q in Y. Pick a hypersurface H in Pn
+A missing the preimage of q, so H ∩X
+is closed. Let H′ = π(H ∩X), which is closed in Spec A, and doesn’t contain q. Let
+U = Spec A −H′, which is an open set containing q. Then above U, π is projective
+and afﬁne, so we are done by Corollary 18.1.7.
+□
+A similar trick was used in the proof of the Rigidity Lemma 10.3.12.
+18.1.B. EXERCISE (UPPER SEMICONTINUITY OF FIBER DIMENSION ON THE TARGET,
+FOR PROJECTIVE MORPHISMS).
+Use a similar argument as in Theorem 18.1.8
+to prove upper semicontinuity of ﬁber dimension of projective morphisms: suppose
+π: X →Y is a projective morphism where Y is locally Noetherian (or more gen-
+erally OY is coherent over itself). Show that {q ∈Y : dim π−1(q) > k} is a Zariski-
+closed subset of Y. In other words, the dimension of the ﬁber “jumps over Zariski-
+closed subsets” of the target. (You can interpret the case k = −1 as the fact that
+projective morphisms are closed, which is basically the Fundamental Theorem of
+Elimination Theory 7.4.7, cf. §17.3.4.) This exercise is rather important for having a
+sense of how projective morphisms behave. (The case of varieties was done earlier,
+in Theorem 11.4.2(b). This approach is much simpler.)
+
+
+[[page 470]]
+470
+The Rising Sea: Foundations of Algebraic Geometry
+The ﬁnal exercise of the section is on a different theme.
+18.1.C. EXERCISE.
+Suppose 0 →F →G →H →0 is an exact sequence of
+quasicoherent sheaves on X, projective over A, with F coherent. Show that for
+n ≫0,
+0 →H0(X, F(n)) →H0(X, G (n)) →H0(X, H (n)) →0
+is also exact. (Hint: for n ≫0, H1(X, F(n)) = 0.)
+18.2 Deﬁnitions and proofs of key properties
+This section could be read much later; the facts we will use are all stated in
+the previous section. However, the arguments are not complicated, so you want
+to read this right away. As you read this, you should go back and check off all the
+facts in the previous section, to assure yourself that you understand everything
+promised.
+18.2.1. ˇCech cohomology.
+ˇCech cohomology in general settings is deﬁned using
+a limit over ﬁner and ﬁner covers of a space. In our algebro-geometric setting, the
+situation is much cleaner, and we can use a single cover.
+Suppose X is quasicompact and separated, which is true for example if X is
+quasiprojective over A. In particular, X may be covered by a ﬁnite number of
+afﬁne open sets, and the intersection of any two afﬁne open sets is also an afﬁne
+open set (by separatedness, Proposition 10.1.8). We will use quasicompactness and
+separatedness only in order to ensure these two nice properties.
+Suppose F is a quasicoherent sheaf, and U = {Ui}n
+i=1 is a ﬁnite collection of
+afﬁne open sets covering X. For I ⊂{1, . . . , n} deﬁne UI = ∩i∈IUi, which is afﬁne
+by the separated hypothesis. (Here is a strong analogy for those who have seen
+cohomology in other contexts: cover a topological space X with a ﬁnite number
+of open sets Ui, such that all intersections ∩i∈IUi are contractible.) Consider the
+ˇCech complex
+(18.2.1.1)
+0 →
+&
+|I| = 1
+I ⊂{1, . . . , n}
+F(UI) →· · · →
+&
+|I| = i
+I ⊂{1, . . . , n}
+F(UI) →
+&
+|I| = i + 1
+I ⊂{1, . . . , n}
+F(UI) →· · · .
+The maps are deﬁned as follows. The map from F(UI) →F(UJ) is 0 unless I ⊂J,
+i.e., J = I ∪{j}. If j is the kth element of J, then the map is (−1)k−1 times the
+restriction map resUI,UJ.
+18.2.A. EASY EXERCISE (FOR THOSE WHO HAVEN’T SEEN ANYTHING LIKE THE
+ˇCECH COMPLEX BEFORE). Show that the ˇCech complex is indeed a complex, i.e.,
+that the composition of two consecutive arrows is 0.
+Deﬁne Hi
+U (X, F) to be the ith cohomology group of the complex (18.2.1.1).
+(The indexing starts with i = 0.) Note that if X is an A-scheme, then Hi
+U (X, F) is
+an A-module. We have almost succeeded in deﬁning the ˇCech cohomology group
+
+
+[[page 471]]
+November 18, 2017 draft
+471
+Hi, except our deﬁnition a priori depends on a choice of a cover U . Note that
+Hi
+U (X, ·) is clearly a covariant functor QCohX →ModA.
+18.2.B. EASY EXERCISE.
+Identify H0
+U (X, F) with Γ(X, F). (Hint: use the sheaf
+axioms for F.)
+18.2.C. EXERCISE. Suppose
+(18.2.1.2)
+0 →F →G →H →0
+is a short exact sequence of sheaves of abelian groups on a topological space, and
+U is a ﬁnite open cover such that on any intersection UI of open subsets in U , the
+map Γ(UI, G ) →Γ(UI, H ) is surjective. Show that we get a “long exact sequence
+of cohomology for Hi
+U ” (where we take the same deﬁnition of Hi
+U ). In our situa-
+tion, where X is a quasicompact separated A-scheme, and (18.2.1.2) is a short exact
+sequence of quasicoherent sheaves on X, show that we get a long exact sequence
+for the A-modules Hi
+U .
+In the proof of Theorems 18.2.4 and 18.8.1, we will make use of the fact that
+your construction of the connecting homomorphism will “commute with localiza-
+tion of A”. More precisely, we will need the following.
+18.2.D. EXERCISE. Suppose we are given a short exact sequence (18.2.1.2) of quasi-
+coherent sheaves on a quasicompact separated A-scheme π: X →Spec A, a cover
+U of X by afﬁne open sets, and some f ∈A. The restriction of the sets of U
+to Xf yields an afﬁne open cover U ′ of Xf = π−1(D(f)). Identify the long exact
+sequence associated to (18.2.1.2) using Hi
+U , localized at f, with the long exact se-
+quence associated to the restriction of (18.2.1.2) to Xf, using the afﬁne open cover
+U ′. (First check that the maps such as Hi
+U (F) →Hi
+U (G ) given by covariance
+“commute with localization”, and then check that the connecting homomorphisms
+do as well.)
+18.2.2. Theorem/Deﬁnition. — Our standing assumption is that X is quasicompact
+and separated. Hi
+U (X, F) is independent of the choice of (ﬁnite) cover {Ui}. More pre-
+cisely, for any two covers {Ui} ⊂{Vi}, the maps Hi
+{Vi}(X, F) →Hi
+{Ui}(X, F) induced
+by the natural map of ˇCech complexes (18.2.1.1) are isomorphisms. Deﬁne the ˇCech co-
+homology group Hi(X, F) to be this group.
+If you are unsure of what the “natural map of ˇCech complexes” is, by (18.2.3.1)
+it should become clear.
+18.2.3. For experts: maps of complexes inducing isomorphisms on cohomology
+groups are called quasiisomorphisms. We are actually getting a ﬁner invariant
+than cohomology out of this construction; we are getting an element of the derived
+category of A-modules.
+Proof. We need only prove the result when |{Vi}| = |{Ui}| + 1. We will show that
+if {Ui}1≤i≤n is a cover of X, and U0 is any other afﬁne open set, then the map
+
+
+[[page 472]]
+472
+The Rising Sea: Foundations of Algebraic Geometry
+Hi
+{Ui}0≤i≤n(X, F) →Hi
+{Ui}1≤i≤n(X, F) is an isomorphism. Consider the exact se-
+quence of complexes
+(18.2.3.1)
+0
+"
+0
+"
+0
+"
+· · ·
+% "
+|I| = i −1
+0 ∈I
+F(UI)
+%
+"
+"
+|I| = i
+0 ∈I
+F(UI)
+%
+"
+"
+|I| = i + 1
+0 ∈I
+F(UI)
+%
+"
+· · ·
+· · ·
+% "
+|I| = i −1 F(UI)
+%
+"
+"
+|I| = i F(UI)
+%
+"
+"
+|I| = i + 1 F(UI)
+%
+"
+· · ·
+· · ·
+% "
+|I| = i −1
+0 /∈I
+F(UI)
+%
+"
+"
+|I| = i
+0 /∈I
+F(UI)
+%
+"
+"
+|I| = i + 1
+0 /∈I
+F(UI)
+%
+"
+· · ·
+0
+0
+0
+Throughout, I ⊂{0, . . . , n}. The bottom two rows are ˇCech complexes with respect
+to two covers, and the map between them induces the desired map on cohomology.
+We get a long exact sequence of cohomology from this short exact sequence of
+complexes (Exercise 1.6.C). Thus we wish to show that the top row is exact and
+thus has vanishing cohomology. (Note that U0 ∩Uj is afﬁne by our separatedness
+hypothesis, Proposition 10.1.8.) But the ith cohomology of the top row is precisely
+Hi−1
+{Uj∩U0}j>0(U0, F) except at step 0, where we get 0 (because the complex starts
+off 0 →F(U0) →"n
+j=1 F(U0 ∩Uj)). So it sufﬁces to show that higher ˇCech
+groups of afﬁne schemes are 0. Hence we are done by the following result.
+□
+18.2.4. Theorem. — The higher ˇCech cohomology Hi
+U (X, F) of an afﬁne A-scheme X
+vanishes (for any afﬁne cover U , i > 0, and quasicoherent F).
+This is another “partition of unity” argument, in the spirit of the proof of The-
+orem 4.1.2.
+Proof. (The following argument can be made shorter using spectral sequences,
+but we avoid them for the sake of clarity.) We want to show that the “extended”
+complex
+(18.2.4.1)
+0 →F(X) →
+&
+|I|=1
+F(UI) →
+&
+|I|=2
+F(UI) →· · ·
+(where the global sections F(X) have been appended to the start) has no cohomol-
+ogy, i.e., is exact. We do this with a trick.
+
+
+[[page 473]]
+November 18, 2017 draft
+473
+Suppose ﬁrst that some Ui, say U0, is X. Then the complex is the middle row
+of the following short exact sequence of complexes.
+(18.2.4.2)
+0
+% 0
+%
+"
+"
+|I|=1,0∈I F(UI)
+%
+"
+"
+|I|=2,0∈I F(UI)
+%
+"
+· · ·
+0
+% F(X)
+%
+"
+"
+|I|=1 F(UI)
+%
+"
+"
+|I|=2 F(UI)
+%
+"
+· · ·
+0
+% F(X)
+% "
+|I|=1,0/
+∈I F(UI)
+% "
+|I|=2,0/
+∈I F(UI)
+% · · ·
+The top row is the same as the bottom row, slid over by 1. The corresponding long
+exact sequence of cohomology shows that the central row has vanishing cohomol-
+ogy. (You should show that the “connecting homomorphism” on cohomology is
+indeed an isomorphism.) This might remind you of the mapping cone construction
+(Exercise 1.7.E).
+We next prove the general case by sleight of hand. Say X = Spec R. We wish
+to show that the complex of A-modules (18.2.4.1) is exact. It is also a complex of R-
+modules, so we wish to show that the complex of R-modules (18.2.4.1) is exact. To
+show that it is exact, it sufﬁces to show that for a cover of Spec R by distinguished
+open sets D(fi) (1 ≤i ≤r) (i.e., (f1, . . . , fr) = 1 in R) the complex is exact. (Trans-
+lation: exactness of a sequence of sheaves may be checked locally.) We choose a
+cover so that each D(fi) is contained in some Uj = Spec Aj. Consider the complex
+localized at fi. As
+Γ(Spec A, F)fi = Γ(Spec(Aj)fi, F)
+(by quasicoherence of F, Exercise 13.3.D), as Uj ∩D(fi) = D(fi), we are in the
+situation where one of the Ui’s is X, so we are done.
+□
+We have now proved properties (i)–(iii) of the previous section. The “afﬁne
+cover cohomology vanishing” property (vi) is also straightforward: if X is covered
+by n afﬁne open sets, use these as the cover U , and notice that the ˇCech complex
+ends by the nth step.
+18.2.E. EXERCISE (PROPERTY (v)).
+Suppose π: X →Y is an afﬁne morphism,
+and Y is a quasicompact and separated A-scheme (and hence X is too, as afﬁne
+morphisms are both quasicompact and separated). If F is a quasicoherent sheaf
+on X, describe a natural isomorphism Hi(Y, π∗F) ∼= Hi(X, F). (Hint: if U is an
+afﬁne cover of Y, “π−1(U )” is an afﬁne cover of X. Use these covers to compute
+the cohomology of F.)
+18.2.F. EXERCISE (PROPERTY (iv)).
+Suppose π: X →Y is any quasicompact sepa-
+rated morphism, F is a quasicoherent sheaf on X, and Y is a quasicompact sepa-
+rated A-scheme. The hypotheses on π ensure that π∗F is a quasicoherent sheaf on
+Y. Describe a natural morphism Hi(Y, π∗F) →Hi(X, F) extending Γ(Y, π∗F) →
+Γ(X, F). (Aside: this morphism is an isomorphism for i = 0, but need not be an
+isomorphism for higher i: consider i = 1, X = P1
+k, F = O(−2), and let Y be a point
+Spec k.)
+
+
+[[page 474]]
+474
+The Rising Sea: Foundations of Algebraic Geometry
+18.2.G. EXERCISE. Prove Property (vii) of the previous section. (This can be done
+by hand. Hint: in the category of modules over a ring, taking the colimit over a
+ﬁltered sets is an exact functor, §1.6.12.)
+We have now proved all of the properties of the previous section, except for
+(viii), which we will get to in §18.3.
+18.2.5. Useful facts about cohomology for k-schemes.
+18.2.H. EXERCISE (COHOMOLOGY AND CHANGE OF BASE FIELD). Suppose X is a
+quasicompact separated k-scheme, and F is a quasicoherent sheaf on X. Give an
+isomorphism
+Hi(X, F) ⊗k K ∼= Hi(X ×Spec k Spec K, F ⊗k K)
+for all i, where K/k is any ﬁeld extension. Here F ⊗k K means the pullback of F
+to X ×Spec k Spec K. Hence hi(X, F) = hi(X ×Spec k Spec K, F ⊗k K). If i = 0 (tak-
+ing H0 = Γ), show the result without the quasicompact and separated hypotheses.
+(This is useful for relating facts about k-schemes to facts about schemes over alge-
+braically closed ﬁelds. Your proof might use vector spaces — i.e., linear algebra
+— in a fundamental way. If it doesn’t, you may prove something more general, if
+k →K is replaced by a ﬂat ring map B →A. Recall that B →A is ﬂat if ⊗BA is an
+exact functor ModB →ModA. A hint for this harder exercise: the FHHF Theorem,
+Exercise 1.6.H. See Exercise 18.8.B(b) for the next generalization of this.)
+18.2.I. EXERCISE (BASE-POINT-FREENESS IS INDEPENDENT OF EXTENSION OF BASE
+FIELD).
+Suppose X is a scheme over a ﬁeld k, L is an invertible sheaf on X, and
+K/k is a ﬁeld extension. Show that L is base-point-free if and only if its pullback
+to X ×Spec k Spec K is base-point-free. (Hint: Exercise 18.2.H with i = 0 implies that
+a basis of sections of L over k becomes, after tensoring with K, a basis of sections
+of L ⊗k K.)
+18.2.6. Theorem (dimensional cohomology vanishing for quasicoherent sheaves
+on projective k-schemes). — Suppose X is a projective k-scheme, and F is a quasico-
+herent sheaf on X. Then Hi(X, F) = 0 for i > dim X.
+In other words, cohomology vanishes above the dimension of X.
+Proof. Suppose X "→PN, and let n = dim X. We show that X may be covered by
+n + 1 afﬁne open sets. Exercise 11.3.C shows that there are n + 1 effective Cartier
+divisors on PN such that their complements U0, . . . , Un cover X. Then Ui is afﬁne,
+so Ui ∩X is afﬁne, and thus we have covered X with n + 1 afﬁne open sets.
+□
+(It turns out that n + 1 afﬁne open sets are always necessary. One way of
+proving this is by showing that the complement of a dense afﬁne open subset is
+always pure codimension 1, see for example [RV, Lem. 2.3].)
+18.2.7. ⋆Dimensional cohomology vanishing more generally.
+Using the the-
+ory of blowing up, Theorem 18.2.6 can be extended to quasiprojective k-schemes,
+see §22.4.15. Dimensional cohomology vanishing is even true in much greater
+generality. To state it, we need to deﬁne cohomology with the more general ma-
+chinery of derived functors (Chapter 23). If X is a Noetherian topological space
+(§3.6.14) and F is any sheaf of abelian groups on X, we have Hi(X, F) = 0 for all
+
+
+[[page 475]]
+November 18, 2017 draft
+475
+i > dim X. (Grothendieck sketches his elegant proof in [GrS, p. 29-30]; see [Ha1,
+Theorem III.2.7] for a more detailed explanation.) In particular, if X is a k-variety of
+dimension n, we always have dimensional cohomology vanishing, even for crazy
+varieties that can’t be covered with n + 1 afﬁne open subsets (see §22.4.15).
+18.2.8. The K¨unneth formula.
+Suppose X and Y are quasicompact separated k-schemes, and F and G are
+quasicoherent sheaves on X and Y respectively. Let πx : X ×k Y →X and πY : X ×k
+Y →Y be the two projections. Recall the deﬁnition F ⊠G := π∗
+XF ⊗π∗
+YG (§16.4.8).
+Then we have an isomorphism
+Hm(X ×k Y, F ⊠G ) ∼= ⊕p+q=mHp(X, F) ⊗k Hq(Y, G ).
+To show this, choose afﬁne covers of X and Y, and produce the ˇCech complexes
+for F and G . Show that the tensor product of these two complexes (the total
+complex associated to the double complex) is the ˇCech complex for F ⊠G (with
+respect to the products of the afﬁne covers of X and Y). Finally, show that the
+cohomology of the tensor product of two complexes over k is the tensor products
+of the cohomologies, a result known as the Eilenberg-Zilber Theorem.
+18.2.9. The cup product. The cup product in ˇCech cohomology can be deﬁned in
+a simple way; see [Liu, Exer. 2.17] for a particularly elegant description. We will
+not need this construction.
+18.3 Cohomology of line bundles on projective space
+We now ﬁnally prove the last promised basic fact about cohomology, property
+(viii) of §18.1, Theorem 18.1.3, on the cohomology of line bundles on projective
+space. More correctly, we will do one case and you will do the rest.
+We begin with a warm-up that will let you (implicitly) see some of the struc-
+ture that will arise in the proof. It also gives good practice in computing cohomol-
+ogy groups.
+18.3.A. EXERCISE.
+Compute the cohomology groups Hi(A2
+k \ {(0, 0)}, O). (Hint:
+the case i = 0 was done in Example 4.4.1. The case i > 1 is clear from “afﬁne cover
+cohomology vanishing”, property (vi) above.) In particular, show that H1(A2
+k \
+{(0, 0)}, O) ̸= 0, and thus give another proof (see §4.4.3) of the fact that A2
+k \ {(0, 0)}
+is not afﬁne. (Cf. Serre’s cohomological criterion for afﬁneness, Remark 18.1.1.)
+18.3.1. Remark. Essential Exercise 14.1.C and the ensuing discussion showed that
+H0(Pn
+A, OPn
+A(m)) should be interpreted as the homogeneous degree m polynomi-
+als in x0, ..., xn (with A-coefﬁcients). Similarly, Hn(Pn
+A, OPn
+A(m)) should be inter-
+preted as the homogeneous degree m Laurent polynomials in x0, ..., xn, where in
+each monomial, each xi appears with degree at most −1.
+18.3.2. Proof of Theorem 18.1.3.
+We take the standard cover U0 = D(x0), ...,
+Un = D(xn) of Pn
+A.
+18.3.B. EXERCISE (ESSENTIAL FOR THE PROOF OF THEOREM 18.1.3; CF. REMARK 18.3.1
+ABOVE). If I ⊂{0, . . . , n}, then give an isomorphism (of A-modules) of Γ(UI, O(m))
+
+
+[[page 476]]
+476
+The Rising Sea: Foundations of Algebraic Geometry
+with the homogeneous degree m Laurent monomials (in x0, ..., xn, with coef-
+ﬁcients in A) where each xi for i /∈I appears with non-negative degree. Your
+construction should be such that the restriction map Γ(UI, O(m)) →Γ(UJ, O(m))
+(I ⊂J) corresponds to the natural inclusion: a Laurent polynomial in Γ(UI, O(m))
+maps to the same Laurent polynomial in Γ(UJ, O(m)).
+The ˇCech complex for O(m) is the degree m part of
+(18.3.2.1)
+0
+% A[x0, x1, x2, x−1
+0 ] × A[x0, x1, x2, x−1
+1 ] × A[x0, x1, x2, x−1
+2 ]
+%
+A[x0, x1, x2, x−1
+0 , x−1
+1 ] × A[x0, x1, x2, x−1
+1 , x−1
+2 ] × A[x0, x1, x2, x−1
+0 , x−1
+2 ]
+% A[x0, x1, x2, x−1
+0 , x−1
+1 , x−1
+2 ]
+% 0.
+Rather than consider O(m) for each m independently, it is notationally simpler
+to consider them all at once, by considering F = ⊕m∈ZO(m): the ˇCech complex
+for F is (18.3.2.1). It is useful to write which UI corresponds to which factor (see
+(18.3.2.2) below). The maps (from one factor of one term to one factor of the next)
+are all natural inclusions, or negative of natural inclusions, and in particular pre-
+serve degree.
+We extend (18.3.2.1) by replacing the 0 →on the left by 0 →A[x0, x1, x2] →:
+(18.3.2.2)
+H0
+U0 U1 U2
+U012
+0
+% A[x0, x1, x2]
+% · · ·
+% · · ·
+% A[x0, x1, x2, x−1
+0
+, x−1
+1
+x−1
+2
+]
+% 0.
+18.3.C. EXERCISE. Show that if (18.3.2.2) is exact, except that at U012 the cohomol-
+ogy/cokernel is
+x−1
+0 x−1
+1 x−1
+2 A[x−1
+0 , x−1
+1 , x−1
+2 ],
+then Theorem 18.1.3 holds for n = 2. (Hint: Remark 18.3.1.)
+Because the maps in (18.3.2.2) preserve multidegree (degrees of each xi inde-
+pendently), we can study exactness of (18.3.2.2) monomial by monomial.
+The “3 negative exponents” case. Consider ﬁrst the monomial xa0
+0 xa1
+1 xa2
+2 , where
+the exponents ai are all negative. Then (18.3.2.2) in this multidegree is:
+0
+% 0H0
+% 00 × 01 × 02
+% 001 × 012 × 002
+% A012
+% 0.
+Here the subscripts serve only to remind us which “ ˇCech” terms the factors cor-
+respond to. (For example, A012 corresponds to the coefﬁcient of xa0
+0 xa1
+1 xa2
+2
+in
+A[x0, x1, x2, x−1
+0 , x−1
+1 , x−1
+2 ].) Clearly this complex only has (co)homology at the
+U012 spot, as desired.
+The “2 negative exponents” case. Consider next the case where two of the expo-
+nents, say a0 and a1, are negative. Then the complex in this multidegree is
+0
+% 0H0
+% 00 × 01 × 02
+% A01 × 012 × 002
+% A012
+% 0,
+which is clearly exact.
+
+
+[[page 477]]
+November 18, 2017 draft
+477
+The “1 negative exponent” case. We next consider the case where one of the
+exponents, say a0, is negative. Then the complex in this multidegree is
+0
+% 0H0
+% A0 × 01 × 02
+% A01 × 012 × A02
+% A012
+% 0
+With a little thought (paying attention to the signs on the arrows A →A), you
+will see that it is exact. (The subscripts, by reminding us of the subscripts in the
+original ˇCech complex, remind us what signs to take in the maps.)
+The “0 negative exponent” case. Finally, consider the case where none of the
+exponents are negative. Then the complex in this multidegree is
+0
+% AH0
+% A0 × A1 × A2
+% A01 × A12 × A02
+% A012
+% 0
+We wish to show that this is exact. We write this complex as the middle of a short
+exact sequence of complexes:
+(18.3.2.3)
+0
+%
+"
+0
+%
+"
+A2
+"
+% A02 × A12
+%
+"
+A012
+"
+% 0
+"
+0
+%
+"
+AH0
+%
+"
+A0 × A1 × A2
+%
+"
+A01 × A12 × A02
+%
+"
+A012
+%
+"
+0
+"
+0
+% AH0
+% A0 × A1
+% A01
+% 0
+% 0
+Thus we get a long exact sequence in cohomology (Theorem 1.6.6). But the top
+and bottom rows are exact (basically from the “1-negative” case), i.e., cohomology-
+free, so the middle row must be exact too.
+18.3.D. EXERCISE.
+Prove Theorem 18.1.3 for general n. (I could of course just
+have given you the proof for general n, but seeing the argument in action may be
+enlightening. In particular, your argument may be much shorter. For example, the
+“2-negative” case could be done in the same way as the “1-negative” case, so you
+will not need n + 1 separate cases if you set things up carefully.)
+□
+18.3.3. Remarks. (i) In fact we don’t really need the exactness of the top and bottom
+rows of (18.3.2.3); we just need that they are the same, just as with (18.2.4.2).
+(ii) This argument is basically the proof that the reduced homology of the
+boundary of a simplex S (known in some circles as a “sphere”) is 0, unless S is the
+empty set, in which case it is one-dimensional. The “empty set” case corresponds
+to the “3-negative” case.
+Show that Hi(Pm
+k ×k Pn
+k, O(a, b)) = ,i
+j=0 Hj(Pm
+k , O(a)) ⊗k Hi−j(Pn
+k, O(b)).
+(Can you generalize this K¨unneth-type formula further?)
+18.4 Riemann-Roch, degrees of coherent sheaves, and arithmetic
+genus
+
+
+[[page 478]]
+478
+The Rising Sea: Foundations of Algebraic Geometry
+We have seen some powerful uses of ˇCech cohomology, to prove things about
+spaces of global sections, and to prove Serre vanishing. We will now see some
+classical constructions come out very quickly and cheaply.
+In this section, we will work over a ﬁeld k. Suppose F is a coherent sheaf on
+a projective k-scheme X. Recall the notation (§18.1) hi(X, F) := dimk Hi(X, F).
+By Theorem 18.1.4, hi(X, F) is ﬁnite. (The arguments in this section will extend
+without change to proper X once we have this ﬁniteness for proper morphisms, by
+Grothendieck’s Coherence Theorem 18.9.1.) Deﬁne the Euler characteristic of F
+by
+χ(X, F) :=
+dim X
+.
+i=0
+(−1)ihi(X, F).
+We will see repeatedly here and later that Euler characteristics behave better than
+individual cohomology groups. As one sign, notice that for ﬁxed n, and m ≥0,
+h0(Pn
+k, O(m)) =
+"n + m
+m
+#
+= (m + 1)(m + 2) · · · (m + n)
+n!
+.
+Notice that the expression on the right is a polynomial in m of degree n. (For later
+reference, notice also that the leading term is mn/n!.) But it is not true that
+h0(Pn
+k, O(m)) = (m + 1)(m + 2) · · · (m + n)
+n!
+for all m — it breaks down for m ≤−n −1. Still, you can check (using Theo-
+rem 18.1.3) that
+χ(Pn
+k, O(m)) = (m + 1)(m + 2) · · · (m + n)
+n!
+.
+So one lesson is this: if one cohomology group (usually the top or bottom) behaves
+well in a certain range, and then messes up, likely it is because (i) it is actually
+the Euler characteristic which behaves well always, and (ii) the other cohomology
+groups vanish in that certain range.
+In fact, we will see that it is often hard to calculate cohomology groups (even
+h0), but it can be easier calculating Euler characteristics. So one important way of
+getting a hold of cohomology groups is by computing the Euler characteristic, and
+then showing that all the other cohomology groups vanish. Hence the ubiquity
+and importance of vanishing theorems. (A vanishing theorem usually states that a
+certain cohomology group vanishes under certain conditions.) We will see this in
+action when discussing curves. (One of the ﬁrst applications will be (19.2.5.1).)
+The following exercise shows another way in which Euler characteristic be-
+haves well: it is additive in exact sequences.
+18.4.A. EXERCISE.
+Show that if 0 →F →G →H →0 is an exact sequence of
+coherent sheaves on a projective k-scheme X, then χ(X, G ) = χ(X, F) + χ(X, H ).
+(Hint: consider the long exact sequence in cohomology.) More generally, if
+0 →F1 →· · · →Fn →0
+is an exact sequence of coherent sheaves, show that
+n
+.
+i=1
+(−1)iχ(X, Fi) = 0.
+
+
+[[page 479]]
+November 18, 2017 draft
+479
+(This exercise both generalizes the “exact” case of Exercise 1.6.B — consider the
+case where X = Spec k — and uses it in the proof.)
+18.4.1. The Riemann-Roch Theorem for line bundles on a regular projective
+curve. Suppose D := ,
+p∈C ap[p] is a divisor on a regular projective curve C over
+a ﬁeld k (where ap ∈Z, and all but ﬁnitely many ap are 0). Deﬁne the degree of
+D by
+deg D =
+.
+ap deg p.
+(The degree of a point p was deﬁned in §5.3.8, as the degree of the ﬁeld extension
+of the residue ﬁeld over k.)
+18.4.B. ESSENTIAL EXERCISE: THE RIEMANN-ROCH THEOREM FOR LINE BUN-
+DLES ON A REGULAR PROJECTIVE CURVE. Show that
+χ(C, OC(D)) = deg D + χ(C, OC)
+by induction on , |ap| (where D = , ap[p] as above). Hint: to show that χ(C, OC(D)) =
+deg p + χ(C, OC(D −p)), tensor the closed subscheme exact sequence
+0 →OC(−p) →OC →O|p →0
+(where O|p is the structure sheaf of the scheme p, not the stalk OC,p) by OC(D),
+and use additivity of Euler characteristics in exact sequences (Exercise 18.4.A).
+As every invertible sheaf L is of the form OC(D) for some D (see §14.2), this
+exercise is very powerful.
+18.4.C. IMPORTANT EASY EXERCISE (AND DEFINITION). Suppose L is an invert-
+ible sheaf on a regular projective curve C over k. Deﬁne the degree of L (denoted
+deg L or degC L ) as χ(C, L ) −χ(C, OC). Let s be a nonzero rational section of L
+on C. Let D be the divisor of zeros and poles of s:
+D :=
+.
+p∈C
+vp(s)[p].
+Show that deg L = deg D. In particular, the degree can be computed by counting
+zeros and poles of any section not vanishing on a component of C.
+18.4.D. EXERCISE.
+Give a new solution to Exercise 17.4.E (a nonzero rational
+function on a projective curve has the same number of zeros and poles, counted
+appropriately) using the ideas above.
+18.4.E. EXERCISE. If L and M are two line bundles on a regular projective curve
+C, show that deg L ⊗M = deg L + deg M . (Hint: choose nonzero rational
+sections of L and M .)
+18.4.F. EXERCISE.
+Suppose π: C →C′ is a degree d morphism of integral projec-
+tive regular curves, and L is an invertible sheaf on C′. Show that degC π∗L =
+d degC ′ L . Hint: compute degC ′ L using any nonzero rational section s of L ,
+and compute degC π∗L using the rational section π∗s of π∗L . Note that zeros pull
+back to zeros, and poles pull back to poles. Reduce to the case where L = O(p)
+for a single point p. Use Exercise 17.4.D.
+
+
+[[page 480]]
+480
+The Rising Sea: Foundations of Algebraic Geometry
+18.4.G. ⋆⋆EXERCISE (COMPLEX-ANALYTIC INTERPRETATION OF DEGREE; ONLY
+FOR THOSE WITH SUFFICIENT ANALYTIC BACKGROUND).
+Suppose X is a con-
+nected regular projective complex curve. Show that the degree map is the compo-
+sition of group homomorphisms
+Pic X
+% Pic Xan
+c1
+% H2(Xan, Z)
+∩[Xan]% H0(Xan, Z) ∼= Z.
+Hint: show it for a generator O(p) of the group Pic X, using explicit transition
+functions. (The ﬁrst map was discussed in Exercise 13.1.L. The second map takes
+a line bundle to its ﬁrst Chern class, and can be interpreted as follows. The tran-
+sition functions for a line bundle yield a ˇCech 1-cycle for O∗
+Xan; this yields a
+map Pic Xan →H1(Xan, O∗
+Xan). Combining this with the map H1(Xan, O∗
+Xan) →
+H2(Xan, Z) from the long exact sequence in cohomology corresponding to the ex-
+ponential exact sequence (2.4.10.1) yields the ﬁrst Chern class map.)
+18.4.2. Arithmetic genus.
+Motivated by geometry (Miracle 18.4.3 below), we deﬁne the arithmetic genus
+of a scheme X as 1 −χ(X, OX). This is sometimes denoted pa(X).
+For integral
+projective curves over an algebraically closed ﬁeld, h0(X, OX) = 1 (§10.3.7), so
+pa(X) = h1(X, OX). (In higher dimension, this is a less natural notion.)
+We can restate the Riemann-Roch formula for curves (Exercise 18.4.B) as:
+(18.4.2.1)
+h0(C, L ) −h1(C, L ) = deg L −pa(C) + 1.
+This is the most common formulation of the Riemann-Roch formula.
+18.4.3. Miracle. If C is a regular irreducible projective complex curve, then the cor-
+responding complex-analytic object, a compact Riemann surface, has a notion called
+the genus g, which is (informally speaking) the number of holes (see Figure 18.1).
+Miraculously, g = pa in this case (see Exercise 21.7.I), and for this reason, we
+will often write g for pa when discussing regular (projective irreducible) curves,
+over any ﬁeld. We will discuss genus further in §18.6.6, when we will be able to
+compute it in many interesting cases. (Warning: the arithmetic genus of P1
+C as an
+R-variety is −1!)
+FIGURE 18.1. A genus 3 Riemann surface
+18.4.4. Degree and rank of a coherent sheaf.
+Suppose C is an irreducible reduced curve (possibly singular), over a ﬁeld k.
+If F is a coherent sheaf on C, recall (from §13.7.4) that the rank of F, denoted
+rank F, is its rank at the generic point of C.
+18.4.H. EASY EXERCISE. Show that the rank is additive in exact sequences: if
+0 →F →G →H →0
+
+
+[[page 481]]
+November 18, 2017 draft
+481
+is an exact sequence of coherent sheaves, show that
+rank F −rank G + rank H = 0.
+Hint: localization is exact. (Caution: your argument will use the fact that the rank
+is at the generic point; the example
+0
+% <
+k[t]
+×t % <
+k[t]
+% #
+k[t]/(t)
+% 0
+on A1
+k shows that rank at a closed point is not additive in exact sequences.)
+If C is projective, deﬁne the degree of F by
+(18.4.4.1)
+deg F = χ(C, F) −(rank F) · χ(C, OC).
+If F is an invertible sheaf (or if more generally the rank is the same on each ir-
+reducible component), we can drop the irreducibility hypothesis. Thus this gen-
+eralizes the notion of the degree of a line bundle on a regular curve (Important
+Exercise 18.4.C). We now study the behavior of this notion. (In Exercise 21.7.B,
+you will show that if F is supported at a ﬁnite number of points, the degree of F
+splits up into a contribution from each point.)
+18.4.I. EASY EXERCISE. Show that degree (as a function of coherent sheaves on a
+ﬁxed curve C) is additive in exact sequences.
+18.4.J. EXERCISE.
+Show that the degree of a vector bundle is the degree of its
+determinant bundle. Hint: Exercise 13.5.H.
+The statement (18.4.4.1) is often called Riemann-Roch for coherent sheaves (or
+vector bundles) on a projective curve.
+18.4.K. EXERCISE. If C is a projective curve, and L is an ample line bundle on C,
+show that deg L > 0. (Hint: show it if L is very ample.)
+18.4.L. EXERCISE.
+Suppose L is a base-point-free invertible sheaf on a proper
+variety X, and hence induces some morphism φ: X →Pn. Then L is ample if and
+only if φ is ﬁnite. (Hint: if φ is ﬁnite, use Exercise 16.6.G. If φ is not ﬁnite, show
+that there is a curve C contracted by φ, using Theorem 18.1.8. Show that L has
+degree 0 on C.)
+18.4.5. Extended example: the universal plane conic has no rational sections.
+We use the theory of the degree to get an interesting consequence. We work
+over a ﬁxed ﬁeld k. We consider the following diagram.
+C ! "cl. emb.%
+$●
+●
+●
+●
+●
+●
+●
+●
+●
+P2 × P5
+"
+% P2
+P5
+If the P2 has projective coordinates x0, x1, x2, then P5 has coordinates a00, a01,
+a11, a02, a12, a22, and C is cut out by the single equation
+a00x2
+0 + a01x0x1 + · · · + a22x2
+2 = 0.
+
+
+[[page 482]]
+482
+The Rising Sea: Foundations of Algebraic Geometry
+We interpret P5 as the parameter space of conics (in P2), and C as the universal
+conic over P5 (parametrizing a conic C along with a point p ∈C), which comes
+with a canonical projection C →P2.
+18.4.M. EXERCISE.
+By interpreting C as a P4-bundle over P2, show that C is a
+smooth sixfold, and that Pic C ∼= Z × Z.
+18.4.N. EXERCISE.
+Fix a line ℓ⊂P2 and a k-valued point q ∈P2. Let Dℓbe the
+divisor on C corresponding to (C, p) with p lying on ℓ. Let Dq be the divisor on C
+corresponding to (C, p) with q ∈C. Using your description of C as a P4-bundle
+over P2, show that Dℓand Dq generate Pic C .
+18.4.O. EXERCISE.
+Suppose K is a ﬁber of C →P5 over a point r ∈P5 — i.e., a
+conic in P2 over the ﬁeld κ(r). Suppose further that neither q nor ℓare contained
+in K. (This hypothesis is unnecessary, but simpliﬁes the problem.) Show that
+Dq · K = 0 and Dℓ· K = 2. Hence show that if L is any invertible sheaf on C , then
+L · K is even.
+18.4.P. EXERCISE. Show that there is no rational section to the projection π: C →
+P5. Hint: if there were a regular section over an open subset U of P5, it would be a
+divisor on π−1(U); let D be its closure in C . Show that D meets any ﬁber of π over
+U in multiplicity 1. Use Exercise 18.4.O to obtain a contradiction.
+We can restate Exercise 18.4.P in the following dramatic way: there is no way
+to write down three rational functions X0, X1, X2 in a00, ..., a22 such that
+a00X2
+0 + a01X0X1 + · · · + a22X2
+2 = 0
+without X0 = X1 = X2 = 0.
+The question of a rational point on a conic is one of arithmetic. (Think: x2 +
+y2 = z2.) Our solution was topological. The uniﬁcation of topology and arithmetic
+in this example is the beginning of a long and fruitful story in algebraic geometry.
+18.4.6. Length, and Riemann-Roch for nonreduced curves.
+In order to state Riemann-Roch for nonreduced curves (Exercise 18.4.S), we
+need the notion of the length of a module. This is more fundamental than might be
+suggested by our small discussion here, which is why this section is not starred,
+while the less important Riemann Roch for nonreduced curves (Exercise 18.4.S) is.
+Length is a measure of a module’s size, generalizing the notion of dimension of
+a vector space over a ﬁeld. Modules of ﬁnite length share many properties with
+ﬁnite-dimensional vector spaces. (They play an important but implicit role in the
+proof of Krull’s Principal Ideal Theorem given in §11.5.)
+18.4.7. Deﬁnition.
+The length of an A-module M, denoted ℓ(M), is the length of
+the longest strictly increasing chain of submodules of M, where the indexing (as
+usual) starts with 0. For example, the length of the 0-module is 0. And if A = Z
+and n ̸= 0, then the length of Z/(n) is the number of prime factors of n.
+18.4.8. A maximal strictly increasing chain of submodules of M is called a compo-
+sition series for M. Clearly the subquotients of a composition series are all simple
+modules (i.e., they contain no nontrivial submodules, and are thus isomorphic to
+A/m for some maximal ideal m).
+
+
+[[page 483]]
+November 18, 2017 draft
+483
+18.4.Q. EXERCISE.
+Suppose M has a ﬁnite composition series, of length n. Show
+that every composition series of M has length n, and in particular ℓ(M) = n. Pos-
+sible hint: this parallels other composition series results you have seen in other
+contexts, such as for ﬁnite groups. (If absolutely necessary, see [E, Thm. 2.13] for
+an argument.)
+18.4.R. EXERCISE. Suppose (A, m, k) is a Noetherian local ring, and M is a ﬁnitely
+generated A-module. Show that M has ﬁnite length if and only if mnM = 0 for
+some n. Thus by §18.4.8, if M has ﬁnite length, then the quotients in any compo-
+sition series are all isomorphic (as A-modules) to k = A/m. (Informal translation:
+“An A-module M has ﬁnite length if and only if it can be built out of ﬁnitely many
+copies of k.”) Hint: show that mnM = mn+1M if and only if mnM = 0.
+You can use Exercise 18.4.R to show that M has ﬁnite length if and only if it
+is Artinian (i.e., satisﬁes the descending chain condition, §11.5). (More generally,
+an arbitrary module M over an arbitrary ring A has ﬁnite length if and only if it is
+Artinian and Noetherian, [E, Thm. 2.13].)
+18.4.S. ⋆EXERCISE (RIEMANN-ROCH FOR NONREDUCED CURVES).
+Suppose C
+is a projective curve over a ﬁeld k, and F is a coherent sheaf on C. Show that
+χ(L ⊗F) −χ(F) is the sum over the irreducible components Ci of C of the
+degree of L on Cred
+i
+times the length of F at the generic point ηi of Ci (the length
+of Fηi as an Oηi-module). Hints: (1) First reduce to the case where F is scheme-
+theoretically supported on Cred, by showing that both sides of the alleged equality
+are additive in short exact sequences, and using the ﬁltration
+0 = I rF ⊂I r−1F ⊂· · · ⊂I F ⊂F
+of F, where I is the ideal sheaf cutting out Cred in C. Thus we need only consider
+the case where C is reduced. (2) As L is projective, we can write L ∼= O(, njpj)
+where the pj are regular points distinct from the associated points of F. Use this
+avatar of L , and perhaps induction on the number of pj.
+In fact, all proper curves over k are projective (Remark 18.7.2), so “projective”
+can be replaced by “proper” in Exercise 18.4.S. In this guise, we will use Exer-
+cise 18.4.S when discussing intersection theory in Chapter 20.
+18.4.9. ⋆Numerical equivalence, the N´eron-Severi group, nef line bundles, and
+the nef and ample cones.
+The notion of a degree on a line bundle leads to important and useful notions.
+Suppose X is a proper k-variety, and L is an invertible sheaf on X. If i: C "→X is
+a one-dimensional closed reduced subscheme of X, deﬁne the degree of L on C
+by degC L := degC i∗L . If degC L = 0 for all C, we say that L is numerically
+trivial.
+18.4.T. EXERCISE.
+(a) Show that L is numerically trivial if and only if degC L = 0 for all integral
+curves C in X.
+(b) Show that if π: X →Y is a proper morphism, and L is a numerically trivial
+invertible sheaf on Y, then π∗L is numerically trivial on X.
+(c) Show that L is numerically trivial if and only if L is numerically trivial on
+each of the irreducible components of X.
+
+
+[[page 484]]
+484
+The Rising Sea: Foundations of Algebraic Geometry
+(d) Show that if L and L ′ are numerically trivial, then L ⊗L ′ and L ∨are both
+numerically trivial.
+18.4.10.
+Numerical equivalence.
+By part (d), the numerically trivial invertible
+sheaves form a subgroup of Pic X, denoted Picτ X. The resulting equivalence on
+line bundles is called numerical equivalence. Two lines bundles equivalent mod-
+ulo the subgroup of numerically trivial line bundles are called numerically equiv-
+alent. A property of invertible sheaves stable under numerical equivalence is said
+to be a numerical property. We will see that “nefness” and ampleness are numerical
+properties (Deﬁnition 18.4.11 and Remark 20.4.2 respectively).
+We will later deﬁne the N´eron-Severi group NS(X) of X as Pic X modulo alge-
+braic equivalence (Exercise 24.7.5). (We will deﬁne algebraic equivalence once we
+have discussed ﬂatness.) The highly nontrivial N´eron-Severi Theorem (or The-
+orem of the Base) states that NS(X) is a ﬁnitely generated group. (The proof is
+quite difﬁcult; see [Kl1, p. 334, Prop. 3]. For a simpler proof over C, see [GH1, p.
+462].) The group Pic X/ Picτ X is denoted N1(X). We will see (in §24.7.5) that it is
+a quotient of NS(X), so it is also ﬁnitely generated. As the group N1(X) is clearly
+abelian and torsion-free, it is ﬁnite free Z-module (by the classiﬁcation of ﬁnitely
+generated modules over a principal ideal domain, see §0.3). The rank of N1(X)
+is called the Picard number, and is denoted ρ(X) (although we won’t have need
+of this notion, except in our discussion of the Hodge Index Theorem in §20.2.10).
+For example, ρ(Pn) = 1 and ρ((P1)n) = n. We deﬁne N1
+Q(X) := N1(X) ⊗Z Q (so
+ρ(X) = dimQ N1
+Q(X)), and call the elements of this group Q-line bundles, for lack
+of any common term in the literature.
+18.4.U. ⋆⋆EXERCISE (FINITENESS OF PICARD NUMBER IN THE COMPLEX CASE,
+ONLY FOR THOSE WITH SUFFICIENT BACKGROUND).
+Show (without the N´eron-
+Severi Theorem) that if X is a complex proper variety, then ρ(X) is ﬁnite, by inter-
+preting it as a subquotient of H2(X, Z). Hint: show that the image of (L , C) under
+the map H2(X, Z) × H2(X, Z) →H0(X, Z) →Z is degC L . Hint: ﬁgure out how to
+reduce to the case where C is a smooth projective curve, then use Exercise 18.4.G.
+18.4.11. Deﬁnition. We say that an invertible sheaf L is numerically effective, or
+nef if for all such C, degC L ≥0. Clearly nefness is a numerical property.
+18.4.V. EASY EXERCISE (CF. EXERCISE 18.4.T).
+(a) Show that L is nef if and only if degC L ≥0 for all integral curves C in X.
+(b) Show that if π: X →Y is a proper morphism, and L is a nef invertible sheaf on
+Y, then π∗L is nef on X. (Hint: Exercise 18.4.F will be needed.)
+(c) Show that L is nef if and only if L is nef on each of the irreducible components
+of X.
+(d) Show that if L and L ′ are nef, then L ⊗L ′ is nef. Thus the nef elements of
+Pic X form a semigroup.
+(e) Show that ample invertible sheaves are nef.
+(f) Suppose n ∈Z>0. Show that L is nef if and only if L ⊗n is nef.
+18.4.W. EXERCISE. Deﬁne what it means for a Q-line bundle to be nef. Show that
+the nef Q-line bundles form a closed cone in N1
+Q(X). This is called the nef cone.
+
+
+[[page 485]]
+November 18, 2017 draft
+485
+18.4.X. EXERCISE. Describe the nef cones of P2
+k and P1
+k ×k P1
+k. (Notice in the latter
+case that the two boundaries of the cone correspond to linear series contracting one
+of the P1’s. This is true in general: informally speaking, linear series corresponding
+to the boundaries of the cone give interesting contractions. Another example will
+be given in Exercise 20.2.F.)
+It is a surprising fact that whether an invertible sheaf L on X is ample depends
+only on its class in N1
+Q(X), i.e., on how it intersects the curves in X. Because of this
+(as for any n ∈Z≥0, L is ample if and only if L ⊗n is ample, see Theorem 16.6.2), it
+makes sense to deﬁne when a Q-line bundle is ample. Then by Exercise 16.6.H, the
+ample divisors form a cone in N1
+Q(X), necessarily contained in the nef cone by Ex-
+ercise 18.4.V(e). It turns out that if X is projective, the ample divisors are precisely
+the interior of the nef cone. The new facts in this paragraph are a consequence of
+Kleiman’s numerical criterion for ampleness, Theorem 20.4.6.
+18.5 A ﬁrst glimpse of Serre duality
+A common version of Riemann-Roch involves Serre duality, which unlike
+Riemann-Roch is hard.
+18.5.1. Theorem (Serre duality for smooth projective varieties). — Suppose X is
+a geometrically irreducible smooth projective k-variety, of dimension n. Then there is an
+invertible sheaf ωX (or simply ω) on X such that
+hi(X, F) = hn−i(X, ωX ⊗F ∨)
+for all i ∈Z and all ﬁnite rank locally free sheaves F.
+The invertible sheaf ωX is an example of a dualizing sheaf, which will be for-
+mally deﬁned in §30.1.4. We will see in Chapter 30 that Theorem 18.5.1 is a conse-
+quence of a perfect pairing
+(18.5.1.1)
+Hi(X, F) × Hn−i(X, ωX ⊗F ∨) →Hn(X, ωX) ∼= k,
+and that smoothness can be relaxed somewhat.
+18.5.2. Further miracle: the sheaf of algebraic volume forms is Serre-dualizing.
+The in-
+vertible sheaf ωX turns out to be the canonical sheaf (or canonical bundle) KX, which
+is deﬁned as the determinant of the cotangent bundle ΩX/k of X (see §21.5.3); we
+will deﬁne the cotangent bundle in Chapter 21. We connect the dualizing sheaf to
+the canonical bundle in §30.4; see Desideratum 30.1.1.
+18.5.3. Back to Riemann-Roch.
+For the purposes of restating Riemann-Roch for a
+curve C, it sufﬁces to note that h1(C, L ) = h0(C, ωC ⊗L ∨). Then the Riemann-
+Roch formula can be rewritten as
+h0(C, L ) −h0(C, ωC ⊗L ∨) = deg L −pa(C) + 1.
+18.5.A. EXERCISE (ASSUMING SERRE DUALITY).
+Suppose C is a geometrically
+integral smooth projective curve over k.
+(a) Show that h0(C, ωC) is the genus g of C. (The genus g, in the guise of the
+
+
+[[page 486]]
+486
+The Rising Sea: Foundations of Algebraic Geometry
+arithmetic genus pa, was deﬁned in §18.4.2–18.4.3.)
+(b) Show that deg ωC = 2g −2. (Hint: Riemann-Roch for L = ωC.)
+18.5.4. Example.
+If C = P1
+k, Exercise 18.5.A implies that ωC ∼= O(−2). Moreover,
+we also have a natural perfect pairing (cf. (18.5.1.1))
+H0(P1, O(n)) × H1(P1, O(−2 −n)) →k ∼= H1(P1, O(−2)).
+We can interpret this pairing as follows. If n < 0, both factors on the left are 0,
+so we assume n > 0. Then H0(P1, O(n)) corresponds to homogeneous degree
+n polynomials in x and y, and H1(P1, O(−2 −n)) corresponds to homogeneous
+degree −2 −n Laurent polynomials in x and y so that the degrees of x and y are
+both at most −1 (see Remark 18.3.1). You can quickly check that the dimension
+of both vector spaces are n + 1. The pairing is given as follows: multiply the
+polynomial by the Laurent polynomial, to obtain a Laurent polynomial of degree
+−2. Read off the coefﬁcient of x−1y−1. (This works more generally for Pn
+A; see the
+discussion after the statement of Theorem 18.1.3.)
+18.5.B. EXERCISE (ASSUMING SERRE DUALITY): AMPLE DIVISORS ON A CONNECTED
+SMOOTH PROJECTIVE VARIETY ARE CONNECTED.
+Suppose X is a connected
+smooth projective k-variety of dimension at least 2, and D is an effective ample
+divisor. Show that D is connected. (Hint: Suppose D = V(s), where s is a sec-
+tion of an ample invertible sheaf. Then V(sn) = V(s) for all n > 0, so we may
+replace L with a high power of our choosing. Use the long exact sequence for
+0 →OX(−nD) →OX →OV(sn) →0 to show that for n ≫0, h0(X, OV(sn)) = 1.)
+Once we know that Serre duality holds for Cohen-Macaulay projective schemes
+(§30.3), this result will automatically extend to these schemes. (A related result is
+Exercise 18.6.T, which doesn’t use Serre duality.) On the other hand, the result is
+false if X is the union of two 2-planes in P4 meeting at a point (why?), so this will
+imply that this X is not Cohen-Macaulay. (We will show this in another way in
+Counterexample 26.2.2.)
+18.5.5. ⋆Classiﬁcation of vector bundles on P1
+k.
+As promised in Example 17.2.4, we classify the vector bundles on P1
+k. We
+discuss this in §18.5 because you might use Serre duality at one step (although
+you might not).
+18.5.6. Theorem. — If E is a rank r vector bundle on P1
+k, then E ∼= O(a1)⊕· · ·⊕O(ar),
+for a unique nondecreasing sequence of integers a1, ..., ar.
+This result was proved independently many times (see for example Dedekind
+and Weber’s article [DW, §22]), and is a special case of a theorem of Grothendieck,
+[Gr2]. It is sometimes called Grothendieck’s Theorem, because Grothendieck doesn’t
+have enough theorems named after him.
+18.5.7. For Pn
+k more generally, the case r = 1 was shown in §14.2.9, but the state-
+ment is false for r > 1 and n > 1. A counterexample is given in Exercise 21.4.G.
+One true generalization is a theorem of Horrocks, which states that a ﬁnite rank
+locally free sheaf E on Pn
+k splits precisely when “all the middle cohomology of all
+of its twists is zero” — when Hi(Pn
+k, E (m)) = 0 for 0 < i < n and all m ∈Z. This
+has the surprising consequence that if n ≥2, then a ﬁnite rank locally free sheaf on
+
+
+[[page 487]]
+November 18, 2017 draft
+487
+Pn
+k splits if and only if its restriction to some previously chosen 2-plane (P2
+k) splits
+— all of the additional complication turns up already in dimension 2. See [OSS,
+§2.3] for more.
+Proof. Note that the classiﬁcation makes no reference to cohomology, but the proof
+uses cohomology in an essential way. It is possible to prove Theorem 18.5.6 with
+no cohomological machinery (see for example [HM] or [GW, p. 314-5]), or with
+more cohomological machinery (see for example [Ha1, Ex. V.2.6]).
+18.5.C. EXERCISE.
+Suppose that E ∼= O(a1) ⊕· · · ⊕O(ar), with a1 ≤· · · ≤ar.
+Show that the ai can be determined from the numbers dimk Hom(O(m), E ), as m
+ranges over the integers. Use this to show the uniqueness part of Theorem 18.5.6.
+We now begin the proof, by induction on r. Fix a rank r locally free sheaf E .
+The case r = 1 was established in §14.2.9, so we assume r > 1.
+18.5.D. EXERCISE.
+Show that for m ≪0, Hom(O(m), E ) ̸= 0, and that for
+m ≫0, Hom(O(m), E ) = 0. Hint: show that Hom(O(m), E ) = E (−m) using
+Exercise 13.1.F. Use Serre vanishing (Theorem 18.1.4(ii)) for the ﬁrst part. Feel free
+to use Serre duality and Serre vanishing for the second part. But you may prefer
+to come up with an argument without Serre duality, to avoid invoking something
+we have not yet proved.
+Thus there is some ar for which dim Hom(O(ar), E ) > 0, but for which Hom(O(m), E ) =
+0 for all m > ar. Choose a nonzero map φ: O(ar) →E .
+18.5.E. EXERCISE.
+Show that φ is an injection. (Hint: O(ar) is torsion-free, and
+thus the kernel is torsion-free.)
+18.5.F. EXERCISE.
+Let F be the cokernel of φ. Show that F is locally free. Hint:
+Exercise 13.7.G(c) gives an exact sequence 0 →Ftors →F →Flf →0, where Flf is
+locally free. Let L be the kernel of the surjection E →Flf. Show that L is locally
+free, and thus is isomorphic to O(N) for some N. Show that there is a nonzero
+map φ′ : O(ar) →O(N). Show (using the same idea as the previous exercise) that
+this nonzero map φ′ must be an injection, so ar ≤N. Show that N ≤ar because
+there is a nonzero map O(N) →E (recall how ar was chosen). Show that φ′ is an
+isomorphism, and thus that F = Flf.
+By our inductive hypothesis, we have F = O(a1) ⊕· · · ⊕O(ar−1), where
+a1 ≤· · · ≤ar−1, so we have a short exact sequence
+(18.5.7.1)
+0
+% O(ar)
+% E
+% O(a1) ⊕· · · ⊕O(ar−1)
+% 0.
+We next show that ar ≥ai for i < r. We are motivated by the fact that for a
+quasicoherent sheaf G on P1,
+HomP1(O(ar + 1), G )
+=
+HomP1(O, G (−ar −1))
+(Exercise 13.7.B)
+=
+H0(P1, G (−ar −1)).
+Tensor (18.5.7.1) with O(−ar −1) (preserving exactness, by Exercise 13.1.E), and
+take the long exact sequence in cohomology. Part of the long exact sequence is
+H0(P1, E (−ar −1))
+% H0(P1, F(−ar −1))
+% H1(P1, O(−1)).
+
+
+[[page 488]]
+488
+The Rising Sea: Foundations of Algebraic Geometry
+Notice that H0(P1, E (−ar −1)) = 0 (as Hom(O(ar + 1), E ) = 0, by the deﬁnition
+of ar), and H1(P1, O(−1)) = 0 (Theorem 18.1.3). Thus
+0
+=
+H0(P1, F(−ar −1))
+=
+H0(P1, ⊕iO(ai −ar −1))
+=
+⊕iH0(P1, O(ai −ar −1)).
+Hence ai −ar −1 < 0 (by Exercise 14.1.A), so ar ≥ai as desired.
+Finally, we wish to show that exact sequence (18.5.7.1) expresses E as a direct
+sum (of the subsheaf and quotient sheaf). For simplicity, we focus on the case
+r = 2, and return to the general case in Exercise 18.5.I.
+18.5.G. EXERCISE.
+Show that the transition functions for the vector bundle, in
+appropriate coordinates, are given by
+" t−a2
+α(t)
+0
+t−a1
+#
+,
+where α(t) is a Laurent polynomial in t. Hint/reminder: Recall that all vector
+bundles on A1
+k are trivial, Exercise 13.2.C. Transition matrices for extensions of
+one vector bundle (with known transition matrices) by another were discussed in
+Exercise 13.5.A.
+18.5.H. EXERCISE. Implicit in the above 2×2 matrix is a choice of a basis of a rank 2
+free module M over the ring k[t] corresponding to one of the standard afﬁne open
+subsets Spec k[t], and a rank 2 free module M′ over the ring k[1/t] over the other
+standard open subset. Show that by an appropriate “upper-triangular” change
+of basis of M, you can arrange for α(t) to have no monomials of degree ≥−a2.
+Show that by an appropriate “upper-triangular” change of basis of M′, you can
+arrange for α(t) to have no monomials of degree ≤−a1. Thus by choosing bases
+of M and M′ appropriately, we can take α(t) = 0. Show that this implies that
+E = O(a1) ⊕O(a2).
+18.5.I. EXERCISE.
+Finish the proof of Theorem 18.5.6 for arbitrary r. Hint: there
+are no new ideas beyond the case r = 2.
+□
+18.6 Hilbert functions, Hilbert polynomials, and genus
+If F is a coherent sheaf on a projective k-scheme X ⊂Pn, deﬁne the Hilbert
+function of F by
+hF(m) := h0(X, F(m)).
+The Hilbert function of X is the Hilbert function of the structure sheaf. The an-
+cients were aware that the Hilbert function is “eventually polynomial”, i.e., for
+large enough m, it agrees with some polynomial. This polynomial contains lots of
+interesting geometric information, as we will soon see. In modern language, we
+expect that this “eventual polynomiality” arises because the Euler characteristic
+should be a polynomial, and that for m ≫0, the higher cohomology vanishes.
+This is indeed the case, as we now verify.
+
+
+[[page 489]]
+November 18, 2017 draft
+489
+18.6.1. Theorem. —
+If F is a coherent sheaf on a projective k-scheme X "→Pn
+k,
+χ(X, F(m)) is a polynomial of degree equal to dim Supp F. Hence by Serre vanish-
+ing (Theorem 18.1.4 (ii)), for m ≫0, h0(X, F(m)) is a polynomial pF(m) of degree
+dim Supp F. In particular, for m ≫0, h0(X, OX(m)) is polynomial with degree equal
+to dim X.
+18.6.2. Deﬁnition. The polynomial pF(m) deﬁned in Theorem 18.6.1 is called the
+Hilbert polynomial. If X ⊂Pn is a projective k-scheme, deﬁne pX(m) := pOX(m).
+In Theorem 18.6.1, OX(m) is the restriction or pullback of OPn
+k (m). Both the
+degree of the 0 polynomial and the dimension of the empty set are deﬁned to be
+−1. In particular, the only coherent sheaf with Hilbert polynomial 0 is the zero-
+sheaf.
+This argument uses the notion of associated points of a coherent sheaf on a lo-
+cally Noetherian scheme, §13.6.5. (The resolution given by the Hilbert Syzygy The-
+orem, §15.3.2, can give a shorter proof; but we haven’t proved the Hilbert Syzygy
+Theorem.)
+Proof. Deﬁne pF(m) = χ(X, F(m)). We will show that pF(m) is a polynomial of
+the desired degree.
+We ﬁrst use Exercise 18.2.H to reduce to the case where k is algebraically
+closed, and in particular inﬁnite. (This is one of those cases where even if you
+are concerned with potentially arithmetic questions over some non-algebraically
+closed ﬁeld like Fp, you are forced to consider the “geometric” situation where the
+base ﬁeld is algebraically closed.)
+The coherent sheaf F has a ﬁnite number of associated points. We show a
+useful fact that we will use again.
+18.6.A. EXERCISE.
+Suppose X is a projective k-scheme with k inﬁnite, and F is
+a coherent sheaf on X. Show that if L is a very ample invertible sheaf on X, then
+there is an effective Cartier divisor D on X with L ∼= O(D), and where D does not
+meet the associated points of F. (Hint: show that given any ﬁnite set of points of
+Pn
+k, there is a hyperplane not containing any of them. This is a variant of the key
+step in Exercise 11.3.C(c).)
+Thus there is a hyperplane x = 0 (x ∈Γ(X, O(1))) missing this ﬁnite number
+of points. (This is where we use the inﬁnitude of k.)
+Then the map F(−1)
+×x % F is injective (on any afﬁne open subset, F cor-
+responds to a module, and x is not a zerodivisor on that module, as it doesn’t
+vanish at any associated point of that module, see Theorem 5.5.10(c)). Thus we
+have a short exact sequence
+(18.6.2.1)
+0
+% F(−1)
+% F
+% G
+% 0
+where G is a coherent sheaf.
+18.6.B. EXERCISE.
+Show that Supp G = (Supp F) ∩V(x). (Hint: show that
+F(−1) →F is an isomorphism away from V(x), and hence G = 0 on this locus.
+
+
+[[page 490]]
+490
+The Rising Sea: Foundations of Algebraic Geometry
+If p ∈V(x), show that the F(−1)|p →F|p is the 0 map, and hence F|p →G |p is
+an isomorphism.)
+Hence V(x) meets all positive-dimensional components of Supp F (Exercise 11.3.C(a)),
+so dim Supp G = dim Supp F −1 by Krull’s Principal Ideal Theorem 11.3.3 unless
+F = 0 (in which case we already know the result, so assume this is not the case).
+Twisting (18.6.2.1) by O(m) yields
+0
+% F(m −1)
+% F(m)
+% G (m)
+% 0
+Euler characteristics are additive in exact sequences (Exercise 18.4.A), from which
+pF(m)−pF(m−1) = pG (m). Now pG (m) is a polynomial of degree dim Supp F −
+1.
+The result is then a consequence from the following elementary fact about
+polynomials in one variable.
+18.6.C. EXERCISE.
+Suppose f and g are functions on the integers, f(m + 1) −
+f(m) = g(m) for all m, and g(m) is a polynomial of degree d ≥0. Show that f is a
+polynomial of degree d + 1.
+□
+Example 1. The Hilbert polynomial of projective space is pPn(m) =
+)n+m
+m
+*
+,
+where we interpret this as the polynomial (m + 1) · · · (m + n)/n!.
+Example 2. Suppose H is a degree d hypersurface in Pn, with i : H "→Pn the
+closed embedding. Then from the closed subscheme exact sequence
+0
+% OPn(−d)
+% OPn
+% i∗OH
+% 0,
+we have
+(18.6.2.2)
+pH(m) = pPn(m) −pPn(m −d) =
+"n + m
+n
+#
+−
+"m + n −d
+n
+#
+.
+(Implicit in this argument is the fact that (i∗OH) ⊗OPn(m) ∼= i∗(OH ⊗i∗OPn(m)).
+This follows from the projection formula, Exercise 16.3.H(b). You can also show
+this directly with transition functions.)
+18.6.D. EXERCISE.
+Show that the twisted cubic (P1 embedded in P3 by the com-
+plete linear series |OP1(3)|) has Hilbert polynomial 3m + 1. (The twisted cubic was
+deﬁned in Exercise 8.2.A.)
+18.6.E. EXERCISE. More generally, ﬁnd the Hilbert polynomial for the dth Veronese
+embedding of Pn (i.e., the closed embedding of Pn in a bigger projective space by
+way of the line bundle O(d), §8.2.6).
+18.6.F. EXERCISE (TO BE USED SEVERAL TIMES IN CHAPTER 19). Suppose
+X! "
+i
+% Y! "
+% Pn
+k
+is a sequence of closed embeddings.
+(a) Show that pX(m) ≤pY(m) for m ≫0. Hint: let IX/Y be the ideal sheaf of X in
+Y. Consider the exact sequence
+0
+% IX/Y(m)
+% OY(m)
+% i∗OX(m)
+% 0.
+
+
+[[page 491]]
+November 18, 2017 draft
+491
+(b) If pX(m) = pY(m) for m ≫0, show that X = Y. Hint: Show that if the Hilbert
+polynomial of a coherent sheaf F is 0, then F = 0. (Handy trick: For m ≫0,
+F(m) is generated by global sections.) Apply this to F = IX/Y.
+From the Hilbert polynomial, we can extract many invariants, of which two
+are particularly important. The ﬁrst is the degree, and the second is the arithmetic
+genus (§18.6.6). The degree of a projective k-scheme of dimension n is deﬁned to
+be leading coefﬁcient of the Hilbert polynomial (the coefﬁcient of mn) times n!.
+Using the examples above, we see that the degree of Pn in itself is 1. The
+degree of the twisted cubic is 3.
+18.6.G. EXERCISE. Show that the degree is always an integer. Hint: by induction,
+show that any polynomial in m of degree k taking on only integer values must
+have coefﬁcient of mk an integral multiple of 1/k!. Hint for this: if f(x) takes on
+only integral values and is of degree k, then f(x + 1) −f(x) takes on only integral
+values and is of degree k −1.
+18.6.H. EXERCISE.
+Show that the degree of a degree d hypersurface (Deﬁni-
+tion 8.2.2) is d (preventing a notational crisis).
+18.6.I. EXERCISE.
+Suppose a curve C is embedded in projective space via an
+invertible sheaf of degree d (as deﬁned in §18.4.4). In other words, this line bundle
+determines a closed embedding. Show that the degree of C under this embedding
+is d, preventing another notational crisis. Hint: Riemann-Roch, Exercise 18.4.B. (A
+similar notational crisis was averted in Exercise 17.4.F.)
+18.6.J. EXERCISE.
+Show that the degree of the dth Veronese embedding of Pn is
+dn.
+18.6.K. EXERCISE (B´EZOUT’S THEOREM, GENERALIZING EXERCISES 8.2.E AND 16.4.I).
+Suppose X is a projective scheme of dimension at least 1, and H is a hypersurface
+not containing any associated points of X. (For example, if X is reduced and thus
+has no embedded points, we are just requiring H not to contain any irreducible
+components of X.) Show that deg(H ∩X) = (deg H)(deg X). (As an example,
+we have B´ezout’s Theorem for plane curves: if C and D are plane curves of degrees
+m and n respectively, with no common components, then C and D meet at mn
+points, counted with appropriate multiplicity.)
+18.6.3. This is a very handy result! For example: if two projective plane curves
+of degree m and degree n share no irreducible components, then they intersect in
+mn points, counted with appropriate multiplicity. (To apply Exercise 18.6.K, you
+need to know that plane curves have no embedded points. You can either do this
+using Exercise 5.5.I, or save time by assuming that one of the curves is reduced.)
+The notion of multiplicity of intersection is just the degree of the intersection as a
+k-scheme.
+18.6.L. EXERCISE. Suppose C is a degree 1 curve in P3
+k (or more precisely, a degree
+1 pure-one-dimensional closed subscheme of P3
+k). Show that C is a line. Hint:
+reduce to the case k = k. Suppose p and q are distinct closed points on C. Use
+B´ezout’s Theorem (Exercise 18.6.K) to show that any hyperplane containing p and
+q must contain C, and thus that C ⊂pq.
+
+
+[[page 492]]
+492
+The Rising Sea: Foundations of Algebraic Geometry
+18.6.M. FUN EXERCISE.
+Let k be a ﬁeld, which we assume to be algebraically
+closed for convenience (although you are free to remove this hypothesis if you
+wish). Suppose C is a degree d integral curve in PN
+k with N ≥d. Show that C is
+contained in a linear Pd
+k ⊂PN
+k . (Exercise 18.6.L is not quite a special case of this
+problem, but the hint may still be helpful.)
+18.6.N. EXERCISE (A FORM OF B´EZOUT’S THEOREM).
+Classically, the degree of
+a complex projective variety of dimension n was deﬁned as follows. We slice the
+variety with n generally chosen hyperplanes. Then the intersection will be a ﬁnite
+number of reduced points, by Exercise 12.4.C (a consequence of Bertini’s Theo-
+rem 12.4.2). The degree is this number of points. Use B´ezout’s Theorem to make
+sense of this in a way that agrees with our deﬁnition of degree. You will need to
+assume that k is inﬁnite.
+Thus the classical deﬁnition of the degree, which involved making a choice
+and then showing that the result is independent of choice, has been replaced by
+making a cohomological deﬁnition involving Euler characteristics. This should
+remind you of how we got around to “correctly” understanding the degree of a
+line bundle. It was traditionally deﬁned as the degree of a divisor of any nonzero
+rational section (Important Exercise 18.4.C), and we found a better deﬁnition in
+terms of Euler characteristics (§18.4.4).
+18.6.4. ⋆⋆Aside: Connection to the topological deﬁnition of degree (for those with suf-
+ﬁcient background).
+Another deﬁnition of degree of a dimension d complex pro-
+jective variety X ⊂Pn
+C is as the number d such that [X] is d times the “positive”
+generator of H2d(Pn
+C, Z). over C. You can show this by induction on d as follows.
+Suppose X is a complex projective variety of dimension d. For a generally chosen
+hyperplane, H ∩X is a complex projective variety of (complex) dimension d −1.
+(Do you see why?) Show that [H∩X] = c1(O(1))∪[X] in H2(d−1)(X, Z), by suitably
+generalizing the solution to Exercise 18.4.G. (A further generalization is given in
+§20.1.7.) For this reason, c1(O(1)) is often called the “hyperplane class”.
+18.6.5. Revisiting an earlier example. We revisit the enlightening example of Exam-
+ple 9.3.3 and §17.4.9: let k = Q, and consider the parabola x = y2. We intersect it
+with the four lines, x = 1, x = 0, x = −1, and x = 2, and see that we get 2 each time
+(counted with the same convention as with the last time we saw this example).
+If we intersect it with y = 2, we only get one point — but that’s because this
+isn’t a projective curve, and we really should be doing this intersection on P2
+k, and
+in this case, the conic meets the line in two points, one of which is “at ∞”.
+18.6.O. EXERCISE.
+Show that the degree of the d-fold Veronese embedding of
+Pn is dn in a different way from Exercise 18.6.J as follows. Let vd : Pn →PN be
+the Veronese embedding. To ﬁnd the degree of the image, we intersect it with
+n hyperplanes in PN (scheme-theoretically), and ﬁnd the number of intersection
+points (counted with multiplicity). But the pullback of a hyperplane in PN to Pn is
+a degree d hypersurface. Perform this intersection in Pn, and use B´ezout’s theorem
+(Exercise 18.6.K).
+
+
+[[page 493]]
+November 18, 2017 draft
+493
+18.6.P. EXERCISE (DEGREE IS ADDITIVE FOR UNIONS).
+Suppose X and Y are two
+d-dimensional closed subschemes of Pn
+k, with no d-dimensional irreducible com-
+ponents in common. Show that deg X ∪Y = deg X + deg Y.
+18.6.6. Arithmetic genus, again.
+There is another central piece of information residing in the Hilbert polyno-
+mial. Notice that 1 −pX(0) = 1 −χ(X, OX) is the arithmetic genus (§18.4.2), an
+intrinsic invariant of the scheme X, independent of the projective embedding.
+Imagine how amazing this must have seemed to the ancients: they deﬁned
+the Hilbert function by counting how many “functions of various degrees” there
+are; then they noticed that when the degree gets large, it agrees with a polynomial;
+and then when they plugged 0 into the polynomial — extrapolating backwards, to
+where the Hilbert function and Hilbert polynomials didn’t agree — they found a
+magic invariant! Furthermore, in the case when X is a complex curve, this invari-
+ant was basically the topological genus!
+We can now see a large family of curves over an algebraically closed ﬁeld that
+is provably not P1! Note that the Hilbert polynomial of P1 is (m + 1)/1 = m + 1,
+so χ(OP1) = 1. Suppose C is a degree d curve in P2. Then the Hilbert polynomial
+of C is
+pP2(m) −pP2(m −d) = (m + 1)(m + 2)/2 −(m −d + 1)(m −d + 2)/2.
+Plugging in m = 0 gives us −(d2 −3d)/2. Thus when d > 2, we have a curve that
+cannot be isomorphic to P1! (And it is not hard to show that there exists a regular
+degree d curve, Exercise 12.3.E.)
+Now from 0 →OP2(−d) →OP2 →OC →0, using h1(OP2(−d)) = 0, we have
+that h0(C, OC) = 1. As h0 −h1 = χ, we have
+(18.6.6.1)
+h1(C, OC) = (d −1)(d −2)/2.
+We now revisit an interesting question we ﬁrst saw in §6.5.10. If k is an alge-
+braically closed ﬁeld, is every ﬁnitely generated transcendence degree 1 extension
+of k isomorphic to k(x)? In that section, we found ad hoc (but admittedly beauti-
+ful) examples showing that the answer is “no”. But we now have a better answer.
+The question initially looks like an algebraic question, but we now recognize it as a
+fundamentally geometric one. There is an integer-valued cohomological invariant
+of such ﬁeld extensions that is has good geometric meaning: the genus.
+Equation (18.6.6.1) yields examples of curves of genus 0, 1, 3, 6, 10, ...(corresponding
+to degree 1 or 2, 3, 4, 5, ...). This begs some questions, such as: are there curves of
+other genera? (We will see soon, in §19.5.5, that the answer is yes.) Are there other
+genus 0 curves? (Not if k is algebraically closed, but sometimes yes otherwise —
+consider x2+y2+z2 = 0 in P2
+R, which has no R-points and hence is not isomorphic
+to P1
+R — we will discuss this more in §19.3.) Do we have all the curves of genus 3?
+(Almost all, but not quite. We will see more in §19.7.) Do we have all the curves of
+genus 6? (We are missing “most of them”, as will be suggested by §19.8.3.)
+Caution: The Euler characteristic of the structure sheaf is an incomplete in-
+variant. It doesn’t always distinguish between isomorphism classes of irreducible
+smooth projective varieties. For example, P2 and P1×P1 both have structure sheaf
+Euler characteristic 1 (see Theorem 18.1.3 and Exercise 18.3.3), but are not isomor-
+phic — Pic P2 ∼= Z (§14.2.7) while Pic(P1 × P1) ∼= Z ⊕Z (Exercise 14.2.O).
+
+
+[[page 494]]
+494
+The Rising Sea: Foundations of Algebraic Geometry
+18.6.7. Complete intersections.
+18.6.Q. EXERCISE.
+Find the genus of the complete intersection of 2 quadric sur-
+faces in P3
+k.
+18.6.R. EXERCISE.
+More generally, ﬁnd the genus of the complete intersection of
+a degree m surface with a degree n surface in P3
+k. (If m = 2 and n = 3, you should
+get genus 4. We will see in §19.8 that in some sense most genus 4 curves arise in
+this way. Note that Bertini’s Theorem 12.4.2 ensures that there are regular curves
+of this form.)
+18.6.S. EXERCISE.
+Show that the rational normal curve of degree d in Pd is not a
+complete intersection if d > 2. (Hint: If it were the complete intersection of d −1
+hypersurfaces, what would the degree of the hypersurfaces be? Why could none
+of the degrees be 1?)
+18.6.T. EXERCISE (POSITIVE-DIMENSIONAL COMPLETE INTERSECTIONS ARE CON-
+NECTED).
+Show that complete intersections of positive dimension are connected.
+(Hint: show that h0(X, OX) = 1.) For experts: this argument will even show that
+they are geometrically connected (§9.5), as h0 is preserved by ﬁeld extension (Ex-
+ercise 18.2.H).
+18.6.U. EXERCISE.
+Show that the union of two planes in P4 meeting at a point is
+not a complete intersection. Hint: it is connected, but you can slice with another
+hyperplane and get something not connected (see Exercise 18.6.T).
+18.7 ⋆Serre’s cohomological characterization of ampleness
+Theorem 16.6.2 gave a number of characterizations of ampleness, in terms of
+projective geometry, global generation, and the Zariski topology. Here is another
+characterization, this time cohomological, under Noetherian hypotheses. Because
+(somewhat surprisingly) we won’t use this result, this section is starred.
+18.7.1. Theorem (Serre’s cohomological criterion for ampleness). —
+Suppose A
+is a Noetherian ring, X is a proper A-scheme, and L is an invertible sheaf on X. Then the
+following are equivalent.
+(a-c) The invertible sheaf L is ample on X (over A).
+(e) For all coherent sheaves F on X, there is an n0 such that for n ≥n0, Hi(X, F ⊗
+L ⊗n) = 0 for all i > 0.
+The label (a-c) is intended to reﬂect the statement of Theorem 16.6.2.
+We
+avoid the label (d) because it appeared in Theorem 16.6.6. (Aside: the “proper-
+ness” assumption cannot be removed, as can be shown by the example of Exer-
+cise 18.8.F.) Before getting to the proof, we motivate this result by giving some
+applications. (As a warm-up, you can give a second solution to Exercise 16.6.G in
+the Noetherian case, using the afﬁneness of π to show that Hi(X, F ⊗(π∗L )⊗m) =
+Hi(Y, (π∗F) ⊗L ⊗m).)
+
+
+[[page 495]]
+November 18, 2017 draft
+495
+18.7.A. EXERCISE. Suppose X is a proper A-scheme, and L is an invertible sheaf
+on X. Show that L is ample on X if and only if L |Xred is ample on Xred. Hint: for
+the “only if” direction, use Exercise 16.6.G. For the “if” direction, let I be the ideal
+sheaf cutting out the closed subscheme Xred in X. Filter F by powers of I :
+0 = I rF ⊂I r−1F ⊂· · · ⊂I F ⊂F.
+(Essentially the same ﬁltration appeared in Exercise 18.4.S, for similar reasons.)
+Show that each quotient I nF/I n−1F, twisted by a high enough power of L ,
+has no higher cohomology. Use descending induction on n to show each part
+I nF of the ﬁltration (and hence in particular F) has this property as well.
+18.7.B. EXERCISE.
+Suppose X is a proper A-scheme, and L is an invertible sheaf
+on X. Show that L is ample on X if and only if L is ample on each component.
+Hint: follow the outline of the solution to the previous exercise, taking instead
+I as the ideal sheaf of one component. Perhaps ﬁrst reduce to the case where
+X = Xred.
+18.7.C. EXERCISE.
+(In Exercise 19.2.E, we will show that on a smooth projective
+integral curve, an invertible sheaf is ample if and only if it has positive degree.
+Use that fact in this exercise. There will be no logical circularity.) Show that a line
+bundle on a projective curve is ample if and only if it has positive degree on each
+component.
+18.7.2. Remark: Proper curves are projective.
+Serre’s criterion for ampleness is the
+key ingredient for showing that every proper curve over a ﬁeld is projective. The
+steps are as follows. (i) Recall that every regular integral proper curve is projective,
+Exercise 17.4.A. (ii) The hardest step is showing that every reduced integral proper
+curve C is projective. This is done by choosing a regular point on each irreducible
+component of C, and letting L be the corresponding invertible sheaf. Because of
+Exercise 18.7.C, we hope that L will be ample. Show that a line bundle on C is
+ample if its pullback to the normalization of C is ample (a partial converse to Exer-
+cise 16.6.G, see for example [Ha1, Ex. III.5.7(d)]). Thus our L is ample. (iii) Show
+that every reduced proper curve is projective using Exercise 18.7.B. (iv) Show that
+every proper curve C is projective, using Exercise 18.7.A, after ﬁrst ﬁnding an in-
+vertible sheaf on C that will be shown to be ample.
+18.7.3. Very ample versus ample.
+The previous exercises don’t work with “ample”
+replaced by “very ample”, which shows again how the notion of ampleness is
+better-behaved than very ampleness.
+18.7.4. Proof of Theorem 18.7.1.
+For the fact that (a-c) implies (e), use the fact that
+L ⊗N is very ample for some N (Theorem 16.6.2(a)), and apply Serre vanishing
+(Theorem 18.1.4(ii)) to F, F ⊗L , ..., and F ⊗L ⊗(N−1).
+So we now assume (e), and show that L is ample by criterion (b) of Theo-
+rem 16.6.2: we will show that for any coherent sheaf F on X, F ⊗L ⊗n is globally
+generated for n ≫0.
+We begin with a special case: we will show that L ⊗n is globally generated (i.e.,
+base-point-free) for n ≫0. To do this, it sufﬁces to show that every closed point
+p has an open neighborhood U so that there exists some Np so that n ≥Np, L ⊗n
+is globally generated for all points of Up. (Reason: by quasicompactness, every
+
+
+[[page 496]]
+496
+The Rising Sea: Foundations of Algebraic Geometry
+closed subset of X contains a closed point, by Exercise 5.1.E. So as p varies over the
+closed points of X, these Up cover X. By quasicompactness again, we can cover X
+by a ﬁnite number of these Up. Let N be the maximum of the corresponding Np.
+Then for n ≥N, L ⊗n is globally generated in each of these Up, and hence on all
+of X.)
+Let p be a closed point of X. For all n, mp⊗L ⊗n is coherent (by our Noetherian
+hypotheses). By (e), there exists some n0 so that for n ≥n0, H1(X, mp ⊗L ⊗n) = 0.
+By the long exact sequence arising from the closed subscheme exact sequence
+0 →mp ⊗L ⊗n →L ⊗n →L ⊗n|p →0,
+we have that L ⊗n is globally generated at p for n ≥n0. By Exercise 15.3.C(b),
+there is an open neighborhood V0 of p such that L ⊗n0 is globally generated at all
+points of V0. Thus L ⊗kn0 is globally generated at all points of V0 for all positive
+integers k (using Easy Exercise 15.3.B). For each i ∈{1, . . . , n0 −1}, there is an open
+neighborhood Vi of p such that L ⊗(n0+i) is globally generated at all points of Vi
+(again by Exercise 15.3.C(b)). We may take each Vi to be contained in V0. By Easy
+Exercise 15.3.B, L ⊗(kn0+n0+i) is globally generated at every point of Vi (as this is
+the case for L ⊗kn0 and L ⊗(n0+i)). Thus in the open neighborhood Up := ∩n−1
+i=0 Vi,
+L ⊗n is globally generated for n ≥Np := 2n0.
+We have now shown that there exists some N such that for n ≥N, L ⊗n is
+globally generated. Now suppose F is a coherent sheaf. To conclude the proof,
+we will show that F ⊗L ⊗n is globally generated for n ≫0. This argument has a
+similar ﬂavor to what we have done so far, so we give it as an exercise.
+18.7.D. EXERCISE. Suppose p is a closed point of X.
+(a) Show that for n ≫0, F ⊗L ⊗n is globally generated at p.
+(b) Show that there exists an open neighborhood Up of p such that for n ≫0,
+F ⊗L ⊗n is globally generated at every point of Up. Caution: while it is true that
+by Exercise 15.3.C(b), for each n ≫0, there is some open neighborhood Vn of p
+such that F ⊗L ⊗n is globally generated there, it need not be true that
+(18.7.4.1)
+∩n≫0 Vn
+is an open set. You may need to use the fact that L ⊗n is globally generated for
+n ≥N to replace (18.7.4.1) by a ﬁnite intersection.
+18.7.E. EXERCISE.
+Conclude the proof of Theorem 18.7.1 by showing that F ⊗
+L ⊗n is globally generated for n ≫0.
+□
+18.7.5. Aside: Serre’s cohomological characterization of afﬁneness. Serre gave a charac-
+terization of afﬁneness (Remark 18.1.1) similar in ﬂavor to Theorem 18.7.1.
+18.7.6. Theorem (Serre’s cohomological characterization of afﬁneness). —
+Sup-
+pose X is a Noetherian separated scheme. Then the following are equivalent.
+(a) The scheme X is afﬁne.
+(b) For any quasicoherent sheaf F on X, Hi(X, F) = 0 for all i > 0.
+(c) For any coherent sheaf of ideals I on X, H1(X, I ) = 0.
+
+
+[[page 497]]
+November 18, 2017 draft
+497
+Because we won’t use it, we omit the proof. (One is given in [Ha1, Thm. III.3.7].)
+Clearly (a) implies (b) implies (c) (the former from “afﬁne cover cohomology van-
+ishing”, Property (vi) of §18.1) without any Noetherian assumptions, so the real
+substance is in the implication from (c) to (a).
+Serre proved an analogous result in complex analytic geometry: Stein spaces
+are also characterized by the vanishing of cohomology of coherent sheaves.
+18.8 Higher pushforward (or direct image) sheaves
+Cohomology groups were deﬁned for X →Spec A where the structure mor-
+phism is quasicompact and separated; for any quasicoherent F on X, we deﬁned
+Hi(X, F). We will now deﬁne a “relative” version of this notion, for quasicom-
+pact and separated morphisms π: X →Y: for any quasicoherent F on X, we will
+deﬁne Riπ∗F, a quasicoherent sheaf on Y. (Now would be a good time to do
+Exercise 1.6.H, the FHHF Theorem, if you haven’t done it before.)
+We have many motivations for doing this. In no particular order:
+(1) It “globalizes” what we did before with cohomology.
+(2) If 0 →F →G →H →0 is a short exact sequence of quasicoherent
+sheaves on X, then we know that 0 →π∗F →π∗G →π∗H is exact, and
+higher pushforwards will extend this to a long exact sequence.
+(3) We will later see that this will show how cohomology groups vary in fam-
+ilies, especially in “nice” situations. Intuitively, if we have a nice family
+of varieties, and a family of sheaves on them, we could hope that the co-
+homology varies nicely in families, and in fact in “nice” situations, this
+is true. (As always, “nice” usually means “ﬂat”, whatever that means.
+We will see that Euler characteristics are locally constant in proper ﬂat
+families in §24.7, and the Cohomology and Base Change Theorem 28.1.6
+will show that in particularly good situations, dimensions of cohomology
+groups are constant.)
+All of the important properties of cohomology described in §18.1 will carry over
+to this more general situation. Best of all, there will be no extra work required.
+In the notation Riπ∗F for higher pushforward sheaves, the “R” stands for
+“right derived functor”, and corresponds to the fact that we get a long exact se-
+quence in cohomology extending to the right (from the 0th terms). In Chapter 23,
+we will see that in good circumstances, if we have a left-exact functor, there is a
+long exact sequence going off to the right, in terms of right derived functors. Sim-
+ilarly, if we have a right-exact functor (e.g., if M is an A-module, then ⊗AM is a
+right-exact functor from the category of A-modules to itself), there may be a long
+exact sequence going off to the left, in terms of left derived functors.
+Suppose π: X →Y, and F is a quasicoherent sheaf on X. For each Spec A ⊂Y,
+we have A-modules Hi(π−1(Spec A), F). We now show that these patch together
+to form a quasicoherent sheaf, in the sense of §13.3.3. We need check only one
+fact: that this behaves well with respect to taking distinguished open sets. In other
+words, we must check that for each f ∈A, the natural map
+Hi(π−1(Spec A), F) →Hi(π−1(Spec Af), F)
+
+
+[[page 498]]
+498
+The Rising Sea: Foundations of Algebraic Geometry
+(induced by the map of spaces in the opposite direction — Hi is contravariant in
+the space) is precisely the localization ⊗AAf. But this can be veriﬁed easily: let
+{Ui} be an afﬁne open cover of π−1(Spec A). We can compute Hi(π−1(Spec A), F)
+using the ˇCech complex (18.2.1.1). But this induces a cover of π−1(Spec Af) in a
+natural way: if Ui = Spec Ai is an afﬁne open subset of π−1(Spec A), we deﬁne
+U′
+i := Spec(Ai)π♯f. The resulting ˇCech complex for Spec Af is the localization of
+the ˇCech complex for Spec A. As taking cohomology of a complex commutes with
+localization (as discussed in the FHHF Theorem, Exercise 1.6.H), we have deﬁned
+a quasicoherent sheaf on Y by the characterization of quasicoherent sheaves in
+§13.3.3.
+Deﬁne the ith higher pushforward sheaf or the ith higher direct image sheaf
+Riπ∗F to be this quasicoherent sheaf.
+18.8.1. Theorem. —
+Suppose π: X →Y is a quasicompact separated morphism of
+schemes. Then:
+(a) Riπ∗is a covariant functor QCohX →QCohY.
+(b) We can identify R0π∗with π∗F.
+(c) (the long exact sequence of higher pushforward sheaves) A short exact
+sequence 0 →F →G →H
+→0 of sheaves on X induces a long exact
+sequence
+(18.8.1.1)
+0
+% R0π∗F
+% R0π∗G
+% R0π∗H
+%
+R1π∗F
+% R1π∗G
+% R1π∗H
+% · · ·
+of sheaves on Y.
+(d) (projective pushforwards of coherent are coherent: Grothendieck’s Coherence The-
+orem for projective morphisms) If π is a projective morphism and OY is coherent
+on Y (this hypothesis is automatic for Y locally Noetherian), and F is a coherent
+sheaf on X, then for all i, Riπ∗F is a coherent sheaf on Y.
+18.8.2. Unimportant Remark. If X and Y are Noetherian, the hypotheses “quasicom-
+pact and separated” on π can be removed; see Unimportant Remark 23.5.8 for the
+“separated” hypothesis.
+18.8.3. Proof of Theorem 18.8.1. We ﬁrst show covariance: if F →G is a morphism
+of quasicoherent sheaves on X, we deﬁne a map Riπ∗F →Riπ∗G . (It will be
+clear we will have shown that Riπ∗is a functor.) It sufﬁces to deﬁne this map on
+the “distinguished afﬁne base” of Y (Deﬁnition 13.3.1). Thus it sufﬁces to show the
+following: if X′ is a quasicompact separated A-scheme, and F →G is a morphism
+of quasicoherent sheaves on X, then the map Hi(X′, F) →Hi(X′, G ) constructed
+in §18.2 (property (i) of §18.1) “commutes with localization at f ∈A”. But this was
+shown in Exercise 18.2.D.
+In a similar way, we construct the connecting homomorphism Riπ∗H
+→
+Ri+1π∗F in the long exact sequence (18.8.1.1), by showing that the construction
+in the case where Y = Spec A “commutes with localization at f ∈A”. Again, this
+was shown in Exercise 18.2.D.
+
+
+[[page 499]]
+November 18, 2017 draft
+499
+It sufﬁces to check all other parts of this statement on afﬁne open subsets of Y,
+so they all follow from the analogous statements in ˇCech cohomology (§18.1).
+□
+The following result is handy, and essentially immediate from our deﬁnition.
+18.8.A. EASY EXERCISE. Show that if π is afﬁne, then for i > 0, Riπ∗F = 0.
+18.8.4. How higher pushforwards behave with respect to base change.
+18.8.B. EXERCISE (HIGHER PUSHFORWARDS AND BASE CHANGE).
+(a) (easy) Suppose ψ: Z →Y is any morphism, and π: X →Y is quasicompact and
+separated. Suppose F is a quasicoherent sheaf on X. Let
+(18.8.4.1)
+W
+ψ ′
+%
+π ′
+"
+X
+π
+"
+Z
+ψ
+% Y
+be a Cartesian diagram. Describe a natural morphism ψ∗(Riπ∗F) →Riπ′
+∗(ψ′)∗F
+of sheaves on Z. (Hint: the FHHF Theorem, Exercise 1.6.H. You may want to com-
+pare the i = 0 case to the push-pull formula of Exercise 16.3.G.)
+(b) (cohomology commutes with afﬁne ﬂat base change) If ψ: Z →Y is an afﬁne mor-
+phism, and for a cover Spec Ai of Y, where ψ−1(Spec Ai) = Spec Bi, Bi is a ﬂat
+Ai-algebra (§1.6.11: ⊗AiBi is exact), and the diagram in (a) is a Cartesian dia-
+gram, show that the natural morphism of (a) is an isomorphism. (Exercise 18.2.H
+was a special case of this exercise. You can likely generalize this to non-afﬁne
+morphisms — and thus show that cohomology commutes with ﬂat base change
+(Theorem 24.2.8) — but we wait until Chapter 24 to discuss ﬂatness at length.)
+18.8.C. EXERCISE (CF. EXERCISE 16.3.G). Prove Exercise 18.8.B(a) without the hy-
+pothesis that (18.8.4.1) is a Cartesian diagram, but adding the requirement that
+π′ is quasicompact and separated (just so our deﬁnition of Riπ′
+∗applies). In the
+course of the proof, you will see a map arising in the Leray spectral sequence (The-
+orem 23.4.5). (Hint: use Exercise 18.8.B(a).)
+A useful special case of Exercise 18.8.B(a) is the following.
+18.8.D. EXERCISE.
+If q ∈Y, describe a natural morphism (Riπ∗F) ⊗κ(q) →
+Hi(π−1(q), F|π−1(q)). (Be sure you understand the meaning of the left side!) Hint:
+the FHHF Theorem, Exercise 1.6.H.
+Thus the ﬁber of the pushforward may not be the cohomology of the ﬁber, but
+at least it always maps to it. We will later see that in good situations this map is an
+isomorphism, and thus the higher pushforward sheaf indeed “patches together”
+the cohomology on ﬁbers (the Cohomology and Base Change Theorem 28.1.6).
+18.8.E. EXERCISE (PROJECTION FORMULA, GENERALIZING EXERCISE 16.3.H). Sup-
+pose π: X →Y is quasicompact and separated, and F and G are quasicoherent
+
+
+[[page 500]]
+500
+The Rising Sea: Foundations of Algebraic Geometry
+sheaves on X and Y respectively.
+F
+❈
+❈
+❈
+❈
+❈
+❈
+❈
+❈
+❈
+π∗G
+④④④④④④④④
+π∗F
+❈
+❈
+❈
+❈
+❈
+❈
+❈
+❈
+X
+"
+G
+④④④④④④④④④
+Y
+(a) Describe a natural morphism
+(Riπ∗F) ⊗G →Riπ∗(F ⊗π∗G ).
+(Hint: the FHHF Theorem, Exercise 1.6.H.)
+(b) If G is locally free, show that this natural morphism is an isomorphism.
+The following fact uses the same trick as Theorem 18.1.8 and Exercise 18.1.B.
+18.8.5. Theorem (relative dimensional cohomology vanishing). — If π: X →Y is
+a projective morphism and Y is locally Noetherian (or more generally OY is coherent over
+itself), then the higher pushforwards vanish in degree higher than the maximum dimension
+of the ﬁbers.
+This is false without the projective hypothesis (see Exercise 18.8.F below). In
+particular, you might hope that just as dimensional cohomology vanishing general-
+ized from projective varieties to quasiprojective varieties or more general settings
+(§18.2.7) that relative dimensional cohomology vanishing would generalize from
+projective morphisms to quasiprojective morphisms, but this is not the case.
+18.8.F. EXERCISE.
+Consider the open embedding π: An −{0} →An. By direct
+calculation, show that Rn−1π∗OAn−{0} ̸= 0. (This calculation will remind you of
+the proof of the Hn part of Theorem 18.1.3; see also Remark 18.3.1.)
+Proof of Theorem 18.8.5. Let m be the maximum dimension of all the ﬁbers.
+The question is local on Y, so we will show that the result holds near a point p
+of Y. We may assume that Y is afﬁne, and hence that X "→Pn
+Y.
+Let k be the residue ﬁeld at p. Then π−1(p) is a projective k-scheme of dimen-
+sion at most m. By Exercise 11.3.C we can ﬁnd afﬁne open sets D(f1), ..., D(fm+1)
+that cover π−1(p). In other words, the intersection of the V(fi) does not intersect
+π−1(p).
+If Y = Spec A and p = [p] (so k = Ap/pAp), then arbitrarily lift each fi from
+an element of k[x0, . . . , xn] to an element f′
+i of Ap[x0, . . . , xn]. Let F be the prod-
+uct of the denominators of the f′
+i; note that F /∈p, i.e., p = [p] ∈D(F). Then
+f′
+i ∈AF[x0, . . . , xn]. The intersection of their zero loci ∩V(f′
+i) ⊂Pn
+AF is a closed
+subscheme of Pn
+AF. Intersect it with X to get another closed subscheme of Pn
+AF.
+Take its image under π; as projective morphisms are closed, we get a closed subset
+of D(F) = Spec AF. But this closed subset does not include p; hence we can ﬁnd
+an afﬁne open neighborhood Spec B of p in Y missing the image. But if f′′
+i are the
+restrictions of f′
+i to B[x0, . . . , xn], then D(f′′
+i ) cover π−1(Spec B); in other words,
+π−1(Spec B) is covered by m + 1 afﬁne open sets, so by afﬁne cover cohomology
+vanishing (Property (vi) of §18.1), its cohomology vanishes in degree at least m+1.
+
+
+[[page 501]]
+November 18, 2017 draft
+501
+But the higher direct image sheaf is computed using these cohomology groups,
+hence the higher pushforward sheaf Riπ∗F vanishes on Spec B too.
+□
+18.8.G. EXERCISE (RELATIVE SERRE VANISHING, CF. THEOREM 18.1.4(II)).
+Sup-
+pose π: X →Y is a proper morphism of Noetherian schemes, and L is a π-ample
+invertible sheaf on X. Show that for any coherent sheaf F on X, for m ≫0,
+Ri(π∗F ⊗L ⊗m) = 0 for all i > 0.
+18.9 ⋆From projective to proper hypotheses: Chow’s Lemma and
+Grothendieck’s Coherence Theorem
+The main proofs in this section are double-starred because the results aren’t
+absolutely necessary in the rest of our discussions, and may not be worth reading
+right now. But just knowing the statement of Grothendieck’s Coherence Theo-
+rem 18.9.1, (generalizing Theorem 18.8.1(d)) will allow you to immediately trans-
+late many of our arguments about projective schemes and morphisms to proper
+schemes and morphisms, and Chow’s Lemma is a multi-purpose tool to extend
+results from the projective situation to the proper situation in general.
+18.9.1. Grothendieck’s Coherence Theorem. — Suppose π: X →Y is a proper
+morphism of locally Noetherian schemes. Then for any coherent sheaf F on X, Riπ∗F is
+coherent on Y.
+The case i = 0 has already been mentioned a number of times.
+18.9.A. EXERCISE.
+Recall that ﬁnite morphisms are afﬁne (by deﬁnition) and
+proper. Use Theorem 18.9.1 to show that if π: X →Y is proper and afﬁne and Y
+is Noetherian, then π is ﬁnite. (Hint: mimic the proof of the weaker result where
+proper is replaced by projective, Corollary 18.1.7.)
+The proof of Theorem 18.9.1 requires two sophisticated facts. The ﬁrst is the
+Leray spectral sequence (Theorem 23.4.5, which applies in this situation because
+of Exercise 23.5.F). Suppose π: X →Y and ρ: Y →Z are quasicompact separated
+morphisms. Then for any quasicoherent sheaf F on X, there is a spectral sequence
+with E2 term given by Rpρ∗(Rqπ∗F) converging to Rp+q(ρ ◦π)∗F. Because this
+would be a reasonable (but hard) exercise in the case we need it (where Z is afﬁne),
+we will feel comfortable using it. But because we will later prove it, we won’t
+prove it now.
+We will also need Chow’s Lemma.
+18.9.2. Chow’s Lemma. —
+Suppose π: X →Spec A is a proper morphism, and A
+is Noetherian. Then there exists µ: X′ →X which is surjective and projective, such that
+π ◦µ is also projective, and such that µ is an isomorphism on a dense open subset of X:
+X′
+π◦µ
+$●
+●
+●
+●
+●
+●
+●
+●
+●
+µ
+% X
+π
+!①①①①①①①①①
+Spec A.
+
+
+[[page 502]]
+502
+The Rising Sea: Foundations of Algebraic Geometry
+In particular, if X is a proper k-variety, it admits a projective birational mor-
+phism from a projective k-variety.
+Many generalizations of results from projective to proper situations go through
+Chow’s Lemma. We will prove this version, and state other versions of Chow’s
+Lemma, in §18.9.4. Assuming these two facts, we now prove Grothendieck’s Co-
+herence Theorem 18.9.1 in a series of exercises.
+18.9.3. ⋆⋆Proof of Grothendieck’s Coherence Theorem 18.9.1.
+The question is local
+on Y, so we may assume Y is afﬁne, say Y = Spec A. We work by induction on
+dim Supp F, with the base case when dim Supp F = −1 (i.e., Supp F = ∅, i.e.,
+F = 0), which is obvious. So ﬁx F, and assume the result is known for all coherent
+sheaves with support of smaller dimension.
+18.9.B. EXERCISE. Show that we may assume that Supp F = X. (Hint: the idea is
+to replace X by the scheme-theoretic support of F, the smallest closed subscheme
+of X on which Supp F “lives”. More precisely, it is the smallest closed subscheme
+i: W "→X such that there is a coherent sheaf F ′ on W, with F ∼= i∗F ′. Show that
+this notion makes sense, using the ideas of §8.3, by deﬁning it on each afﬁne open
+subset.)
+We now invoke Chow’s Lemma to construct a projective morphism µ: X′ →X
+that is an isomorphism on a dense open subset U of X (so dim X \ U < dim X), and
+such that π ◦µ: X′ →Spec A is projective.
+Then G = µ∗F is a coherent sheaf on X′, µ∗G is a coherent sheaf on X (by the
+projective case, Theorem 18.8.1(d)) and the adjunction map F →µ∗G = µ∗µ∗F
+is an isomorphism on U. The kernel E and cokernel H are coherent sheaves on X
+that are supported in smaller dimension:
+0 →E →F →µ∗G →H →0.
+18.9.C. EXERCISE. By the inductive hypothesis, the higher pushforwards of E and
+H are coherent. Show that if all the higher pushforwards of µ∗G are coherent,
+then the higher pushforwards of F are coherent.
+So we are reduced to showing that the higher pushforwards of µ∗G are coher-
+ent for any coherent G on X′.
+The Leray spectral sequence (Theorem 23.4.5) for X′
+µ
+% X
+π
+% Spec A
+has E2 page given by Rpπ∗(Rqµ∗G ) converging to Rp+q(π ◦µ)∗G . Now Rqµ∗G is
+coherent by Theorem 18.8.1(d). Furthermore, as µ is an isomorphism on a dense
+open subset U of X, Rqµ∗G is zero on U, and is thus supported on the complement
+of U, whose dimension is less than that of X. Hence by our inductive hypothesis,
+Rpπ∗(Rqµ∗G ) is coherent for all p, and all q ≥1. The only possibly noncoherent
+sheaves on the E2 page are in the row q = 0 — precisely the sheaves we are
+interested in. Also, by Theorem 18.8.1(d) applied to π◦µ, Rp+q(π◦µ)∗G is coherent.
+18.9.D. EXERCISE. Show that Ep,q
+n
+is always coherent for any n ≥2, q > 0. Show
+that Ep,0
+n
+is coherent for a given n ≥2 if and only if Ep,0
+2
+is coherent. Show that
+Ep,q
+∞
+is coherent, and hence that Ep,0
+2
+is coherent, thereby completing the proof of
+Grothendieck’s Coherence Theorem 18.9.1.
+
+
+[[page 503]]
+November 18, 2017 draft
+503
+□
+18.9.4. ⋆⋆Proof of Chow’s Lemma.
+We use the properness hypothesis on π through each of its three constituent
+parts: ﬁnite type, separated, universally closed. The parts using separatedness are
+particularly tricky.
+As X is Noetherian, it has ﬁnitely many irreducible components. Cover X with
+afﬁne open sets U1, ..., Un. We may assume that each Ui meets each irreducible
+component. (If some Ui does not meet an irreducible component Z, then take any
+afﬁne open subset Z′ of Z −X −Z, and replace Ui by Ui ∪Z′.) Then U := ∩iUi is
+a dense open subset of X. As each Ui is ﬁnite type over A, we can choose a closed
+embedding Ui ⊂Ani
+A . Let Ui be the (scheme-theoretic) closure of Ui in Pni
+A .
+Now we have the diagonal morphism U →X ×A
+" Ui (where the product is
+over Spec A), which is a locally closed embedding (the composition of the closed
+embedding U "→Un+1 with the open embedding Un+1 "→X ×A
+" Ui). Let X′ be
+the scheme-theoretic closure of U in X×A
+" Ui. Let µ be the composed morphism
+X′ →X ×A
+" Ui →X, so we have a diagram
+X′
+µ
+d▼
+▼
+▼
+▼
+▼
+▼
+▼
+▼
+▼
+▼
+▼
+▼
+▼
+" #
+cl. emb. "
+X ×A
+" Ui
+proj.
+%
+proper
+"
+X
+proper
+"
+" Ui
+proj.
+% Spec A
+(where the square is Cartesian). The morphism µ is projective (as it is the composi-
+tion of two projective morphisms and X is quasicompact, Exercise 17.3.B). We will
+conclude the argument by showing that µ−1(U) = U (or more precisely, µ is an
+isomorphism above U), and that X′ →" Ui is a closed embedding (from which
+the composition
+X →
+&
+Ui →Spec A
+is projective).
+18.9.E. EXERCISE.
+Suppose T0, ..., Tn are separated schemes over A with isomor-
+phic open sets, which we sloppily call V in each case. Then V is a locally closed
+subscheme of T0×A· · ·×ATn. Let V be the closure of this locally closed subscheme.
+Show that
+V
+∼=
+V ∩(V ×A T1 ×A · · · ×A Tn)
+=
+V ∩(T0 ×A V ×A T2 ×A · · · ×A Tn)
+=
+· · ·
+=
+V ∩(T0 ×A · · · ×A Tn−1 ×A V).
+(Hint for the ﬁrst isomorphism: the graph of the morphism V →T1 ×A · · ·×A Tn is
+a closed embedding, as T1 ×A · · ·×A Tn is separated over A, by Proposition 10.1.18.
+Thus the scheme-theoretic closure of V in V×AT1×A· · ·×ATn is V itself. Finally, the
+scheme-theoretic closure can be computed locally, essentially by Theorem 8.3.4.)
+
+
+[[page 504]]
+504
+The Rising Sea: Foundations of Algebraic Geometry
+18.9.F. EXERCISE. Using (the idea behind) the previous exercise, show that µ−1(U) =
+U.
+It remains to show that X′ →" Ui is a closed embedding. Now X′ →" Ui
+is closed (it is the composition of two closed maps), so it sufﬁces to show that
+X′ →" Ui is a locally closed embedding.
+18.9.G. EXERCISE. Let Ai be the closure of U in
+Bi := X ×A U1 ×A · · · ×A Ui ×A · · · ×A Un
+(only the ith term is missing the bar), and let Ci be the closure of U in
+Di := U1 ×A · · · ×A Ui ×A · · · ×A Un.
+Show that there is an isomorphism Ai →Ci induced by the projection Bi →Di.
+Hint: note that the section Di →Bi of the projection Bi →Di, given informally by
+(t1, . . . , tn) (→(ti, t1, . . . , tn), is a closed embedding, as it can be interpreted as the
+graph of a morphism to a separated A-scheme (Proposition 10.1.18). So U can be
+interpreted as a locally closed subscheme of Di, which in turn can be interpreted
+as a closed subscheme of Bi. Thus the closure of U in Di may be identiﬁed with
+its closure in Bi.
+As the Ui cover X, the µ−1(Ui) cover X. But µ−1(Ui) = Ai (closure can be be
+computed locally — the closure of U in Bi is the intersection of Bi with the closure
+X of U in X ×A U1 ×A · · · ×A Un).
+Hence over each Ui, we get a closed embedding of Ai "→Di, and thus X′ →
+" Ui is a locally closed embedding as desired.
+□
+18.9.5. Other versions of Chow’s Lemma. We won’t use these versions, but their
+proofs are similar to what we have already shown.
+18.9.6. Remark.
+Notice ﬁrst that if X is reduced (resp. irreducible, integral), then
+X′ can be taken to be reduced (resp. irreducible, integral) as well.
+18.9.H. EXERCISE.
+By suitably crossing out lines in the proof above, weaken
+the hypothesis “π is proper” to “π ﬁnite type and separated”, at the expense of
+weakening the conclusion “π ◦µ is projective” to “π ◦µ is quasiprojective”.
+18.9.7. Remark. The target Spec A can be generalized to a scheme S that is (i) Noe-
+therian, or (ii) separated and quasicompact with ﬁnitely many irreducible compo-
+nents. This can be combined with Remark 18.9.6 and Exercise 18.9.H. See [Gr-EGA,
+II.5.6.1] for a proof. See also [GW, Thm. 13.100] for a version that is slightly more
+general.

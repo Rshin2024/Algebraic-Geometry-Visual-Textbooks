@@ -1,0 +1,13 @@
+{
+  "referenced": 1,
+  "defined": 0,
+  "missing": [
+    "smoke-test"
+  ],
+  "orphan": [],
+  "missingWithSources": {
+    "smoke-test": [
+      "src/content/preface/index.tsx"
+    ]
+  }
+}

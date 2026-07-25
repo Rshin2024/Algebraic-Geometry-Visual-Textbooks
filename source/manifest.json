@@ -1,0 +1,1009 @@
+{
+  "chapters": [
+    {
+      "slug": "preface",
+      "title": "Preface",
+      "first": 11,
+      "last": 20,
+      "chars": 31343,
+      "path": "source/text/preface.txt"
+    },
+    {
+      "slug": "ch01",
+      "title": "Some category theory",
+      "first": 23,
+      "last": 70,
+      "chars": 113053,
+      "path": "source/text/ch01.txt"
+    },
+    {
+      "slug": "ch02",
+      "title": "Sheaves",
+      "first": 71,
+      "last": 96,
+      "chars": 66301,
+      "path": "source/text/ch02.txt"
+    },
+    {
+      "slug": "ch03",
+      "title": "Toward affine schemes: the underlying set, and topological space",
+      "first": 99,
+      "last": 128,
+      "chars": 81067,
+      "path": "source/text/ch03.txt"
+    },
+    {
+      "slug": "ch04",
+      "title": "The structure sheaf, and the definition of schemes in general",
+      "first": 129,
+      "last": 152,
+      "chars": 65769,
+      "path": "source/text/ch04.txt"
+    },
+    {
+      "slug": "ch05",
+      "title": "Some properties of schemes",
+      "first": 153,
+      "last": 174,
+      "chars": 61486,
+      "path": "source/text/ch05.txt"
+    },
+    {
+      "slug": "ch06",
+      "title": "Morphisms of schemes",
+      "first": 177,
+      "last": 200,
+      "chars": 69240,
+      "path": "source/text/ch06.txt"
+    },
+    {
+      "slug": "ch07",
+      "title": "Useful classes of morphisms of schemes",
+      "first": 201,
+      "last": 224,
+      "chars": 58997,
+      "path": "source/text/ch07.txt"
+    },
+    {
+      "slug": "ch08",
+      "title": "Closed embeddings and related notions",
+      "first": 225,
+      "last": 246,
+      "chars": 55397,
+      "path": "source/text/ch08.txt"
+    },
+    {
+      "slug": "ch09",
+      "title": "Fibered products of schemes, and base change",
+      "first": 247,
+      "last": 278,
+      "chars": 81706,
+      "path": "source/text/ch09.txt"
+    },
+    {
+      "slug": "ch10",
+      "title": "Separated and proper morphisms, and (finally!) varieties",
+      "first": 279,
+      "last": 300,
+      "chars": 47922,
+      "path": "source/text/ch10.txt"
+    },
+    {
+      "slug": "ch11",
+      "title": "Dimension",
+      "first": 303,
+      "last": 330,
+      "chars": 73228,
+      "path": "source/text/ch11.txt"
+    },
+    {
+      "slug": "ch12",
+      "title": "Regularity and smoothness",
+      "first": 331,
+      "last": 366,
+      "chars": 96253,
+      "path": "source/text/ch12.txt"
+    },
+    {
+      "slug": "ch13",
+      "title": "Quasicoherent and coherent sheaves",
+      "first": 369,
+      "last": 396,
+      "chars": 75569,
+      "path": "source/text/ch13.txt"
+    },
+    {
+      "slug": "ch14",
+      "title": "Line bundles: Invertible sheaves and divisors",
+      "first": 397,
+      "last": 410,
+      "chars": 37462,
+      "path": "source/text/ch14.txt"
+    },
+    {
+      "slug": "ch15",
+      "title": "Quasicoherent sheaves and projective A-schemes",
+      "first": 411,
+      "last": 420,
+      "chars": 23497,
+      "path": "source/text/ch15.txt"
+    },
+    {
+      "slug": "ch16",
+      "title": "Pushforwards and pullbacks of quasicoherent sheaves",
+      "first": 421,
+      "last": 446,
+      "chars": 71636,
+      "path": "source/text/ch16.txt"
+    },
+    {
+      "slug": "ch17",
+      "title": "Relative versions of Spec and Proj, and projective morphisms",
+      "first": 447,
+      "last": 464,
+      "chars": 48707,
+      "path": "source/text/ch17.txt"
+    },
+    {
+      "slug": "ch18",
+      "title": "Cech cohomology of quasicoherent sheaves",
+      "first": 465,
+      "last": 504,
+      "chars": 106523,
+      "path": "source/text/ch18.txt"
+    },
+    {
+      "slug": "ch19",
+      "title": "Application: Curves",
+      "first": 505,
+      "last": 542,
+      "chars": 101408,
+      "path": "source/text/ch19.txt"
+    },
+    {
+      "slug": "ch20",
+      "title": "Application: A glimpse of intersection theory",
+      "first": 543,
+      "last": 560,
+      "chars": 45962,
+      "path": "source/text/ch20.txt"
+    },
+    {
+      "slug": "ch21",
+      "title": "Differentials",
+      "first": 561,
+      "last": 596,
+      "chars": 90837,
+      "path": "source/text/ch21.txt"
+    },
+    {
+      "slug": "ch22",
+      "title": "Blowing up",
+      "first": 597,
+      "last": 618,
+      "chars": 56027,
+      "path": "source/text/ch22.txt"
+    },
+    {
+      "slug": "ch23",
+      "title": "Derived functors",
+      "first": 621,
+      "last": 644,
+      "chars": 48804,
+      "path": "source/text/ch23.txt"
+    },
+    {
+      "slug": "ch24",
+      "title": "Flatness",
+      "first": 645,
+      "last": 672,
+      "chars": 75028,
+      "path": "source/text/ch24.txt"
+    },
+    {
+      "slug": "ch25",
+      "title": "Smooth and etale morphisms, and flatness",
+      "first": 673,
+      "last": 684,
+      "chars": 29185,
+      "path": "source/text/ch25.txt"
+    },
+    {
+      "slug": "ch26",
+      "title": "Depth and Cohen-Macaulayness",
+      "first": 685,
+      "last": 696,
+      "chars": 28338,
+      "path": "source/text/ch26.txt"
+    },
+    {
+      "slug": "ch27",
+      "title": "Twenty-seven lines",
+      "first": 697,
+      "last": 706,
+      "chars": 24275,
+      "path": "source/text/ch27.txt"
+    },
+    {
+      "slug": "ch28",
+      "title": "Cohomology and base change theorems",
+      "first": 707,
+      "last": 724,
+      "chars": 41169,
+      "path": "source/text/ch28.txt"
+    },
+    {
+      "slug": "ch29",
+      "title": "Power series and the Theorem on Formal Functions",
+      "first": 725,
+      "last": 748,
+      "chars": 56959,
+      "path": "source/text/ch29.txt"
+    },
+    {
+      "slug": "ch30",
+      "title": "Proof of Serre duality",
+      "first": 749,
+      "last": 768,
+      "chars": 44664,
+      "path": "source/text/ch30.txt"
+    },
+    {
+      "slug": "bibliography",
+      "title": "Bibliography",
+      "first": 769,
+      "last": 774,
+      "chars": 19285,
+      "path": "source/text/bibliography.txt"
+    }
+  ],
+  "figures": [
+    {
+      "figure": "0.1",
+      "page": 15,
+      "chapter": "preface",
+      "file": "source/figures/fig-0-1.png",
+      "caption": "FIGURE 0.1. Important logical dependences among chapters (ormore precisely, a directed graph showing which chapter shouldbe read before which other chapter)",
+      "width": 305.1,
+      "height": 345.2
+    },
+    {
+      "figure": "1.1",
+      "page": 65,
+      "chapter": "ch01",
+      "file": "source/figures/fig-1-1.png",
+      "caption": "FIGURE 1.1. A (p, q)-strip (in Sp,q \u2282Ep+q). Clearly Sk,0 = Ek.",
+      "width": 294.1,
+      "height": 225.6
+    },
+    {
+      "figure": "3.1",
+      "page": 103,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-1.png",
+      "caption": "FIGURE 3.1. A picture of A1",
+      "width": 360.5,
+      "height": 252.3
+    },
+    {
+      "figure": "3.2",
+      "page": 104,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-2.png",
+      "caption": "FIGURE 3.2. A \u201cpicture\u201d of Spec Z, which looks suspiciously like Figure 3.1",
+      "width": 349.6,
+      "height": 76.2
+    },
+    {
+      "figure": "3.3",
+      "page": 106,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-3.png",
+      "caption": "FIGURE 3.3. Picturing A2",
+      "width": 221.9,
+      "height": 207.8
+    },
+    {
+      "figure": "3.4",
+      "page": 109,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-4.png",
+      "caption": "FIGURE 3.4. A \u201cpicture\u201d of Spec C[x, y, z]/(x2 + y2 \u2212z2)",
+      "width": 267.5,
+      "height": 159.6
+    },
+    {
+      "figure": "3.5",
+      "page": 110,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-5.png",
+      "caption": "FIGURE 3.5. Picturing Spec C[x, y](x,y) as a \u201cshred of A2",
+      "width": 305.3,
+      "height": 176.3
+    },
+    {
+      "figure": "3.6",
+      "page": 111,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-6.png",
+      "caption": "FIGURE 3.6. The map C \u2192C given by x (\u2192y = x2",
+      "width": 239.6,
+      "height": 175.1
+    },
+    {
+      "figure": "3.7",
+      "page": 112,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-7.png",
+      "caption": "FIGURE 3.7. A picture of An",
+      "width": 305.4,
+      "height": 260.3
+    },
+    {
+      "figure": "3.8",
+      "page": 122,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-8.png",
+      "caption": "FIGURE 3.8. (2, 4) = [(x \u22122y \u22124)] is a specialization of [(y \u2212x2)].[(y \u2212x2)] is a generization of (2, 4).",
+      "width": 306.7,
+      "height": 201.2
+    },
+    {
+      "figure": "3.9",
+      "page": 124,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-9.png",
+      "caption": "FIGURE 3.9. This closed subset of A2",
+      "width": 321.3,
+      "height": 215.7
+    },
+    {
+      "figure": "3.10",
+      "page": 128,
+      "chapter": "ch03",
+      "file": "source/figures/fig-3-10.png",
+      "caption": "FIGURE 3.10. The set S of Exercise 3.7.A, pictured as a subset of A2",
+      "width": 312.9,
+      "height": 92.2
+    },
+    {
+      "figure": "4.1",
+      "page": 131,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-1.png",
+      "caption": "FIGURE 4.1. Base gluability of the structure sheaf",
+      "width": 354.4,
+      "height": 182.8
+    },
+    {
+      "figure": "4.2",
+      "page": 134,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-2.png",
+      "caption": "FIGURE 4.2. Picturing quotients of C[x]",
+      "width": 236.2,
+      "height": 152.2
+    },
+    {
+      "figure": "4.3",
+      "page": 135,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-3.png",
+      "caption": "FIGURE 4.3. Picturing quotients of C[x, y]",
+      "width": 302.4,
+      "height": 152.3
+    },
+    {
+      "figure": "4.4",
+      "page": 135,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-4.png",
+      "caption": "FIGURE 4.4. A picture of the scheme Spec k[x, y]/(y2, xy). Thefuzz at the origin indicates where \u201cthere is nonreducedness\u201d.",
+      "width": 304.9,
+      "height": 76.7
+    },
+    {
+      "figure": "4.5",
+      "page": 136,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-5.png",
+      "caption": "FIGURE 4.5. The \u201cscheme-theoretic\u201d intersection of the parabolay = x2 and the x-axis is a nonreduced scheme (with fuzz in thex-direction)",
+      "width": 309.6,
+      "height": 155.6
+    },
+    {
+      "figure": "4.6",
+      "page": 142,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-6.png",
+      "caption": "FIGURE 4.6. The af\ufb01ne line with doubled origin",
+      "width": 229.6,
+      "height": 59.7
+    },
+    {
+      "figure": "4.7",
+      "page": 142,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-7.png",
+      "caption": "FIGURE 4.7. Gluing two af\ufb01ne lines together to get P1",
+      "width": 255.8,
+      "height": 149.9
+    },
+    {
+      "figure": "4.8",
+      "page": 144,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-8.png",
+      "caption": "FIGURE 4.8. A picture of the scheme Spec Z/(60)",
+      "width": 233.9,
+      "height": 140.9
+    },
+    {
+      "figure": "4.9",
+      "page": 146,
+      "chapter": "ch04",
+      "file": "source/figures/fig-4-9.png",
+      "caption": "FIGURE 4.9. The af\ufb01ne and projective cone of x2 + y2 = z2 inclassical geometry",
+      "width": 312.9,
+      "height": 168.0
+    },
+    {
+      "figure": "5.1",
+      "page": 157,
+      "chapter": "ch05",
+      "file": "source/figures/fig-5-1.png",
+      "caption": "FIGURE 5.1. A trick to show that the intersection of two af\ufb01neopen sets may be covered by open sets that are simultaneouslydistinguished in both af\ufb01ne open sets",
+      "width": 305.3,
+      "height": 153.5
+    },
+    {
+      "figure": "5.2",
+      "page": 170,
+      "chapter": "ch05",
+      "file": "source/figures/fig-5-2.png",
+      "caption": "FIGURE 5.2.This scheme has 6 associated points, of which 3 areembedded points. A function is a zerodivisor if it vanishes at anyof these six points.",
+      "width": 305.3,
+      "height": 181.0
+    },
+    {
+      "figure": "6.1",
+      "page": 192,
+      "chapter": "ch06",
+      "file": "source/figures/fig-6-1.png",
+      "caption": "FIGURE 6.1. Finding primitive Pythagorean triples using geometry",
+      "width": 314.3,
+      "height": 203.1
+    },
+    {
+      "figure": "7.1",
+      "page": 205,
+      "chapter": "ch07",
+      "file": "source/figures/fig-7-1.png",
+      "caption": "FIGURE 7.1. A picture of the Lying Over Theorem 7.2.5: if \u03c6: B \u2192A is an integral extension, then Spec A \u2192Spec B is surjective",
+      "width": 304.9,
+      "height": 200.1
+    },
+    {
+      "figure": "7.2",
+      "page": 211,
+      "chapter": "ch07",
+      "file": "source/figures/fig-7-2.png",
+      "caption": "FIGURE 7.2. The \u201cbranched cover\u201d A1",
+      "width": 305.3,
+      "height": 146.8
+    },
+    {
+      "figure": "7.3",
+      "page": 211,
+      "chapter": "ch07",
+      "file": "source/figures/fig-7-3.png",
+      "caption": "FIGURE 7.3. The \u201cclosed embedding\u201d Spec k \u2192Spec k[t] givenby t (\u21920 is \ufb01nite",
+      "width": 304.9,
+      "height": 148.9
+    },
+    {
+      "figure": "7.4",
+      "page": 212,
+      "chapter": "ch07",
+      "file": "source/figures/fig-7-4.png",
+      "caption": "FIGURE 7.4. The \u201cnormalization\u201d Spec k[t] \u2192Spec k[x, y]/(y2 \u2212x2 \u2212x3) given by (x, y) (\u2192(t2 \u22121, t3 \u2212t) is \ufb01nite",
+      "width": 304.9,
+      "height": 164.0
+    },
+    {
+      "figure": "7.5",
+      "page": 212,
+      "chapter": "ch07",
+      "file": "source/figures/fig-7-5.png",
+      "caption": "FIGURE 7.5. A picture of a \ufb01nite morphism to Spec k.Bigger\ufb01elds are depicted as bigger points.",
+      "width": 305.1,
+      "height": 180.5
+    },
+    {
+      "figure": "7.6",
+      "page": 217,
+      "chapter": "ch07",
+      "file": "source/figures/fig-7-6.png",
+      "caption": "FIGURE 7.6. The image of (x, y) (\u2192(x, xy) = (u, v).",
+      "width": 281.2,
+      "height": 197.3
+    },
+    {
+      "figure": "8.1",
+      "page": 228,
+      "chapter": "ch08",
+      "file": "source/figures/fig-8-1.png",
+      "caption": "FIGURE 8.1. The locally closed embedding Spec k[t, t\u22121]\u2192Spec k[x, y] (t (\u2192(t, 0) = (x, y), i.e., (x, y) \u2192(t, 0))",
+      "width": 304.9,
+      "height": 126.8
+    },
+    {
+      "figure": "8.2",
+      "page": 234,
+      "chapter": "ch08",
+      "file": "source/figures/fig-8-2.png",
+      "caption": "FIGURE 8.2. One of the two rulings on the quadric surface V(wz\u2212xy) \u2282P3. One ruling contains the line V(w, x), and the othercontains the line V(w, y).",
+      "width": 305.1,
+      "height": 278.1
+    },
+    {
+      "figure": "8.3",
+      "page": 235,
+      "chapter": "ch08",
+      "file": "source/figures/fig-8-3.png",
+      "caption": "FIGURE 8.3. The cone x2 + y2 = z2.",
+      "width": 175.9,
+      "height": 158.3
+    },
+    {
+      "figure": "8.4",
+      "page": 237,
+      "chapter": "ch08",
+      "file": "source/figures/fig-8-4.png",
+      "caption": "FIGURE 8.4. Yuck (Example 4 of De\ufb01nition 8.3.2)",
+      "width": 233.5,
+      "height": 165.8
+    },
+    {
+      "figure": "8.5",
+      "page": 243,
+      "chapter": "ch08",
+      "file": "source/figures/fig-8-5.png",
+      "caption": "FIGURE 8.5. Order matters in a regular sequence (in the \u201cnon-local\u201d situation), for silly reasons",
+      "width": 306.6,
+      "height": 158.8
+    },
+    {
+      "figure": "9.1",
+      "page": 257,
+      "chapter": "ch09",
+      "file": "source/figures/fig-9-1.png",
+      "caption": "FIGURE 9.1. A picture of a pulled back family",
+      "width": 262.7,
+      "height": 239.3
+    },
+    {
+      "figure": "9.2",
+      "page": 258,
+      "chapter": "ch09",
+      "file": "source/figures/fig-9-2.png",
+      "caption": "FIGURE 9.2. The map C \u2192C given by y (\u2192y2",
+      "width": 300.6,
+      "height": 162.0
+    },
+    {
+      "figure": "9.3",
+      "page": 260,
+      "chapter": "ch09",
+      "file": "source/figures/fig-9-3.png",
+      "caption": "FIGURE 9.3. A \ufb01rst example of a blow-up",
+      "width": 202.0,
+      "height": 148.7
+    },
+    {
+      "figure": "9.4",
+      "page": 275,
+      "chapter": "ch09",
+      "file": "source/figures/fig-9-4.png",
+      "caption": "FIGURE 9.4. Normalization of a cusp",
+      "width": 182.3,
+      "height": 129.1
+    },
+    {
+      "figure": "10.1",
+      "page": 281,
+      "chapter": "ch10",
+      "file": "source/figures/fig-10-1.png",
+      "caption": "FIGURE 10.1. an open neighborhood of the diagonal is coveredby Uij \u00d7Vi Uij",
+      "width": 304.9,
+      "height": 228.7
+    },
+    {
+      "figure": "10.2",
+      "page": 283,
+      "chapter": "ch10",
+      "file": "source/figures/fig-10-2.png",
+      "caption": "FIGURE 10.2. Small Proposition 10.1.6",
+      "width": 324.8,
+      "height": 223.7
+    },
+    {
+      "figure": "10.3",
+      "page": 287,
+      "chapter": "ch10",
+      "file": "source/figures/fig-10-3.png",
+      "caption": "FIGURE 10.3. The graph morphism",
+      "width": 280.7,
+      "height": 231.4
+    },
+    {
+      "figure": "10.4",
+      "page": 291,
+      "chapter": "ch10",
+      "file": "source/figures/fig-10-4.png",
+      "caption": "FIGURE 10.4. Two different maps to a nonseparated schemeagreeing on a dense open set (see Exercise 10.2.D)",
+      "width": 304.9,
+      "height": 122.4
+    },
+    {
+      "figure": "11.1",
+      "page": 306,
+      "chapter": "ch11",
+      "file": "source/figures/fig-11-1.png",
+      "caption": "FIGURE 11.1. Behavior of codimension",
+      "width": 208.3,
+      "height": 242.3
+    },
+    {
+      "figure": "11.2",
+      "page": 319,
+      "chapter": "ch11",
+      "file": "source/figures/fig-11-2.png",
+      "caption": "FIGURE 11.2. Dimension and codimension behave oddly on thesurface Spec k[x](x)[t]",
+      "width": 304.9,
+      "height": 277.1
+    },
+    {
+      "figure": "11.3",
+      "page": 323,
+      "chapter": "ch11",
+      "file": "source/figures/fig-11-3.png",
+      "caption": "FIGURE 11.3. Exercise 11.4.A: the codimension of a point in thetotal space is bounded by the sum of the codimension of the pointin the \ufb01ber plus the codimension of the image in the target",
+      "width": 304.9,
+      "height": 236.9
+    },
+    {
+      "figure": "12.1",
+      "page": 334,
+      "chapter": "ch12",
+      "file": "source/figures/fig-12-1.png",
+      "caption": "FIGURE 12.1. V(x, z) \u2282Spec k[x, y, z]/(xy \u2212z2) is a line on a cone",
+      "width": 307.3,
+      "height": 141.1
+    },
+    {
+      "figure": "12.2",
+      "page": 335,
+      "chapter": "ch12",
+      "file": "source/figures/fig-12-2.png",
+      "caption": "FIGURE 12.2. The line V(x, z) on the smooth quadric surfaceV(wz \u2212xy) \u2282P3.",
+      "width": 304.9,
+      "height": 268.7
+    },
+    {
+      "figure": "12.3",
+      "page": 344,
+      "chapter": "ch12",
+      "file": "source/figures/fig-12-3.png",
+      "caption": "FIGURE 12.3. Plane curve singularities",
+      "width": 284.8,
+      "height": 121.3
+    },
+    {
+      "figure": "12.4",
+      "page": 349,
+      "chapter": "ch12",
+      "file": "source/figures/fig-12-4.png",
+      "caption": "FIGURE 12.4. A germ of a curve",
+      "width": 160.6,
+      "height": 77.1
+    },
+    {
+      "figure": "12.5",
+      "page": 359,
+      "chapter": "ch12",
+      "file": "source/figures/fig-12-5.png",
+      "caption": "FIGURE 12.5. The valuative criterion for separatedness",
+      "width": 261.0,
+      "height": 165.3
+    },
+    {
+      "figure": "12.6",
+      "page": 360,
+      "chapter": "ch12",
+      "file": "source/figures/fig-12-6.png",
+      "caption": "FIGURE 12.6. The line with the doubled origin fails the valuativecriterion for separatedness. (You may notice Figure 10.4 embed-ded in this diagram.)",
+      "width": 306.6,
+      "height": 159.0
+    },
+    {
+      "figure": "16.1",
+      "page": 424,
+      "chapter": "ch16",
+      "file": "source/figures/fig-16-1.png",
+      "caption": "FIGURE 16.1. The pullback of a quasicoherent sheaf (module-theoretically)",
+      "width": 348.3,
+      "height": 153.4
+    },
+    {
+      "figure": "16.2",
+      "page": 433,
+      "chapter": "ch16",
+      "file": "source/figures/fig-16-2.png",
+      "caption": "FIGURE 16.2. Building a proper nonprojective variety",
+      "width": 318.0,
+      "height": 143.8
+    },
+    {
+      "figure": "17.1",
+      "page": 459,
+      "chapter": "ch17",
+      "file": "source/figures/fig-17-1.png",
+      "caption": "FIGURE 17.1. Constructing a projective regular model of a curveC over k via a \ufb01nite cover of P1",
+      "width": 304.9,
+      "height": 149.6
+    },
+    {
+      "figure": "18.1",
+      "page": 480,
+      "chapter": "ch18",
+      "file": "source/figures/fig-18-1.png",
+      "caption": "FIGURE 18.1. A genus 3 Riemann surface",
+      "width": 201.7,
+      "height": 95.1
+    },
+    {
+      "figure": "19.1",
+      "page": 506,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-1.png",
+      "caption": "FIGURE 19.1. The projectivity hypothesis in Theorem 19.1.1 can-not be dropped",
+      "width": 306.6,
+      "height": 139.6
+    },
+    {
+      "figure": "19.2",
+      "page": 512,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-2.png",
+      "caption": "FIGURE 19.2. Pappus\u2019 Theorem",
+      "width": 281.6,
+      "height": 175.2
+    },
+    {
+      "figure": "19.3",
+      "page": 513,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-3.png",
+      "caption": "FIGURE 19.3. Pascal\u2019s \u201cMystical Hexagon\u201d Theorem",
+      "width": 269.0,
+      "height": 194.1
+    },
+    {
+      "figure": "19.4",
+      "page": 525,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-4.png",
+      "caption": "FIGURE 19.4. Elliptic curves yield double covers of the projectiveline, branched at four points (\u00a719.9.5)",
+      "width": 304.9,
+      "height": 179.8
+    },
+    {
+      "figure": "19.5",
+      "page": 529,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-5.png",
+      "caption": "FIGURE 19.5. Finding the Weierstrass cubic incarnation of an el-liptic curve",
+      "width": 306.6,
+      "height": 212.5
+    },
+    {
+      "figure": "19.6",
+      "page": 530,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-6.png",
+      "caption": "FIGURE 19.6. From the Weierstrass cubic to the double cover in-terpretation of an elliptic curve",
+      "width": 306.6,
+      "height": 213.7
+    },
+    {
+      "figure": "19.7",
+      "page": 531,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-7.png",
+      "caption": "FIGURE 19.7. The group law on the elliptic curve, geometrically",
+      "width": 300.8,
+      "height": 253.7
+    },
+    {
+      "figure": "19.8",
+      "page": 536,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-8.png",
+      "caption": "FIGURE 19.8. Poncelet\u2019s Porism 19.10.8",
+      "width": 191.8,
+      "height": 151.3
+    },
+    {
+      "figure": "19.9",
+      "page": 537,
+      "chapter": "ch19",
+      "file": "source/figures/fig-19-9.png",
+      "caption": "FIGURE 19.9. Exercise 19.10.I (with 17 replaced by 3)",
+      "width": 251.1,
+      "height": 221.0
+    },
+    {
+      "figure": "21.1",
+      "page": 562,
+      "chapter": "ch21",
+      "file": "source/figures/fig-21-1.png",
+      "caption": "FIGURE 21.1. The relative tangent space of a morphism X \u2192Y ata point p",
+      "width": 304.9,
+      "height": 202.9
+    },
+    {
+      "figure": "21.2",
+      "page": 565,
+      "chapter": "ch21",
+      "file": "source/figures/fig-21-2.png",
+      "caption": "FIGURE 21.2. A sketch of the geometry behind the relative cotan-gent sequence",
+      "width": 306.6,
+      "height": 283.5
+    },
+    {
+      "figure": "21.3",
+      "page": 568,
+      "chapter": "ch21",
+      "file": "source/figures/fig-21-3.png",
+      "caption": "FIGURE 21.3. A sketch of the geometry behind the conormal ex-act sequence",
+      "width": 306.6,
+      "height": 231.0
+    },
+    {
+      "figure": "21.4",
+      "page": 591,
+      "chapter": "ch21",
+      "file": "source/figures/fig-21-4.png",
+      "caption": "FIGURE 21.4. An example where the branch divisor appears withmultiplicity 2 (see Exercise 21.7.C)",
+      "width": 304.9,
+      "height": 184.2
+    },
+    {
+      "figure": "22.1",
+      "page": 610,
+      "chapter": "ch22",
+      "file": "source/figures/fig-22-1.png",
+      "caption": "FIGURE22.1. Resolvingcurvesingularities(\u00a722.4.3,Exer-cise 22.4.B, and Exercise 22.4.C)",
+      "width": 335.2,
+      "height": 217.3
+    },
+    {
+      "figure": "22.2",
+      "page": 611,
+      "chapter": "ch22",
+      "file": "source/figures/fig-22-2.png",
+      "caption": "FIGURE 22.2. The exceptional divisors for resolutions of someADE surface singularities, and their corresponding dual graphs(see Remark 22.4.5)",
+      "width": 323.4,
+      "height": 141.1
+    },
+    {
+      "figure": "22.3",
+      "page": 617,
+      "chapter": "ch22",
+      "file": "source/figures/fig-22-3.png",
+      "caption": "FIGURE 22.3. Deformation to the normal cone (\u00a722.4.17)",
+      "width": 265.8,
+      "height": 277.5
+    },
+    {
+      "figure": "24.1",
+      "page": 646,
+      "chapter": "ch24",
+      "file": "source/figures/fig-24-1.png",
+      "caption": "FIGURE 24.1. A \ufb02at family of smooth curves degenerating to anodal curve: y2 = x3 + x2 + tx.",
+      "width": 304.9,
+      "height": 149.8
+    },
+    {
+      "figure": "24.2",
+      "page": 651,
+      "chapter": "ch24",
+      "file": "source/figures/fig-24-2.png",
+      "caption": "FIGURE 24.2. Morphisms that are not \ufb02at (Exercise 24.2.K)",
+      "width": 276.4,
+      "height": 180.8
+    },
+    {
+      "figure": "24.3",
+      "page": 672,
+      "chapter": "ch24",
+      "file": "source/figures/fig-24-3.png",
+      "caption": "FIGURE 24.3. Hironaka\u2019s example of a proper nonprojectivesmooth threefold",
+      "width": 326.9,
+      "height": 255.7
+    },
+    {
+      "figure": "25.1",
+      "page": 673,
+      "chapter": "ch25",
+      "file": "source/figures/fig-25-1.png",
+      "caption": "FIGURE 25.1. Sketches of notions from differential geometry: (a)maps \u201clocally on the source a smooth \ufb01bration\u201d, (b) local isomor-phisms, and (c) immersions. (In algebraic geometry: (a) smoothmorphisms, (b) \u00b4etale morphisms, and (c) unrami\ufb01ed morphisms.)",
+      "width": 306.9,
+      "height": 89.2
+    },
+    {
+      "figure": "25.2",
+      "page": 675,
+      "chapter": "ch25",
+      "file": "source/figures/fig-25-2.png",
+      "caption": "FIGURE 25.2. We don\u2019t want this to be a \u201csmooth morphism\u201d",
+      "width": 289.6,
+      "height": 192.1
+    },
+    {
+      "figure": "27.1",
+      "page": 698,
+      "chapter": "ch27",
+      "file": "source/figures/fig-27-1.png",
+      "caption": "FIGURE 27.1. Twenty-seven lines on a cubic surface",
+      "width": 246.9,
+      "height": 315.0
+    },
+    {
+      "figure": "27.2",
+      "page": 702,
+      "chapter": "ch27",
+      "file": "source/figures/fig-27-2.png",
+      "caption": "FIGURE 27.2. Parameters for the space of \u201clines near \u2113\u201d, in termsof where they meet the z = 0 plane and the z = 1 plane",
+      "width": 304.9,
+      "height": 266.7
+    },
+    {
+      "figure": "29.1",
+      "page": 731,
+      "chapter": "ch29",
+      "file": "source/figures/fig-29-1.png",
+      "caption": "FIGURE 29.1. This curve has genus 8 (count the \u201choles\u201d!)",
+      "width": 270.1,
+      "height": 193.2
+    },
+    {
+      "figure": "29.2",
+      "page": 732,
+      "chapter": "ch29",
+      "file": "source/figures/fig-29-2.png",
+      "caption": "FIGURE 29.2. These curves have arithmetic genus 6, 6, and 3 respectively",
+      "width": 340.6,
+      "height": 158.7
+    },
+    {
+      "figure": "29.3",
+      "page": 734,
+      "chapter": "ch29",
+      "file": "source/figures/fig-29-3.png",
+      "caption": "FIGURE 29.3. \u201cFormal neighborhoods\u201d of X1 and X2 in the proofof Zariski\u2019s Connectedness Lemma 29.5.1",
+      "width": 304.9,
+      "height": 154.2
+    },
+    {
+      "figure": "29.4",
+      "page": 734,
+      "chapter": "ch29",
+      "file": "source/figures/fig-29-4.png",
+      "caption": "FIGURE 29.4. Stein Factorization",
+      "width": 270.2,
+      "height": 122.1
+    }
+  ]
+}

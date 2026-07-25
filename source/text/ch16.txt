@@ -1,0 +1,1454 @@
+# Pushforwards and pullbacks of quasicoherent sheaves  (pages 421-446)
+
+[[page 421]]
+CHAPTER 16
+Pushforwards and pullbacks of quasicoherent sheaves
+16.1 Introduction
+This chapter is devoted to pushforward and pullbacks of quasicoherent sheaves,
+their properties, and some applications.
+Suppose B →A is a morphism of rings. Recall (from Exercise 1.5.E) that
+(·⊗B A, ·B) is an adjoint pair between the categories of A-modules and B-modules:
+we have a bijection
+HomA(N ⊗B A, M) ∼= HomB(N, MB)
+functorial in both arguments. These constructions behave well with respect to lo-
+calization (in an appropriate sense), and hence work (often) in the category of qua-
+sicoherent sheaves on schemes (and indeed always in the category of O-modules
+on ringed spaces, see Deﬁnition 16.3.5, although we won’t particularly care). The
+easier construction (M (→MB) will turn into our old friend pushforward. The
+other (N (→A ⊗B N) will be a relative of pullback, whom I’m reluctant to call an
+“old friend”.
+16.2 Pushforwards of quasicoherent sheaves
+We begin with the pushforwards, for which we have already done much of
+the work.
+The main moral of this section is that in “reasonable” situations, the pushfor-
+ward of a quasicoherent sheaf is quasicoherent, and that this can be understood in
+terms of one of the module constructions deﬁned above. We begin with a motivat-
+ing example:
+16.2.A. EXERCISE. Let π: Spec A →Spec B be a morphism of afﬁne schemes, and
+suppose M is an A-module, so (
+M is a quasicoherent sheaf on Spec A. Give an
+isomorphism π∗(
+M →<
+MB.
+(Hint: There is only one reasonable way to proceed:
+look at distinguished open sets.)
+In particular, π∗(
+M is quasicoherent. Perhaps more important, this implies that
+the pushforward of a quasicoherent sheaf under an afﬁne morphism is also quasi-
+coherent.
+421
+
+
+[[page 422]]
+422
+The Rising Sea: Foundations of Algebraic Geometry
+16.2.B. EXERCISE.
+If π: X →Y is an afﬁne morphism, show that π∗is an exact
+functor QCohX →QCohY.
+The following result, proved earlier, generalizes the fact that the pushforward
+of a quasicoherent sheaf under an afﬁne morphism is also quasicoherent.
+16.2.1. Theorem (Exercise 13.3.F). — Suppose π: X →Y is a quasicompact quasisepa-
+rated morphism, and F is a quasicoherent sheaf on X. Then π∗F is a quasicoherent sheaf
+on Y.
+Coherent sheaves do not always push forward to coherent sheaves. For exam-
+ple, consider the structure morphism π: A1
+k →Spec k, corresponding to k →k[t].
+Then π∗OA1
+k is the quasicoherent sheaf corresponding to k[t], which is not a ﬁnitely
+generated k-module. But in good situations, coherent sheaves do push forward.
+For example:
+16.2.C. EXERCISE.
+Suppose π: X →Y is a ﬁnite morphism of locally Noetherian
+schemes. If F is a coherent sheaf on X, show that π∗F is a coherent sheaf. Hint:
+Show ﬁrst that π∗OX is ﬁnite type.
+Once we deﬁne cohomology of quasicoherent sheaves, we will quickly prove
+that if F is a coherent sheaf on Pn
+k, then Γ(Pn
+k, F) is a ﬁnite-dimensional k-module,
+and more generally if F is a coherent sheaf on Proj S•, then Γ(Proj S•, F) is a co-
+herent A-module (where S0 = A). This is a special case of the fact that the “push-
+forwards of coherent sheaves by projective morphisms are also coherent sheaves”
+(Theorem 18.8.1(d)). (The notion of projective morphism, a relative version of
+Proj S• →Spec A, will be deﬁned in §17.3.)
+More generally, given Noetherian hypotheses, pushforwards of coherent sheaves
+by proper morphisms are also coherent sheaves (Grothendieck’s Coherence Theo-
+rem 18.9.1).
+16.3 Pullbacks of quasicoherent sheaves
+We next discuss the pullback of a quasicoherent sheaf: if π: X →Y is a mor-
+phism of schemes, π∗is a covariant functor QCohY →QCohX. The notion of the
+pullback of a quasicoherent sheaf can be confusing on ﬁrst (and second) glance.
+(For example, it is not the inverse image sheaf, although we will see that it is re-
+lated.)
+Here are three contexts in which you have seen the pullback, or can under-
+stand it quickly. It may be helpful to keep these in mind, to keep you anchored in
+the long discussion that follows. Suppose G is a quasicoherent sheaf on a scheme
+Y.
+(i) (restriction to open subsets) If i: U "→Y is an open immersion, then i∗G is
+G |U, the restriction of G to U (Example 2.2.8).
+(ii) (restriction to points) If i: p "→Y is the “inclusion” of a point p in Y (for
+example, the closed embedding of a closed point; see Exercise 6.3.J(b)), then i∗G is
+G |p, the ﬁber of G at p (Deﬁnition 4.3.7).
+The similarity of the notation G |U and G |p is precisely because both are pull-
+backs. Pullbacks (especially to locally closed subschemes or generic points) are
+
+
+[[page 423]]
+November 18, 2017 draft
+423
+often called restriction. For this reason, if π: X →Y is some sort of inclusion (such
+as a locally closed embedding, or an “inclusion of a generic point”) then π∗G is of-
+ten written as G |X and called the restriction of G to X, when π can be interpreted
+as some type of “inclusion”.
+(iii) (pulling back vector bundles) Suppose G is a locally free sheaf on Y, π: X →Y
+is any morphism. If {Ui} are trivializing open neighborhoods for G , and Tij ∈
+GLr(OY(Ui ∩Uj)) are transition matrices for G between Ui and Uj, then {π−1Ui}
+are trivializing open neighborhoods for π∗G , and π∗Tij are transition matrices for
+π∗G . (This will be established in Theorem 16.3.7(3).)
+16.3.1. Strategy.
+We will see three different ways of thinking about the pullback.
+Each has signiﬁcant disadvantages, but together they give a good understanding.
+(a) Because we are understanding quasicoherent sheaves in terms of afﬁne
+open sets, and modules over the corresponding rings, we begin with an interpre-
+tation in this vein. This will be very useful for proving and understanding facts.
+The disadvantage is that it is annoying to make a deﬁnition out of this (when the
+target is not afﬁne), because gluing arguments can be tedious.
+(b) As we saw with ﬁbered product, gluing arguments can be made simpler
+using universal properties, so our second “deﬁnition” will be by universal prop-
+erty. This is elegant, but has the disadvantage that it still needs a construction,
+and because it works in the larger category of O-modules, it isn’t clear from the
+universal property that it takes quasicoherent sheaves to quasicoherent sheaves.
+But if the target is afﬁne, our construction of (a) is easily seen to satisfy universal
+property. Furthermore, the universal property is “local on the target”: if π: X →Y
+is any morphism, i: U "→Y is an open immersion, and G is a quasicoherent sheaf
+on Y, then if π∗G exists, then its restriction to π−1(U) is (canonically identiﬁed
+with) (π|U)∗(G |U). Thus if the pullback exists in general (even as an O-module),
+afﬁne-locally on Y it looks like the construction of (a) (and thus is quasicoherent).
+(c) The third deﬁnition is one that works on ringed spaces in general. It is
+short, and is easily seen to satisfy the universal property. It doesn’t obviously
+take quasicoherent sheaves to quasicoherent sheaves (at least in the way that we
+have deﬁned quasicoherent sheaves) — a priori it takes quasicoherent sheaves to
+O-modules. But thanks to the discussion at the end of (b) above, which used (a),
+this shows that the pullback of a quasicoherent sheaf is indeed quasicoherent.
+16.3.2. First attempt at describing the pullback, using afﬁnes. Suppose π: X →Y
+is a morphism of schemes, and G is a quasicoherent sheaf on Y. We want to deﬁne
+the pullback quasicoherent sheaf π∗G on X in terms of afﬁne open sets on X and
+Y. Suppose Spec A ⊂X, Spec B ⊂Y are afﬁne open sets, with π(Spec A) ⊂Spec B.
+Suppose G |Spec B ∼= 3N. Perhaps motivated by the fact that pullback should relate
+to tensor product, we want
+(16.3.2.1)
+Γ(Spec A, π∗G ) = N ⊗B A.
+More precisely, we would like Γ(Spec A, π∗G ) and N ⊗B A to be identiﬁed. This
+could mean that we use this to construct a deﬁnition of π∗G , by “gluing all this
+information together” (and showing it is well-deﬁned). Or it could mean that we
+deﬁne π∗G in some other way, and then ﬁnd a natural identiﬁcation (16.3.2.1). The
+ﬁrst approach can be made to work (and §16.3.3 is the ﬁrst step), but we will follow
+the second.
+
+
+[[page 424]]
+424
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 16.1. The pullback of a quasicoherent sheaf (module-theoretically)
+16.3.3. We begin this project by ﬁxing an afﬁne open subset Spec B ⊂Y. To avoid
+confusion, let φ = π|π−1(Spec B) : π−1(Spec B) →Spec B. We will deﬁne a quasico-
+herent sheaf on π−1(Spec B) that will turn out to be φ∗(G |Spec B) (and will also be
+the restriction of π∗G to π−1(Spec B)).
+If Spec Af ⊂Spec A is a distinguished open set, then
+Γ(Spec Af, φ∗G ) = N ⊗B Af = (N ⊗B A)f = Γ(Spec A, φ∗G )f
+where “=” means “canonically isomorphic”. Deﬁne the restriction map Γ(Spec A, φ∗G ) →
+Γ(Spec Af, φ∗G ),
+(16.3.3.1)
+Γ(Spec A, φ∗G ) →Γ(Spec A, φ∗G ) ⊗A Af,
+by α (→α ⊗1 (of course). Thus φ∗G is (or: extends to) a quasicoherent sheaf on
+π−1(Spec B) (by Exercise 13.3.D).
+We have now deﬁned a quasicoherent sheaf on π−1(Spec B), for every afﬁne
+open subset Spec B ⊂Y. We want to show that this construction, as Spec B varies,
+glues into a single quasicoherent sheaf on X.
+You are welcome to do this gluing appropriately, for example using the distin-
+guished afﬁne base of Y (§13.3.1). This works, but can be confusing, so we take
+another approach.
+16.3.4. Universal property deﬁnition of pullback.
+Suppose π: X →Y is a mor-
+phism of ringed spaces, and G is an OY-module. (We are of course interested in
+the case where π is a morphism of schemes, and G is quasicoherent. Even once we
+specialize our discussion to schemes, much of our discussion will extend without
+change to this more general situation.) We “deﬁne” the pullback π∗G as an OX-
+module, using the following adjointness universal property: for any OX-module
+F, there is a bijection HomOX(π∗G , F) ↔HomOY(G , π∗F), and these bijections
+are functorial in F. By universal property nonsense, this determines π∗G up to
+unique isomorphism; we just need to make sure that it exists (which is why the
+word “deﬁne” is in quotes). Notice that we avoid worrying about when the push-
+forward of a quasicoherent sheaf F is quasicoherent by working in the larger cat-
+egory of O-modules.
+16.3.A. IMPORTANT EXERCISE.
+If Y is afﬁne, say Y = Spec B, show that the con-
+struction of the quasicoherent sheaf in §16.3.3 satisﬁes this universal property of
+pullback of G . Thus calling this sheaf π∗G is justiﬁed. (Hint: Interpret both sides
+
+
+[[page 425]]
+November 18, 2017 draft
+425
+of the alleged bijection explicitly. The adjointness in the ring/module case should
+turn up.)
+16.3.B. IMPORTANT EXERCISE. Suppose i: U "→X is an open embedding of ringed
+spaces, and F is an OX-module. Show that F|U satisﬁes the universal property of
+i∗F (and thus deserves to be called i∗F). In other words, for each OU-module E ,
+describe a bijection
+HomOU(F|U, E ) (
+% HomOX(F, i∗E ),
+functorial in E .
+We next show that if π∗G satisﬁes the universal property (for the morphism
+π: X →Y), then if j: V "→Y is any open subset, and i: U = π−1(V) "→X (see
+(16.3.4.1)), then (π∗G )|U satisﬁes the universal property for π|U : U →V. Thus
+(π∗G )|U deserves to be called π|∗
+U(G |V). You will notice that we really need to
+work with O-modules, not just with quasicoherent sheaves.
+(16.3.4.1)
+π−1(V)
+U! "
+i
+%
+π|U
+"
+X
+π
+"
+V! "
+j
+% Y
+If F ′ is an OU-module, we have a series of bijections (using Important Exer-
+cise 16.3.B and adjointness of pullback and pushforward):
+HomOU((π∗G )|U, F ′)
+∼=
+HomOU(i∗(π∗G ), F ′)
+∼=
+HomOX(π∗G , i∗F ′)
+∼=
+HomOY(G , π∗i∗F ′)
+∼=
+HomOY(G , j∗(π|U)∗F ′)
+∼=
+HomOV (j∗G , (π|U)∗F ′)
+∼=
+HomOV (G |V, (π|U)∗F ′).
+We have thus described a bijection
+HomOU((π∗G )|U, F ′) ↔HomOV (G |V, (π|U)∗F ′),
+which is clearly (by construction) functorial in F ′. Hence the discussion in the ﬁrst
+paragraph of §16.3.4 is justiﬁed. For example, thanks to Important Exercise 16.3.A,
+the pullback π∗exists if Y is an open subset of an afﬁne scheme.
+At this point, we could show that the pullback exists, following the idea be-
+hind the construction of the ﬁbered product: we would start with the deﬁnition
+when Y is afﬁne, and “glue”. We will instead take another route.
+16.3.5. Third deﬁnition: pullback of O-modules via explicit construction.
+Sup-
+pose π: X →Y is a morphism of ringed spaces, and G is an OY-module. Of course,
+our case of interest is if π is a morphism of schemes, and G is quasicoherent. Now
+π−1G is a π−1OY-module. (Notice that we are using the ringed space (X, π−1OY),
+not (X, OX). The inverse image construction π−1 was discussed in §2.7.) Further-
+more, OX is also a π−1OY-module, via the map π−1OY →OX that is part of the
+data of the morphism π. Deﬁne the pullback of G by π as the OX-module
+(16.3.5.1)
+π∗G := π−1G ⊗π−1OY OX.
+
+
+[[page 426]]
+426
+The Rising Sea: Foundations of Algebraic Geometry
+It is immediate that pullback is a covariant functor π∗: ModOY →ModOX.
+16.3.C. IMPORTANT EXERCISE.
+Show that this deﬁnition (16.3.5.1) of pullback
+satisﬁes the universal property. Thus the pullback exists, at least as a functor
+ModOY →ModOX.
+16.3.D. IMPORTANT EXERCISE. Show that if π: X →Y is a morphism of schemes,
+then π∗gives a covariant functor QCohY →QCohX. (You might use §16.3.3, Exer-
+cise 16.3.B, Exercise 16.3.A, and/or §16.3.4.)
+The following is then immediate from the universal property.
+16.3.6. Proposition. — Suppose π: X →Y is a quasicompact, quasiseparated morphism.
+Then (π∗: QCohY →QCohX, π∗: QCohX →QCohY) are an adjoint pair: there is an
+isomorphism
+(16.3.6.1)
+HomOX(π∗G , F) ∼= HomOY(G , π∗F),
+functorial in both F ∈QCohX and G ∈QCohY.
+The “quasicompact and quasiseparated” hypotheses are solely to ensure that
+π∗indeed sends QCohX to QCohY (Exercise 13.3.F = Theorem 16.2.1).
+We are now ready to show that pullback has all sorts of desired properties.
+16.3.7. Theorem. —
+Suppose π: X →Y is a morphism of schemes, and G is a quasico-
+herent sheaf on Y.
+(1) (pullback preserves the structure sheaf) There is a canonical isomorphism π∗OY ∼=
+OX.
+(2) (pullback preserves ﬁnite type quasicoherent sheaves) If G is a ﬁnite type quasi-
+coherent sheaf, so is π∗G . Hence if X is locally Noetherian, and G is coherent,
+then so is π∗G . (It is not always true that the pullback of a coherent sheaf is
+coherent, and the interested reader can think of a counterexample.)
+(3) (pullback preserves vector bundles, and their transition functions) If G is locally
+free sheaf of rank r, then so is π∗G . (In particular, the pullback of an invertible
+sheaf is invertible.) Furthermore, if {Ui} are trivializing open neighborhoods for
+G , and Tij ∈GLr(OY(Ui ∩Uj)) are transition matrices for G between Ui and
+Uj, then {π−1Ui} are trivializing open neighborhoods for π∗G , and π∗Tij are
+transition matrices for π∗G .
+(4) (functoriality in the morphism) If ξ: W →X is a morphism of schemes, then
+there is a canonical isomorphism ξ∗π∗G ∼= (π ◦ξ)∗G .
+(5) (functoriality in the quasicoherent sheaf) π∗is a functor QCohY →QCohX.
+(6) (pulling back a section) Note that a section of G is the data of a map OY →G .
+By (1) and (5), if s: OY →G is a section of G then there is a natural section
+π∗s: OX →π∗G of π∗G . The pullback of the locus where s vanishes is the locus
+where the pulled-back section π∗s vanishes.
+(7) (pullback on stalks) If π: X →Y, π(p) = q, then pullback induces an isomor-
+phism
+(16.3.7.1)
+(π∗G )p
+∼
+% Gq ⊗OY,q OX,p .
+
+
+[[page 427]]
+November 18, 2017 draft
+427
+(8) (pullback on ﬁbers of the quasicoherent sheaves) Pullback of ﬁbers are given as
+follows: if π: X →Y, where π(p) = q, then the map
+(π∗G )|p
+∼
+% G |q ⊗κ(q) κ(p)
+induced by (16.3.7.1) is an isomorphism.
+(9) (pullback preserves tensor product) π∗(G ⊗OY G ′) = π∗G ⊗OX π∗G ′. (Here G ′
+is also a quasicoherent sheaf on Y.)
+(10) Pullback is a right-exact functor.
+All of the above are interconnected in obvious ways that you should be able
+to prove by hand. (As just one example: the germ of a pulled back section, (6), is
+the expected element of the pulled back stalk, (7).) In fact much more is true, that
+you should be able to prove on a moment’s notice, such as for example that the
+pullback of the symmetric power of a locally free sheaf is naturally isomorphic to
+the symmetric power of the pullback, and similarly for wedge powers and tensor
+powers.
+16.3.E. IMPORTANT EXERCISE.
+Prove Theorem 16.3.7. Possible hints: You may
+ﬁnd it convenient to do right-exactness (10) early; it is related to right-exactness of
+⊗. For the tensor product fact (9), show that (M⊗BA)⊗(N⊗BA) ∼= (M⊗BN)⊗BA,
+and that this behaves well with respect to localization. The proof of the ﬁber fact
+(8) is as follows. Given a ring map B →A with [m] (→[n], where m ⊂A and n ⊂B
+are maximal ideals, show that (N ⊗B A) ⊗A (A/m) ∼= (N ⊗B (B/n)) ⊗B/n (A/m) by
+showing both sides are isomorphic to N ⊗B (A/m).
+16.3.F. UNIMPORTANT EXERCISE. Verify that the following is an example showing
+that pullback is not left-exact: consider the exact sequence of sheaves on A1
+k, where
+i: p "→A1
+k is the origin:
+0 →OA1
+k(−p) →OA1
+k →i∗O|p →0.
+(This is the closed subscheme exact sequence for p ∈A1
+k, and corresponds to the
+exact sequence of k[t]-modules 0 →tk[t] →k[t] →k →0. Warning: here O|p is
+not the stalk Op; it is the structure sheaf of the scheme p.) Restrict to p.
+16.3.G. EXERCISE (THE PUSH-PULL FORMULA, CF. EXERCISE 18.8.B).
+Suppose
+ψ: Z →Y is any morphism, and both π: X →Y and π′ : W →Z are quasicompact
+and quasiseparated (so pushforwards send quasicoherent sheaves to quasicoher-
+ent sheaves). Suppose F is a quasicoherent sheaf on X. Suppose
+(16.3.7.2)
+W
+ψ ′
+%
+π ′
+"
+X
+π
+"
+Z
+ψ
+% Y
+is a commutative diagram. Describe a natural morphism ψ∗π∗F →π′
+∗(ψ′)∗F of
+quasicoherent sheaves on Z. (Possible hint: ﬁrst do the special case where (16.3.7.2)
+is a Cartesian diagram.)
+By applying the above exercise in the special case where Z is a point q of Y,
+we see that there is a natural map from the ﬁber of the pushforward to the sections
+
+
+[[page 428]]
+428
+The Rising Sea: Foundations of Algebraic Geometry
+over the ﬁber:
+(16.3.7.3)
+π∗F ⊗κ(q) →Γ(π−1(q), F|π−1(q)).
+One might hope that (16.3.7.3) is an isomorphism, i.e., that π∗F “glues together”
+the ﬁbers Γ(π−1(q), F|π−1(q)). This is too much to ask, but at least (16.3.7.3) gives
+a map. (In fact, under just the right circumstances, (16.3.7.3) is an isomorphism,
+see §28.1.)
+16.3.H. IMPORTANT EXERCISE (PROJECTION FORMULA, TO BE GENERALIZED IN
+EXERCISE 18.8.E). Suppose π: X →Y is quasicompact and quasiseparated, and
+F and G are quasicoherent sheaves on X and Y respectively.
+(a) Describe a natural morphism (π∗F) ⊗G →π∗(F ⊗π∗G ).
+(b) If G is locally free, show that this natural morphism is an isomorphism. (Hint:
+what if G is free?)
+(c) If π is afﬁne, then show that this natural morphism is an isomorphism.
+16.3.8. Remark: Flatness.
+Given π: X →Y, if the functor π∗from quasicoherent
+sheaves on Y to quasicoherent sheaves on X is exact (not just right-exact as given
+by Theorem 16.3.7(10)), we will say that π is a ﬂat morphism. This is an incred-
+ibly important notion. We will return to it (and deﬁne it in a different-looking,
+equivalent but better way) in Chapter 24; see Exercise 24.2.L.
+16.3.9. Remark: Pulling back ideal sheaves. There is one subtlety in pulling back qua-
+sicoherent ideal sheaves. Suppose i: X "→Y is a closed embedding, and µ: Y ′ →Y
+is an arbitrary morphism. Let X′ := X ×Y Y ′. As “closed embeddings pull back”
+(§9.2.2), the pulled back map i′ : X′ →Y ′ is a closed embedding.
+X′
+%
+" #
+i ′
+"
+X" #
+i
+"
+Y ′
+µ
+% Y
+Now µ∗induces canonical isomorphisms µ∗OY ∼= OY ′ and µ∗(i∗OX) ∼= (i′
+∗OX ′).
+(Why is the latter isomorphism true? Hint: check afﬁne-locally.) But it is not nec-
+essarily true that µ∗IX/Y = IX ′/Y ′. (Exercise 16.3.F yields an example.) This is
+because the application of µ∗to the closed subscheme exact sequence
+0 →IX/Y →OY →i∗OX →0
+yields something that is a priori only right-exact:
+µ∗IX/Y →OY ′ →i′
+∗OX ′ →0.
+Thus, as IX ′/Y ′ is the kernel of OY ′ →i′
+∗OX ′, we see that IX ′/Y ′ is the image of
+µ∗IX/Y in OY ′. We can also see this explicitly from Exercise 9.2.B: afﬁne-locally,
+the ideal of the pullback is generated by the pullback of the ideal.
+Note also that if µ is ﬂat (Remark 16.3.8), then µ∗IX/Y →IX ′/Y ′ is an isomor-
+phism.
+16.4 Line bundles and maps to projective schemes
+
+
+[[page 429]]
+November 18, 2017 draft
+429
+Theorem 16.4.1, the converse or completion to Exercise 15.3.F, will give one
+reason why line bundles are crucially important: they tell us about maps to projec-
+tive space, and more generally, to quasiprojective A-schemes. Given that we have
+had a hard time naming any non-quasiprojective schemes, they tell us about maps
+to essentially all schemes that are interesting to us.
+16.4.1. Important Theorem. — For a ﬁxed scheme X, morphisms X →Pn are in
+bijection with the data (L , s0, . . . , sn), where L is an invertible sheaf and s0, . . . , sn are
+sections of L with no common zeros, up to isomorphism of these data.
+(This works over Z, or indeed any base.) Informally: morphisms to Pn corre-
+spond to n + 1 sections of a line bundle, not all vanishing at any point, modulo
+global sections of O∗
+X, as multiplication by an invertible function gives an automor-
+phism of L . This is one of those important theorems in algebraic geometry that is
+easy to prove, but quite subtle in its effect on how one should think. It takes some
+time to properly digest. A “coordinate-free” version is given in Exercise 16.4.E.
+16.4.2. Theorem 16.4.1 describes all morphisms to projective space, and hence by
+the Yoneda philosophy, this can be taken as the deﬁnition of projective space: it
+deﬁnes projective space up to unique isomorphism. Projective space Pn (over Z) is
+the moduli space of line bundles L along with n+1 sections of L with no common zeros.
+(Can you give an analogous deﬁnition of projective space over X, denoted Pn
+X?)
+Every time you see a map to projective space, you should immediately simul-
+taneously keep in mind the invertible sheaf and sections.
+Maps to projective schemes can be described similarly. For example, if Y "→P2
+k
+is the curve x2
+2x0 = x3
+1 −x1x2
+0, then maps from a scheme X to Y are given by an
+invertible sheaf on X along with three sections s0, s1, s2, with no common zeros,
+satisfying s2
+2s0 −s3
+1 + s1s2
+0 = 0.
+Here more precisely is the correspondence of Theorem 16.4.1. Any n + 1 sec-
+tions of L with no common zeros determine a morphism to Pn, by Exercise 15.3.F.
+Conversely, if you have a map to projective space π: X →Pn, then we have n + 1
+sections of OPn(1), corresponding to the hyperplane sections, x0, ..., xn. Then
+π∗x0, ..., π∗xn are sections of π∗OPn(1), and they have no common zero. (Re-
+minder: it is helpful to think of pulling back invertible sheaves in terms of pulling
+back transition functions, see Theorem 16.3.7(3).)
+So to prove Theorem 16.4.1, we just need to show that these two constructions
+compose to give the identity in either direction.
+Proof of Important Theorem 16.4.1. Suppose we are given n + 1 sections s0, ..., sn
+of an invertible sheaf L , with no common zeros, which (via Exercise 15.3.F) in-
+duce a morphism π: X →Pn. For each si, we get a trivialization of L on the
+open set Xsi where si doesn’t vanish. (More precisely, we have an isomorphism
+(L , si) ∼= (O, 1), cf. Important Exercise 14.2.E(a).) The transition functions for L
+are precisely si/sj on Xsi ∩Xsj. As O(1) is trivial on the standard afﬁne open sets
+D(xi) of Pn, π∗(O(1)) is trivial on Xsi = π−1(D(xi)). Moreover, si/sj = π∗(xi/xj)
+(directly from the construction of π in Exercise 15.3.F). This gives an isomorphism
+L ∼= π∗O(1) — the two invertible sheaves have the same transition functions.
+
+
+[[page 430]]
+430
+The Rising Sea: Foundations of Algebraic Geometry
+16.4.A. EXERCISE. Show that this isomorphism can be chosen so that (L , s0, . . . , sn) ∼=
+(π∗O(1), π∗x0, . . . , π∗xn), thereby completing one of the two implications of the
+theorem.
+For the other direction, suppose we are given a map π: X →Pn. Let si =
+π∗xi ∈Γ(X, π∗(O(1))). As the xi’s have no common zeros on Pn, the si’s have
+no common zeros on X. The map [s0, . . . , sn] is the same as the map π. We see
+this as follows. The preimage of D(xi) (by the morphism [s0, . . . , sn]) is D(si) =
+D(π∗xi) = π−1D(xi), so “the right open sets go to the right open sets”. To show the
+two morphisms D(si) →D(xi) (induced from (s1, . . . , sn) and π) are the same, we
+use the fact that maps to an afﬁne scheme D(xi) are determined by their maps of
+global sections in the opposite direction (Essential Exercise 6.3.F). Both morphisms
+D(si) →D(xi) corresponds to the ring map π♯: xj/i = xj/xi (→sj/si.
+□
+16.4.3. Remark: Extending Theorem 16.4.1 to rational maps.
+Suppose s0, ..., sn are
+sections of an invertible sheaf L on a scheme X. Then Theorem 16.4.1 yields a
+morphism X −V(s0, . . . , sn) →Pn. In particular, if X is integral, and the si are not
+all 0, these data yield a rational map X ""# Pn.
+16.4.4. Examples and applications.
+16.4.B. EXERCISE (AUTOMORPHISMS OF PROJECTIVE SPACE).
+Show that all the
+automorphisms of projective space Pn
+k (ﬁxing k) correspond to (n + 1) × (n +
+1) invertible matrices over k, modulo scalars (also known as PGLn+1(k)). (Hint:
+Suppose π: Pn
+k →Pn
+k is an automorphism. Show that π∗O(1) ∼= O(1). Show that
+π∗: Γ(Pn, O(1)) →Γ(Pn, O(1)) is an isomorphism.)
+Exercise 16.4.B will be useful later, especially for the case n = 1. In this case,
+these automorphisms are called fractional linear transformations. (For experts:
+why was Exercise 16.4.B not stated over an arbitrary base ring A? Where does the
+argument go wrong in that case? For what rings A does the result still work?)
+16.4.C. EXERCISE.
+Show that Aut(P1
+k) is strictly three-transitive on k-valued
+points, i.e., given two triplets (p1, p2, p3) and (q1, q2, q3) each of distinct k-valued
+points of P1, there is precisely one automorphism of P1 sending pi to qi (i =
+1, 2, 3).
+Here are more examples of these ideas in action.
+16.4.5. Example: the Veronese embedding is |OPn
+k (d)|.
+Consider the line bundle
+OPn
+k (d) on Pn
+k. We have checked that the sections of this line bundle form a vector
+space of dimension
+)n+d
+d
+*
+, with a basis corresponding to homogeneous degree d
+polynomials in the projective coordinates for Pn
+k. Also, they have no common ze-
+ros (as for example the subset of sections xd
+0, xd
+1, ..., xd
+n have no common zeros).
+Thus the complete linear series is base-point-free, and determines a morphism
+Pn →P(
+n+d
+d )−1. This is the Veronese embedding (Deﬁnition 8.2.8). For example,
+if n = 2 and d = 2, we get a map P2
+k →P5
+k.
+In §8.2.8, we saw that this is a closed embedding. The following is a more
+general method of checking that maps to projective space are closed embeddings.
+
+
+[[page 431]]
+November 18, 2017 draft
+431
+16.4.D. LESS IMPORTANT EXERCISE.
+Suppose π: X →Pn
+A corresponds to an in-
+vertible sheaf L on X, and sections s0, . .. , sn. Show that π is a closed embedding
+if and only if
+(i) each open set Xsi is afﬁne, and
+(ii) for each i, the map of rings A[y0, . . . , yn] →Γ(Xsi, O) given by yj (→sj/si
+is surjective.
+16.4.6. Special case of Example 16.4.5. Recall that the image of the Veronese embed-
+ding when n = 1 is called a rational normal curve of degree d (Exercise 8.2.J). Our
+map is P1
+k →Pd
+k given by [x, y] (→[xd, xd−1y, . . . , xyd−1, yd].
+16.4.E. EXERCISE. Show that a (ﬁnite-dimensional) base-point-free linear series V
+on X corresponding to L induces a morphism to projective space
+φV : X
+% PV∨.
+(This should be seen as a coordinate-free version of Theorem 16.4.1.)
+16.4.F. EXERCISE.
+(For this exercise, we work over a ﬁeld k.) Suppose we have a
+morphism π : X →Pn, corresponding to the base-point-free linear series Γ(Pn, O(1)) →
+Γ(X, L ) (so L = π∗O(1)). If the scheme-theoretic image of X in Pn lies in a hy-
+perplane, we say that the linear series (or X itself) is degenerate (and otherwise,
+nondegenerate). Show that a base-point-free linear series V →Γ(X, L ) is non-
+degenerate if and only if the map V →Γ(X, L ) is an inclusion. In particular, a
+complete linear series is always nondegenerate.
+16.4.G. EXERCISE.
+Suppose we are given a map π: P1
+k →Pn
+k where the corre-
+sponding invertible sheaf on P1
+k is O(d). (This can reasonably be called a degree
+d map, cf. Exercises 17.4.F and 18.6.I.) Show that if d < n, then the image is de-
+generate. Show that if d = n and the image is nondegenerate, then the image is
+isomorphic (via an automorphism of projective space, Exercise 16.4.B) to a rational
+normal curve.
+16.4.H. EXERCISE.
+Deﬁne the graded rings R• = k[u, v, w]/(uw −v2) and S• =
+k[x, y] (with all variables having degree 1). By Exercise 8.2.I, we have an isomor-
+phism Proj R• ∼= Proj S• (via the Veronese embedding ν2). Show that this isomor-
+phism is not induced by a map of graded rings S• →R•.
+16.4.7. Remark. You may be able to show that after “regrading”, the isomorphism
+Proj R• ∼= Proj S• does arise from a map of graded rings (S2• →R•). Exercise 19.11.B
+gives an example where it is not possible to patch the lack of maps of graded rings
+by just regrading.
+16.4.I. EXERCISE: AN EARLY LOOK AT INTERSECTION THEORY, RELATED TO B´EZOUT’S
+THEOREM.
+A classical deﬁnition of the degree of a curve in projective space
+is as follows: intersect it with a “general” hyperplane, and count the number of
+points of intersection, with appropriate multiplicity. We interpret this in the case of
+π: P1
+k →Pn
+k. Show that there is a hyperplane H of Pn
+k not containing π(P1
+k). Equiv-
+alently, π∗H ∈Γ(P1, OP1(d)) (interpreted as the pullback of a section of OPn(1))
+is not 0. Show that the number of zeros of π∗H is precisely d. (You will have to
+deﬁne “appropriate multiplicity”. What does it mean geometrically if π is a closed
+
+
+[[page 432]]
+432
+The Rising Sea: Foundations of Algebraic Geometry
+embedding, and π∗H has a double zero? Aside: Can you make sense of this even if
+π is not a closed embedding?) Thus this classical notion of degree agrees with the
+notion of degree in Exercise 16.4.G. (See Exercise 8.2.E for another case of B´ezout’s
+Theorem. Here we intersect a degree d curve with a degree 1 hyperplane; there we
+intersect a degree 1 curve with a degree d hypersurface. Exercise 18.6.K will give
+a common generalization.)
+16.4.8. Example: The Segre embedding revisited.
+The Segre embedding can also be
+interpreted in this way. This is a useful excuse to deﬁne some notation. Suppose
+F is a quasicoherent sheaf on a Z-scheme X, and G is a quasicoherent sheaf on
+a Z-scheme Y. Let πX, πY be the projections from X ×Z Y to X and Y respectively.
+Then F ⊠G (pronounced “F box-times G ”) is deﬁned to be π∗
+XF ⊗π∗
+YG . In
+particular, OPm×Pn(a, b) is deﬁned to be OPm(a) ⊠OPn(b) (over any base Z). The
+Segre embedding Pm × Pn →Pmn+m+n corresponds to the complete linear series
+for the invertible sheaf O(1, 1).
+When we ﬁrst saw the Segre embedding in §9.6, we saw (in different language)
+that this complete linear series is base-point-free. We also checked by hand (§9.6.1)
+that it is a closed embedding, essentially by Exercise 16.4.D.
+Recall that if L and M are both base-point-free invertible sheaves on a scheme
+X, then L ⊗M is also base-point-free (Exercise 15.3.B, see also Deﬁnition 15.3.4).
+We may interpret this fact using the Segre embedding (under reasonable hypothe-
+ses on X). If φL : X →PM is a morphism corresponding to a (base-point-free)
+linear series based on L , and φM : X →PN is a morphism corresponding to a
+linear series on M , then the Segre embedding yields a morphism X →PM ×
+PN →P(M+1)(N+1)−1, which corresponds to a base-point-free series of sections of
+L ⊗M .
+16.4.J. FUN EXERCISE.
+Suppose X is a quasiprojective k-scheme, and π: Pn
+k →
+X is any morphism (over k). Show that either the image of π has dimension n,
+or π contracts Pn
+k to a point. In particular, there are no nonconstant maps from
+projective space to a smaller-dimensional quasi-projective variety. Hint: if X ⊂PN,
+deﬁne d by π∗OPN(1) ∼= OPn
+k (d). Try to show that d = 0. To do that, show that
+if m ≤n then m nonempty hypersurfaces in Pn have nonempty intersection. For
+this, use the fact that any nonempty hypersurface in Pn
+k has nonempty intersection
+with any subscheme of dimension at least 1 (Exercise 11.3.C(a)).
+16.4.K. EXERCISE. Explain how GLn acts (nontrivially!) on Pn−1 (over Z, or over
+a ﬁeld of your choice). (The group scheme GLn was deﬁned in Exercise 6.6.N.
+The action of a group scheme appeared earlier in Exercise 6.6.S(a).) Hint: this is
+much more easily done with the language of functors, §6.6, using our functorial
+description of projective space (§16.4.2), than with our old description of projective
+space in terms of patches. (A generalization to the Grassmannian will be given in
+Exercise 16.7.L.)
+16.4.9. Remark.
+Over an algebraically closed ﬁeld k, GLn acts transitively on
+the closed points of Pn
+k, and the stabilizer of the point [1, 0, · · · , 0] consists of the
+subgroup P of matrices with 0’s in the ﬁrst column below the ﬁrst row. (Side
+Remark: the point is better written as a column vector, so the GLn-action can be
+interpreted as matrix multiplication in the usual way.) This suggests that Pn−1
+k
+is
+
+
+[[page 433]]
+November 18, 2017 draft
+433
+the quotient GLn/P. This is largely true; but we ﬁrst would have to make sense of
+the notion of group quotient.
+16.4.10. ⋆⋆A proper nonprojective k-variety — and gluing schemes along closed
+subschemes.
+We conclude by using what we have developed to describe an example of a
+scheme that is proper but not projective (promised in Remark 10.3.6). We use a
+construction that looks so fundamental that you may be surprised to ﬁnd that we
+won’t use it in any meaningful way later.
+Fix an algebraically closed ﬁeld k. For i = 1, 2, let Xi ∼= P3
+k, Zi be a line in Xi,
+and Z′
+i be a regular conic in Xi disjoint from Zi (both Zi and Z′
+i isomorphic to P1
+k).
+The construction of §16.4.11 will allow us to glue X1 to X2 so that Z1 is identiﬁed
+with Z′
+2 and Z′
+1 is identiﬁed with Z2, see Figure 16.2. (You will be able to make this
+precise after reading §16.4.11.) The result, call it X, is proper, by Exercise 16.4.O.
+FIGURE 16.2. Building a proper nonprojective variety
+Then X is not projective. For if it were, then it would be embedded in projec-
+tive space by some invertible sheaf L . If X is embedded, then X1 is too, so L must
+restrict to an invertible sheaf on X1 of the form OX1(n1), where n1 > 0. You can
+check that the restriction of L to Z1 is OZ1(n1), and the restriction of L to Z′
+1 is
+OZ ′
+1(2n1). Symmetrically, the restriction of L to Z2 is OZ2(n2) for some n2 > 0,
+and the restriction of L to Z′
+2 is OZ ′
+2(2n2). But after gluing, Z1 = Z′
+2, and Z′
+1 = Z2,
+so we have n1 = 2n2 and 2n1 = n2, which is impossible.
+16.4.11. Gluing two schemes together along isomorphic closed subschemes.
+It is straightforward to show that you can glue two schemes along isomor-
+phic open subschemes. (More precisely, if X1 and X2 are schemes, with open sub-
+schemes U1 and U2 respectively, and an isomorphism U1 ∼= U2, you can make
+sense of gluing X1 and X2 along U1 ∼= U2. You should think this through.) You
+can similarly glue two schemes along isomorphic closed subschemes. We now
+make this precise. Suppose Z1 "→X1 and Z2 "→X2 are closed embeddings, and
+φ: Z1
+∼
+% Z2 is an isomorphism. We will explain how to glue X1 to X2 along
+φ. The result will be called X1
+#
+φ X2.
+16.4.12. Motivating example.
+Our motivating example is if Xi = Spec Ai and
+Zi = Spec Ai/Ii, and φ corresponds to φ♯: A2/I2
+∼
+% A1/I1 . Then the result
+will be Spec R, where R is the ring of consisting of ordered pairs (a1, a2) ∈A1 ×A2
+
+
+[[page 434]]
+434
+The Rising Sea: Foundations of Algebraic Geometry
+that “agree via φ”. More precisely, this is a ﬁbered product of rings:
+R := A1 ×φ♯: A1/I1→A2/I2 A2.
+16.4.13. The general construction, as a locally ringed space.
+In our general situation,
+we might wish to cover X1 and X2 by open charts of this form. We would then
+have to worry about gluing and choices, so to avoid this, we instead ﬁrst construct
+X1
+#
+φ X2 as a locally ringed space. As a topological space, the deﬁnition is clear:
+we glue the underlying sets together along the underlying sets of Z1 ∼= Z2, and
+topologize it so that a subset of X1
+#
+φ X2 is open if and only if its restrictions to
+X1 and X2 are both open. For convenience, let Z be the image of Z1 (or equivalently
+Z2) in X1
+#
+φ X2. We next deﬁne the stalk of the structure sheaf at any point p ∈
+X1
+#
+φ X2. If p ∈Xi \ Z = (X1
+#
+φ X2) \ X3−i (hopefully the meaning of this is
+clear), we deﬁne the stalk as OXi,p. If p ∈X1 ∩X2, we deﬁne the stalk to consist of
+elements (s1, s2) ∈OX1,p × OX2,p which agree in OZ1,p ∼= OZ2,p. The meaning of
+everything in this paragraph will be clear to you if you can do the following.
+16.4.L. EXERCISE. Deﬁne the structure sheaf of OX1
+&
+φ X2 in terms of compatible
+germs. (What should it mean for germs to be compatible? Hint: for z ∈Z, suppose
+we have open subsets U1 of X1 and U2 of X2, with U1 ∩Z = U2 ∩Z, so U1 and
+U2 glue together to give an open subset U of X1
+#
+φ X2. Suppose we also have
+functions f1 on U1 and f2 on U2 that “agree on U ∩Z” — what does that mean?
+Then we declare that the germs of the “function on U obtained by gluing together
+f1 and f2” are compatible.) Show that the resulting ringed space is a locally ringed
+space.
+We next want to show that the locally ringed space X1
+#
+φ X2 is a scheme.
+Clearly it is a scheme away from Z. We ﬁrst verify a special case.
+16.4.M. EXERCISE.
+Show that in Example 16.4.12 the construction of §16.4.13
+indeed yields Spec(A1 ×φ♯A2).
+16.4.N. EXERCISE.
+In the general case, suppose x ∈Z. Show that there is an
+afﬁne open subset Spec Ai ⊂Xi such that Z ∩Spec A1 = Z ∩Spec A2. Then use
+Exercise 16.4.L to show that X1
+#
+φ X2 is a scheme in an open neighborhood of x,
+and thus a scheme.
+16.4.14. Remarks.
+(a) As the notation suggests, this is a ﬁbered coproduct in the category of schemes,
+and indeed in the category of locally ringed spaces. We won’t need this fact, but
+you can prove it if you wish; it isn’t hard. Unlike the situation for products, ﬁbered
+coproducts don’t exist in general in the category of schemes. Miraculously (and
+for reasons that are speciﬁc to schemes), the resulting coﬁbered diagram is also a
+ﬁbered diagram. This has pleasant ramiﬁcations. For example, this construction
+“behaves well with respect to” (or “commutes with”) base change; this can help
+with Exercise 16.4.O(a), but if you use it, you have to prove it.
+(b) Here are some interesting questions to think through: Can we recover the glu-
+ing locus from the “glued scheme” X1
+#
+φ X2 and the two closed subschemes X1
+and X2? (Yes.) When is a scheme X the gluing of two closed subschemes X1 and X2
+
+
+[[page 435]]
+November 18, 2017 draft
+435
+along their scheme-theoretic intersection? (Answer: When the scheme-theoretic
+union of X1 and X2 is the entire scheme X.)
+(c) You might hope that if you have a single scheme X with two disjoint closed
+subschemes W ′ and W ′′, and an isomorphism W ′ →W ′′, then you should be able
+to glue X to itself along W ′ →W ′′. This construction doesn’t work, and indeed it
+may not be possible. You can still make sense of the quotient as an algebraic space,
+which we will not deﬁne here.
+16.4.O. EXERCISE.
+We continue to use the notation Xi, φ, etc. Suppose we are
+working in the category of A-schemes.
+(a) If X1 and X2 are universally closed, show that X1
+#
+φ X2 is as well.
+(b) If X1 and X2 are separated, show that X1
+#
+φ X2 is as well.
+(c) If X1 and X2 are ﬁnite type over a Noetherian ring A, show that X1
+#
+φ X2 is
+as well. (Hint: Reduce to the “afﬁne” case of the Motivating Example 16.4.12.
+Choose generators x1, ..., xn of A1, and y1, ..., yn, such that xi modulo I1
+agrees with yi modulo I2 via φ. Choose generators g1, . . . , gm of I2 — here use
+Noetherianness of A. Show that (xi, yi) and (0, gi) generate R ⊂A1 × A2, as
+follows.
+Suppose (a1, a2) ∈R.
+Then there is some polynomial m such that
+a1 = m(x1, . . . , xn). Hence (a1, a2) −m((x1, y1), . . . , (xn, yn)) = (0, a′
+2) for some
+a′
+2 ∈I2. Then a′
+2 can be written as ,m
+i=1 ℓi(y1, . . . , yn)gi. But then (0, a′
+2) =
+,m
+i=1 ℓi((x1, y1), . . . , (xn, yn))(0, gi).)
+Thus if X1 and X2 are proper, so is X1
+#
+φ X2.
+On the other hand, we have just seen (§16.4.10) that if X1 and X2 are projective,
+then X1
+#
+φ X2 needn’t be projective.
+16.5 The Curve-to-Projective Extension Theorem
+We now use the main theorem of the previous section, Theorem 16.4.1, to
+prove something useful and concrete.
+16.5.1. The Curve-to-Projective Extension Theorem. — Suppose C is a pure dimen-
+sion 1 Noetherian scheme over an afﬁne base S = Spec A, and p ∈C is a regular closed
+point of it. Suppose Y is a projective S-scheme. Then any morphism C \ {p} →Y (of
+S-schemes) extends to all of C.
+In practice, we will use this theorem when S = Spec k, and C is a k-variety.
+The only reason we assume S is afﬁne is because we won’t know the meaning of
+“projective S-scheme” until we know what a projective morphism is (§17.3). But
+the proof below extends immediately to general S once we know the meaning of
+the statement.
+Note that if such an extension exists, then it is unique: the nonreduced locus
+of C is a closed subset (Exercise 5.5.E). Hence by replacing C by an open neighbor-
+hood of p that is reduced, we can use the Reduced-to-Separated Theorem 10.2.2
+that maps from reduced schemes to separated schemes are determined by their
+behavior on a dense open set. Alternatively, maps to a separated scheme can be
+extended over an effective Cartier divisor in at most one way (Exercise 10.2.G).
+The following exercise shows that the hypotheses are necessary.
+
+
+[[page 436]]
+436
+The Rising Sea: Foundations of Algebraic Geometry
+16.5.A. EXERCISE.
+In each of the following cases, prove that the morphism C \
+{p} →Y cannot be extended to a morphism C →Y.
+(a) Projectivity of Y is necessary. Suppose C = A1
+k, p = 0, Y = A1
+k, and C\{p} →
+Y is given by “t (→1/t”.
+(b) One-dimensionality of C is necessary. Suppose C = A2
+k, p = (0, 0), Y = P1
+k,
+and C \ {p} →Y is given by (x, y) (→[x, y].
+(c) Non-singularity of C is necessary. Suppose C = Spec k[x, y]/(y2−x3), p = 0,
+Y = P1
+k, and C \ {p} →Y is given by (x, y) (→[x, y].
+We remark that by combining this (easy) theorem with the (hard) valuative
+criterion for properness (Theorem 12.7.6), one obtains a proof of the properness
+of projective space bypassing the (tricky but not hard) Fundamental Theorem of
+Elimination Theory 7.4.7 (see Exercise 12.7.F). Fancier remark: the valuative crite-
+rion of properness can be used to show that Theorem 16.5.1 remains true if Y is
+only required to be proper, but it requires some thought.
+16.5.2. Central idea of proof.
+The central idea of the proof may be summarized
+as “clear denominators”, and is illustrated by the following motivating example.
+Suppose you have a morphism from A1 −{0} to projective space, and you wanted
+to extend it to A1. Suppose the map was given by t (→[t4 + t−3, t−2 + 4t]. Then
+of course you would “clear the denominators”, and replace the map by t (→[t7 +
+1, t + 4t4]. Similarly, if the map was given by t (→[t2 + t3, t2 + t4], you would
+divide by t2, to obtain the map t (→[1 + t, 1 + t2].
+Proof. Our plan is to maneuver ourselves into the situation where we can apply the
+idea of §16.5.2. We begin with some quick reductions. The nonreduced locus of C
+is closed and doesn’t contain p (Exercise 5.5.E), so by replacing C by an appropriate
+open neighborhood of p, we may assume that C is reduced and afﬁne.
+We next reduce to the case where Y = Pn
+A. Choose a closed embedding Y →Pn
+A.
+If the result holds for Pn, and we have a morphism C →Pn with C \ {p} mapping
+to Y, then C must map to Y as well. Reason: we can reduce to the case where
+the source is an afﬁne open subset, and the target is An
+A ⊂Pn
+A (and hence afﬁne).
+Then the functions vanishing on Y ∩An
+A pull back to functions that vanish at the
+generic points of the irreducible components of C and hence vanish everywhere
+on C (using reducedness of C), i.e., C maps to Y.
+Choose a uniformizer t ∈m −m2 in the local ring of C at p. As t is a function
+in some neighborhood of p, we may assume that t is a function on C (by replacing
+C by this neighborhood of p). Then V(t) contains p (as t ∈m), but V(t) does not
+contain the component of C containing p (as t /∈m2), so by replacing C by an afﬁne
+open neighborhood of p in (C \ V(t)) ∪{p} ((C \ V(t)) ∪{p} ⊂C is open because C
+(almost) has the coﬁnite topology (§3.4), we may assume that p is the only zero of
+the function t (and of course t vanishes at p with multiplicity 1).
+We have a map C \ {p} →Pn
+A, which by Theorem 16.4.1 corresponds to a line
+bundle L on C \ {p} and n + 1 sections of it with no common zeros in C \ {p}. Let
+U be a nonempty open set of C \ {p} on which L ∼= O. Then by replacing C by
+U∪p, we interpret the map to Pn as n+1 rational functions f0, . . . , fn, deﬁned away
+away from p, with no common zeros away from p. Let N = mini(valp fi). Then
+t−Nf0, ..., t−Nfn are n+1 functions with no common zeros. Thus they determine
+a morphism C →Pn
+A extending C \ {p} →Pn
+A as desired.
+□
+
+
+[[page 437]]
+November 18, 2017 draft
+437
+16.5.B. EXERCISE (USEFUL PRACTICE). Suppose X is a Noetherian k-scheme, and Z
+is an irreducible codimension 1 subvariety whose generic point is a regular point
+of X (so the local ring OX,Z is a discrete valuation ring). Suppose π: X ""# Y
+is a rational map to a projective k-scheme. Show that the domain of deﬁnition
+of the rational map includes a dense open subset of Z. In other words, rational
+maps from Noetherian k-schemes to projective k-schemes can be extended over
+regular codimension 1 sets. (We have already seen this principle in action — see
+Exercise 6.5.I on the Cremona transformation.)
+16.6 Ample and very ample line bundles
+Suppose π: X →Spec A is a proper morphism, and L is an invertible sheaf
+on X. (The case when A is a ﬁeld is the one of most immediate interest.) We
+say that L is very ample over A or π-very ample, or relatively very ample if
+X ∼= Proj S• where S• is a ﬁnitely generated graded ring over A generated in degree
+1 (Deﬁnition 4.5.6), and L ∼= OProj S•(1). One often just says very ample if the
+structure morphism is clear from the context. Note that the existence of a very
+ample line bundle implies that X is projective.
+16.6.A. EASY BUT IMPORTANT EXERCISE (EQUIVALENT DEFINITION OF VERY AM-
+PLE OVER A). Suppose π: X →Spec A is proper, and L is an invertible sheaf on
+X. Show that L is very ample if and only if there exist a ﬁnite number of global
+sections s0, ... sn of L , with no common zeros, such that the morphism
+[s0, . . . , sn] : X →Pn
+A
+is a closed embedding.
+16.6.B. EASY EXERCISE (VERY AMPLE IMPLIES BASE-POINT-FREE).
+Show that a
+very ample invertible sheaf L on a proper A-scheme must be base-point-free.
+16.6.C. EXERCISE (VERY AMPLE ⊗BASE-POINT-FREE IS VERY AMPLE, HENCE VERY
+AMPLE ⊗VERY AMPLE IS VERY AMPLE). Suppose L and M are invertible sheaves
+on a proper A-scheme X, and L is very ample over A and M is base-point-free,
+then L ⊗M is very ample. (Hint: L gives a closed embedding X "→Pm, and
+M gives a morphism X →Pn. Show that the product map X →Pm × Pn is a
+closed embedding, using the Cancellation Theorem 10.1.19 for closed embeddings
+on X →Pm × Pn →Pm. Finally, consider the composition X "→Pm × Pn "→
+Pmn+m+n, where the last closed embedding is the Segre embedding.)
+16.6.D. EXERCISE (VERY AMPLE ⊠VERY AMPLE IS VERY AMPLE, CF. EXAMPLE 16.4.8).
+Suppose X and Y are proper A-schemes, and L (resp. M ) is a very ample invert-
+ible sheaf on X (resp. Y). If πx : X ×A Y →X and πY : X ×A Y →Y are the usual
+projections, show that π∗
+XL ⊗π∗
+YM (also known as L ⊠M , see §16.4.8) is very
+ample on X ×A Y.
+16.6.1. Deﬁnition. We say an invertible sheaf L on a proper A-scheme X is ample
+over A or π-ample (where π: X →Spec A is the structure morphism), or relatively
+ample if one of the following equivalent conditions holds.
+
+
+[[page 438]]
+438
+The Rising Sea: Foundations of Algebraic Geometry
+16.6.2. Theorem. — Suppose π: X →Spec A is proper, and L is an invertible sheaf on
+X. The following are equivalent.
+(a) For some N > 0, L ⊗N is very ample over A.
+(a’) For all n ≫0, L ⊗n is very ample over A.
+(b) For all ﬁnite type quasicoherent sheaves F, there is an n0 such that for n ≥n0,
+F ⊗L ⊗n is globally generated.
+(c) As f runs over all the global sections of L ⊗n (over all n > 0), the open subsets
+Xf = {p ∈X : f(p) ̸= 0} form a base for the topology of X.
+(c’) As f runs over the global sections of L ⊗n (n > 0), those open subsets Xf which
+are afﬁne form a base for the topology of X.
+(Variants of this Theorem 16.6.2 in the “absolute” and “relative” settings will
+be given in Theorems 16.6.6 and 17.3.9 respectively.)
+Properties (a) and (a’) relate to projective geometry, and property (b) relates to
+global generation (stalks). Properties (c) and (c’) are somehow more topological,
+and while they may seem odd, they will provide the connection between (a)/(a’)
+and (b). Note that (b), (c) and (c’) make no reference to the structure morphism π.
+We will later (Theorem 18.7.1) meet a cohomological criterion (due, unsurprisingly,
+to Serre). The Kodaira Embedding Theorem (see, for example, [GH1, p. 181]) also
+gives a criterion for ampleness in the complex category: if X is a compact com-
+plex manifold, then an invertible sheaf L on X is ample if and only if it admits a
+Hermitian metric with positive curvature everywhere.
+The different ﬂavor of these conditions gives some indication that ampleness
+is better-behaved than very ampleness in a number of ways. We mention without
+proof another property: if π: X →T is a ﬁnitely presented proper morphism, and
+L is an invertible sheaf on X, then those points on T where L is ample on the ﬁber
+form an open subset of T. Furthermore, on this open subset, L is relatively ample
+over the base. We won’t use these facts (proved in [Gr-EGA, IV3.9.6.4]), but they
+are good to know.
+Before getting to the proof of Theorem 16.6.2, we give some sample applica-
+tions. We begin by noting that the fact that (a) implies (b) gives Serre’s Theorem A
+(Theorem 15.3.8).
+16.6.E. IMPORTANT EXERCISE.
+Suppose L and M are invertible sheaves on a
+proper A-scheme X, and L is ample. Show that L ⊗n ⊗M is very ample for
+n ≫0. (Hint: use both (a) and (b) of Theorem 16.6.2, and Exercise 16.6.C.)
+16.6.F. IMPORTANT EXERCISE.
+Show that every line bundle on a projective A-
+scheme X is the difference of two very ample line bundles. More precisely, for any
+invertible sheaf L on X, we can ﬁnd two very ample invertible sheaves M and N
+such that L ∼= M ⊗N ∨. (Hint: use the previous Exercise.)
+16.6.G. IMPORTANT EXERCISE (USED REPEATEDLY). Suppose π: X →Y is a ﬁnite
+morphism of proper A-schemes, and L is an ample line bundle on Y. Show that
+π∗L is ample on X. Hint: use the criterion of Theorem 16.6.2(b). Suppose F is
+a ﬁnite type quasicoherent sheaf on X. We wish to show that F ⊗(π∗L )⊗n is
+globally generated for n ≫0. Note that (π∗F) ⊗L ⊗n is globally generated for
+n ≫0 by ampleness of L on Y, i.e., there exists a surjection
+O⊕I
+Y
+% % (π∗F) ⊗L ⊗n ,
+
+
+[[page 439]]
+November 18, 2017 draft
+439
+where I is some index set. Show that
+O⊕I
+X
+∼= π∗(O⊕I
+Y )
+% π∗(π∗F ⊗L ⊗n)
+is surjective. Pullback π∗preserves tensor products (Theorem 16.3.7(9)), so we
+have an isomorphism π∗(π∗F ⊗L ⊗n) ∼= π∗(π∗F) ⊗(π∗L )⊗n. Show (using only
+afﬁneness of π) that π∗π∗F →F is surjective. Connect these pieces together to
+describe a surjection
+O⊕I
+X
+% % F ⊗(π∗L )⊗n .
+(Remark for those who have read about ampleness in the absolute setting in §16.6.5:
+the argument applies in that situation, i.e., with “proper A-schemes” changed to
+“schemes”, without change. The only additional thing to note is that ampleness
+of L on Y implies that Y is quasicompact from the deﬁnition, and separated from
+Theorem 16.6.6(d). A relative version of this result appears in §17.3.8. It can be gen-
+eralized even further, with “π ﬁnite” replaced by “π quasiafﬁne” — to be deﬁned
+in §17.3.11 — see [Gr-EGA, II.5.1.12].)
+16.6.H. EXERCISE (AMPLE ⊗AMPLE IS AMPLE, AMPLE ⊗BASE-POINT-FREE IS AM-
+PLE.
+Suppose L and M are invertible sheaves on a proper A-scheme X, and L
+is ample. Show that if M is ample or base-point-free, then L ⊗M is ample.
+16.6.I. LESS IMPORTANT EXERCISE (AMPLE ⊠AMPLE IS AMPLE).
+Solve Exer-
+cise 16.6.D with “very ample” replaced by “ample”.
+16.6.3. Proof of Theorem 16.6.2 in the case X is Noetherian.
+Noetherian hypotheses
+are used at only one point in the proof, and we explain how to remove them, and
+give a reference for the details.
+Obviously, (a’) implies (a).
+Clearly (c’) implies (c). We now show that (c) implies (c’). Suppose we have a
+point p in an open subset U of X. We seek an afﬁne Xf containing p and contained
+in U. By shrinking U, we may assume that U is afﬁne. From (c), U contains some
+Xf containing p. But this Xf is afﬁne, as it is the complement of the vanishing
+locus of a section of a line bundle on an afﬁne scheme (Exercise 7.3.F), so (c’) holds.
+Note for future reference that the equivalence of (c) and (c’) did not require the
+hypothesis of properness.
+We next show that (a) implies (c). We embed X in projective space by some
+power of L . Given a closed subset Z ⊂X, and a point p of the complement X \ Z,
+we seek a section of some L ⊗N that vanishes on Z and not on p. The existence of
+such a section follows from the fact that V(I(Z)) = Z (Exercise 4.5.H(c)): there is
+some element of I(Z) that does not vanish on p.
+We next show that (b) implies (c). Suppose we have a point p in an open subset
+U of X. We seek a section of L ⊗N that doesn’t vanish at p, but vanishes on X \ U.
+Let I be the sheaf of ideals of functions vanishing on X \ U (the quasicoherent
+sheaf of ideals cutting out X \ U, with reduced structure). As X is Noetherian, I
+is ﬁnite type, so by (b), I ⊗L ⊗N is generated by global sections for some N, so
+there is some section of it not vanishing at p. (Noetherian note: This is the only part
+of the argument where we use Noetherian hypotheses. They can be removed as
+follows. Show that for a quasicompact quasiseparated scheme, every ideal sheaf is
+generated by its ﬁnite type subideal sheaves. Indeed, any quasicoherent sheaf on a
+
+
+[[page 440]]
+440
+The Rising Sea: Foundations of Algebraic Geometry
+quasicompact quasiseparated scheme is the union of its ﬁnite type quasicoherent
+subsheaves, see [Gr-EGA’, (6.9.9)] or [GW, Cor. 10.50]. One of these ﬁnite type
+ideal sheaves doesn’t vanish at p; use this as I instead.)
+We now have to start working harder.
+We next show that (c’) implies (b). We wish to show that F ⊗L ⊗n is globally
+generated for n ≫0.
+We ﬁrst show that (c’) implies that for some N > 0, L ⊗N is globally generated,
+as follows. For each closed point p ∈X, there is some f ∈Γ(X, L ⊗N(p)) not
+vanishing at p, so p ∈Xf. (Don’t forget that quasicompact schemes have closed
+points, Exercise 5.1.E!) As p varies, these Xf cover all of X. Use quasicompactness
+of X to select a ﬁnite number of these Xf that cover X. To set notation, say these are
+Xf1, ..., Xfn, where fi ∈Γ(X, L ⊗Ni). By replacing fi with f
+⊗('
+j Nj)/Ni
+i
+, we may
+assume that they are all sections of the same power L ⊗N of L (N = "
+j Nj). Then
+L ⊗N is generated by these global sections.
+We next show that it sufﬁces to show that for all ﬁnite type quasicoherent
+sheaves F, F ⊗L ⊗mN is globally generated for m ≫0. For if we knew this, we
+could apply it to F, F ⊗L , ..., F ⊗L ⊗(N−1) (a ﬁnite number of times), and the
+result would follow. For this reason, we can replace L by L ⊗N. In other words,
+to show that (c’) implies (b), we may also assume the additional hypothesis that
+L is globally generated.
+For each closed point p, choose an afﬁne open neighborhood of the form Xf,
+using (c’). Then F|Xf is generated by a ﬁnite number of global sections (Easy
+Exercise 15.3.A — a ﬁnite type quasicoherent sheaf on Spec A corresponds to a
+ﬁnitely generated A-module). By Exercise 13.3.H, each of these generators can be
+expressed as a quotient of a section (over X) of F ⊗L ⊗M(p) by fM(p). (Note: we
+can take a single M(p) for each p.) Then F ⊗L ⊗M(p) is globally generated at p by
+a ﬁnite number of global sections. By Exercise 15.3.C(b), F ⊗L ⊗M(p) is globally
+generated at all points in some open neighborhood Up of p. As L is also globally
+generated, this implies that F ⊗L ⊗M ′ is globally generated at all points of Up
+for M′ ≥M(p) (cf. Easy Exercise 15.3.B). From quasicompactness of X, a ﬁnite
+number of these Up cover X, so we are done (by taking the maximum of these
+M(p)).
+Our penultimate step is to show that (c’) implies (a). Our goal is to assume (c’),
+and to ﬁnd sections of some L ⊗N that embeds X into projective space. Choose a
+cover of (quasicompact) X by n afﬁne open subsets Xa1, ..., Xan, where a1, ..., an
+are all sections of powers of L . By replacing each section with a suitable power,
+we may assume that they are all sections of the same power of L , say L ⊗N. Say
+Xai = Spec Ai, where (using that π is ﬁnite type) Ai = Spec A[ai1, . . . , aiji]/Ii.
+By Exercise 13.3.H, each aij is of the form sij/amij
+i
+, where sij ∈Γ(X, L ⊗Nmij)
+(for some mij). Let m = maxi,j mij. Then for each i, j, aij = (sijam−mij
+i
+)/am
+i .
+For convenience, let bi = am
+i , and bij = sijam−mij
+i
+; these are all global sections of
+L ⊗mN. Now consider the linear series generated by the bi and bij. As the D(bi) =
+Xai cover X, this linear series is base-point-free, and hence (by Exercise 15.3.F)
+gives a morphism to PQ (where Q = #bi + #bij −1). Let x1, ..., xn, ..., xij, ...be
+the projective coordinates on PQ, so f∗xi = bi, and f∗xij = bij. Then the morphism
+of afﬁne schemes Xai →D(xi) is a closed embedding, as the associated maps of
+rings is a surjection (the generator aij of Ai is the image of xij/xi).
+
+
+[[page 441]]
+November 18, 2017 draft
+441
+At this point, we note for future reference that we have shown the following.
+If X →Spec A is ﬁnite type, and L satisﬁes (c)=(c’), then X is an open embedding
+into a projective A-scheme. (We did not use separatedness.) We conclude our
+proof that (c’) implies (a) by using properness to show that the image of this open
+embedding into a projective A-scheme is in fact closed, so X is a projective A-
+scheme.
+Finally, we note that (a) and (b) together imply (a’): if L ⊗N is very ample (from
+(a)), and L ⊗n is base-point-free for n ≥n0 (from (b)), then L ⊗n is very ample for
+n ≥n0 + N by Exercise 16.6.C.
+□
+16.6.4. ⋆⋆Semiample line bundles. Just as an invertible sheaf is ample if some tensor
+power of it is very ample, an invertible sheaf L is said to be semiample if some
+tensor power of it is base-point-free. (Translation: L is ample if some power gives
+a closed embedding into projective space, and L is semiample if some power
+gives just a morphism to projective space.) We won’t use this notion.
+16.6.5. ⋆Ampleness in the absolute setting.
+(We will not use this section in
+any serious way later.) Note that global generation is already an absolute notion,
+i.e., is deﬁned for a quasicoherent sheaf on a scheme, with no reference to any
+morphism. An examination of the proof of Theorem 16.6.2 shows that ampleness
+may similarly be interpreted in an absolute setting. We make this precise. Suppose
+L is an invertible sheaf on a quasicompact scheme X. We say that L is ample if as
+f runs over the sections of L ⊗n (n > 0), the open subsets Xf = {p ∈X : f(p) ̸= 0}
+form a base for the topology of X. (We emphasize that quasicompactness in X is
+part of the condition of ampleness of L .) For example, (i) if X is an afﬁne scheme,
+every invertible sheaf is ample, and (ii) if X is a projective A-scheme, O(1) is ample.
+16.6.J. EASY EXERCISE (PROPERTIES OF ABSOLUTE AMPLENESS).
+(a) Fix a positive integer n. Show that L is ample if and only if L ⊗n is ample.
+(b) Show that if Z "→X is a closed embedding, and L is ample on X, then L |Z is
+ample on Z.
+The following result will give you some sense of how ampleness behaves. We
+will not use it, and hence omit the proof (which is given in [Stacks, tag 01Q3]).
+However, many parts of the proof are identical to (or generalize) the correspond-
+ing arguments in Theorem 16.6.2. The labeling of the statements parallels the la-
+belling of the statements in Theorem 16.6.2.
+16.6.6. Theorem (cf. Theorem 16.6.2). — Suppose L is an invertible sheaf on a
+quasicompact scheme X. The following are equivalent.
+(b) X is quasiseparated, and for every ﬁnite type quasicoherent sheaf F, there is an
+n0 such that for n ≥n0, F ⊗L ⊗n is globally generated.
+(c) As f runs over the global sections of L ⊗n (n > 0), the open subsets Xf = {p ∈
+X : f(p) ̸= 0} form a base for the topology of X (i.e., L is ample).
+(c’) As f runs over the global sections of L ⊗n (n > 0), those open subsets Xf which
+are afﬁne form a base for the topology of X.
+(d) Let S• be the graded ring ⊕n≥0Γ(X, L ⊗n). Then the open sets Xf (with f ∈S+
+homogeneous of positive degree) cover X, and the associated map X →Proj S• is
+
+
+[[page 442]]
+442
+The Rising Sea: Foundations of Algebraic Geometry
+an open embedding. (Warning: S• need not be ﬁnitely generated, and Proj S• is
+not necessarily ﬁnite type.)
+Part (d) implies that X is separated (and thus quasiseparated).
+16.6.7. ⋆Transporting global generation, base-point-freeness, and ampleness to
+the relative situation.
+These notions can be “relativized”. We could do this right now, but we wait
+until §17.3.7, when we will have deﬁned the notion of a projective morphism, and
+thus a “relatively very ample” line bundle.
+16.7 ⋆The Grassmannian as a moduli space
+We ﬁrst deﬁned projective space inelegantly in §4.4.9, and in §16.4.2 we gave
+a clean (if perhaps surprising) functorial deﬁnition. Similarly, in §6.7, we gave a
+preliminary description of the Grassmannian. We are now in a position to give a
+better deﬁnition.
+We describe the “Grassmannian functor” (which we also denote G(k, n)), then
+show that it is representable (§6.6.2). The construction works over an arbitrary
+base scheme, so we work over the ﬁnal object Spec Z. (You should think through
+what to change if you wish to work with, for example, complex schemes.) The
+functor is deﬁned as follows. To a scheme B, we associate the set of locally free rank
+k quotients of the rank n free sheaf,
+(16.7.0.1)
+O⊕n
+B
+% % Q
+up to isomorphism. An isomorphism of two such quotients φ: O⊕n
+B
+→Q →0 and
+φ′ : O⊕n
+B
+→Q ′ →0 is an isomorphism σ: Q →Q ′ such that the diagram
+O⊕n
+φ
+%
+φ ′
+M❊
+❊
+❊
+❊
+❊
+❊
+❊
+❊
+Q
+σ
+"
+Q ′
+commutes. By Exercise 13.5.B(a), ker φ is locally free of rank n −k. (Thus if you
+prefer, you can extend (16.7.0.1), and instead consider the functor to take B to short
+exact sequences
+(16.7.0.2)
+0 →S →O⊕n →Q →0
+of locally free sheaves over B, of ranks n −k, n, and k respectively.)
+It may surprise you that we are considering rank k quotients of a rank n sheaf,
+not rank k subobjects, given that the Grassmannian should parametrize k-dimensional
+subspace of an n-dimensional space. This is done for several reasons. One is that
+the kernel of a surjective map of locally free sheaves must be locally free, while
+the cokernel of an injective map of locally free sheaves need not be locally free
+(Exercise 13.5.B(a) and (b) respectively). Another reason: we will see in §28.3.3
+that the geometric incarnation of this problem indeed translates to this. We can
+already see a key example here: if k = 1, our deﬁnition yields one-dimensional
+quotients O⊕n →L →0. But this is precisely the data of n sections of L , with no
+
+
+[[page 443]]
+November 18, 2017 draft
+443
+common zeros, which by Theorem 16.4.1 (the functorial description of projective
+space) corresponds precisely to maps to Pn, so the k = 1 case parametrizes what
+we want.
+We now show that the Grassmannian functor is representable for given n and
+k.
+16.7.A. EXERCISE. Show that the Grassmannian functor is a Zariski sheaf (§9.1.7).
+Hence by Key Exercise 9.1.I, to show that the Grassmannian functor is repre-
+sentable, we need only cover it with open subfunctors that are representable.
+Throughout the rest of this section, a k-subset is a subset of {1, . . . , n} of size k.
+16.7.B. EXERCISE.
+(a) Suppose I is a k-subset. Make the following statement precise: there is an open
+subfunctor G(k, n)I of G(k, n) where the k sections of Q corresponding to I (of
+the n sections of Q coming from the surjection φ: O⊕n →Q) are linearly inde-
+pendent. Hint: in a trivializing open neighborhood of Q, where we can choose an
+isomorphism Q
+∼% O⊕k , φ can be interpreted as a k × n matrix M, and this
+locus is where the determinant of the k × k matrix consisting of the I columns of
+M is nowhere zero. Show that this locus behaves well under transitions between
+trivializations.
+(b) Show that these open subfunctors G(k, n)I cover the functor G(k, n) (as I runs
+through the k-subsets).
+Hence by Exercise 9.1.I, to show G(k, n) is representable, we need only show
+that G(k, n)I is representable for arbitrary I. After renaming the summands of
+O⊕n, without loss of generality we may assume I = {1, . . . , k}.
+16.7.C. EXERCISE.
+Show that G(k, n){1...,k} is represented by Ak(n−k) as follows.
+(You will have to make this precise.) Given a surjection φ: O⊕n →Q, let φi : O →
+Q be the map from the ith summand of O⊕n. (Really, φi is just a section of Q.)
+For the open subfunctor G(k, n)I, show that
+φ1 ⊕· · · ⊕φk : O⊕k →Q
+is an isomorphism. For a scheme B, the bijection G(k, n)I(B) ↔Hom(B, Ak(n−k))
+is given as follows. Given an element φ ∈G(k, n)I(B), for j ∈{k + 1, . . . , n},
+φj = a1jφ1 + a2jφ2 + · · · + akjφk, where aij are functions on B. But k(n −k)
+functions on B is the same as a map to Ak(n−k) (Exercise 6.6.E). Conversely, given
+k(n −k) functions aij (1 ≤i ≤k < j ≤n), deﬁne a surjection φ: O⊕n →O⊕k
+as follows: (φ1 . . . , φk) is the identity, and φj = a1jφ1 + a2jφ2 + · · · + akjφk for
+j > k.
+You have now shown that G(k, n) is representable, by covering it with
+)n
+k
+*
+copies of Ak(n−k). (You might wish to relate this to the description you gave in
+§6.7.) In particular, the Grassmannian over a ﬁeld is smooth, and irreducible of
+dimension k(n −k). (The Grassmannian over any base is smooth over that base,
+because Ak(n−k)
+B
+→B is smooth, see §12.6.2.)
+
+
+[[page 444]]
+444
+The Rising Sea: Foundations of Algebraic Geometry
+16.7.1. The universal exact sequence over the Grassmannian.
+Note that we have a
+tautological exact sequence
+0 →S →O⊕n →Q →0.
+16.7.2. The Pl¨ucker embedding.
+By applying ∧k to a surjection φ: O⊕n →Q (over an arbitrary base B), we get
+a surjection
+∧kφ: O⊕(
+n
+k) →det Q
+(Exercise 13.5.F). But a surjection from a rank N free sheaf to a line bundle is the
+same as a map to PN−1 (Theorem 16.4.1).
+16.7.D. EXERCISE. Use this to describe a map P: G(k, n) →P(
+n
+k)−1. (This is just a
+tautology: a natural transformation of functors induces a map of the representing
+schemes. This is Yoneda’s Lemma, although if you didn’t do Exercise 1.3.Z, you
+may wish to do this exercise by hand. But once you do, you may as well go back
+to prove Yoneda’s Lemma and do Exercise 1.3.Z, because the argument is just the
+same!)
+16.7.E. EXERCISE. The projective coordinate xI on P(
+n
+k)−1 corresponding to the Ith
+factor of O⊕(
+n
+k) may be interpreted as the determinant of the map φI : O⊕k →Q,
+where the O⊕k consists of the summands of O⊕n corresponding to I. Make this
+precise.
+16.7.F. EXERCISE. Show that the standard open set UI of P(
+n
+k)−1 corresponding to
+k-subset I (i.e., where the corresponding coordinate xI doesn’t vanish) pulls back
+to the open subscheme G(k, n)I ⊂G(k, n). Denote this map PI : G(k, n)I →UI.
+16.7.G. EXERCISE.
+Show that PI is a closed embedding as follows. We may
+deal with the case I = {1, . . . , k}. Note that G(k, n)I is afﬁne — you described it
+Spec Z[aij]1≤i≤k<j≤n in Exercise 16.7.C. Also, UI is afﬁne, with coordinates xI ′/I,
+as I′ varies over the other k-subsets. You want to show that the map
+P♯
+I : Z[xI ′/I]I ′⊂{1,...,n},|I ′|=k}/(xI/I −1) →Z[aij]1≤i≤k<j≤n
+is a surjection. By interpreting the map φ: O⊕n →O⊕k as a k×n matrix M whose
+left k columns are the identity matrix and whose remaining entries are aij (1 ≤i ≤
+k < j ≤n), interpret P♯
+I as taking xI ′/I to the determinant of the k × k submatrix
+corresponding to the columns in I′. For each (i, j) (with 1 ≤i ≤k < j ≤n), ﬁnd
+some I′ so that xI ′/I (→±aij. (Let I′ = {1, . . . , i −1, i + 1, . . . , k, j}.)
+Hence G(k, n) →P(
+n
+k)−1 is a closed embedding, so G(k, n) is projective over
+Z.
+16.7.H. UNIMPORTANT EXERCISE.
+As an entertaining geometric consequence: if
+V is a vector space over a ﬁeld, show that the “pure tensors in ∧kV are pure in
+exactly one way”: if v1 ∧· · · ∧vk = w1 ∧· · · ∧wk ̸= 0 in ∧kV, show that there is
+a k × k matrix of determinant 1 relating the vi to the wi.
+
+
+[[page 445]]
+November 18, 2017 draft
+445
+16.7.3. The Pl¨ucker equations.
+The equations of G(k, n) →P(
+n
+k)−1 are particularly
+nice. There are quadratic relations among the k × k minors of a k × (n −k) matrix,
+called the Pl¨ucker equations. By our construction, they are equations satisﬁed by
+G(k, n). It turns out that these equations cut out G(k, n), and in fact generate the
+homogeneous ideal of G(k, n), but this takes more work (see [MS, §14.2]). We
+explore this in one example.
+16.7.I. EXERCISE. Suppose v1, v2, v3, and v4 are four vectors in a two-dimensional
+vector space V over some ﬁeld. Show that
+(v1 ∧v2)(v3 ∧v4) −(v1 ∧v3)(v2 ∧v4) + (v1 ∧v4)(v2 ∧v3) = 0.
+The tricky part of this exercise is ﬁguring out how to interpret multiplication (of
+Pl¨ucker coordinates) here.
+16.7.J. EXERCISE.
+Note that the Pl¨ucker embedding embeds the Grassmannian
+G(2, 4) into P5.
+(a) Show that G(2, 4) is cut out by the quadratic equation x12x34−x13x24+x14x23 =
+0. (Hint: Use Exercise 16.7.I to show that the quadratic vanishes on G(2, 4). But
+that isn’t enough.)
+(b) Show that every smooth quadric hypersurface in P5 over an algebraically closed
+ﬁeld k of characteristic not 2 is isomorphic to the Grassmannian (over k). (For com-
+parison, every smooth quadric hypersurface in P1
+k is two points; every smooth
+quadric hypersurface in P2
+k is isomorphic to P1
+k, §6.5.9; and every smooth quadric
+hypersurface in P3
+k is isomorphic to P1
+k ×k P1
+k, Example 9.6.2.)
+16.7.K. EXERCISE (RULINGS ON QUADRICS IN P5).
+Suppose k = k. From Re-
+mark 8.2.10, we expect two three-dimensional families of planes in G(2, 4) (inter-
+preted as a hypersurface in P5 via the Pl¨ucker embedding, see Exercise 16.7.I).
+One of them may be described as follows: for each point p ∈P3
+k, we have a two-
+dimensional family of lines through p; this is a plane in G(2, 4). There is a three-
+dimensional family of planes corresponding to the choice of p. This is one of the
+two rulings. What is the other one? Prove (as rigorously as you can manage, given
+what you know) that these are both rulings.
+16.7.4. Further discussion.
+16.7.L. EXERCISE.
+Show that the group scheme GLn acts on the Grassmannian
+G(k, n). (The action of a group scheme appeared earlier in Exercise 6.6.S(a).) Hint:
+this is much more easily done with the language of functors, §6.6, than with the
+description of the Grassmannian in terms of patches, §6.7. (Exercise 16.4.K was the
+special case of projective space.)
+16.7.M. ⋆⋆EXERCISE (GRASSMANNIAN BUNDLES). Suppose F is a rank n locally
+free sheaf on a scheme X. Deﬁne the Grassmannian bundle G(k, F) over X. In-
+tuitively, if F is a varying family of n-dimensional vector spaces over X, G(k, F)
+should parametrize k-dimensional quotients of the ﬁbers. You may want to deﬁne
+the functor ﬁrst, and then show that it is representable. Your construction will
+behave well under base change.
+
+
+[[page 446]]
+446
+The Rising Sea: Foundations of Algebraic Geometry
+16.7.5. (Partial) ﬂag varieties. The discussion here extends without change to partial
+ﬂag varieties (§6.7.1), and the interested reader should think this through.

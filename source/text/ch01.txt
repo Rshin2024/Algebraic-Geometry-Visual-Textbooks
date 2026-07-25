@@ -1,0 +1,3458 @@
+# Some category theory  (pages 23-70)
+
+[[page 23]]
+CHAPTER 1
+Some category theory
+The introduction of the digit 0 or the group concept was general nonsense too, and
+mathematics was more or less stagnating for thousands of years because nobody was
+around to take such childish steps...
+— A. Grothendieck, [BP, p. 4–5]
+That which does not kill me, makes me stronger.
+— F. Nietzsche
+1.1 Motivation
+Before we get to any interesting geometry, we need to develop a language
+to discuss things cleanly and effectively.
+This is best done in the language of
+categories. There is not much to know about categories to get started; it is just
+a very useful language. Like all mathematical languages, category theory comes
+with an embedded logic, which allows us to abstract intuitions in settings we know
+well to far more general situations.
+Our motivation is as follows. We will be creating some new mathematical
+objects (such as schemes, and certain kinds of sheaves), and we expect them to
+act like objects we have seen before. We could try to nail down precisely what
+we mean by “act like”, and what minimal set of things we have to check in order
+to verify that they act the way we expect. Fortunately, we don’t have to — other
+people have done this before us, by deﬁning key notions, such as abelian categories,
+which behave like modules over a ring.
+Our general approach will be as follows. I will try to tell you what you need to
+know, and no more. (This I promise: if I use the word “topoi”, you can shoot me.) I
+will begin by telling you things you already know, and describing what is essential
+about the examples, in a way that we can abstract a more general deﬁnition. We
+will then see this deﬁnition in less familiar settings, and get comfortable with using
+it to solve problems and prove theorems.
+For example, we will deﬁne the notion of product of schemes. We could just
+give a deﬁnition of product, but then you should want to know why this precise
+deﬁnition deserves the name of “product”. As a motivation, we revisit the notion
+of product in a situation we know well: (the category of) sets. One way to deﬁne
+the product of sets U and V is as the set of ordered pairs {(u, v) : u ∈U, v ∈V}.
+But someone from a different mathematical culture might reasonably deﬁne it as
+the set of symbols {uv : u ∈U, v ∈V}. These notions are “obviously the same”.
+Better: there is “an obvious bijection between the two”.
+23
+
+
+[[page 24]]
+24
+The Rising Sea: Foundations of Algebraic Geometry
+This can be made precise by giving a better deﬁnition of product, in terms
+of a universal property. Given two sets M and N, a product is a set P, along with
+maps µ: P →M and ν: P →N, such that for any set P ′ with maps µ′ : P ′ →M and
+ν′ : P ′ →N, these maps must factor uniquely through P:
+(1.1.0.1)
+P ′
+∃!
+1
+ν ′
+2P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+µ ′
+3✵✵✵✵✵✵✵✵✵✵✵✵✵✵
+P
+ν
+%
+µ
+"
+N
+M
+(The symbol ∃means “there exists”, and the symbol ! here means “unique”.) Thus
+a product is a diagram
+P
+ν
+%
+µ
+"
+N
+M
+and not just a set P, although the maps µ and ν are often left implicit.
+This deﬁnition agrees with the traditional deﬁnition, with one twist: there
+isn’t just a single product; but any two products come with a unique isomorphism
+between them. In other words, the product is unique up to unique isomorphism.
+Here is why: if you have a product
+P1
+ν1
+%
+µ1
+"
+N
+M
+and I have a product
+P2
+ν2
+%
+µ2
+"
+N
+M
+then by the universal property of my product (letting (P2, µ2, ν2) play the role of
+(P, µ, ν), and (P1, µ1, ν1) play the role of (P ′, µ′, ν′) in (1.1.0.1)), there is a unique
+map f: P1 →P2 making the appropriate diagram commute (i.e., µ1 = µ2 ◦f and
+ν1 = ν2 ◦f). Similarly by the universal property of your product, there is a unique
+map g: P2 →P1 making the appropriate diagram commute. Now consider the
+universal property of my product, this time letting (P2, µ2, ν2) play the role of
+both (P, µ, ν) and (P ′, µ′, ν′) in (1.1.0.1). There is a unique map h: P2 →P2 such
+
+
+[[page 25]]
+November 18, 2017 draft
+25
+that
+P2
+h
+❆
+❆
+❆
+1❆
+❆
+❆
+ν2
+4P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+µ2
+3✵✵✵✵✵✵✵✵✵✵✵✵✵✵
+P2
+ν2
+%
+µ2
+"
+N
+M
+commutes. However, I can name two such maps: the identity map idP2, and f ◦g.
+Thus f ◦g = idP2. Similarly, g ◦f = idP1. Thus the maps f and g arising from
+the universal property are bijections. In short, there is a unique bijection between
+P1 and P2 preserving the “product structure” (the maps to M and N). This gives
+us the right to name any such product M × N, since any two such products are
+uniquely identiﬁed.
+This deﬁnition has the advantage that it works in many circumstances, and
+once we deﬁne categories, we will soon see that the above argument applies ver-
+batim in any category to show that products, if they exist, are unique up to unique
+isomorphism. Even if you haven’t seen the deﬁnition of category before, you can
+verify that this agrees with your notion of product in some category that you have
+seen before (such as the category of vector spaces, where the maps are taken to
+be linear maps; or the category of differentiable manifolds, where the maps are
+taken to be submersions, i.e., differentiable maps whose differential is everywhere
+surjective).
+This is handy even in cases that you understand. For example, one way of
+deﬁning the product of two manifolds M and N is to cut them both up into charts,
+then take products of charts, then glue them together. But if I cut up the manifolds
+in one way, and you cut them up in another, how do we know our resulting mani-
+folds are the “same”? We could wave our hands, or make an annoying argument
+about reﬁning covers, but instead, we should just show that they are “categorical
+products” and hence canonically the “same” (i.e., isomorphic). We will formalize
+this argument in §1.3.
+Another set of notions we will abstract are categories that “behave like mod-
+ules”. We will want to deﬁne kernels and cokernels for new notions, and we
+should make sure that these notions behave the way we expect them to. This
+leads us to the deﬁnition of abelian categories, ﬁrst deﬁned by Grothendieck in his
+Tˆohoku paper [Gr1].
+In this chapter, we will give an informal introduction to these and related no-
+tions, in the hope of giving just enough familiarity to comfortably use them in
+practice.
+1.2 Categories and functors
+Before functoriality, people lived in caves. — B. Conrad
+We begin with an informal deﬁnition of categories and functors.
+1.2.1. Categories.
+
+
+[[page 26]]
+26
+The Rising Sea: Foundations of Algebraic Geometry
+A category consists of a collection of objects, and for each pair of objects, a
+set of morphisms (or arrows) between them. (For experts: technically, this is the
+deﬁnition of a locally small category. In the correct deﬁnition, the morphisms need
+only form a class, not necessarily a set, but see Caution 0.3.1.) Morphisms are often
+informally called maps. The collection of objects of a category C is often denoted
+obj(C ), but we will usually denote the collection also by C . If A, B ∈C , then the
+set of morphisms from A to B is denoted Mor(A, B). A morphism is often written
+f: A →B, and A is said to be the source of f, and B the target of f. (Of course,
+Mor(A, B) is taken to be disjoint from Mor(A′, B′) unless A = A′ and B = B′.)
+Morphisms compose as expected: there is a composition Mor(B, C)×Mor(A, B) →
+Mor(A, C), and if f ∈Mor(A, B) and g ∈Mor(B, C), then their composition is de-
+noted g ◦f. Composition is associative: if f ∈Mor(A, B), g ∈Mor(B, C), and
+h ∈Mor(C, D), then h ◦(g ◦f) = (h ◦g) ◦f. For each object A ∈C , there is always
+an identity morphism idA : A →A, such that when you (left- or right-)compose a
+morphism with the identity, you get the same morphism. More precisely, for any
+morphisms f: A →B and g: B →C, idB ◦f = f and g ◦idB = g. (If you wish,
+you may check that “identity morphisms are unique”: there is only one morphism
+deserving the name idA.) This ends the deﬁnition of a category.
+We have a notion of isomorphism between two objects of a category (a mor-
+phism f: A →B such that there exists some — necessarily unique — morphism
+g: B →A, where f ◦g and g ◦f are the identity on B and A respectively), and a
+notion of automorphism of an object (an isomorphism of the object with itself).
+1.2.2. Example.
+The prototypical example to keep in mind is the category of sets,
+denoted Sets. The objects are sets, and the morphisms are maps of sets. (Because
+Russell’s paradox shows that there is no set of all sets, we did not say earlier that
+there is a set of all objects. But as stated in §0.3, we are deliberately omitting all
+set-theoretic issues.)
+1.2.3. Example.
+Another good example is the category Veck of vector spaces over
+a given ﬁeld k. The objects are k-vector spaces, and the morphisms are linear
+transformations. (What are the isomorphisms?)
+1.2.A. UNIMPORTANT EXERCISE.
+A category in which each morphism is an iso-
+morphism is called a groupoid. (This notion is not important in what we will
+discuss. The point of this exercise is to give you some practice with categories, by
+relating them to an object you know well.)
+(a) A perverse deﬁnition of a group is: a groupoid with one object. Make sense of
+this.
+(b) Describe a groupoid that is not a group.
+1.2.B. EXERCISE.
+If A is an object in a category C , show that the invertible ele-
+ments of Mor(A, A) form a group (called the automorphism group of A, denoted
+Aut(A)). What are the automorphism groups of the objects in Examples 1.2.2
+and 1.2.3?
+Show that two isomorphic objects have isomorphic automorphism
+groups. (For readers with a topological background: if X is a topological space,
+then the fundamental groupoid is the category where the objects are points of X,
+and the morphisms x →y are paths from x to y, up to homotopy. Then the auto-
+morphism group of x0 is the (pointed) fundamental group π1(X, x0). In the case
+
+
+[[page 27]]
+November 18, 2017 draft
+27
+where X is connected, and π1(X) is not abelian, this illustrates the fact that for
+a connected groupoid — whose deﬁnition you can guess — the automorphism
+groups of the objects are all isomorphic, but not canonically isomorphic.)
+1.2.4. Example: abelian groups.
+The abelian groups, along with group homomor-
+phisms, form a category Ab.
+1.2.5. Important Example: Modules over a ring.
+If A is a ring, then the A-modules
+form a category ModA. (This category has additional structure; it will be the pro-
+totypical example of an abelian category, see §1.6.) Taking A = k, we obtain Exam-
+ple 1.2.3; taking A = Z, we obtain Example 1.2.4.
+1.2.6. Example: rings.
+There is a category Rings, where the objects are rings, and
+the morphisms are maps of rings in the usual sense (maps of sets which respect
+addition and multiplication, and which send 1 to 1 by our conventions, §0.3).
+1.2.7. Example: topological spaces.
+The topological spaces, along with continuous
+maps, form a category Top. The isomorphisms are homeomorphisms.
+In all of the above examples, the objects of the categories were in obvious
+ways sets with additional structure (a concrete category, although we won’t use
+this terminology). This needn’t be the case, as the next example shows.
+1.2.8. Example: partially ordered sets.
+A partially ordered set, (or poset), is a set S
+along with a binary relation ≥on S satisfying:
+(i) x ≥x (reﬂexivity),
+(ii) x ≥y and y ≥z imply x ≥z (transitivity), and
+(iii) if x ≥y and y ≥x then x = y (antisymmetry).
+A partially ordered set (S, ≥) can be interpreted as a category whose objects are
+the elements of S, and with a single morphism from x to y if and only if x ≥y (and
+no morphism otherwise).
+A trivial example is (S, ≥) where x ≥y if and only if x = y. Another example
+is
+(1.2.8.1)
+•
+"
+•
+% •
+Here there are three objects. The identity morphisms are omitted for convenience,
+and the two non-identity morphisms are depicted. A third example is
+(1.2.8.2)
+•
+"
+% •
+"
+•
+% •
+Here the “obvious” morphisms are again omitted: the identity morphisms, and
+the morphism from the upper left to the lower right. Similarly,
+· · ·
+% •
+% •
+% •
+depicts a partially ordered set, where again, only the “generating morphisms” are
+depicted.
+
+
+[[page 28]]
+28
+The Rising Sea: Foundations of Algebraic Geometry
+1.2.9. Example: the category of subsets of a set, and the category of open subsets of a topo-
+logical space. If X is a set, then the subsets form a partially ordered set, where the
+order is given by inclusion. Informally, if U ⊂V, then we have exactly one mor-
+phism U →V in the category (and otherwise none). Similarly, if X is a topological
+space, then the open sets form a partially ordered set, where the order is given by
+inclusion.
+1.2.10. Deﬁnition. A subcategory A of a category B has as its objects some of the
+objects of B, and some of the morphisms, such that the morphisms of A include
+the identity morphisms of the objects of A , and are closed under composition.
+(For example, (1.2.8.1) is in an obvious way a subcategory of (1.2.8.2). Also, we
+have an obvious “inclusion functor” i: A →B.)
+1.2.11. Functors.
+A covariant functor F from a category A to a category B, denoted F: A →B,
+is the following data. It is a map of objects F: obj(A ) →obj(B), and for each A1,
+A2 ∈A , and morphism m: A1 →A2, a morphism F(m): F(A1) →F(A2) in B. We
+require that F preserves identity morphisms (for A ∈A , F(idA) = idF(A)), and that
+F preserves composition (F(m2 ◦m1) = F(m2) ◦F(m1)). (You may wish to verify
+that covariant functors send isomorphisms to isomorphisms.) A trivial example is
+the identity functor id: A →A , whose deﬁnition you can guess. Here are some
+less trivial examples.
+1.2.12. Example: a forgetful functor.
+Consider the functor from the category of
+vector spaces (over a ﬁeld k) Veck to Sets, that associates to each vector space its
+underlying set. The functor sends a linear transformation to its underlying map of
+sets. This is an example of a forgetful functor, where some additional structure is
+forgotten. Another example of a forgetful functor is ModA →Ab from A-modules
+to abelian groups, remembering only the abelian group structure of the A-module.
+1.2.13. Topological examples.
+Examples of covariant functors include the funda-
+mental group functor π1, which sends a topological space X with choice of a point
+x0 ∈X to a group π1(X, x0) (what are the objects and morphisms of the source cat-
+egory?), and the ith homology functor Top →Ab, which sends a topological space
+X to its ith homology group Hi(X, Z). The covariance corresponds to the fact that
+a (continuous) morphism of pointed topological spaces φ: X →Y with φ(x0) = y0
+induces a map of fundamental groups π1(X, x0) →π1(Y, y0), and similarly for
+homology groups.
+1.2.14. Example.
+Suppose A is an object in a category C . Then there is a func-
+tor hA : C →Sets sending B ∈C to Mor(A, B), and sending f: B1 →B2 to
+Mor(A, B1) →Mor(A, B2) described by
+[g: A →B1] (→[f ◦g: A →B1 →B2].
+This seemingly silly functor ends up surprisingly being an important concept.
+1.2.15. Deﬁnitions. If F: A →B and G: B →C are covariant functors, then we
+deﬁne a functor G ◦F: A →C (the composition of G and F) in the obvious way.
+Composition of functors is associative in an evident sense.
+
+
+[[page 29]]
+November 18, 2017 draft
+29
+A covariant functor F: A
+→B is faithful if for all A, A′ ∈A , the map
+MorA (A, A′) →MorB(F(A), F(A′)) is injective, and full if it is surjective. A func-
+tor that is full and faithful is fully faithful. A subcategory i: A →B is a full
+subcategory if i is full. (Inclusions are always faithful, so there is no need for the
+phrase “faithful subcategory”.) Thus a subcategory A ′ of A is full if and only if for
+all A, B ∈obj(A ′), MorA ′(A, B) = MorA (A, B). For example, the forgetful func-
+tor Veck →Sets is faithful, but not full; and if A is a ring, the category of ﬁnitely
+generated A-modules is a full subcategory of the category ModA of A-modules.
+1.2.16. Deﬁnition. A contravariant functor is deﬁned in the same way as a covari-
+ant functor, except the arrows switch directions: in the above language, F(A1 →
+A2) is now an arrow from F(A2) to F(A1). (Thus F(m2 ◦m1) = F(m1) ◦F(m2), not
+F(m2) ◦F(m1).)
+It is wise to state whether a functor is covariant or contravariant, unless the
+context makes it very clear. If it is not stated (and the context does not make it
+clear), the functor is often assumed to be covariant.
+(Sometimes people describe a contravariant functor C →D as a covariant
+functor C opp →D, where C opp is the same category as C except that the arrows
+go in the opposite direction. Here C opp is said to be the opposite category to C .)
+One can deﬁne fullness, etc. for contravariant functors, and you should do so.
+1.2.17. Linear algebra example. If Veck is the category of k-vector spaces (introduced
+in Example 1.2.3), then taking duals gives a contravariant functor (·)∨: Veck →
+Veck. Indeed, to each linear transformation f: V →W, we have a dual transforma-
+tion f∨: W∨→V∨, and (f ◦g)∨= g∨◦f∨.
+1.2.18. Topological example (cf. Example 1.2.13) for those who have seen cohomology. The
+ith cohomology functor Hi(·, Z): Top →Ab is a contravariant functor.
+1.2.19. Example. There is a contravariant functor Top →Rings taking a topological
+space X to the ring of real-valued continuous functions on X. A morphism of
+topological spaces X →Y (a continuous map) induces the pullback map from
+functions on Y to functions on X.
+1.2.20. Example (the functor of points, cf. Example 1.2.14).
+Suppose A is an object
+of a category C . Then there is a contravariant functor hA : C →Sets sending
+B ∈C to Mor(B, A), and sending the morphism f: B1 →B2 to the morphism
+Mor(B2, A) →Mor(B1, A) via
+[g: B2 →A] (→[g ◦f: B1 →B2 →A].
+This example initially looks weird and different, but Examples 1.2.17 and 1.2.19
+may be interpreted as special cases; do you see how? What is A in each case? This
+functor might reasonably be called the functor of maps (to A), but is actually known
+as the functor of points. We will meet this functor again in §1.3.10 and (in the
+category of schemes) in Deﬁnition 6.3.9.
+1.2.21. ⋆Natural transformations (and natural isomorphisms) of covariant func-
+tors, and equivalences of categories.
+(This notion won’t come up in an essential way until at least Chapter 6, so you
+shouldn’t read this section until then.) Suppose F and G are two covariant functors
+
+
+[[page 30]]
+30
+The Rising Sea: Foundations of Algebraic Geometry
+from A to B. A natural transformation of covariant functors F →G is the data
+of a morphism mA : F(A) →G(A) for each A ∈A such that for each f: A →A′ in
+A , the diagram
+F(A)
+F(f) %
+mA
+"
+F(A′)
+mA ′
+"
+G(A)
+G(f)
+% G(A′)
+commutes. A natural isomorphism of functors is a natural transformation such
+that each mA is an isomorphism. (We make analogous deﬁnitions when F and G
+are both contravariant.)
+The data of functors F: A →B and F′ : B →A such that F ◦F′ is naturally
+isomorphic to the identity functor idB on B and F′ ◦F is naturally isomorphic to
+idA is said to be an equivalence of categories. “Equivalence of categories” is an
+equivalence relation on categories. The right notion of when two categories are
+“essentially the same” is not isomorphism (a functor giving bijections of objects and
+morphisms) but equivalence. Exercises 1.2.C and 1.2.D might give you some vague
+sense of this. Later exercises (for example, that “rings” and “afﬁne schemes” are
+essentially the same, once arrows are reversed, Exercise 6.3.D) may help too.
+Two examples might make this strange concept more comprehensible. The
+double dual of a ﬁnite-dimensional vector space V is not V, but we learn early to
+say that it is canonically isomorphic to V. We can make that precise as follows. Let
+f.d.Veck be the category of ﬁnite-dimensional vector spaces over k. Note that this
+category contains oodles of vector spaces of each dimension.
+1.2.C. EXERCISE.
+Let (·)∨∨: f.d.Veck →f.d.Veck be the double dual functor from
+the category of ﬁnite-dimensional vector spaces over k to itself. Show that (·)∨∨
+is naturally isomorphic to the identity functor on f.d.Veck. (Without the ﬁnite-
+dimensionality hypothesis, we only get a natural transformation of functors from
+id to (·)∨∨.)
+Let V be the category whose objects are the k-vector spaces kn for each n ≥0
+(there is one vector space for each n), and whose morphisms are linear transfor-
+mations. The objects of V can be thought of as vector spaces with bases, and the
+morphisms as matrices. There is an obvious functor V →f.d.Veck, as each kn is a
+ﬁnite-dimensional vector space.
+1.2.D. EXERCISE.
+Show that V →f.d.Veck gives an equivalence of categories,
+by describing an “inverse” functor. (Recall that we are being cavalier about set-
+theoretic assumptions, see Caution 0.3.1, so feel free to simultaneously choose
+bases for each vector space in f.d.Veck. To make this precise, you will need to use
+G¨odel-Bernays set theory or else replace f.d.Veck with a very similar small category,
+but we won’t worry about this.)
+1.2.22. ⋆⋆Aside for experts. Your argument for Exercise 1.2.D will show that (mod-
+ulo set-theoretic issues) this deﬁnition of equivalence of categories is the same as
+another one commonly given: a covariant functor F: A →B is an equivalence
+of categories if it is fully faithful and every object of B is isomorphic to an object
+of the form F(A) for some A ∈A (F is essentially surjective, a term we will not
+
+
+[[page 31]]
+November 18, 2017 draft
+31
+need). Indeed, one can show that such a functor has a quasiinverse (another term
+we will not use later), i.e., a functor G: B →A (necessarily also an equivalence
+and unique up to unique isomorphism) for which G ◦F ∼= idA and F ◦G ∼= idB,
+and conversely, any functor that has a quasiinverse is an equivalence.
+1.3 Universal properties determine an object up to unique
+isomorphism
+Given some category that we come up with, we often will have ways of pro-
+ducing new objects from old. In good circumstances, such a deﬁnition can be
+made using the notion of a universal property. Informally, we wish that there were
+an object with some property. We ﬁrst show that if it exists, then it is essentially
+unique, or more precisely, is unique up to unique isomorphism. Then we go about
+constructing an example of such an object to show existence.
+Explicit constructions are sometimes easier to work with than universal prop-
+erties, but with a little practice, universal properties are useful in proving things
+quickly and slickly. Indeed, when learning the subject, people often ﬁnd explicit
+constructions more appealing, and use them more often in proofs, but as they be-
+come more experienced, they ﬁnd universal property arguments more elegant and
+insightful.
+1.3.1. Products were deﬁned by a universal property.
+We have seen one im-
+portant example of a universal property argument already in §1.1: products. You
+should go back and verify that our discussion there gives a notion of product in
+any category, and shows that products, if they exist, are unique up to unique iso-
+morphism.
+1.3.2. Initial, ﬁnal, and zero objects.
+Here are some simple but useful concepts
+that will give you practice with universal property arguments. An object of a
+category C is an initial object if it has precisely one map to every object. It is a
+ﬁnal object if it has precisely one map from every object. It is a zero object if it is
+both an initial object and a ﬁnal object.
+1.3.A. EXERCISE. Show that any two initial objects are uniquely isomorphic. Show
+that any two ﬁnal objects are uniquely isomorphic.
+In other words, if an initial object exists, it is unique up to unique isomorphism,
+and similarly for ﬁnal objects. This (partially) justiﬁes the phrase “the initial object”
+rather than “an initial object”, and similarly for “the ﬁnal object” and “the zero
+object”. (Convention: we often say “the”, not “a”, for anything deﬁned up to
+unique isomorphism.)
+1.3.B. EXERCISE.
+What are the initial and ﬁnal objects in Sets, Rings, and Top (if
+they exist)? How about in the two examples of §1.2.9?
+1.3.3. Localization of rings and modules.
+Another important example of a deﬁ-
+nition by universal property is the notion of localization of a ring. We ﬁrst review a
+constructive deﬁnition, and then reinterpret the notion in terms of universal prop-
+erty. A multiplicative subset S of a ring A is a subset closed under multiplication
+
+
+[[page 32]]
+32
+The Rising Sea: Foundations of Algebraic Geometry
+containing 1. We deﬁne a ring S−1A. The elements of S−1A are of the form a/s
+where a ∈A and s ∈S, and where a1/s1 = a2/s2 if (and only if) for some s ∈S,
+s(s2a1 −s1a2) = 0. We deﬁne (a1/s1) + (a2/s2) = (s2a1 + s1a2)/(s1s2), and
+(a1/s1) × (a2/s2) = (a1a2)/(s1s2). (If you wish, you may check that this equal-
+ity of fractions really is an equivalence relation and the two binary operations on
+fractions are well-deﬁned on equivalence classes and make S−1A into a ring.) We
+have a canonical ring map
+(1.3.3.1)
+A →S−1A
+given by a (→a/1. Note that if 0 ∈S, S−1A is the 0-ring.
+There are two particularly important ﬂavors of multiplicative subsets. The
+ﬁrst is {1, f, f2, . . . }, where f ∈A. This localization is denoted Af. The second is
+A −p, where p is a prime ideal. This localization S−1A is denoted Ap. (Notational
+warning: If p is a prime ideal, then Ap means you’re allowed to divide by elements
+not in p. However, if f ∈A, Af means you’re allowed to divide by f. This can be
+confusing. For example, if (f) is a prime ideal, then Af ̸= A(f).)
+Warning: sometimes localization is ﬁrst introduced in the special case where A
+is an integral domain and 0 /∈S. In that case, A "→S−1A, but this isn’t always true,
+as shown by the following exercise. (But we will see that noninjective localizations
+needn’t be pathological, and we can sometimes understand them geometrically,
+see Exercise 3.2.L.)
+1.3.C. EXERCISE.
+Show that A →S−1A is injective if and only if S contains no
+zerodivisors. (A zerodivisor of a ring A is an element a such that there is a nonzero
+element b with ab = 0. The other elements of A are called non-zerodivisors. For
+example, an invertible element is never a zerodivisor. Counter-intuitively, 0 is a
+zerodivisor in every ring but the 0-ring. More generally, if M is an A-module, then
+a ∈A is a zerodivisor for M if there is a nonzero m ∈M with am = 0. The other
+elements of A are called non-zerodivisors for M.)
+If A is an integral domain and S = A−{0}, then S−1A is called the fraction ﬁeld
+of A, which we denote K(A). The previous exercise shows that A is a subring of its
+fraction ﬁeld K(A). We now return to the case where A is a general (commutative)
+ring.
+1.3.D. EXERCISE. Verify that A →S−1A satisﬁes the following universal property:
+S−1A is initial among A-algebras B where every element of S is sent to an invert-
+ible element in B. (Recall: the data of “an A-algebra B” and “a ring map A →B”
+are the same.) Translation: any map A →B where every element of S is sent to an
+invertible element must factor uniquely through A →S−1A. Another translation:
+a ring map out of S−1A is the same thing as a ring map from A that sends every
+element of S to an invertible element. Furthermore, an S−1A-module is the same
+thing as an A-module for which s × ·: M →M is an A-module isomorphism for
+all s ∈S.
+In fact, it is cleaner to deﬁne A →S−1A by the universal property, and to
+show that it exists, and to use the universal property to check various properties
+S−1A has. Let’s get some practice with this by deﬁning localizations of modules
+by universal property. Suppose M is an A-module. We deﬁne the A-module map
+φ: M →S−1M as being initial among A-module maps M →N such that elements
+
+
+[[page 33]]
+November 18, 2017 draft
+33
+of S are invertible in N (s × ·: N →N is an isomorphism for all s ∈S). More
+precisely, any such map α: M →N factors uniquely through φ:
+M
+φ
+%
+α
+$❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+S−1M
+∃!
+"
+N
+(Translation: M →S−1M is universal (initial) among A-module maps from M to
+modules that are actually S−1A-modules. Can you make this precise by deﬁning
+clearly the objects and morphisms in this category?)
+Notice: (i) this determines φ: M →S−1M up to unique isomorphism (you
+should think through what this means); (ii) we are deﬁning not only S−1M, but
+also the map φ at the same time; and (iii) essentially by deﬁnition the A-module
+structure on S−1M extends to an S−1A-module structure.
+1.3.E. EXERCISE.
+Show that φ: M →S−1M exists, by constructing something
+satisfying the universal property. Hint: deﬁne elements of S−1M to be of the
+form m/s where m ∈M and s ∈S, and m1/s1 = m2/s2 if and only if for some
+s ∈S, s(s2m1 −s1m2) = 0. Deﬁne the additive structure by (m1/s1) + (m2/s2) =
+(s2m1 + s1m2)/(s1s2), and the S−1A-module structure (and hence the A-module
+structure) is given by (a1/s1) · (m2/s2) = (a1m2)/(s1s2).
+1.3.F. EXERCISE.
+(a) Show that localization commutes with ﬁnite products, or equivalently, with
+ﬁnite direct sums. In other words, if M1, ..., Mn are A-modules, describe an iso-
+morphism (of A-modules, and of S−1A-modules) S−1(M1×· · ·×Mn) →S−1M1×
+· · · × S−1Mn.
+(b) Show that localization commutes with arbitrary direct sums.
+(c) Show that “localization does not necessarily commute with inﬁnite products”:
+the obvious map S−1("
+i Mi) →"
+i S−1Mi induced by the universal property of
+localization is not always an isomorphism. (Hint: (1, 1/2, 1/3, 1/4, . . . ) ∈Q × Q ×
+· · · .)
+1.3.4. Remark.
+Localization does not always commute with Hom, see Exam-
+ple 1.6.8. But Exercise 1.6.G will show that in good situations (if the ﬁrst argument
+of Hom is ﬁnitely presented), localization does commute with Hom.
+1.3.5. Tensor products.
+Another important example of a universal property con-
+struction is the notion of a tensor product of A-modules
+⊗A :
+obj(ModA) × obj(ModA)
+% obj(ModA)
+(M, N) ✤
+% M ⊗A N
+The subscript A is often suppressed when it is clear from context. The tensor prod-
+uct is often deﬁned as follows. Suppose you have two A-modules M and N. Then
+elements of the tensor product M⊗AN are ﬁnite A-linear combinations of symbols
+m ⊗n (m ∈M, n ∈N), subject to relations (m1 + m2) ⊗n = m1 ⊗n + m2 ⊗n,
+m⊗(n1 +n2) = m⊗n1 +m⊗n2, a(m⊗n) = (am)⊗n = m⊗(an) (where a ∈A,
+
+
+[[page 34]]
+34
+The Rising Sea: Foundations of Algebraic Geometry
+m1, m2 ∈M, n1, n2 ∈N). More formally, M ⊗A N is the free A-module generated
+by M × N, quotiented by the submodule generated by (m1 + m2, n) −(m1, n) −
+(m2, n), (m, n1+n2)−(m, n1)−(m, n2), a(m, n)−(am, n), and a(m, n)−(m, an)
+for a ∈A, m, m1, m2 ∈M, n, n1, n2 ∈N. The image of (m, n) in this quotient is
+m ⊗n.
+If A is a ﬁeld k, we recover the tensor product of vector spaces.
+1.3.G. EXERCISE (IF YOU HAVEN’T SEEN TENSOR PRODUCTS BEFORE). Show that
+Z/(10) ⊗Z Z/(12) ∼= Z/(2). (This exercise is intended to give some hands-on prac-
+tice with tensor products.)
+1.3.H. IMPORTANT EXERCISE: RIGHT-EXACTNESS OF (·)⊗A N. Show that (·)⊗A N
+gives a covariant functor ModA →ModA. Show that (·) ⊗A N is a right-exact
+functor, i.e., if
+M′ →M →M′′ →0
+is an exact sequence of A-modules (which means f: M →M′′ is surjective, and
+M′ surjects onto the kernel of f; see §1.6), then the induced sequence
+M′ ⊗A N →M ⊗A N →M′′ ⊗A N →0
+is also exact. This exercise is repeated in Exercise 1.6.F, but you may get a lot out of
+doing it now. (You will be reminded of the deﬁnition of right-exactness in §1.6.5.)
+In contrast, you can quickly check that tensor product is not left-exact: tensor
+the exact sequence of Z-modules
+0
+% Z
+×2 % Z
+% Z/(2)
+% 0
+with Z/(2).
+The constructive deﬁnition ⊗is a weird deﬁnition, and really the “wrong”
+deﬁnition. To motivate a better one: notice that there is a natural A-bilinear map
+M × N →M ⊗A N. (If M, N, P ∈ModA, a map f: M × N →P is A-bilinear if
+f(m1 + m2, n) = f(m1, n) + f(m2, n), f(m, n1 + n2) = f(m, n1) + f(m, n2), and
+f(am, n) = f(m, an) = af(m, n).) Any A-bilinear map M×N →P factors through
+the tensor product uniquely: M × N →M ⊗A N →P. (Think this through!)
+We can take this as the deﬁnition of the tensor product as follows. It is an
+A-module T along with an A-bilinear map t: M × N →T, such that given any
+A-bilinear map t′ : M × N →T ′, there is a unique A-linear map f: T →T ′ such
+that t′ = f ◦t.
+M × N
+t
+%
+t ′
+$●
+●
+●
+●
+●
+●
+●
+●
+●
+T
+∃!f
+5
+T ′
+1.3.I. EXERCISE. Show that (T, t: M×N →T) is unique up to unique isomorphism.
+Hint: ﬁrst ﬁgure out what “unique up to unique isomorphism” means for such
+pairs, using a category of pairs (T, t). Then follow the analogous argument for the
+product.
+In short: given M and N, there is an A-bilinear map t: M × N →M ⊗A N,
+unique up to unique isomorphism, deﬁned by the following universal property:
+
+
+[[page 35]]
+November 18, 2017 draft
+35
+for any A-bilinear map t′ : M × N →T ′ there is a unique A-linear map f: M ⊗A
+N →T ′ such that t′ = f ◦t.
+As with all universal property arguments, this argument shows uniqueness
+assuming existence. To show existence, we need an explicit construction.
+1.3.J. EXERCISE.
+Show that the construction of §1.3.5 satisﬁes the universal prop-
+erty of tensor product.
+The three exercises below are useful facts about tensor products with which
+you should be familiar.
+1.3.K. IMPORTANT EXERCISE.
+(a) If M is an A-module and A →B is a morphism of rings, give B ⊗A M the struc-
+ture of a B-module (this is part of the exercise). Show that this describes a functor
+ModA →ModB.
+(b) If further A →C is another morphism of rings, show that B ⊗A C has a natural
+structure of a ring. Hint: multiplication will be given by (b1 ⊗c1)(b2 ⊗c2) =
+(b1b2)⊗(c1c2). (Exercise 1.3.U will interpret this construction as a ﬁbered coprod-
+uct.)
+1.3.L. IMPORTANT EXERCISE.
+If S is a multiplicative subset of A and M is an A-
+module, describe a natural isomorphism (S−1A)⊗AM ∼= S−1M (as S−1A-modules
+and as A-modules).
+1.3.M. EXERCISE (⊗COMMUTES WITH ⊕).
+Show that tensor products commute
+with arbitrary direct sums: if M and {Ni}i∈I are all A-modules, describe an isomor-
+phism
+M ⊗(⊕i∈INi)
+∼
+% ⊕i∈I (M ⊗Ni) .
+1.3.6.
+Essential Example: Fibered products.
+Suppose we have morphisms
+α: X →Z and β: Y →Z (in any category).
+Then the ﬁbered product (or ﬁ-
+bred product) is an object X ×Z Y along with morphisms prX : X ×Z Y →X and
+prY : X ×Z Y →Y, where the two compositions α ◦prX, β ◦prY : X ×Z Y →Z agree,
+such that given any object W with maps to X and Y (whose compositions to Z
+agree), these maps factor through some unique W →X ×Z Y:
+W
+∃!
+$
+6✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺
+0❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+❙
+X ×Z Y
+prX
+"
+prY
+% Y
+β
+"
+X
+α
+% Z
+(Warning: the deﬁnition of the ﬁbered product depends on α and β, even though
+they are omitted from the notation X ×Z Y.)
+By the usual universal property argument, if it exists, it is unique up to unique
+isomorphism. (You should think this through until it is clear to you.) Thus the use
+of the phrase “the ﬁbered product” (rather than “a ﬁbered product”) is reasonable,
+and we should reasonably be allowed to give it the name X ×Z Y. We know what
+maps to it are: they are precisely maps to X and maps to Y that agree as maps to Z.
+
+
+[[page 36]]
+36
+The Rising Sea: Foundations of Algebraic Geometry
+Depending on your religion, the diagram
+X ×Z Y
+prX
+"
+prY
+% Y
+β
+"
+X
+α
+% Z
+is called a ﬁbered/pullback/Cartesian diagram/square (six possibilities — even
+more are possible if you prefer “ﬁbred” to “ﬁbered”).
+The right way to interpret the notion of ﬁbered product is ﬁrst to think about
+what it means in the category of sets.
+1.3.N. EXERCISE (FIBERED PRODUCTS OF SETS). Show that in Sets,
+X ×Z Y = {(x, y) ∈X × Y : α(x) = β(y)}.
+More precisely, show that the right side, equipped with its evident maps to X and
+Y, satisﬁes the universal property of the ﬁbered product. (This will help you build
+intuition for ﬁbered products.)
+1.3.O. EXERCISE.
+If X is a topological space, show that ﬁbered products always
+exist in the category of open sets of X, by describing what a ﬁbered product is.
+(Hint: it has a one-word description.)
+1.3.P. EXERCISE.
+If Z is the ﬁnal object in a category C , and X, Y ∈C , show that
+“X ×Z Y = X × Y”: “the” ﬁbered product over Z is uniquely isomorphic to “the”
+product. Assume all relevant (ﬁbered) products exist. (This is an exercise about
+unwinding the deﬁnition.)
+1.3.Q. USEFUL EXERCISE: TOWERS OF CARTESIAN DIAGRAMS ARE CARTESIAN DI-
+AGRAMS. If the two squares in the following commutative diagram are Cartesian
+diagrams, show that the “outside rectangle” (involving U, V, Y, and Z) is also a
+Cartesian diagram.
+U
+%
+"
+V
+"
+W
+%
+"
+X
+"
+Y
+% Z
+1.3.R. EXERCISE. Given morphisms X1 →Y, X2 →Y, and Y →Z, show that there
+is a natural morphism X1 ×Y X2 →X1 ×Z X2, assuming that both ﬁbered products
+exist. (This is trivial once you ﬁgure out what it is saying. The point of this exercise
+is to see why it is trivial.)
+1.3.S. USEFUL EXERCISE: THE MAGIC DIAGRAM.
+Suppose we are given mor-
+phisms X1, X2 →Y and Y →Z. Show that the following diagram is a Cartesian
+
+
+[[page 37]]
+November 18, 2017 draft
+37
+square.
+X1 ×Y X2
+%
+"
+X1 ×Z X2
+"
+Y
+% Y ×Z Y
+Assume all relevant (ﬁbered) products exist. This diagram is surprisingly useful
+— so useful that we will call it the magic diagram.
+1.3.7. Coproducts.
+Deﬁne coproduct in a category by reversing all the arrows in
+the deﬁnition of product. Deﬁne ﬁbered coproduct in a category by reversing all
+the arrows in the deﬁnition of ﬁbered product.
+1.3.T. EXERCISE.
+Show that coproduct for Sets is disjoint union. This is why we
+use the notation # for disjoint union.
+1.3.U. EXERCISE.
+Suppose A →B and A →C are two ring morphisms, so in
+particular B and C are A-modules. Recall (Exercise 1.3.K) that B ⊗A C has a ring
+structure. Show that there is a natural morphism B →B ⊗A C given by b (→b ⊗1.
+(This is not necessarily an inclusion; see Exercise 1.3.G.) Similarly, there is a natural
+morphism C →B⊗AC. Show that this gives a ﬁbered coproduct on rings, i.e., that
+B ⊗A C
+C
+(
+B
+7
+A
+(
+7
+satisﬁes the universal property of ﬁbered coproduct.
+1.3.8. Monomorphisms and epimorphisms.
+1.3.9. Deﬁnition.
+A morphism π: X →Y is a monomorphism if any two mor-
+phisms µ1 : Z →X and µ2 : Z →X such that π ◦µ1 = π ◦µ2 must satisfy µ1 = µ2.
+In other words, there is at most one way of ﬁlling in the dotted arrow so that the
+diagram
+Z
+≤1
+"
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+X
+π
+% Y
+commutes — for any object Z, the natural map Mor(Z, X) →Mor(Z, Y) is an in-
+jection. Intuitively, it is the categorical version of an injective map, and indeed
+this notion generalizes the familiar notion of injective maps of sets. (The reason
+we don’t use the word “injective” is that in some contexts, “injective” will have
+an intuitive meaning which may not agree with “monomorphism”. One example:
+in the category of divisible groups, the map Q →Q/Z is a monomorphism but
+not injective. This is also the case with “epimorphism” (to be deﬁned shortly) vs.
+“surjective”.)
+1.3.V. EXERCISE. Show that the composition of two monomorphisms is a monomor-
+phism.
+
+
+[[page 38]]
+38
+The Rising Sea: Foundations of Algebraic Geometry
+1.3.W. EXERCISE.
+Prove that a morphism π: X →Y is a monomorphism if and
+only if the ﬁbered product X ×Y X exists, and the induced morphism X →X ×Y X
+is an isomorphism. We may then take this as the deﬁnition of monomorphism.
+(Monomorphisms aren’t central to future discussions, although they will come up
+again. This exercise is just good practice.)
+1.3.X. EASY EXERCISE. We use the notation of Exercise 1.3.R. Show that if Y →Z
+is a monomorphism, then the morphism X1 ×Y X2 →X1 ×Z X2 you described in
+Exercise 1.3.R is an isomorphism. (Hint: for any object V, give a natural bijection
+between maps from V to the ﬁrst and maps from V to the second. It is also possible
+to use the magic diagram, Exercise 1.3.S.)
+The notion of an epimorphism is “dual” to the deﬁnition of monomorphism,
+where all the arrows are reversed. This concept will not be central for us, although
+it turns up in the deﬁnition of an abelian category. Intuitively, it is the categori-
+cal version of a surjective map. (But be careful when working with categories of
+objects that are sets with additional structure, as epimorphisms need not be surjec-
+tive. Example: in the category Rings, Z →Q is an epimorphism, but obviously not
+surjective.)
+1.3.10. Representable functors and Yoneda’s Lemma.
+Much of our discussion
+about universal properties can be cleanly expressed in terms of representable func-
+tors, under the rubric of “Yoneda’s Lemma”. Yoneda’s lemma is an easy fact stated
+in a complicated way. Informally speaking, you can essentially recover an object
+in a category by knowing the maps into it. For example, we have seen that the
+data of maps to X × Y are naturally (canonically) the data of maps to X and to Y.
+Indeed, we have now taken this as the deﬁnition of X × Y.
+Recall Example 1.2.20. Suppose A is an object of category C . For any object
+C ∈C , we have a set of morphisms Mor(C, A). If we have a morphism f: B →C,
+we get a map of sets
+(1.3.10.1)
+Mor(C, A) →Mor(B, A),
+by composition: given a map from C to A, we get a map from B to A by precom-
+posing with f: B →C. Hence this gives a contravariant functor hA : C →Sets.
+Yoneda’s Lemma states that the functor hA determines A up to unique isomor-
+phism. More precisely:
+1.3.Y. IMPORTANT EXERCISE THAT YOU SHOULD DO ONCE IN YOUR LIFE (YONEDA’S
+LEMMA).
+(a) Suppose you have two objects A and A′ in a category C , and morphisms
+(1.3.10.2)
+iC : Mor(C, A) →Mor(C, A′)
+that commute with the maps (1.3.10.1). Show that the iC (as C ranges over the ob-
+jects of C ) are induced from a unique morphism g: A →A′. More precisely, show
+that there is a unique morphism g: A →A′ such that for all C ∈C , iC is u (→g◦u.
+(b) If furthermore the iC are all bijections, show that the resulting g is an isomor-
+phism. (Hint for both: This is much easier than it looks. This statement is so
+general that there are really only a couple of things that you could possibly try.
+For example, if you’re hoping to ﬁnd a morphism A →A′, where will you ﬁnd
+
+
+[[page 39]]
+November 18, 2017 draft
+39
+it? Well, you are looking for an element Mor(A, A′). So just plug in C = A to
+(1.3.10.2), and see where the identity goes.)
+There is an analogous statement with the arrows reversed, where instead of
+maps into A, you think of maps from A. The role of the contravariant functor hA
+of Example 1.2.20 is played by the covariant functor hA of Example 1.2.14. Because
+the proof is the same (with the arrows reversed), you needn’t think it through.
+The phrase “Yoneda’s Lemma” properly refers to a more general statement.
+Although it looks more complicated, it is no harder to prove.
+1.3.Z. ⋆EXERCISE.
+(a) Suppose A and B are objects in a category C . Give a bijection between the nat-
+ural transformations hA →hB of covariant functors C →Sets (see Example 1.2.14
+for the deﬁnition) and the morphisms B →A.
+(b) State and prove the corresponding fact for contravariant functors hA (see Ex-
+ample 1.2.20). Remark: A contravariant functor F from C to Sets is said to be
+representable if there is a natural isomorphism
+ξ: F
+∼
+% hA .
+Thus the representing object A is determined up to unique isomorphism by the
+pair (F, ξ). There is a similar deﬁnition for covariant functors. (We will revisit
+this in §6.6, and this problem will appear again as Exercise 6.6.C. The element
+ξ−1(idA) ∈F(A) is often called the “universal object”; do you see why?)
+(c) Yoneda’s Lemma. Suppose F is a covariant functor C →Sets, and A ∈C .
+Give a bijection between the natural transformations hA →F and F(A). (The
+corresponding fact for contravariant functors is essentially Exercise 9.1.C.)
+In fancy terms, Yoneda’s lemma states the following. Given a category C , we
+can produce a new category, called the functor category of C , where the objects are
+contravariant functors C →Sets, and the morphisms are natural transformations
+of such functors. We have a functor (which we can usefully call h) from C to its
+functor category, which sends A to hA. Yoneda’s Lemma states that this is a fully
+faithful functor, called the Yoneda embedding. (Fully faithful functors were deﬁned
+in §1.2.15.)
+1.3.11. Joke. The Yoda embedding, contravariant it is.
+1.4 Limits and colimits
+Limits and colimits are two important deﬁnitions determined by universal
+properties. They generalize a number of familiar constructions. I will give the def-
+inition ﬁrst, and then show you why it is familiar. For example, fractions will be
+motivating examples of colimits (Exercise 1.4.C(a)), and the p-adic integers (Exam-
+ple 1.4.3) will be motivating examples of limits.
+1.4.1. Limits.
+We say that a category is a small category if the objects and the
+morphisms are sets. (This is a technical condition intended only for experts.) Sup-
+pose I is any small category, and C is any category. Then a functor F: I →C
+(i.e., with an object Ai ∈C for each element i ∈I , and appropriate commuting
+
+
+[[page 40]]
+40
+The Rising Sea: Foundations of Algebraic Geometry
+morphisms dictated by I ) is said to be a diagram indexed by I . We call I an
+index category. Our index categories will usually be partially ordered sets (Ex-
+ample 1.2.8), in which in particular there is at most one morphism between any
+two objects. (But other examples are sometimes useful.) For example, if □is the
+category
+•
+"
+% •
+"
+•
+% •
+and A is a category, then a functor □→A is precisely the data of a commuting
+square in A .
+Then the limit of the diagram is an object lim
+←−
+I
+Ai of C along with morphisms
+fj : lim
+←−
+I
+Ai →Aj for each j ∈I , such that if m: j →k is a morphism in I , then
+(1.4.1.1)
+lim
+←−
+I
+Ai
+fj
+"
+fk
+9❈
+❈
+❈
+❈
+❈
+❈
+❈
+Aj
+F(m) % Ak
+commutes, and this object and maps to each Ai are universal (ﬁnal) with respect to
+this property. More precisely, given any other object W along with maps gi : W →
+Ai commuting with the F(m) (if m: j →k is a morphism in I , then gk = F(m)◦gj),
+then there is a unique map
+g: W →lim
+←−
+I
+Ai
+so that gi = fi ◦g for all i. (In some cases, the limit is sometimes called the inverse
+limit or projective limit. We won’t use this language.) By the usual universal
+property argument, if the limit exists, it is unique up to unique isomorphism.
+1.4.2. Examples: products. For example, if I is the partially ordered set
+•
+"
+•
+% •
+we obtain the ﬁbered product.
+If I is
+•
+•
+we obtain the product.
+If I is a set (i.e., the only morphisms are the identity maps), then the limit is
+called the product of the Ai, and is denoted "
+i Ai. The special case where I has
+two elements is the example of the previous paragraph.
+1.4.A. EXERCISE (REALITY CHECK). Suppose that the partially ordered set I has
+an initial object e. Show that the limit of any diagram indexed by I exists.
+1.4.3. Example: the p-adic integers.
+For a prime number p, the p-adic integers
+(or more informally, p-adics), Zp, are often described informally (and somewhat
+
+
+[[page 41]]
+November 18, 2017 draft
+41
+unnaturally) as being of the form Zp = a0 + a1p + a2p2 + · · · (where 0 ≤ai < p).
+They are an example of a limit in the category of rings:
+Zp
+9❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+0❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+:❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+❱
+· · ·
+% Z/p3
+% Z/p2
+% Z/p.
+(Warning: Zp is sometimes is used to denote the integers modulo p, but Z/(p) or
+Z/pZ is better to use for this, to avoid confusion. Worse: by §1.3.3, Zp also denotes
+those rationals whose denominators are a power of p. Hopefully the meaning
+of Zp will be clear from the context.) The p-adic integers are an example of a
+completion, the topic of Chapter 29.
+Limits do not always exist for any index category I . However, you can often
+easily check that limits exist if the objects of your category can be interpreted as
+sets with additional structure, and arbitrary products exist (respecting the set-like
+structure).
+1.4.B. IMPORTANT EXERCISE. Show that in the category Sets,
+%
+(ai)i∈I ∈
+&
+i
+Ai : F(m)(aj) = ak for all m ∈MorI (j, k) ∈Mor(I )
+'
+,
+along with the obvious projection maps to each Ai, is the limit lim
+←−
+I
+Ai.
+This clearly also works in the category ModA of A-modules (in particular Veck
+and Ab), as well as Rings.
+From this point of view, 2 + 3p + 2p2 + · · · ∈Zp can be understood as the
+sequence (2, 2 + 3p, 2 + 3p + 2p2, . . . ).
+1.4.4.
+Colimits.
+More immediately relevant for us will be the dual (arrow-
+reversed version) of the notion of limit (or inverse limit). We just ﬂip the arrows
+fi in (1.4.1.1), and get the notion of a colimit, which is denoted lim
+−→I Ai. (You
+should draw the corresponding diagram.) Again, if it exists, it is unique up to
+unique isomorphism. (In some cases, the colimit is sometimes called the direct
+limit, inductive limit, or injective limit. We won’t use this language. I prefer us-
+ing limit/colimit in analogy with kernel/cokernel and product/coproduct. This
+is more than analogy, as kernels and products may be interpreted as limits, and
+similarly with cokernels and coproducts. Also, I remember that kernels “map to”,
+and cokernels are “mapped to”, which reminds me that a limit maps to all the ob-
+jects in the big commutative diagram indexed by I ; and a colimit has a map from
+all the objects.)
+1.4.5. Joke. A comathematician is a device for turning cotheorems into ffee.
+Even though we have just ﬂipped the arrows, colimits behave quite differently
+from limits.
+
+
+[[page 42]]
+42
+The Rising Sea: Foundations of Algebraic Geometry
+1.4.6. Example. The set 5−∞Z of rational numbers whose denominators are powers
+of 5 is a colimit lim
+−→5−iZ. More precisely, 5−∞Z is the colimit of the diagram
+Z
+% 5−1Z
+% 5−2Z
+% · · ·
+The colimit over an index set I is called the coproduct, denoted #
+i Ai, and is
+the dual (arrow-reversed) notion to the product.
+1.4.C. EXERCISE.
+(a) Interpret the statement “Q = lim
+−→
+1
+nZ”.
+(b) Interpret the union of some subsets of a given set as a colimit. (Dually, the
+intersection can be interpreted as a limit.) The objects of the category in question
+are the subsets of the given set.
+Colimits do not always exist, but there are two useful large classes of examples
+for which they do.
+1.4.7. Deﬁnition. A nonempty partially ordered set (S, ≥) is ﬁltered (or is said to
+be a ﬁltered set) if for each x, y ∈S, there is a z such that x ≥z and y ≥z. More
+generally, a nonempty category I is ﬁltered if:
+(i) for each x, y ∈I , there is a z ∈I and arrows x →z and y →z, and
+(ii) for every two arrows u: x →y and v: x →y, there is an arrow w: y →z
+such that w ◦u = w ◦v.
+(Other terminologies are also commonly used, such as “directed partially ordered
+set” and “ﬁltered index category”, respectively.)
+1.4.D. EXERCISE. Suppose I is ﬁltered. (We will almost exclusively use the case
+where I is a ﬁltered set.) Recall the symbol # for disjoint union of sets. Show
+that any diagram in Sets indexed by I has the following, with the obvious maps
+to it, as a colimit:
+(
+(ai, i) ∈
+)
+i∈I
+Ai
+*!"
+(ai, i) ∼(aj, j) if and only if there are f: Ai →Ak and
+g: Aj →Ak in the diagram for which f(ai) = g(aj) in Ak
+#
+(You will see that the “ﬁltered” hypothesis is there is to ensure that ∼is an equiva-
+lence relation.)
+For example, in Example 1.4.6, each element of the colimit is an element of
+something upstairs, but you can’t say in advance what it is an element of. For
+instance, 17/125 is an element of the 5−3Z (or 5−4Z, or later ones), but not 5−2Z.
+This idea applies to many categories whose objects can be interpreted as sets
+with additional structure (such as abelian groups, A-modules, groups, etc.). For
+example, the colimit lim
+−→Mi in the category of A-modules ModA can be described
+as follows. The set underlying lim
+−→Mi is deﬁned as in Exercise 1.4.D. To add the
+elements mi ∈Mi and mj ∈Mj, choose an ℓ∈I with arrows u: i →ℓand
+v: j →ℓ, and then deﬁne the sum of mi and mj to be F(u)(mi) + F(v)(mj) ∈Mℓ.
+The element mi ∈Mi is 0 if and only if there is some arrow u: i →k for which
+F(u)(mi) = 0, i.e., if it becomes 0 “later in the diagram”. Last, multiplication by an
+element of A is deﬁned in the obvious way. (You can now reinterpret Example 1.4.6
+as a colimit of groups, not just of sets.)
+
+
+[[page 43]]
+November 18, 2017 draft
+43
+1.4.E. EXERCISE.
+Verify that the A-module described above is indeed the colimit.
+(Make sure you verify that addition is well-deﬁned, i.e., is independent of the
+choice of representatives mi and mj, the choice of ℓ, and the choice of arrows u
+and v. Similarly, make sure that scalar multiplication is well-deﬁned.)
+1.4.F. USEFUL EXERCISE (LOCALIZATION AS A COLIMIT). Generalize Exercise 1.4.C(a)
+to interpret localization of an integral domain as a colimit over a ﬁltered set: sup-
+pose S is a multiplicative set of A, and interpret S−1A = lim
+−→
+1
+sA where the limit
+is over s ∈S, and in the category of A-modules. (Aside: Can you make some
+version of this work even if A isn’t an integral domain, e.g., S−1A = lim
+−→As? This
+will work in the category of A-algebras.)
+A variant of this construction works without the ﬁltered condition, if you have
+another means of “connecting elements in different objects of your diagram”. For
+example:
+1.4.G. EXERCISE: COLIMITS OF A-MODULES WITHOUT THE FILTERED CONDITION.
+Suppose you are given a diagram of A-modules indexed by I : F: I →ModA,
+where we let Mi := F(i). Show that the colimit is ⊕i∈I Mi modulo the relations
+mi−F(n)(mi) for every n: i →j in I (i.e., for every arrow in the diagram). (Some-
+what more precisely: “modulo” means “quotiented by the submodule generated
+by”.)
+1.4.8. Summary. One useful thing to informally keep in mind is the following. In
+a category where the objects are “set-like”, an element of a limit can be thought of
+as a family of elements of each object in the diagram, that are “compatible” (Ex-
+ercise 1.4.B). And an element of a colimit can be thought of (“has a representative
+that is”) an element of a single object in the diagram (Exercise 1.4.D). Even though
+the deﬁnitions of limit and colimit are the same, just with arrows reversed, these
+interpretations are quite different.
+1.4.9. Small remark. In fact, colimits exist in the category of sets for all reasonable
+(“small”) index categories (see for example [E, Thm. A6.1]), but that won’t matter
+to us.
+1.5 Adjoints
+We next come to a very useful notion closely related to universal properties.
+Just as a universal property “essentially” (up to unique isomorphism) determines
+an object in a category (assuming such an object exists), “adjoints” essentially de-
+termine a functor (again, assuming it exists). Two covariant functors F: A →B
+and G: B →A are adjoint if there is a natural bijection for all A ∈A and B ∈B
+(1.5.0.1)
+τAB : MorB(F(A), B) →MorA (A, G(B)).
+We say that (F, G) form an adjoint pair, and that F is left-adjoint to G (and G is
+right-adjoint to F). We say F is a left adjoint (and G is a right adjoint). By “natural”
+
+
+[[page 44]]
+44
+The Rising Sea: Foundations of Algebraic Geometry
+we mean the following. For all f: A →A′ in A , we require
+(1.5.0.2)
+MorB(F(A′), B)
+Ff∗
+%
+τA ′B
+"
+MorB(F(A), B)
+τAB
+"
+MorA (A′, G(B))
+f∗
+% MorA (A, G(B))
+to commute, and for all g: B →B′ in B we want a similar commutative diagram to
+commute. (Here f∗is the map induced by f: A →A′, and Ff∗is the map induced
+by Ff: F(A) →F(A′).)
+1.5.A. EXERCISE. Write down what this diagram should be.
+1.5.B. EXERCISE.
+Show that the map τAB (1.5.0.1) has the following properties.
+For each A there is a map ηA : A →GF(A) so that for any g: F(A) →B, the corre-
+sponding τAB(g): A →G(B) is given by the composition
+A
+ηA % GF(A)
+Gg % G(B).
+Similarly, there is a map ϵB : FG(B) →B for each B so that for any f: A →G(B),
+the corresponding map τ−1
+AB(f): F(A) →B is given by the composition
+F(A)
+Ff % FG(B)
+ϵB % B.
+Here is a key example of an adjoint pair.
+1.5.C. EXERCISE.
+Suppose M, N, and P are A-modules (where A is a ring). De-
+scribe a bijection HomA(M ⊗A N, P) ↔HomA(M, HomA(N, P)). (Hint: try to use
+the universal property of ⊗.)
+1.5.D. EXERCISE. Show that (·) ⊗A N and HomA(N, ·) are adjoint functors.
+1.5.E. EXERCISE.
+Suppose B →A is a morphism of rings. If M is an A-module,
+you can create a B-module MB by considering it as a B-module. This gives a
+functor ·B : ModA →ModB. Show that this functor is right-adjoint to · ⊗B A. In
+other words, describe a bijection
+HomA(N ⊗B A, M) ∼= HomB(N, MB)
+functorial in both arguments. (This adjoint pair is very important, and is the key
+player in Chapter 16.)
+1.5.1. ⋆Fancier remarks we won’t use.
+You can check that the left adjoint deter-
+mines the right adjoint up to natural isomorphism, and vice versa. The maps
+ηA and ϵB of Exercise 1.5.B are called the unit and counit of the adjunction. This
+leads to a different characterization of adjunction. Suppose functors F: A →B
+and G: B →A are given, along with natural transformations η: idA →GF and
+ϵ: FG →idB with the property that Gϵ ◦ηG = idG (for each B ∈B, the compo-
+sition of ηG(B) : G(B) →GFG(B) and G(ϵB): GFG(B) →G(B) is the identity) and
+ϵF◦Fη = idF. Then you can check that F is left-adjoint to G. These facts aren’t hard
+to check, so if you want to use them, you should verify everything for yourself.
+
+
+[[page 45]]
+November 18, 2017 draft
+45
+1.5.2. Examples from other ﬁelds.
+For those familiar with representation theory:
+Frobenius reciprocity may be understood in terms of adjoints. Suppose V is a
+ﬁnite-dimensional representation of a ﬁnite group G, and W is a representation of
+a subgroup H < G. Then induction and restriction are an adjoint pair (IndG
+H, ResG
+H)
+between the category of G-modules and the category of H-modules.
+Topologists’ favorite adjoint pair may be the suspension functor and the loop
+space functor.
+1.5.3. Example: groupiﬁcation of abelian semigroups. Here is another motivat-
+ing example: getting an abelian group from an abelian semigroup. (An abelian
+semigroup is just like an abelian group, except we don’t require an identity or an
+inverse. Morphisms of abelian semigroups are maps of sets preserving the binary
+operation. One example is the non-negative integers Z≥0 = {0, 1, 2, . . . } under ad-
+dition. Another is the positive integers 1, 2, . . . under multiplication. You may
+enjoy groupifying both.) From an abelian semigroup, you can create an abelian
+group. In our examples, from the nonnegative (Z≥0, +), we create the integers Z,
+and from the positive integers under multiplication (Z>0, ×), we create the posi-
+tive rationals Q>0. Here is a formalization of that notion. A groupiﬁcation of a
+semigroup S is a map of abelian semigroups π: S →G such that G is an abelian
+group, and any map of abelian semigroups from S to an abelian group G′ factors
+uniquely through G:
+S
+π
+%
+1❅
+❅
+❅
+❅
+❅
+❅
+❅
+G
+∃!
+"
+G′
+(Perhaps “abelian groupiﬁcation” would be more precise than “groupiﬁcation”.)
+1.5.F. EXERCISE (AN ABELIAN GROUP IS GROUPIFIED BY ITSELF).
+Show that if an
+abelian semigroup is already a group then the identity morphism is the groupiﬁ-
+cation. (More correct: the identity morphism is a groupiﬁcation.) Note that you
+don’t need to construct groupiﬁcation (or even know that it exists in general) to
+solve this exercise.
+1.5.G. EXERCISE.
+Construct the “groupiﬁcation functor” H from the category
+of nonempty abelian semigroups to the category of abelian groups. (One possible
+construction: given an abelian semigroup S, the elements of its groupiﬁcation H(S)
+are ordered pairs (a, b) ∈S × S, which you may think of as a −b, with the equiva-
+lence that (a, b) ∼(c, d) if a+d+e = b+c+e for some e ∈S. Describe addition in
+this group, and show that it satisﬁes the properties of an abelian group. Describe
+the abelian semigroup map S →H(S).) Let F be the forgetful functor from the
+category of abelian groups Ab to the category of abelian semigroups. Show that H
+is left-adjoint to F.
+(Here is the general idea for experts: We have a full subcategory of a category.
+We want to “project” from the category to the subcategory. We have
+Morcategory(S, H) = Morsubcategory(G, H)
+automatically; thus we are describing the left adjoint to the forgetful functor. How
+the argument worked: we constructed something which was in the smaller cate-
+gory, which automatically satisﬁes the universal property.)
+
+
+[[page 46]]
+46
+The Rising Sea: Foundations of Algebraic Geometry
+1.5.H. EXERCISE (CF. EXERCISE 1.5.E).
+The purpose of this exercise is to give
+you more practice with “adjoints of forgetful functors”, the means by which we
+get groups from semigroups, and sheaves from presheaves. Suppose A is a ring,
+and S is a multiplicative subset. Then S−1A-modules are a fully faithful subcate-
+gory (§1.2.15) of the category of A-modules (via the obvious inclusion ModS−1A "→
+ModA). Then ModA →ModS−1A can be interpreted as an adjoint to the forgetful
+functor ModS−1A →ModA. State and prove the correct statements.
+(Here is the larger story. Every S−1A-module is an A-module, and this is an
+injective map, so we have a covariant forgetful functor F: ModS−1A →ModA. In
+fact this is a fully faithful functor: it is injective on objects, and the morphisms
+between any two S−1A-modules as A-modules are just the same when they are con-
+sidered as S−1A-modules. Then there is a functor G: ModA →ModS−1A, which
+might reasonably be called “localization with respect to S”, which is left-adjoint
+to the forgetful functor. Translation: If M is an A-module, and N is an S−1A-
+module, then Mor(GM, N) (morphisms as S−1A-modules, which are the same as
+morphisms as A-modules) are in natural bijection with Mor(M, FN) (morphisms
+as A-modules).)
+Here is a table of most of the adjoints that will come up for us.
+situation
+category
+category
+left adjoint
+right adjoint
+A
+B
+F: A →B
+G: B →A
+A-modules (Ex. 1.5.D)
+ModA
+ModA
+(·) ⊗A N
+HomA(N, ·)
+ring maps
+(·) ⊗B A
+M (→MB
+B →A (Ex. 1.5.E)
+ModB
+ModA
+(extension
+(restriction
+of scalars)
+of scalars)
+(pre)sheaves on a
+presheaves
+sheaves
+topological space
+on X
+on X
+sheaﬁﬁcation
+forgetful
+X (Ex. 2.4.L)
+(semi)groups (§1.5.3)
+semigroups
+groups
+groupiﬁcation
+forgetful
+sheaves,
+sheaves
+sheaves
+π−1
+π∗
+π: X →Y (Ex. 2.7.B)
+on Y
+on X
+sheaves of abelian
+groups or O-modules,
+sheaves
+sheaves
+π!
+π−1
+open embeddings
+on U
+on Y
+π: U "→Y (Ex. 2.7.G)
+quasicoherent sheaves,
+QCohY
+QCohX
+π∗
+π∗
+π: X →Y (Prop. 16.3.6)
+ring maps
+M (→MB
+N (→
+B →A (Ex. 30.3.A)
+ModA
+ModB
+(restriction
+HomB(A, N)
+of scalars)
+quasicoherent sheaves,
+QCohX
+QCohY
+afﬁne π: X →Y
+π∗
+π!
+sh
+(Ex. 30.3.B(b))
+Other examples will also come up, such as the adjoint pair (∼, Γ•) between
+graded modules over a graded ring, and quasicoherent sheaves on the correspond-
+ing projective scheme (§15.4).
+
+
+[[page 47]]
+November 18, 2017 draft
+47
+1.5.4. Useful comment for experts. One last comment only for people who have seen
+adjoints before: If (F, G) is an adjoint pair of functors, then F commutes with col-
+imits, and G commutes with limits. Also, limits commute with limits and colimits
+commute with colimits. We will prove these facts (and a little more) in §1.6.12.
+1.6 An introduction to abelian categories
+Ton papier sur l’Alg`ebre homologique a ´et´e lu soigneusement, et a converti tout le
+monde (mˆeme Dieudonn´e, qui semble compl`etement fonctoris´e!) `a ton point de vue.
+Your paper on homological algebra was read carefully and converted everyone (even
+Dieudonn´e, who seems to be completely functorised!) to your point of view.
+— J.-P. Serre, letter to A. Grothendieck, Jul 13, 1955 [GrS, p. 17-18]
+Since learning linear algebra, you have been familiar with the notions and
+behaviors of kernels, cokernels, etc. Later in your life you saw them in the category
+of abelian groups, and later still in the category of A-modules.
+We will soon deﬁne some new categories (certain sheaves) that will have familiar-
+looking behavior, reminiscent of that of modules over a ring. The notions of ker-
+nels, cokernels, images, and more will make sense, and they will behave “the way
+we expect” from our experience with modules. This can be made precise through
+the notion of an abelian category. Abelian categories are the right general setting
+in which one can do “homological algebra”, in which notions of kernel, cokernel,
+and so on are used, and one can work with complexes and exact sequences.
+We will see enough to motivate the deﬁnitions that we will see in general:
+monomorphism (and subobject), epimorphism, kernel, cokernel, and image. But
+in this book we will avoid having to show that they behave “the way we expect”
+in a general abelian category because the examples we will see are directly inter-
+pretable in terms of modules over rings. In particular, it is not worth memorizing
+the deﬁnition of abelian category.
+Two central examples of an abelian category are the category Ab of abelian
+groups, and the category ModA of A-modules. The ﬁrst is a special case of the
+second (just take A = Z). As we give the deﬁnitions, you should verify that ModA
+is an abelian category.
+We ﬁrst deﬁne the notion of additive category. We will use it only as a stepping
+stone to the notion of an abelian category. Two examples you can keep in mind
+while reading the deﬁnition: the category of free A-modules (where A is a ring),
+and real (or complex) Banach spaces.
+1.6.1. Deﬁnition.
+A category C is said to be additive if it satisﬁes the following
+properties.
+Ad1. For each A, B ∈C , Mor(A, B) is an abelian group, such that composition
+of morphisms distributes over addition. (You should think about what
+this means — it translates to two distinct statements.)
+Ad2. C has a zero object, denoted 0. (This is an object that is simultaneously
+an initial object and a ﬁnal object, Deﬁnition 1.3.2.)
+Ad3. It has products of two objects (a product A × B for any pair of objects),
+and hence by induction, products of any ﬁnite number of objects.
+
+
+[[page 48]]
+48
+The Rising Sea: Foundations of Algebraic Geometry
+In an additive category, the morphisms are often called homomorphisms, and
+Mor is denoted by Hom. In fact, this notation Hom is a good indication that you’re
+working in an additive category. A functor between additive categories preserving
+the additive structure of Hom, is called an additive functor.
+1.6.2. Remarks. It is a consequence of the deﬁnition of additive category that ﬁnite
+direct products are also ﬁnite direct sums (coproducts) — the details don’t matter
+to us. The symbol ⊕is used for this notion. Also, it is quick to show that additive
+functors send zero objects to zero objects (show that Z is a 0-object if and only if
+idZ = 0Z; additive functors preserve both id and 0), and preserve products.
+One motivation for the name 0-object is that the 0-morphism in the abelian
+group Hom(A, B) is the composition A →0 →B. (We also remark that the notion
+of 0-morphism thus makes sense in any category with a 0-object.)
+The category of A-modules ModA is clearly an additive category, but it has
+even more structure, which we now formalize as an example of an abelian cate-
+gory.
+1.6.3. Deﬁnition.
+Let C be a category with a 0-object (and thus 0-morphisms). A
+kernel of a morphism f: B →C is a map i: A →B such that f ◦i = 0, and that is
+universal with respect to this property. Diagramatically:
+Z
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+0
+4❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+∃!
+"
+A
+i
+%
+0
+;
+B
+f
+% C
+(Note that the kernel is not just an object; it is a morphism of an object to B.) Hence
+it is unique up to unique isomorphism by universal property nonsense. The kernel
+is written ker f →B. A cokernel (denoted coker f) is deﬁned dually by reversing
+the arrows — do this yourself. The kernel of f: B →C is the limit (§1.4) of the
+diagram
+(1.6.3.1)
+0
+"
+B
+f
+% C
+and similarly the cokernel is a colimit (see (2.6.0.1)).
+If i: A →B is a monomorphism, then we say that A is a subobject of B, where
+the map i is implicit. There is also the notion of quotient object, deﬁned dually to
+subobject.
+An abelian category is an additive category satisfying three additional prop-
+erties.
+(1) Every map has a kernel and cokernel.
+(2) Every monomorphism is the kernel of its cokernel.
+(3) Every epimorphism is the cokernel of its kernel.
+It is a nonobvious (and imprecisely stated) fact that every property you want
+to be true about kernels, cokernels, etc. follows from these three.
+(Warning: in
+part of the literature, additional hypotheses are imposed as part of the deﬁnition.)
+
+
+[[page 49]]
+November 18, 2017 draft
+49
+The image of a morphism f: A →B is deﬁned as im(f) = ker(coker f) when-
+ever it exists (e.g., in every abelian category). The morphism f: A →B factors
+uniquely through im f →B whenever im f exists, and A →im f is an epimor-
+phism and a cokernel of ker f →A in every abelian category. The reader may
+want to verify this as a (hard!) exercise.
+The cokernel of a monomorphism is called the quotient. The quotient of a
+monomorphism A →B is often denoted B/A (with the map from B implicit).
+We will leave the foundations of abelian categories untouched. The key thing
+to remember is that if you understand kernels, cokernels, images and so on in
+the category of modules over a given ring, you can manipulate objects in any
+abelian category. This is made precise by Freyd-Mitchell Embedding Theorem
+(Remark 1.6.4).
+However, the abelian categories we will come across will obviously be related
+to modules, and our intuition will clearly carry over, so we needn’t invoke a the-
+orem whose proof we haven’t read. For example, we will show that sheaves of
+abelian groups on a topological space X form an abelian category (§2.6), and the
+interpretation in terms of “compatible germs” will connect notions of kernels, cok-
+ernels etc. of sheaves of abelian groups to the corresponding notions of abelian
+groups.
+1.6.4. Small remark on chasing diagrams.
+It is useful to prove facts (and solve ex-
+ercises) about abelian categories by chasing elements.
+This can be justiﬁed by
+the Freyd-Mitchell Embedding Theorem: If C is an abelian category such that
+Hom(X, Y) is a set for all X, Y ∈C , then there is a ring A and an exact, fully faithful
+functor from C into ModA, which embeds C as a full subcategory. (Unfortunately,
+the ring A need not be commutative.) A proof is sketched in [Weib, §1.6], and
+references to a complete proof are given there. A proof is also given in [KS1, §9.7].
+The upshot is that to prove something about a diagram in some abelian category,
+we may assume that it is a diagram of modules over some ring, and we may then
+“diagram-chase” elements. Moreover, any fact about kernels, cokernels, and so on
+that holds in ModA holds in any abelian category.
+If invoking a theorem whose proof you haven’t read bothers you, a short al-
+ternative is Mac Lane’s “elementary rules for chasing diagrams”, [Mac, Thm. 3,
+p. 200]; [Mac, Lem. 4, p. 201] gives a proof of the Five Lemma (Exercise 1.7.6) as an
+example.
+But in any case, do what you need to do to put your mind at ease, so you can
+move forward. Do as little as your conscience will allow.
+1.6.5. Complexes, exactness, and homology.
+(In this entire discussion, we assume we are working in an abelian category.)
+We say a sequence
+(1.6.5.1)
+· · ·
+% A
+f
+% B
+g
+% C
+% · · ·
+is a complex at B if g ◦f = 0, and is exact at B if ker g = im f. (More speciﬁcally,
+g has a kernel that is an image of f. Exactness at B implies being a complex at B
+— do you see why?) A sequence is a complex (resp. exact) if it is a complex (resp.
+exact) at each (internal) term. A short exact sequence is an exact sequence with
+ﬁve terms, the ﬁrst and last of which are zeros — in other words, an exact sequence
+
+
+[[page 50]]
+50
+The Rising Sea: Foundations of Algebraic Geometry
+of the form
+0
+% A
+% B
+% C
+% 0.
+For example, 0
+% A
+% 0 is exact if and only if A = 0;
+0
+% A
+f
+% B
+is exact if and only if f is a monomorphism (with a similar statement for A
+f
+% B
+% 0 );
+0
+% A
+f
+% B
+% 0
+is exact if and only if f is an isomorphism; and
+0
+% A
+f
+% B
+g
+% C
+is exact if and only if f is a kernel of g (with a similar statement for A
+f
+% B
+g
+% C
+% 0 ).
+To show some of these facts it may be helpful to prove that (1.6.5.1) is exact at B if
+and only if the cokernel of f is a cokernel of the kernel of g.
+If you would like practice in playing with these notions before thinking about
+homology, you can prove the Snake Lemma (stated in Example 1.7.5, with a stronger
+version in Exercise 1.7.B), or the Five Lemma (stated in Example 1.7.6, with a
+stronger version in Exercise 1.7.C). (I would do this in the category of A-modules,
+but see [KS1, Lem. 12.1.1, Lem. 8.3.13] for proofs in general.)
+If (1.6.5.1) is a complex at B, then its homology at B (often denoted by H) is
+ker g / im f. (More precisely, there is some monomorphism im f "→ker g, and that
+H is the cokernel of this monomorphism.) Therefore, (1.6.5.1) is exact at B if and
+only if its homology at B is 0. We say that elements of ker g (assuming the ob-
+jects of the category are sets with some additional structure) are the cycles, and
+elements of im f are the boundaries (so homology is “cycles mod boundaries”). If
+the complex is indexed in decreasing order, the indices are often written as sub-
+scripts, and Hi is the homology at Ai+1 →Ai →Ai−1. If the complex is indexed
+in increasing order, the indices are often written as superscripts, and the homology
+Hi at Ai−1 →Ai →Ai+1 is often called cohomology.
+An exact sequence
+(1.6.5.2)
+A• :
+· · ·
+% Ai−1 fi−1 % Ai
+fi % Ai+1 fi+1 % · · ·
+can be “factored” into short exact sequences
+0
+% ker fi
+% Ai
+% ker fi+1
+% 0
+which is helpful in proving facts about long exact sequences by reducing them to
+facts about short exact sequences.
+More generally, if (1.6.5.2) is assumed only to be a complex, then it can be
+“factored” into short exact sequences.
+(1.6.5.3)
+0
+% ker fi
+% Ai
+% im fi
+% 0
+0
+% im fi−1
+% ker fi
+% Hi(A•)
+% 0
+
+
+[[page 51]]
+November 18, 2017 draft
+51
+1.6.A. EXERCISE. Describe exact sequences
+(1.6.5.4)
+0
+% im fi
+% Ai+1
+% coker fi
+% 0
+0
+% Hi(A•)
+% coker fi−1
+% im fi
+% 0
+(These are somehow dual to (1.6.5.3). In fact in some mirror universe this might
+have been given as the standard deﬁnition of homology.) Assume the category is
+that of modules over a ﬁxed ring for convenience, but be aware that the result is
+true for any abelian category.
+1.6.B. EXERCISE AND IMPORTANT DEFINITION. Suppose
+0
+d0 % A1
+d1 % · · · dn−1 % An
+dn
+% 0
+is a complex of ﬁnite-dimensional k-vector spaces (often called A• for short). De-
+ﬁne hi(A•) := dim Hi(A•). Show that ,(−1)i dim Ai = ,(−1)ihi(A•). In par-
+ticular, if A• is exact, then ,(−1)i dim Ai = 0. (If you haven’t dealt much with
+cohomology, this will give you some practice.)
+1.6.C. IMPORTANT EXERCISE.
+Suppose C is an abelian category. Deﬁne the cate-
+gory ComC of complexes as follows. The objects are inﬁnite complexes
+A• :
+· · ·
+% Ai−1 fi−1 % Ai
+fi % Ai+1 fi+1 % · · ·
+in C , and the morphisms A• →B• are commuting diagrams
+(1.6.5.5)
+· · ·
+% Ai−1
+"
+fi−1 % Ai
+fi %
+"
+Ai+1 fi+1 %
+"
+· · ·
+· · ·
+% Bi−1 gi−1 % Bi
+gi % Bi+1 gi+1 % · · ·
+Show that ComC is an abelian category. Feel free to deal with the special case
+of modules over a ﬁxed ring. (Remark for experts: Essentially the same argument
+shows that the C I is an abelian category for any small category I and any abelian
+category C . This immediately implies that the category of presheaves on a topo-
+logical space X with values in an abelian category C is automatically an abelian
+category, cf. §2.3.5.)
+1.6.D. IMPORTANT EXERCISE.
+Show that (1.6.5.5) induces a map of homology
+Hi(A•) →Hi(B•). Show furthermore that Hi is a covariant functor ComC →C .
+(Again, feel free to deal with the special case ModA.)
+We will later deﬁne when two maps of complexes are homotopic (§23.1), and
+show that homotopic maps induce the same map on cohomology (Exercise 23.1.A),
+but we won’t need that any time soon.
+
+
+[[page 52]]
+52
+The Rising Sea: Foundations of Algebraic Geometry
+1.6.6. Theorem (Long exact sequence). — A short exact sequence of complexes
+0•
+"
+:
+· · ·
+% 0
+%
+"
+0
+%
+"
+0
+%
+"
+· · ·
+A•
+"
+:
+· · ·
+% Ai−1
+"
+fi−1 % Ai
+fi %
+"
+Ai+1 fi+1 %
+"
+· · ·
+B•
+"
+:
+· · ·
+% Bi−1
+"
+gi−1 % Bi
+gi %
+"
+Bi+1 gi+1 %
+"
+· · ·
+C•
+"
+:
+· · ·
+% Ci−1 hi−1 %
+"
+Ci
+hi %
+"
+Ci+1 hi+1 %
+"
+· · ·
+0•
+:
+· · ·
+% 0
+% 0
+% 0
+% · · ·
+induces a long exact sequence in cohomology
+. . .
+% Hi−1(C•)
+%
+Hi(A•)
+% Hi(B•)
+% Hi(C•)
+%
+Hi+1(A•)
+% · · ·
+(This requires a deﬁnition of the connecting homomorphism Hi−1(C•) →
+Hi(A•), which is “natural” in an appropriate sense.)
+In the category of modules
+over a ring, Theorem 1.6.6 will come out of our discussion of spectral sequences,
+see Exercise 1.7.F, but this is a somewhat perverse way of proving it. For a proof
+in general, see [KS1, Theorem 12.3.3]. You may want to prove it yourself, by ﬁrst
+proving a weaker version of the Snake Lemma (Example 1.7.5), where in the hy-
+potheses (1.7.5.1), the 0’s in the bottom left and top right are removed, and in the
+conclusion (1.7.5.2), the ﬁrst and last 0’s are removed.
+1.6.7. Exactness of functors. If F: A →B is a covariant additive functor from one
+abelian category to another, we say that F is right-exact if the exactness of
+A′
+% A
+% A′′
+% 0,
+in A implies that
+F(A′)
+% F(A)
+% F(A′′)
+% 0
+is also exact. Dually, we say that F is left-exact if the exactness of
+0
+% A′
+% A
+% A′′
+implies
+0
+% F(A′)
+% F(A)
+% F(A′′)
+is exact.
+
+
+[[page 53]]
+November 18, 2017 draft
+53
+A contravariant functor is left-exact if the exactness of
+A′
+% A
+% A′′
+% 0
+implies
+0
+% F(A′′)
+% F(A)
+% F(A′)
+is exact.
+The reader should be able to deduce what it means for a contravariant functor to
+be right-exact.
+A covariant or contravariant functor is exact if it is both left-exact and right-
+exact.
+1.6.E. EXERCISE. Suppose F is an exact functor. Show that applying F to an exact se-
+quence preserves exactness. For example, if F is covariant, and A′ →A →A′′ is ex-
+act, then FA′ →FA →FA′′ is exact. (This will be generalized in Exercise 1.6.H(c).)
+1.6.F. EXERCISE.
+Suppose A is a ring, S ⊂A is a multiplicative subset, and M is
+an A-module.
+(a) Show that localization of A-modules ModA →ModS−1A is an exact covariant
+functor.
+(b) Show that (·) ⊗A M is a right-exact covariant functor ModA →ModA. (This is a
+repeat of Exercise 1.3.H.)
+(c) Show that Hom(M, ·) is a left-exact covariant functor ModA →ModA. If C is
+any abelian category, and C ∈C , show that Hom(C, ·) is a left-exact covariant
+functor C →Ab.
+(d) Show that Hom(·, M) is a left-exact contravariant functor ModA →ModA. If C
+is any abelian category, and C ∈C , show that Hom(·, C) is a left-exact contravari-
+ant functor C →Ab.
+1.6.G. EXERCISE.
+Suppose M is a ﬁnitely presented A-module: M has a ﬁnite
+number of generators, and with these generators it has a ﬁnite number of relations;
+or usefully equivalently, ﬁts in an exact sequence
+(1.6.7.1)
+A⊕q →A⊕p →M →0
+Use (1.6.7.1) and the left-exactness of Hom to describe an isomorphism
+S−1 HomA(M, N) ∼= HomS−1A(S−1M, S−1N).
+(You might be able to interpret this in light of a variant of Exercise 1.6.H below, for
+left-exact contravariant functors rather than right-exact covariant functors.)
+1.6.8. Example: Hom doesn’t always commute with localization.
+In the language of
+Exercise 1.6.G, take A = N = Z, M = Q, and S = Z \ {0}.
+1.6.9. ⋆Two useful facts in homological algebra.
+We now come to two (sets of) facts I wish I had learned as a child, as they
+would have saved me lots of grief. They encapsulate what is best and worst of
+abstract nonsense. The statements are so general as to be nonintuitive. The proofs
+are very short. They generalize some speciﬁc behavior it is easy to prove on an
+ad hoc basis. Once they are second nature to you, many subtle facts will become
+obvious to you as special cases. And you will see that they will get used (implicitly
+or explicitly) repeatedly.
+
+
+[[page 54]]
+54
+The Rising Sea: Foundations of Algebraic Geometry
+1.6.10. ⋆Interaction of homology and (right/left-)exact functors.
+You might wait to prove this until you learn about cohomology in Chapter 18,
+when it will ﬁrst be used in a serious way.
+1.6.H. IMPORTANT EXERCISE (THE FHHF THEOREM).
+This result can take you
+far, and perhaps for that reason it has sometimes been called the Fernbahnhof
+(FernbaHnHoF) Theorem, notably in [Vak, Exer. 1.6.H]. Suppose F: A →B is a
+covariant functor of abelian categories, and C• is a complex in A .
+(a) (F right-exact yields FH•
+% H•F ) If F is right-exact, describe a natu-
+ral morphism FH• →H•F. (More precisely, for each i, the left side is F
+applied to the cohomology at piece i of C•, while the right side is the
+cohomology at piece i of FC•.)
+(b) (F left-exact yields FH•
+H•F
+(
+) If F is left-exact, describe a natural mor-
+phism H•F →FH•.
+(c) (F exact yields FH• (
+∼
+% H•F ) If F is exact, show that the morphisms of
+(a) and (b) are inverses and thus isomorphisms.
+Hint for (a): use Ci
+di % Ci+1
+% coker di
+% 0 to give an isomorphism
+F coker di ∼= coker Fdi. Then use the ﬁrst line of (1.6.5.4) to give a epimorphism
+F im di
+% % im Fdi . Then use the second line of (1.6.5.4) to give the desired map
+FHiC•
+% HiFC• . While you are at it, you may as well describe a map for the
+fourth member of the quartet {coker, im, H, ker}: F ker di
+% ker Fdi .
+1.6.11. If this makes your head spin, you may prefer to think of it in the following
+speciﬁc case, where both A and B are the category of A-modules, and F is (·) ⊗N
+for some ﬁxed N-module. Your argument in this case will translate without change
+to yield a solution to Exercise 1.6.H(a) and (c) in general. If ⊗N is exact, then N is
+called a ﬂat A-module. (The notion of ﬂatness will turn out to be very important,
+and is discussed in detail in Chapter 24.)
+For example, localization is exact (Exercise 1.6.F(a)), so S−1A is a ﬂat A-algebra
+for all multiplicative sets S. Thus taking cohomology of a complex of A-modules
+commutes with localization — something you could verify directly.
+1.6.12. Interaction of adjoints, (co)limits, and (left- and right-) exactness.
+A surprising number of arguments boil down to the statement:
+Limits commute with limits and right adjoints. In particular, in an abelian category,
+because kernels are limits, both right adjoints and limits are left-exact.
+as well as its dual:
+Colimits commute with colimits and left adjoints. In particular, because cokernels are
+colimits, both left adjoints and colimits are right-exact.
+These statements were promised in §1.5.4, and will be proved below. The latter
+has a useful extension:
+In ModA, colimits over ﬁltered index categories are exact. “Filtered” was deﬁned
+in §1.4.7.
+1.6.13. ⋆⋆Caution.
+It is not true that in abelian categories in general, colimits
+over ﬁltered index categories are exact. (Grothendieck realized the desirability of
+
+
+[[page 55]]
+November 18, 2017 draft
+55
+such colimits being exact, and formalized this as his “AB5” axiom, see for exam-
+ple [Stacks, tag 079A].) Here is a counterexample. Because the axioms of abelian
+categories are self-dual, it sufﬁces to give an example in which a ﬁltered limit fails
+to be exact, and we do this. Fix a prime p. In the category Ab of abelian groups,
+for each positive integer n, we have an exact sequence Z →Z/(pn) →0. Taking
+the limit over all n in the obvious way, we obtain Z →Zp →0, which is certainly
+not exact.)
+See Unimportant Remark 1.6.16 for another dashed hope.
+1.6.14. If you want to use these statements (for example, later in this book), you
+will have to prove them. Let’s now make them precise.
+1.6.I. EXERCISE (KERNELS COMMUTE WITH LIMITS).
+Suppose C is an abelian
+category, and a: I →C and b: I →C are two diagrams in C indexed by I .
+For convenience, let Ai = a(i) and Bi = b(i) be the objects in those two diagrams.
+Let hi : Ai →Bi be maps commuting with the maps in the diagram. (Translation:
+h is a natural transformation of functors a →b, see §1.2.21.) Then the ker hi
+form another diagram in C indexed by I . Describe a canonical isomorphism
+lim
+←−ker hi ∼= ker(lim
+←−Ai →lim
+←−Bi), assuming the limits exist.
+Implicit in the previous exercise is the idea that limits should somehow be
+understood as functors.
+1.6.J. EXERCISE. Make sense of the statement that “limits commute with limits” in
+a general category, and prove it. (Hint: recall that kernels are limits. The previous
+exercise should be a corollary of this one.)
+1.6.15. Proposition (right adjoints commute with limits). — Suppose (F: C →
+D, G: D →C ) is a pair of adjoint functors. If A = lim
+←−Ai is a limit in D of a diagram
+indexed by I , then GA = lim
+←−GAi (with the corresponding maps GA →GAi) is a limit
+in C .
+Proof. We must show that GA →GAi satisﬁes the universal property of limits.
+Suppose we have maps W →GAi commuting with the maps of I . We wish to
+show that there exists a unique W →GA extending the W →GAi. By adjointness
+of F and G, we can restate this as: Suppose we have maps FW →Ai commuting
+with the maps of I . We wish to show that there exists a unique FW →A extending
+the FW →Ai. But this is precisely the universal property of the limit.
+□
+Of course, the dual statements to Exercise 1.6.J and Proposition 1.6.15 hold by
+the dual arguments.
+If F and G are additive functors between abelian categories, and (F, G) is an
+adjoint pair, then (as kernels are limits and cokernels are colimits) G is left-exact
+and F is right-exact.
+1.6.K. EXERCISE.
+Show that in ModA, colimits over ﬁltered index categories are
+exact. (Your argument will apply without change to any abelian category whose
+objects can be interpreted as “sets with additional structure”.) Right-exactness
+follows from the above discussion, so the issue is left-exactness. (Possible hint:
+After you show that localization is exact, Exercise 1.6.F(a), or stalkiﬁcation is exact,
+
+
+[[page 56]]
+56
+The Rising Sea: Foundations of Algebraic Geometry
+Exercise 2.6.D, in a hands-on way, you will be easily able to prove this. Conversely,
+if you do this exercise, those two will be easy.)
+1.6.L. EXERCISE.
+Show that ﬁltered colimits commute with homology in ModA.
+Hint: use the FHHF Theorem (Exercise 1.6.H), and the previous Exercise.
+In light of Exercise 1.6.L, you may want to think about how limits (and colim-
+its) commute with homology in general, and which way maps go. The statement
+of the FHHF Theorem should suggest the answer. (Are limits analogous to left-
+exact functors, or right-exact functors?) We won’t directly use this insight.
+Just as colimits are exact (not just right-exact) in especially good circumstances,
+limits are exact (not just left-exact) too. The following will be used twice in Chap-
+ter 29.
+1.6.M. EXERCISE. Suppose
+...
+"
+...
+"
+...
+"
+0
+% An+1
+%
+"
+Bn+1
+%
+"
+Cn+1
+%
+"
+0
+0
+% An
+%
+"
+Bn
+%
+"
+Cn
+%
+"
+0
+...
+"
+...
+"
+...
+"
+0
+% A0
+%
+"
+B0
+%
+"
+C0
+%
+"
+0
+0
+0
+0
+is an inverse system of exact sequences of modules over a ring, such that the maps
+An+1 →An are surjective. (We say: “transition maps of the left term are surjec-
+tive”.) Show that the limit
+(1.6.15.1)
+0
+% lim
+←−An
+% lim
+←−Bn
+% lim
+←−Cn
+% 0
+is also exact. (You will need to deﬁne the maps in (1.6.15.1).)
+1.6.16. Unimportant Remark.
+Based on these ideas, you may suspect that right-
+exact functors always commute with colimits. The fact that tensor product com-
+mutes with inﬁnite direct sums (Exercise 1.3.M) may reinforce this idea. Unfortu-
+nately, it is not true — “double dual” ·∨∨: Veck →Veck is covariant and right
+exact (why is it right-exact?), but does not commute with inﬁnite direct sums, as
+⊕∞
+i=1(k∨∨) is not isomorphic to (⊕∞
+i=1k)∨∨.
+
+
+[[page 57]]
+November 18, 2017 draft
+57
+1.6.17. ⋆Dreaming of derived functors.
+When you see a left-exact functor, you
+should always dream that you are seeing the end of a long exact sequence. If
+0 →M′ →M →M′′ →0
+is an exact sequence in abelian category A , and F: A →B is a left-exact functor,
+then
+0 →FM′ →FM →FM′′
+is exact, and you should always dream that it should continue in some natural
+way. For example, the next term should depend only on M′, call it R1FM′, and if it
+is zero, then FM →FM′′ is an epimorphism. This remark holds true for left-exact
+and contravariant functors too. In good cases, such a continuation exists, and is
+incredibly useful. We will discuss this in Chapter 23.
+1.7 ⋆Spectral sequences
+Je suis quelque peu affol´e par ce d´eluge de cohomologie, mais j’ai courageusement tenu
+le coup. Ta suite spectrale me paraˆıt raisonnable (je croyais, sur un cas particulier, l’avoir
+mise en d´efaut, mais je m’´etais tromp´e, et cela marche au contraire admirablement bien).
+I am a bit panic-stricken by this ﬂood of cohomology, but have borne up courageously.
+Your spectral sequence seems reasonable to me (I thought I had shown that it was wrong
+in a special case, but I was mistaken, on the contrary it works remarkably well).
+— J.-P. Serre, letter to A. Grothendieck, March 14, 1956 [GrS, p. 38]
+Spectral sequences are a powerful book-keeping tool for proving things in-
+volving complicated commutative diagrams. They were introduced by Leray in
+the 1940’s at the same time as he introduced sheaves. They have a reputation for
+being abstruse and difﬁcult. It has been suggested that the name ‘spectral’ was
+given because, like spectres, spectral sequences are terrifying, evil, and danger-
+ous. I have heard no one disagree with this interpretation, which is perhaps not
+surprising since I just made it up.
+Nonetheless, the goal of this section is to tell you enough that you can use
+spectral sequences without hesitation or fear, and why you shouldn’t be frightened
+when they come up in a seminar. What is perhaps different in this presentation is
+that we will use spectral sequences to prove things that you may have already seen,
+and that you can prove easily in other ways. This will allow you to get some hands-
+on experience for how to use them. We will also see them only in the special case of
+double complexes (the version by far the most often used in algebraic geometry),
+and not in the general form usually presented (ﬁltered complexes, exact couples,
+etc.). See [Weib, Ch. 5] for more detailed information if you wish.
+You should not read this section when you are reading the rest of Chapter 1.
+Instead, you should read it just before you need it for the ﬁrst time. When you
+ﬁnally do read this section, you must do the exercises up to Exercise 1.7.F.
+For concreteness, we work in the category ModA of module over a ring A.
+However, everything we say will apply in any abelian category. (And if it helps
+you feel secure, work instead in the category Veck of vector spaces over a ﬁeld k.)
+1.7.1. Double complexes.
+
+
+[[page 58]]
+58
+The Rising Sea: Foundations of Algebraic Geometry
+A double complex is a collection of A-modules Ep,q (p, q ∈Z), and “right-
+ward” morphisms dp,q
+→: Ep,q →Ep+1,q and “upward” morphisms dp,q
+↑
+: Ep,q →
+Ep,q+1. In the superscript, the ﬁrst entry denotes the column number (the “x-
+coordinate”), and the second entry denotes the row number (the “y-coordinate”).
+(Warning: this is opposite to the convention for matrices.) The subscript is meant
+to suggest the direction of the arrows. We will always write these as d→and d↑
+and ignore the superscripts. We require that d→and d↑satisfy (a) d2
+→= 0, (b)
+d2
+↑= 0, and one more condition: (c) either d→d↑= d↑d→(all the squares com-
+mute) or d→d↑+ d↑d→= 0 (they all anticommute). Both come up in nature, and
+you can switch from one to the other by replacing dp,q
+↑
+with (−1)pdp,q
+↑
+. So I will
+assume that all the squares anticommute, but that you know how to turn the com-
+muting case into this one. (You will see that there is no difference in the recipe,
+basically because the image and kernel of a homomorphism f equal the image and
+kernel respectively of −f.)
+Ep,q+1
+dp,q+1
+→
+% Ep+1,q+1
+anticommutes
+Ep,q
+dp,q
+↑
+7
+dp,q
+→
+% Ep+1,q
+dp+1,q
+↑
+7
+There are variations on this deﬁnition, where for example the vertical arrows
+go downwards, or some subset of the Ep,q is required to be zero, but I will leave
+these straightforward variations to you.
+From the double complex we construct a corresponding (single) complex E•
+with Ek = ⊕iEi,k−i, with d = d→+ d↑. In other words, when there is a single
+superscript k, we mean a sum of the kth antidiagonal of the double complex. The
+single complex is sometimes called the total complex. Note that d2 = (d→+d↑)2 =
+d2
+→+ (d→d↑+ d↑d→) + d2
+↑= 0, so E• is indeed a complex.
+The cohomology of the single complex is sometimes called the hypercoho-
+mology of the double complex. We will instead use the phrase “cohomology of
+the double complex”.
+Our initial goal will be to ﬁnd the cohomology of the double complex. You
+will see later that we secretly also have other goals.
+A spectral sequence is a recipe for computing some information about the
+cohomology of the double complex. I won’t yet give the full recipe. Surprisingly,
+this fragmentary bit of information is sufﬁcent to prove lots of things.
+1.7.2. Approximate Deﬁnition. A spectral sequence with rightward orientation
+is a sequence of tables or pages →Ep,q
+0
+, →Ep,q
+1
+, →Ep,q
+2
+, ...(p, q ∈Z), where →Ep,q
+0
+=
+Ep,q, along with a differential
+→dp,q
+r
+: →Ep,q
+r
+→→Ep−r+1,q+r
+r
+with →dp,q
+r
+◦→dp+r−1,q−r
+r
+= 0, and with an isomorphism of the cohomology of
+→dr at →Ep,q
+r
+(i.e., ker →dp,q
+r
+/ im →dp+r−1,q−r
+r
+) with →Ep,q
+r+1.
+The orientation indicates that our 0th differential is the rightward one: d0 =
+d→. The left subscript “→” is usually omitted.
+
+
+[[page 59]]
+November 18, 2017 draft
+59
+The order of the morphisms is best understood visually:
+(1.7.2.1)
+•
+•
+•
+•
+d0
+%
+d1
+7
+d2✴✴✴✴✴✴
+<✴✴✴✴✴✴
+d3
+=✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺✺
+•
+(the morphisms each apply to different pages). Notice that the map always is
+“degree 1” in terms of the grading of the single complex E•. (You should ﬁgure
+out what this informal statement really means.)
+The actual deﬁnition describes what E•,•
+r
+and d•,•
+r
+really are, in terms of E•,•.
+We will describe d0, d1, and d2 below, and you should for now take on faith that
+this sequence continues in some natural way.
+Note that Ep,q
+r
+is always a subquotient of the corresponding term on the ith
+page Ep,q
+i
+for all i < r. In particular, if Ep,q = 0, then Ep,q
+r
+= 0 for all r.
+Suppose now that E•,• is a ﬁrst quadrant double complex, i.e., Ep,q = 0 for
+p < 0 or q < 0 (so Ep,q
+r
+= 0 for all r unless p, q ∈Z≥0). Then for any ﬁxed p, q,
+once r is sufﬁciently large, Ep,q
+r+1 is computed from (E•,•
+r , dr) using the complex
+0
+Ep,q
+r
+dp,q
+r
+>✸✸✸✸✸✸✸✸✸✸✸✸✸
+0
+dp+r−1,q−r
+r
+>✸✸✸✸✸✸✸✸✸✸✸✸✸
+and thus we have canonical isomorphisms
+Ep,q
+r
+∼= Ep,q
+r+1 ∼= Ep,q
+r+2 ∼= · · · .
+We denote this module Ep,q
+∞. The same idea works in other circumstances, for
+example if the double complex is only nonzero in a ﬁnite number of rows — Ep,q =
+0 unless q0 < q < q1. This will come up for example in the mapping cone and
+long exact sequence discussion (Exercises 1.7.F and 1.7.E below).
+We now describe the ﬁrst few pages of the spectral sequence explicitly. As
+stated above, the differential d0 on E•,•
+0
+= E•,• is deﬁned to be d→. The rows are
+
+
+[[page 60]]
+60
+The Rising Sea: Foundations of Algebraic Geometry
+complexes:
+•
+% •
+% •
+The 0th page E0:
+•
+% •
+% •
+•
+% •
+% •
+and so E1 is just the table of cohomologies of the rows. You should check that
+there are now vertical maps dp,q
+1
+: Ep,q
+1
+→Ep,q+1
+1
+of the row cohomology groups,
+induced by d↑, and that these make the columns into complexes. (This is essen-
+tially the fact that a map of complexes induces a map on homology.) We have
+“used up the horizontal morphisms”, but “the vertical differentials live on”.
+•
+•
+•
+The 1st page E1:
+•
+7
+•
+7
+•
+7
+•
+7
+•
+7
+•
+7
+We take cohomology of d1 on E1, giving us a new table, Ep,q
+2
+. It turns out that
+there are natural morphisms from each entry to the entry two above and one to the
+left, and that the composition of these two is 0. (It is a very worthwhile exercise
+to work out how this natural morphism d2 should be deﬁned. Your argument
+may be reminiscent of the connecting homomorphism in the Snake Lemma 1.7.5
+or in the long exact sequence in cohomology arising from a short exact sequence
+of complexes, Exercise 1.6.C. This is no coincidence.)
+•
+•
+•
+The 2nd page E2:
+•
+•
+•
+•
+•
+<✳✳✳✳✳✳✳✳✳✳✳✳✳✳✳
+•
+<✳✳✳✳✳✳✳✳✳✳✳✳✳✳✳
+This is the beginning of a pattern.
+Then it is a theorem that there is a ﬁltration of Hk(E•) by Ep,q
+∞where p+q = k.
+(We can’t yet state it as an ofﬁcial Theorem because we haven’t precisely deﬁned
+the pages and differentials in the spectral sequence.) More precisely, there is a
+ﬁltration
+(1.7.2.2)
+E0,k
+∞
+! "E1,k−1
+∞
+%
+?
+! "E2,k−2
+∞
+%
+· · ·
+! "
+Ek,0
+∞%
+Hk(E•)
+where the quotients are displayed above each inclusion. (Here is a tip for remem-
+ber which way the quotients are supposed to go. The differentials on later and later
+pages point deeper and deeper into the ﬁltration. Thus the entries in the direction
+of the later arrowheads are the subobjects, and the entries in the direction of the
+
+
+[[page 61]]
+November 18, 2017 draft
+61
+later “arrowtails” are quotients. This tip has the advantage of being independent
+of the details of the spectral sequence, e.g., the “quadrant” or the orientation.)
+We say that the spectral sequence →E•,•
+•
+converges to H•(E•). We often say
+that →E•,•
+2
+(or any other page) abuts to H•(E•).
+Although the ﬁltration gives only partial information about H•(E•), some-
+times one can ﬁnd H•(E•) precisely. One example is if all Ei,k−i
+∞
+are zero, or if
+all but one of them are zero (e.g., if E•,•
+r
+has precisely one nonzero row or col-
+umn, in which case one says that the spectral sequence collapses at the rth step,
+although we will not use this term). Another example is in the category of vector
+spaces over a ﬁeld, in which case we can ﬁnd the dimension of Hk(E•). Also, in
+lucky circumstances, E2 (or some other small page) already equals E∞.
+1.7.A. EXERCISE: INFORMATION FROM THE SECOND PAGE.
+Show that H0(E•) =
+E0,0
+∞= E0,0
+2
+and
+0
+% E0,1
+2
+% H1(E•)
+% E1,0
+2
+d1,0
+2
+% E0,2
+2
+% H2(E•)
+is exact.
+1.7.3. The other orientation.
+You may have observed that we could as well have done everything in the
+opposite direction, i.e., reversing the roles of horizontal and vertical morphisms.
+Then the sequences of arrows giving the spectral sequence would look like this
+(compare to (1.7.2.1)).
+(1.7.3.1)
+•
+•
+7
+%
+4❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+#❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+•
+•
+•
+This spectral sequence is denoted ↑E•,•
+•
+(“with the upward orientation”). Then
+we would again get pieces of a ﬁltration of H•(E•) (where we have to be a bit
+careful with the order with which ↑Ep,q
+∞
+corresponds to the subquotients — it in
+the opposite order to that of (1.7.2.2) for →Ep,q
+∞). Warning: in general there is no
+isomorphism between →Ep,q
+∞
+and ↑Ep,q
+∞.
+In fact, this observation that we can start with either the horizontal or vertical
+maps was our secret goal all along. Both algorithms compute information about
+the same thing (H•(E•)), and usually we don’t care about the ﬁnal answer — we
+often care about the answer we get in one way, and we get at it by doing the
+spectral sequence in the other way.
+1.7.4. Examples.
+We are now ready to see how this is useful. The moral of these examples is
+the following. In the past, you may have proved various facts involving various
+sorts of diagrams, by chasing elements around. Now, you will just plug them into
+
+
+[[page 62]]
+62
+The Rising Sea: Foundations of Algebraic Geometry
+a spectral sequence, and let the spectral sequence machinery do your chasing for
+you.
+1.7.5. Example: Proving the Snake Lemma. Consider the diagram
+(1.7.5.1)
+0
+% D
+% E
+% F
+% 0
+0
+% A
+%
+α
+7
+B
+%
+β
+7
+C
+γ
+7
+% 0
+where the rows are exact in the middle (at A, B, C, D, E, F) and the squares com-
+mute. (Normally the Snake Lemma is described with the vertical arrows pointing
+downwards, but I want to ﬁt this into my spectral sequence conventions.) We wish
+to show that there is an exact sequence
+(1.7.5.2)
+0 →ker α →ker β →ker γ →coker α →coker β →coker γ →0.
+We plug this into our spectral sequence machinery. We ﬁrst compute the co-
+homology using the rightward orientation, i.e., using the order (1.7.2.1). Then be-
+cause the rows are exact, Ep,q
+1
+= 0, so the spectral sequence has already converged:
+Ep,q
+∞
+= 0.
+We next compute this “0” in another way, by computing the spectral sequence
+using the upward orientation. Then ↑E•,•
+1
+(with its differentials) is:
+0
+% coker α
+% coker β
+% coker γ
+% 0
+0
+% ker α
+% ker β
+% ker γ
+% 0.
+Then ↑E•,•
+2
+is of the form:
+0
+4◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+0
+4❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+0
+4❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+??
+4◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+?
+4❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+?
+0
+0
+?
+?
+4❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+❖
+??
+4◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+◆
+0
+0
+0
+We see that after ↑E2, all the terms will stabilize except for the double question
+marks — all maps to and from the single question marks are to and from 0-entries.
+And after ↑E3, even these two double-question-mark terms will stabilize. But in
+the end our complex must be the 0 complex. This means that in ↑E2, all the entries
+must be zero, except for the two double question marks, and these two must be
+isomorphic. This means that 0 →ker α →ker β →ker γ and coker α →coker β →
+coker γ →0 are both exact (that comes from the vanishing of the single question
+marks), and
+coker(ker β →ker γ) ∼= ker(coker α →coker β)
+is an isomorphism (that comes from the equality of the double question marks).
+Taken together, we have proved the exactness of (1.7.5.2), and hence the Snake
+
+
+[[page 63]]
+November 18, 2017 draft
+63
+Lemma! (Notice: in the end we didn’t really care about the double complex. We
+just used it as a prop to prove the Snake Lemma.)
+Spectral sequences make it easy to see how to generalize results further. For
+example, if A →B is no longer assumed to be injective, how would the conclusion
+change?
+1.7.B. UNIMPORTANT EXERCISE (GRAFTING EXACT SEQUENCES, A WEAKER VER-
+SION OF THE SNAKE LEMMA). Extend the Snake Lemma as follows. Suppose we
+have a commuting diagram
+0
+% X′
+% Y ′
+% Z′
+% A′
+% · · ·
+· · ·
+% W
+%
+7
+X
+%
+a
+7
+Y
+%
+b
+7
+Z
+%
+c
+7
+0.
+7
+where the top and bottom rows are exact. Show that the top and bottom rows can
+be “grafted together” to an exact sequence
+· · ·
+% W
+% ker a
+% ker b
+% ker c
+% coker a
+% coker b
+% coker c
+% A′
+% · · · .
+1.7.6. Example: the Five Lemma. Suppose
+(1.7.6.1)
+F
+% G
+% H
+% I
+% J
+A
+%
+α
+7
+B
+%
+β
+7
+C
+γ
+7
+% D
+%
+δ
+7
+E
+ϵ
+7
+where the rows are exact and the squares commute.
+Suppose α, β, δ, ϵ are isomorphisms. We will show that γ is an isomorphism.
+We ﬁrst compute the cohomology of the total complex using the rightward
+orientation (1.7.2.1). We choose this because we see that we will get lots of zeros.
+Then →E•,•
+1
+looks like this:
+?
+0
+0
+0
+?
+?
+7
+0
+7
+0
+7
+0
+7
+?
+7
+Then →E2 looks similar, and the sequence will converge by E2, as we will never get
+any arrows between two nonzero entries in a table thereafter. We can’t conclude
+that the cohomology of the total complex vanishes, but we can note that it van-
+ishes in all but four degrees — and most important, it vanishes in the two degrees
+corresponding to the entries C and H (the source and target of γ).
+We next compute this using the upward orientation (1.7.3.1). Then ↑E1 looks
+like this:
+0
+% 0
+% ?
+% 0
+% 0
+0
+% 0
+% ?
+% 0
+% 0
+
+
+[[page 64]]
+64
+The Rising Sea: Foundations of Algebraic Geometry
+and the spectral sequence converges at this step. We wish to show that those two
+question marks are zero. But they are precisely the cohomology groups of the total
+complex that we just showed were zero — so we are done!
+The best way to become comfortable with this sort of argument is to try it out
+yourself several times, and realize that it really is easy. So you should do the fol-
+lowing exercises! Many can readily be done directly, but you should deliberately
+try to use this spectral sequence machinery in order to get practice and develop
+conﬁdence.
+1.7.C. EXERCISE: A SUBTLER FIVE LEMMA.
+By looking at the spectral sequence
+proof of the Five Lemma above, prove a subtler version of the Five Lemma, where
+one of the isomorphisms can instead just be required to be an injection, and an-
+other can instead just be required to be a surjection. (I am deliberately not telling
+you which ones, so you can see how the spectral sequence is telling you how to
+improve the result.)
+1.7.D. EXERCISE: ANOTHER SUBTLE VERSION OF THE FIVE LEMMA. If β and δ (in
+(1.7.6.1)) are injective, and α is surjective, show that γ is injective. Give the dual
+statement (whose proof is of course essentially the same).
+The next two exercises no longer involve ﬁrst quadrant double complexes.
+You will have to think a little to realize why there is no reason for confusion or
+alarm.
+1.7.E. EXERCISE (THE MAPPING CONE).
+Suppose µ: A• →B• is a morphism of
+complexes. Suppose C• is the single complex associated to the double complex
+A• →B•. (C• is called the mapping cone of µ.) Show that there is a long exact
+sequence of complexes:
+· · · →Hi−1(C•) →Hi(A•) →Hi(B•) →Hi(C•) →Hi+1(A•) →· · · .
+(There is a slight notational ambiguity here; depending on how you index your
+double complex, your long exact sequence might look slightly different.) In partic-
+ular, we will use the fact that µ induces an isomorphism on cohomology if and only
+if the mapping cone is exact. (We won’t use it until the proof of Theorem 18.2.4.)
+1.7.F. EXERCISE.
+Use spectral sequences to show that a short exact sequence of
+complexes gives a long exact sequence in cohomology (Exercise 1.6.C). (This is a
+generalization of Exercise 1.7.E.)
+The Grothendieck composition-of-functors spectral sequence (Theorem 23.3.5)
+will be an important example of a spectral sequence that specializes in a number
+of useful ways.
+You are now ready to go out into the world and use spectral sequences to your
+heart’s content!
+1.7.7. ⋆⋆Complete deﬁnition of the spectral sequence, and proof.
+You should most deﬁnitely not read this section any time soon after reading
+the introduction to spectral sequences above. Instead, ﬂip quickly through it to
+convince yourself that nothing fancy is involved.
+
+
+[[page 65]]
+November 18, 2017 draft
+65
+1.7.8. Remark: Spectral sequences are actually spectral functors.
+It is useful to notice
+that the proof implies that spectral sequences are functorial in the 0th page: the
+spectral sequence formalism has good functorial properties in the double complex.
+Unfortunately the terminology “spectral functor” that Grothendieck used in [Gr1,
+§2.4] did not catch on.
+1.7.9. Goals. We consider the rightward orientation. The upward orientation is of
+course a trivial variation of this. We wish to describe the pages and differentials of
+the spectral sequence explicitly, and prove that they behave the way we said they
+did. More precisely, we wish to:
+(a) describe Ep,q
+r
+(and verify that Ep,q
+0
+is indeed Ep,q),
+(b) verify that Hk(E•) is ﬁltered by Ep,k−p
+∞
+as in (1.7.2.2),
+(c) describe dr and verify that d2
+r = 0, and
+(d) verify that Ep,q
+r+1 is given by cohomology using dr.
+Before tackling these goals, you can impress your friends by giving this short
+description of the pages and differentials of the spectral sequence. We say that
+an element of E•,• is a (p, q)-strip if it is an element of ⊕l≥0Ep−l,q+l (see Fig. 1.1).
+Its nonzero entries lie on an “upper-leftwards” semi-inﬁnite antidiagonal starting
+with position (p, q). We say that the (p, q)-entry (the projection to Ep,q) is the
+leading term of the (p, q)-strip. Let Sp,q ⊂E•,• be the submodule of all the (p, q)-
+strips. Clearly Sp,q ⊂Ep+q, and Sk,0 = Ek.
+...
+0
+0
+0
+0
+0
+∗p−2,q+2
+0
+0
+0
+0
+0
+∗p−1,q+1
+0
+0
+0
+0
+0
+∗p,q
+0
+0
+0
+0
+0
+0p+1,q−1
+FIGURE 1.1. A (p, q)-strip (in Sp,q ⊂Ep+q). Clearly Sk,0 = Ek.
+Note that the differential d = d↑+ d→sends a (p, q)-strip x to a (p+ 1, q)-strip
+dx. If dx is furthermore a (p−r+1, q+r)-strip (r ∈Z≥0), we say that x is an r-closed
+(p, q)-strip — “the differential knocks x at least r terms deeper into the ﬁltration”.
+We denote the set of r-closed (p, q)-strips Sp,q
+r
+(so for example Sp,q
+0
+= Sp,q, and
+
+
+[[page 66]]
+66
+The Rising Sea: Foundations of Algebraic Geometry
+Sk,0
+0
+= Ek). An element of Sp,q
+r
+may be depicted as:
+...
+% ?
+∗p−2,q+2
+7
+% 0
+∗p−1,q+1
+7
+% 0
+∗p,q
+%
+7
+0
+1.7.10. Preliminary deﬁnition of Ep,q
+r
+. We are now ready to give a ﬁrst deﬁnition of
+Ep,q
+r
+, which by construction should be a subquotient of Ep,q = Ep,q
+0
+. We describe
+it as such by describing two submodules Yp,q
+r
+⊂Xp,q
+r
+⊂Ep,q, and deﬁning Ep,q
+r
+=
+Xp,q
+r
+/Yp,q
+r
+. Let Xp,q
+r
+be those elements of Ep,q that are the leading terms of r-closed
+(p, q)-strips. Note that by deﬁnition, d sends (r−1)-closed (p+(r−1)−1, q−(r−1))-
+strips to (p, q)-strips. Let Yp,q
+r
+be the leading ((p, q))-terms of the differential d of
+(r−1)-closed (p+(r−1)−1, q−(r−1))-strips (where the differential is considered
+as a (p, q)-strip).
+1.7.G. EXERCISE (REALITY CHECK). Verify that Ep,q
+0
+is (canonically isomorphic to)
+Ep,q.
+We next give the deﬁnition of the differential dr of such an element x ∈Xp,q
+r
+.
+We take any r-closed (p, q)-strip with leading term x. Its differential d is a (p −r +
+1, q + r)-strip, and we take its leading term. The choice of the r-closed (p, q)-strip
+means that this is not a well-deﬁned element of Ep,q. But it is well-deﬁned modulo
+the differentials of the (r −1)-closed (p −1, q + 1)-strips, and hence gives a map
+Ep,q
+r
+→Ep−r+1,q+r
+r
+.
+This deﬁnition is fairly short, but not much fun to work with, so we will forget
+it, and instead dive into a snakes’ nest of subscripts and superscripts.
+We begin with making some quick but important observations about (p, q)-
+strips.
+1.7.H. EXERCISE (NOT HARD). Verify the following.
+(a) Sp,q = Sp−1,q+1 ⊕Ep,q.
+(b) (Any closed (p, q)-strip is r-closed for all r.) Any element x of Sp,q = Sp,q
+0
+that is a cycle (i.e., dx = 0) is automatically in Sp,q
+r
+for all r. For example,
+this holds when x is a boundary (i.e., of the form dy).
+(c) Show that for ﬁxed p, q,
+Sp,q
+0
+⊃Sp,q
+1
+⊃· · · ⊃Sp,q
+r
+⊃· · ·
+stabilizes for r ≫0 (i.e., Sp,q
+r
+= Sp,q
+r+1 = · · · ). Denote the stabilized mod-
+ule Sp,q
+∞. Show Sp,q
+∞
+is the set of closed (p, q)-strips (those (p, q)-strips
+annihilated by d, i.e., the cycles). In particular, Sk,0
+∞is the set of cycles in
+Ek.
+
+
+[[page 67]]
+November 18, 2017 draft
+67
+1.7.11. Deﬁning Ep,q
+r
+.
+Deﬁne Xp,q
+r
+:= Sp,q
+r
+/Sp−1,q+1
+r−1
+and
+Yp,q
+r
+:=
+$
+dSp+(r−1)−1,q−(r−1)
+r−1
++ Sp−1,q+1
+r−1
+%
+/Sp−1,q+1
+r−1
+.
+Then Yp,q
+r
+⊂Xp,q
+r
+by Exercise 1.7.H(b). We deﬁne
+(1.7.11.1)
+Ep,q
+r
+= Xp,q
+r
+Yp,q
+r
+=
+Sp,q
+r
+dSp+(r−1)−1,q−(r−1)
+r−1
++ Sp−1,q+1
+r−1
+We have completed Goal 1.7.9(a).
+You are welcome to verify that these deﬁnitions of Xp,q
+r
+and Yp,q
+r
+and hence
+Ep,q
+r
+agree with the earlier ones of §1.7.10 (and in particular Xp,q
+r
+and Yp,q
+r
+are both
+submodules of Ep,q), but we won’t need this fact.
+1.7.I. EXERCISE: Ep,k−p
+∞
+GIVES SUBQUOTIENTS OF Hk(E•).
+By Exercise 1.7.H(c),
+Ep,q
+r
+stabilizes as r →∞. For r ≫0, interpret Sp,q
+r
+/dSp+(r−1)−1,q−(r−1)
+r−1
+as the
+cycles in Sp,q
+∞
+⊂Ep+q modulo those boundary elements of dEp+q−1 contained in
+Sp,q
+∞. Finally, show that Hk(E•) is indeed ﬁltered as described in (1.7.2.2).
+We have completed Goal 1.7.9(b).
+1.7.12. Deﬁnition of dr.
+We shall see that the map dr : Ep,q
+r
+→Ep−r+1,q+r
+r
+is just induced by our differ-
+ential d. Notice that d sends r-closed (p, q)-strips Sp,q
+r
+to (p −r + 1, q + r)-strips
+Sp−r+1,q+r, by the deﬁnition “r-closed”. By Exercise 1.7.H(b), the image lies in
+Sp−r+1,q+r
+r
+.
+1.7.J. EXERCISE. Verify that d sends
+dSp+(r−1)−1,q−(r−1)
+r−1
++Sp−1,q+1
+r−1
+→dS(p−r+1)+(r−1)−1,(q+r)−(r−1)
+r−1
++S(p−r+1)−1,(q+r)+1
+r−1
+.
+(The ﬁrst term on the left goes to 0 from d2 = 0, and the second term on the left
+goes to the ﬁrst term on the right.)
+Thus we may deﬁne
+dr : Ep,q
+r
+=
+Sp,q
+r
+dSp+(r−1)−1,q−(r−1)
+r−1
++ Sp−1,q+1
+r−1
+→
+Sp−r+1,q+r
+r
+dSp−1,q+1
+r−1
++ Sp−r,q+r+1
+r−1
+= Ep−r+1,q+r
+r
+and clearly d2
+r = 0 (as we may interpret it as taking an element of Sp,q
+r
+and apply-
+ing d twice).
+We have accomplished Goal 1.7.9(c).
+
+
+[[page 68]]
+68
+The Rising Sea: Foundations of Algebraic Geometry
+1.7.13. Verifying that the cohomology of dr at Ep,q
+r
+is Ep,q
+r+1.
+We are left with the
+unpleasant job of verifying that the cohomology of
+(1.7.13.1)
+Sp+r−1,q−r
+r
+dSp+2r−3,q−2r+1
+r−1
++Sp+r−2,q−r+1
+r−1
+dr %
+Sp,q
+r
+dSp+r−2,q−r+1
+r−1
++Sp−1,q+1
+r−1
+dr
+%
+Sp−r+1,q+r
+r
+dSp−1,q+1
+r−1
++Sp−r,q+r+1
+r−1
+is naturally identiﬁed with
+Sp,q
+r+1
+dSp+r−1,q−r
+r
++ Sp−1,q+1
+r
+and this will conclude our ﬁnal Goal 1.7.9(d).
+We begin by understanding the kernel of the right map of (1.7.13.1). Suppose
+a ∈Sp,q
+r
+is mapped to 0. This means that da = db + c, where b ∈Sp−1,q+1
+r−1
+. If
+u = a −b, then u ∈Sp,q, while du = c ∈Sp−r,q+r+1
+r−1
+⊂Sp−r,q+r+1, from which
+u is (r + 1)-closed, i.e., u ∈Sp,q
+r+1. Thus a = b + u ∈Sp−1,q+1
+r−1
++ Sp,q
+r+1. Conversely,
+any a ∈Sp−1,q+1
+r−1
++ Sp,q
+r+1 satisﬁes
+da ∈dSp−1,q+1
+r−1
++ dSp,q
+r+1 ⊂dSp−1,q+1
+r−1
++ Sp−r,q+r+1
+r−1
+(using dSp,q
+r+1 ⊂Sp−r,q+r+1
+0
+and Exercise 1.7.H(b)) so any such a is indeed in the
+kernel of
+Sp,q
+r
+→
+Sp−r+1,q+r
+r
+dSp−1,q+1
+r−1
++ Sp−r,q+r+1
+r−1
+.
+Hence the kernel of the right map of (1.7.13.1) is
+ker =
+Sp−1,q+1
+r−1
++ Sp,q
+r+1
+dSp+r−2,q−r+1
+r−1
++ Sp−1,q+1
+r−1
+.
+Next, the image of the left map of (1.7.13.1) is immediately
+im = dSp+r−1,q−r
+r
++ dSp+r−2,q−r+1
+r−1
++ Sp−1,q+1
+r−1
+dSp+r−2,q−r+1
+r−1
++ Sp−1,q+1
+r−1
+=
+dSp+r−1,q−r
+r
++ Sp−1,q+1
+r−1
+dSp+r−2,q−r+1
+r−1
++ Sp−1,q+1
+r−1
+(as Sp+r−1,q−r
+r
+contains Sp+r−2,q−r+1
+r−1
+).
+Thus the cohomology of (1.7.13.1) is
+ker / im =
+Sp−1,q+1
+r−1
++ Sp,q
+r+1
+dSp+r−1,q−r
+r
++ Sp−1,q+1
+r−1
+=
+Sp,q
+r+1
+Sp,q
+r+1 ∩(dSp+r−1,q−r
+r
++ Sp−1,q+1
+r−1
+)
+where the equality on the right uses the fact that dSp+r−1,q−r
+r
+⊂Sp,q
+r+1 and an
+isomorphism theorem. We thus must show
+Sp,q
+r+1 ∩(dSp+r−1,q−r
+r
++ Sp−1,q+1
+r−1
+) = dSp+r−1,q−r
+r
++ Sp−1,q+1
+r
+.
+However,
+Sp,q
+r+1 ∩(dSp+r−1,q−r
+r
++ Sp−1,q+1
+r−1
+) = dSp+r−1,q−r
+r
++ Sp,q
+r+1 ∩Sp−1,q+1
+r−1
+and Sp,q
+r+1 ∩Sp+1,q−1
+r−1
+consists of (p−1, q+1)-strips whose differential vanishes up
+to row p + r, from which Sp,q
+r+1 ∩Sp−1,q+1
+r−1
+= Sp−1,q+1
+r
+as desired.
+
+
+[[page 69]]
+November 18, 2017 draft
+69
+This completes the explanation of how spectral sequences work for a ﬁrst-
+quadrant double complex. The argument applies without signiﬁcant change to
+more general situations, including ﬁltered complexes.
+
+
+[[page 70]]

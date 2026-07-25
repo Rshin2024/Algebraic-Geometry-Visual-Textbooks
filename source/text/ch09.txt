@@ -1,0 +1,1710 @@
+# Fibered products of schemes, and base change  (pages 247-278)
+
+[[page 247]]
+CHAPTER 9
+Fibered products of schemes, and base change
+9.1 They exist
+Before we get to products, we note that coproducts exist in the category of
+schemes: just as with the category of sets (Exercise 1.3.T), coproduct is disjoint
+union. The next exercise makes this precise (and directly extends to coproducts of
+an inﬁnite number of schemes).
+9.1.A. EASY EXERCISE.
+Suppose X and Y are schemes. Let X # Y be the scheme
+whose underlying topological space is the disjoint union of the topological spaces
+of X and Y, and with structure sheaf on (the part corresponding to) X given by OX,
+and similarly for Y. Show that X # Y is the coproduct of X and Y (justifying the
+use of the coproduct symbol #).
+We will now construct the ﬁbered product in the category of schemes.
+9.1.1. Theorem: Fibered products exist. — Suppose α: X →Z and β: Y →Z are
+morphisms of schemes. Then the ﬁbered product
+X ×Z Y α ′
+%
+β ′
+"
+Y
+β
+"
+X
+α
+% Z
+exists in the category of schemes.
+Note: if A is a ring, people often sloppily write ×A for ×Spec A. If B is an A-
+algebra, and X is an A-scheme, people often write XB or X×AB for X×Spec ASpec B.
+9.1.2. Warning: products of schemes aren’t products of sets. Before showing existence,
+here is a warning: the product of schemes isn’t a product of sets (and more gen-
+erally for ﬁbered products). We have made a big deal about schemes being sets,
+endowed with a topology, upon which we have a structure sheaf. So you might
+think that we will construct the product in this order. But we won’t, because prod-
+ucts behave oddly on the level of sets. You may have checked (Exercise 6.6.E(a))
+that the product of two afﬁne lines over your favorite algebraically closed ﬁeld k
+is the afﬁne plane: A1
+k ×k A1
+k ∼= A2
+k. But the underlying set of the latter is not the
+underlying set of the former —- we get additional points, corresponding to curves
+in A2 that are not lines parallel to the axes!
+247
+
+
+[[page 248]]
+248
+The Rising Sea: Foundations of Algebraic Geometry
+9.1.3. On the other hand, W-valued points (where W is a scheme, Deﬁnition 6.3.9)
+do behave well under (ﬁbered) products (as mentioned in §6.3.10). This is just the
+universal property deﬁnition of ﬁbered product: an W-valued point of a scheme
+X is deﬁned as an element of Hom(W, X), and the ﬁbered product is deﬁned (via
+Yoneda, see §1.3.1) by
+(9.1.3.1)
+Hom(W, X ×Z Y) = Hom(W, X) ×Hom(W,Z) Hom(W, Y).
+This is one justiﬁcation for making the deﬁnition of scheme-valued point. For
+this reason, those classical people preferring to think only about varieties over
+an algebraically closed ﬁeld k (or more generally, ﬁnite type schemes over k), and
+preferring to understand them through their closed points — or equivalently, the k-
+valued points, by the Nullstellensatz (Exercise 5.3.F) — needn’t worry: the closed
+points of the product of two ﬁnite type k-schemes over k are (naturally identiﬁed
+with) the product of the closed points of the factors. This will follow from the fact
+that the product is also ﬁnite type over k, which we verify in Exercise 9.2.D. This
+is one of the reasons that varieties over algebraically closed ﬁelds can be easier
+to work with. But over a nonalgebraically closed ﬁeld, things become even more
+interesting; Example 9.2.3 is a ﬁrst glimpse.
+(Fancy remark: You may feel that (i) “products of topological spaces are prod-
+ucts on the underlying sets” is natural, while (ii) “products of schemes are not
+necessarily products on the underlying sets” is weird. But really (i) is the lucky
+consequence of the fact that the underlying set of a topological space can be in-
+terpreted as set of p-valued points, where p is a point, so it is best seen as a con-
+sequence of paragraph 9.1.3, which is the “more correct” — i.e., more general —
+fact.)
+9.1.4. Warning on Noetherianness. The ﬁbered product of Noetherian schemes need
+not be Noetherian. You will later be able to verify that Exercise 9.2.E gives an ex-
+ample, i.e., that A := Q ⊗Q Q is not Noetherian, as follows. By Exercise 11.1.G(a),
+dim A = 0. A Noetherian dimension 0 scheme has a ﬁnite number of points (Exer-
+cise 11.1.C). But by Exercise 9.2.E, Spec A has an inﬁnite number of points.
+On the other hand, the ﬁbered product of ﬁnite type k-schemes over ﬁnite
+type k-schemes is a ﬁnite type k-scheme (Exercise 9.2.D), so this pathology does
+not arise for varieties.
+9.1.5. Philosophy behind the proof of Theorem 9.1.1. The proof of Theorem 9.1.1
+can be confusing. The following comments may help a little.
+We already basically know existence of ﬁbered products in two cases: the case
+where X, Y, and Z are afﬁne (stated explicitly below), and the case where β: Y →Z
+is an open embedding (Exercise 7.1.B).
+9.1.B. EXERCISE (PROMISED IN REMARK 6.3.5). Use Exercise 6.3.F (HomSch(W, Spec A) =
+HomRings(A, Γ(W, OW))) to show that given ring maps C →A and C →B,
+Spec(A ⊗C B) ∼= Spec A ×Spec C Spec B.
+(Interpret tensor product as the “ﬁbered coproduct” in the category of rings.) Hence
+the ﬁbered product of afﬁne schemes exists (in the category of schemes). (This gen-
+eralizes the fact that the product of afﬁne lines exist, Exercise 6.6.E(a).)
+
+
+[[page 249]]
+November 18, 2017 draft
+249
+The main theme of the proof of Theorem 9.1.1 is that because schemes are
+built by gluing afﬁne schemes along open subsets, these two special cases will be
+all that we need. The argument will repeatedly use the same ideas — roughly,
+that schemes glue (Exercise 4.4.A), and that morphisms of schemes glue (Exer-
+cise 6.3.A). This is a sign that something more structural is going on; §9.1.6 de-
+scribes this for experts.
+Proof of Theorem 9.1.1. The key idea is this: we cut everything up into afﬁne open
+sets, do ﬁbered products there, and show that everything glues nicely. The concep-
+tually difﬁcult part of the proof comes from the gluing, and the realization that we
+have to check almost nothing. We divide the proof up into a number of bite-sized
+pieces.
+Step 1: ﬁbered products of afﬁne with “almost-afﬁne” over afﬁne. We begin by com-
+bining the afﬁne case with the open embedding case as follows. Suppose X and Z
+are afﬁne, and β: Y →Z factors as Y! "
+ι
+% Y ′
+% Z where ι is an open embed-
+ding and Y ′ is afﬁne. Then X ×Z Y exists. This is because if the two small squares
+of
+W
+%
+" #
+open
+"
+Y" #
+open
+"
+W ′
+%
+"
+Y ′
+"
+X
+% Z
+are ﬁbered diagrams, then the “outside rectangle” is also a ﬁbered diagram. (This
+was Exercise 1.3.Q, although you should be able to see this on the spot.) It will be
+important to remember (from Important Exercise 7.1.B) that “open embeddings”
+are “preserved by ﬁbered product”: the fact that Y →Y ′ is an open embedding
+implies that W →W ′ is an open embedding.
+Key Step 2: ﬁbered product of afﬁne with arbitrary over afﬁne exists. We now come
+to the key part of the argument: if X and Z are afﬁne, and Y is arbitrary. This is
+confusing when you ﬁrst see it, so we ﬁrst deal with a special case, when Y is the
+union of two afﬁne open sets Y1 ∪Y2. Let Y12 = Y1 ∩Y2.
+Now for i = 1 and 2, X ×Z Yi exists by the afﬁne case, Exercise 9.1.B. Call
+this Wi. Also, X ×Z Y12 exists by Step 1 (call it W12), and comes with canonical
+open embeddings into W1 and W2 (by construction of ﬁbered products with open
+embeddings, see the last sentence of Step 1). Thus we can glue W1 to W2 along
+W12; call this resulting scheme W.
+We check that the result is the ﬁbered product by verifying that it satisﬁes the
+universal property. Suppose we have maps α′′ : V →X, β′′ : V →Y that compose
+(with α and β respectively) to the same map V →Z. We need to construct a unique
+
+
+[[page 250]]
+250
+The Rising Sea: Foundations of Algebraic Geometry
+map γ: V →W, so that α′ ◦γ = β′′ and β′ ◦γ = α′′.
+(9.1.5.1)
+V
+∃!γ?
+❆
+❆
+❆
+1❆❆❆
+β ′′
+4P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+α ′′
+E✵✵✵✵✵✵✵✵✵✵✵✵✵✵
+W
+β ′
+"
+α ′
+% Y
+β
+"
+X
+α
+% Z
+For i = 1, 2, deﬁne Vi := (β′′)−1(Yi). Deﬁne V12 := (β′′)−1(Y12) = V1 ∩V2. Then
+there is a unique map Vi →Wi such that the composed maps Vi →X and Vi →Yi
+are as desired (by the universal property of the ﬁbered product X ×Z Yi = Wi),
+hence a unique map γi : Vi →W. Similarly, there is a unique map γ12 : V12 →W
+such that the composed maps V12 →X and V12 →Y are as desired. But the
+restriction of γi to V12 is one such map, so it must be γ12. Thus the maps γ1 and
+γ2 agree on V12, and glue together to a unique map γ: V →W. We have shown
+existence and uniqueness of the desired γ.
+We have thus shown that if Y is the union of two afﬁne open sets, and X and
+Z are afﬁne, then X ×Z Y exists.
+We now tackle the general case. (You may prefer to ﬁrst think through the
+case where “two” is replaced by “three”.) We now cover Y with open sets Yi, as
+i runs over some index set (not necessarily ﬁnite!). As before, we deﬁne Wi and
+Wij. We can glue these together to produce a scheme W along with open sets
+we identify with Wi (Exercise 4.4.A — you should check the triple intersection
+“cocycle” condition).
+As in the two-afﬁne case, we show that W is the ﬁbered product by show-
+ing that it satisﬁes the universal property. Suppose we have maps α′′ : V →X,
+β′′ : V →Y that compose to the same map V →Z. We construct a unique map
+γ: V →W, so that α′ ◦γ = β′′ and β′ ◦γ = α′′. Deﬁne Vi = (β′′)−1(Yi) and
+Vij := (β′′)−1(Yij) = Vi ∩Vj. Then there is a unique map Vi →Wi such that
+the composed maps Vi →X and Vi →Yi are as desired, hence a unique map
+γi : Vi →W. Similarly, there is a unique map γij : Vij →W such that the com-
+posed maps Vij →X and Vij →Y are as desired. But the restriction of γi to Vij
+is one such map, so it must be γij. Thus the maps γi and γj agree on Vij. Thus
+the γi glue together to a unique map γ: V →W. We have shown existence and
+uniqueness of the desired γ, completing this step.
+Step 3: Z afﬁne, X and Y arbitrary. We next show that if Z is afﬁne, and X and
+Y are arbitrary schemes, then X ×Z Y exists. We just follow Step 2, with the roles
+of X and Y reversed, using the fact that by the previous step, we can assume that
+the ﬁbered product of an afﬁne scheme with an arbitrary scheme over an afﬁne
+scheme exists.
+Step 4: Z “almost-afﬁne”, X and Y arbitrary. This is akin to Step 1. Let Z "→Z′
+be an open embedding into an afﬁne scheme. Then X ×Z Y satisﬁes the universal
+property of X ×Z ′ Y.
+Step 5: the general case. We employ the same trick yet again. Suppose α: X →Z,
+β: Y →Z are two morphisms of schemes. Cover Z with afﬁne open subschemes
+Zi, and let Xi = α−1(Zi) and Yi = β−1(Zi). Deﬁne Zij := Zi ∩Zj, Xij := α−1(Zij),
+and Yij := β−1(Zij). Then Wi := Xi ×Zi Yi exists for all i (Step 3), and Wij :=
+
+
+[[page 251]]
+November 18, 2017 draft
+251
+Xij ×Zij Yij exists for all i, j (Step 4), and for each i and j, Wij comes with a canoni-
+cally open immersion into both Wi and Wj (see the last sentence in Step 1). As Wi
+satisﬁes the universal property of X ×Z Yi (do you see why?), we may canonically
+identify Wi (which we know to exist by Step 3) with X×ZYi. Similarly, we identify
+Wij with X ×Z Yij.
+We then proceed exactly as in Step 2: the Wi’s can be glued together along the
+Wij (the cocycle condition can be readily checked to be satisﬁed), and W can be
+checked to satisfy the universal property of X×ZY (again, exactly as in Step 2).
+□
+9.1.6. ⋆⋆Describing the existence of ﬁbered products using the high-falutin’
+language of representable functors.
+The proof above can be described more
+cleanly in the language of representable functors (§6.6). This will be enlightening
+only after you have absorbed the above argument and meditated on it for a long
+time. It may be most useful to shed light on representable functors, rather than on
+the existence of the ﬁbered product.
+Until the end of §9.1 only, by functor, we mean contravariant functor from the cate-
+gory Sch of schemes to the category of Sets. For each scheme X, we have a functor hX,
+taking a scheme Y to the set Mor(Y, X) (§1.2.20). Recall (§1.3.10, §6.6) that a functor
+is representable if it is naturally isomorphic to some hX. If a functor is representable,
+then the representing scheme is unique up to unique isomorphism (Exercise 6.6.C).
+This can be usefully extended as follows:
+9.1.C. EXERCISE (Yoneda’s Lemma).
+If X and Y are schemes, describe a bijection
+between morphisms of schemes X →Y and natural transformations of functors
+hX →hY. Hence show that the category of schemes is a fully faithful subcategory
+(§1.2.15) of the “functor category” (all contravariant functors Sch →Sets). Hint:
+this has nothing to do with schemes; your argument will work in any category.
+This is the contravariant version of Exercise 1.3.Z(c).
+One of Grothendieck’s insights is that we should try to treat such functors as
+“geometric spaces”, without worrying about representability. Many notions carry
+over to this more general setting without change, and some notions are easier. For
+example, ﬁbered products of functors always exist: h ×h ′′ h′ may be deﬁned by
+(h ×h ′′ h′)(W) = h(W) ×h ′′(W) h′(W),
+where the ﬁbered product on the right is a ﬁbered product of sets, which always
+exists. (This isn’t quite enough to deﬁne a functor; we have only described where
+objects go. You should work out where morphisms go too.) We didn’t use any-
+thing about schemes; this works with Sch replaced by any category.
+Then “X ×Z Y exists” translates to “hX ×hZ hY is representable”.
+9.1.7. Representable functors are Zariski sheaves.
+Because “morphisms to schemes
+glue” (Exercise 6.3.A), we have a necessary condition for a functor to be repre-
+sentable. We know that if {Ui} is an open cover of Y, a morphism Y →X is deter-
+mined by its restrictions Ui →X, and given morphisms Ui →X that agree on the
+overlap Ui ∩Uj →X, we can glue them together to get a morphism Y →X. In the
+language of equalizer exact sequences (§2.2.7),
+·
+% hX(Y)
+% " hX(Ui)
+%% " hX(Ui ∩Uj)
+
+
+[[page 252]]
+252
+The Rising Sea: Foundations of Algebraic Geometry
+is exact. Thus morphisms to X (i.e., the functor hX) form a sheaf on every scheme
+Y. If this holds, we say that the functor is a Zariski sheaf. (You can impress your
+friends by telling them that this is a sheaf on the big Zariski site.) We can repeat this
+discussion with Sch replaced by the category SchS of schemes over a given base
+scheme S. We have proved (or observed) that in order for a functor to be representable,
+it is necessary for it to be a Zariski sheaf.
+The ﬁbered product passes this test:
+9.1.D. EXERCISE. If X, Y →Z are schemes, show that hX ×hZ hY is a Zariski sheaf.
+(Do not use the fact that hX ×hZ hY is representable! The point of this section is to
+recover representability from a more sophisticated perspective.)
+We can make some other deﬁnitions that extend notions from schemes to
+functors. We say that a map (i.e., natural transformation) of functors h′ →h ex-
+presses h′ as an open subfunctor of h if for all representable functors hX and maps
+hX →h, the ﬁbered product hX ×h h′ is representable, by U say, and hU →hX
+corresponds to an open embedding of schemes U →X. The following Cartesian
+square may help.
+hU
+"
+open % hX
+"
+h′
+% h
+9.1.E. EXERCISE. Show that a map of representable functors hW →hZ is an open
+subfunctor if and only if W →Z is an open embedding, so this indeed extends the
+notion of open embedding to (contravariant) functors (Sch →Sets).
+9.1.F. EXERCISE (THE GEOMETRIC NATURE OF THE NOTION OF “OPEN SUBFUNC-
+TOR”).
+(a) Show that an open subfunctor of an open subfunctor is also an open subfunc-
+tor.
+(b) Suppose h′ →h and h′′ →h are two open subfunctors of h. Deﬁne the inter-
+section of these two open subfunctors, which should also be an open subfunctor
+of h.
+(c) Suppose U and V are two open subschemes of a scheme X, so hU →hX and
+hV →hX are open subfunctors. Show that the intersection of these two open
+subfunctors is, as you would expect, hU∩V.
+9.1.G. EXERCISE.
+Suppose α: X →Z and β: Y →Z are morphisms of schemes,
+and U ⊂X, V ⊂Y, W ⊂Z are open embeddings, where U and V map to W.
+Interpret hU ×hW hV as an open subfunctor of hX ×hZ hY. (Hint: given a map
+hT →hX×ZY, what open subset of T should correspond to U ×W V?)
+A collection hi of open subfunctors of h is said to cover h if for every map
+hX →h from a representable subfunctor, the corresponding open subsets Ui "→X
+cover X.
+Given that functors do not have an obvious underlying set (let alone a topol-
+ogy), it is rather amazing that we are talking about when one is an “open subset”
+of another, or when some functors “cover” another!
+
+
+[[page 253]]
+November 18, 2017 draft
+253
+9.1.H. EXERCISE. Suppose {Zi}i is an afﬁne cover of Z, {Xij}j is an afﬁne cover of
+the preimage of Zi in X, and {Yik}k is an afﬁne cover of the preimage of Zi in Y.
+Show that {hXij ×hZi hYik}ijk is an open cover of the functor hX ×hZ hY. (Hint:
+consider a map hT →hX ×hZ hY, and extend your solution to Exercise 9.1.G.)
+We now come to a key point: a Zariski sheaf that is “locally representable”
+must be representable:
+9.1.I. KEY EXERCISE.
+If a functor h is a Zariski sheaf that has an open cover by
+representable functors (“is covered by schemes”), then h is representable. (Hint:
+use Exercise 4.4.A to glue together the schemes representing the open subfunctors.)
+This immediately leads to the existence of ﬁbered products as follows. Ex-
+ercise 9.1.D shows that hX ×hZ hY is a Zariski sheaf. But hXij ×hZi hYik is rep-
+resentable for each i, j, k (ﬁbered products of afﬁnes over an afﬁne exist, Exer-
+cise 9.1.B), and these functors are an open cover of hX ×hZ hY by Exercise 9.1.H, so
+by Key Exercise 9.1.I we are done.
+9.2 Computing ﬁbered products in practice
+Before giving some examples, we ﬁrst see how to compute ﬁbered products
+in practice. There are four types of morphisms (1)–(4) that it is particularly easy
+to take ﬁbered products with, and all morphisms can be built from these atomic
+components. More precisely, (1) will imply that we can compute ﬁbered products
+locally on the source and target. Thus to understand ﬁbered products in general,
+it sufﬁces to understand them on the level of afﬁne sets, i.e., to be able to compute
+A ⊗B C given ring maps B →A and B →C. Any map B →A (and similarly
+B →C) may be expressed as B →B[t1, . . . ]/I, so if we know how to base change by
+“adding variables” (2) and “taking quotients” (3), we can “compute” any ﬁbered
+product (at least in theory). The fourth type of morphism (4), corresponding to
+localization, is useful to understand explicitly as well.
+(1) Base change by open embeddings.
+We have already done this (Exercise 7.1.B), and we used it in the proof that
+ﬁbered products of schemes exist.
+(2) Adding an extra variable.
+9.2.A. EASY ALGEBRA EXERCISE. Show that A ⊗B B[t] ∼= A[t], so the following is a
+ﬁbered diagram. (Your argument might naturally extend to allow the addition of
+inﬁnitely many variables, but we won’t need this generality.) Hint: show that A[t]
+satisﬁes an appropriate universal property.
+Spec A[t]
+"
+% Spec B[t]
+"
+Spec A
+% Spec B
+
+
+[[page 254]]
+254
+The Rising Sea: Foundations of Algebraic Geometry
+9.2.1. Deﬁnition (afﬁne space over an arbitrary scheme). If X is any scheme, we deﬁne
+An
+X as X ×Z Spec Z[x1, . . . , xn]. Clearly An
+Spec A is canonically the same as An
+A as
+deﬁned in Example 8 of §3.2.3.
+(3) Base change by closed embeddings.
+9.2.B. EXERCISE.
+Suppose φ: B →A is a ring morphism, and I ⊂B is an ideal.
+Let Ie := ⟨φ(i)⟩i∈I ⊂A be the extension of I to A. Describe a natural isomorphism
+A/Ie ∼= A ⊗B (B/I). (Hint: consider I →B →B/I →0, and use the right-exactness
+of ⊗BA, Exercise 1.3.H.)
+9.2.2. As an immediate consequence: the ﬁbered product with a closed subscheme
+is a closed subscheme of the ﬁbered product in the obvious way. We say that
+“closed embeddings are preserved by base change”.
+9.2.C. EXERCISE.
+(a) Interpret the intersection of two closed embeddings into X (cf. Exercise 8.1.J) as
+their ﬁbered product over X.
+(b) Show that “locally closed embeddings” are preserved by base change.
+(c) Deﬁne the intersection of n locally closed embeddings Xi "→Z (1 ≤i ≤n) by
+the ﬁbered product of the Xi over Z (mapping to Z). Show that the intersection of
+(a ﬁnite number of) locally closed embeddings is also a locally closed embedding.
+As an application of Exercise 9.2.B, we can compute tensor products of ﬁnitely
+generated k-algebras over k. For example, we have
+k[x1, x2]/(x2
+1 −x2) ⊗k k[y1, y2]/(y3
+1 + y3
+2) ∼= k[x1, x2, y1, y2]/(x2
+1 −x2, y3
+1 + y3
+2).
+9.2.D. EXERCISE. Suppose X and Y are locally of ﬁnite type A-schemes. Show that
+X ×A Y is also locally of ﬁnite type over A. Prove the same thing with “locally”
+removed from both the hypothesis and conclusion.
+9.2.3. Example. We can use these ideas to compute C ⊗R C:
+C ⊗R C
+∼=
+C ⊗R (R[x]/(x2 + 1))
+∼=
+(C ⊗R R[x])/(x2 + 1)
+by §9.2(3)
+∼=
+C[x]/(x2 + 1)
+by §9.2(2)
+∼=
+C[x]/ ((x −i)(x + i))
+∼=
+C[x]/(x −i) × C[x]/(x + i)
+by the Chinese Remainder Theorem
+∼=
+C × C
+Thus Spec C ×R Spec C ∼= Spec C # Spec C. This example is the ﬁrst example of
+many different behaviors. Notice for example that two points somehow corre-
+spond to the Galois group of C over R; for one of them, x (the “i” in one of the
+copies of C) equals i (the “i” in the other copy of C), and in the other, x = −i.
+9.2.4. ⋆Remark.
+Here is a clue that there is something deep going on behind Ex-
+ample 9.2.3. If L/K is a (ﬁnite) Galois extension with Galois group G, then L ⊗K L
+is isomorphic to LG (the product of |G| copies of L). This turns out to be a restate-
+ment of the classical form of linear independence of characters! In the language of
+
+
+[[page 255]]
+November 18, 2017 draft
+255
+schemes, Spec L ×K Spec L is a union of a number of copies of Spec L that naturally
+form a torsor over the Galois group G; but we will not deﬁne torsor here.
+9.2.E. ⋆HARD BUT FASCINATING EXERCISE FOR THOSE FAMILIAR WITH Gal(Q/Q).
+Show that the points of Spec Q ⊗Q Q are in natural bijection with Gal(Q/Q), and
+the Zariski topology on the former agrees with the proﬁnite topology on the latter.
+(Some hints: ﬁrst do the case of ﬁnite Galois extensions. Relate the topology on
+Spec of a direct limit of rings to the inverse limit of Specs. Can you see which point
+corresponds to the identity of the Galois group?)
+At this point, we can compute any A⊗BC (where A and C are B-algebras): any
+map of rings φ: B →A can be interpreted by adding variables (perhaps inﬁnitely
+many) to B, and then imposing relations. But in practice (4) is useful, as we will
+see in examples.
+(4) Base change of afﬁne schemes by localization.
+9.2.F. EXERCISE. Suppose φ: B →A is a ring morphism, and S ⊂B is a multiplica-
+tive subset of B, which implies that φ(S) is a multiplicative subset of A. Describe
+a natural isomorphism φ(S)−1A ∼= A ⊗B (S−1B).
+Informal translation: “the ﬁbered product with a localization is the localiza-
+tion of the ﬁbered product in the obvious way”. We say that “localizations are
+preserved by base change”. This is handy if the localization is of the form B "→Bf
+(corresponding to taking distinguished open sets) or (if B is an integral domain)
+B "→K(B) (corresponding to taking the generic point), and various things in be-
+tween.
+9.2.5. Examples.
+These four facts let you calculate lots of things in practice, and
+we will use them freely.
+9.2.G. EXERCISE: THE THREE IMPORTANT TYPES OF MONOMORPHISMS OF SCHEMES.
+Show that the following are monomorphisms (Deﬁnition 1.3.9): open embeddings,
+closed embeddings, and localization of afﬁne schemes. As monomorphisms are
+closed under composition, Exercise 1.3.V, compositions of the above are also monomor-
+phisms — for example, locally closed embeddings, or maps from “Spec of stalks
+at points of X” to X. (Caution: if p is a point of a scheme X, the natural morphism
+Spec OX,p →X, cf. Exercise 6.3.K, is a monomorphism but is not in general an
+open embedding.)
+9.2.H. EXERCISE. Prove that An
+A ∼= An
+Z ×Spec Z Spec A. Prove that Pn
+A ∼= Pn
+Z ×Spec Z
+Spec A. Thus afﬁne space and projective space are pulled back from their “univer-
+sal manifestation” over the ﬁnal object Spec Z.
+9.2.6. Extending the base ﬁeld. One special case of base change is called extending
+the base ﬁeld: if X is a k-scheme, and ℓis a ﬁeld extension (often ℓis the algebraic
+closure of k), then X ×Spec k Spec ℓ(sometimes informally written X ×k ℓor Xℓ) is
+an ℓ-scheme. Often properties of X can be checked by verifying them instead on
+Xℓ. This is the subject of descent — certain properties “descend” from Xℓto X. We
+have already seen that the property of being the Spec of a normal integral domain
+descends in this way (Exercise 5.4.M). Exercises 9.2.I and 9.2.J give other examples
+of properties which descend: the property of two morphisms being equal, and the
+
+
+[[page 256]]
+256
+The Rising Sea: Foundations of Algebraic Geometry
+property of a(n afﬁne) morphism being a closed embedding, both descend in this
+way. Those interested in schemes over non-algebraically closed ﬁelds will use this
+repeatedly, to reduce results to the algebraically closed case.
+9.2.I. EXERCISE.
+Suppose π: X →Y and ρ: X →Y are morphisms of k-schemes,
+ℓ/k is a ﬁeld extension, and πℓ: X ×Spec k Spec ℓ→Y ×Spec k Spec ℓand ρℓ: X ×Spec k
+Spec ℓ→Y ×Spec k Spec ℓare the induced maps of ℓ-schemes. (Be sure you under-
+stand what this means!) Show that if πℓ= ρℓthen π = ρ. (Hint: show that π and ρ
+are the same on the level of sets. To do this, you may use that X ×Spec k Spec ℓ→X
+is surjective, which we will soon prove in Exercise 9.4.D. Then reduce to the case
+where X and Y are afﬁne.)
+9.2.J. EASY EXERCISE. Suppose π: X →Y is an afﬁne morphism over k, and ℓ/k is
+a ﬁeld extension. Show that π is a closed embedding if and only if π×k ℓ: X×k ℓ→
+Y ×k ℓis. (The afﬁne hypothesis is not necessary for this result, but it makes the
+proof easier, and this is the situation in which we will most need it.)
+9.2.K. UNIMPORTANT BUT FUN EXERCISE.
+Show that Spec Q(t) ⊗Q C has closed
+points in natural correspondence with the transcendental complex numbers. (If
+the description Spec Q(t)⊗Q[t]C[t] is more striking, you can use that instead.) This
+scheme doesn’t come up in nature, but it is certainly neat! A related idea comes
+up in Remark 11.2.16.
+9.3 Interpretations: Pulling back families, and ﬁbers of
+morphisms
+9.3.1. Pulling back families.
+We can informally interpret ﬁbered product in the following geometric way.
+Suppose Y →Z is a morphism. We interpret this as a “family of schemes parametrized
+by a base scheme (or just plain base) Z.” Then if we have another morphism
+ψ: X →Z, we interpret the induced map X ×Z Y →X as the “pulled back family”
+(see Figure 9.1).
+X ×Z Y
+%
+pulled back family
+"
+Y
+family
+"
+X
+ψ
+% Z
+We sometimes say that X ×Z Y is the scheme-theoretic pullback of Y, scheme-
+theoretic inverse image, or inverse image scheme of Y. (Our forthcoming discus-
+sion of ﬁbers may give some motivation for this.) For this reason, ﬁbered product
+is often called base change or change of base or pullback. In addition to the vari-
+ous names for a Cartesian diagram given in §1.3.6, in algebraic geometry it is often
+called a base change diagram or a pullback diagram, and X ×Z Y →X is called
+the pullback of Y →Z by ψ, and X ×Z Y is called the pullback of Y by ψ. One
+often uses the phrase “over X” or “above X” when discussing X×Z Y, especially if
+X is a locally closed subscheme of Z. (Random side remark: scheme-theoretic pull-
+back always makes sense, while the notion of scheme-theoretic image is somehow
+problematic, as discussed in §8.3.1.)
+
+
+[[page 257]]
+November 18, 2017 draft
+257
+FIGURE 9.1. A picture of a pulled back family
+Before making any deﬁnitions, we give a motivating informal example. Con-
+sider the “family of curves” y2 = x3 + tx in the xy-plane parametrized by t. Trans-
+lation: consider Spec k[x, y, t]/(y2 −x3 −tx) →Spec k[t]. If we pull back to a fam-
+ily parametrized by the uv-plane via uv = t (i.e., Spec k[u, v] →Spec k[t] given by
+t (→uv), we get y2 = x3 +uvx, i.e., Spec k[x, y, u, v]/(y2 −x3 −uvx) →Spec k[u, v].
+If instead we set t to 3 (i.e., pull back by Spec k[t]/(t −3) →Spec k[t], we get the
+curve y2 = x3 + 3x (i.e., Spec k[x, y]/(y2 −x3 −3x) →Spec k), which we interpret
+as the ﬁber of the original family above t = 3. We will soon be able to interpret
+these constructions in terms of ﬁbered products.
+9.3.2. Fibers of morphisms.
+(If you did Exercise 7.3.K, that ﬁnite morphisms have ﬁnite ﬁbers, you will not
+ﬁnd the following discussion surprising.) A special case of pullback is the notion
+of a ﬁber of a morphism. We motivate this with the notion of ﬁber in the category
+of topological spaces.
+9.3.A. EXERCISE.
+Show that if Y →Z is a continuous map of topological spaces,
+and X is a point p of Z, then the ﬁber of Y over p (the set-theoretic ﬁber, with the
+induced topology) is naturally identiﬁed with X ×Z Y.
+More generally, for any π: X →Z, the ﬁber of X ×Z Y →X over a point p of X
+is naturally identiﬁed with the ﬁber of Y →Z over π(p).
+Motivated by topology, we return to the category of schemes. Suppose p →Z
+is the inclusion of a point (not necessarily closed). More precisely, if p is a point
+with residue ﬁeld K, consider the map Spec K →Z sending Spec K to p, with the
+natural isomorphism of residue ﬁelds. Then if g: Y →Z is any morphism, the base
+change with p →Z is called the (scheme-theoretic) ﬁber (or ﬁbre) of g above p or
+the (scheme-theoretic) preimage of p, and is denoted g−1(p). If Z is irreducible,
+
+
+[[page 258]]
+258
+The Rising Sea: Foundations of Algebraic Geometry
+the ﬁber above the generic point of Z is called the generic ﬁber (of g). In an afﬁne
+open subscheme Spec A containing p, p corresponds to some prime ideal p, and
+the morphism Spec K →Z corresponds to the ring map A →Ap/pAp. This is the
+composition of localization and closed embedding, and thus can be computed by
+the tricks above. (Note that p →Z is a monomorphism, by Exercise 9.2.G.)
+9.3.B. EXERCISE.
+Show that the underlying topological space of the (scheme-
+theoretic) ﬁber of X →Y above a point p is naturally identiﬁed with the topological
+ﬁber of X →Y above p.
+9.3.C. EXERCISE (ANALOG OF EXERCISE 9.3.A).
+Suppose that π: Y →Z and
+τ: X →Z are morphisms, and p ∈X is a point. Show that the ﬁber of X ×Z Y →X
+over p is (isomorphic to) the base change to p of the ﬁber of π: Y →Z over τ(p).
+FIGURE 9.2. The map C →C given by y (→y2
+9.3.3. Example (enlightening in several ways). Consider the projection of the parabola
+y2 = x to the x-axis over Q, corresponding to the map of rings Q[x] →Q[y], with
+x (→y2. If Q alarms you, replace it with your favorite ﬁeld and see what happens.
+(You should look at Figure 9.2, which is a ﬂipped version of the parabola of Fig-
+ure 3.6, and ﬁgure out how to edit it to reﬂect what we glean here.) Writing Q[y]
+as Q[x, y]/(y2 −x) helps us interpret the morphism conveniently.
+(i) Then the preimage of 1 is two points:
+Spec Q[x, y]/(y2 −x) ⊗Q[x] Q[x]/(x −1)
+∼=
+Spec Q[x, y]/(y2 −x, x −1)
+∼=
+Spec Q[y]/(y2 −1)
+∼=
+Spec Q[y]/(y −1)
+)
+Spec Q[y]/(y + 1).
+(ii) The preimage of 0 is one nonreduced point:
+Spec Q[x, y]/(y2 −x, x) ∼= Spec Q[y]/(y2).
+(iii) The preimage of −1 is one reduced point, but of “size 2 over the base
+ﬁeld”.
+Spec Q[x, y]/(y2 −x, x + 1) ∼= Spec Q[y]/(y2 + 1) ∼= Spec Q[i] = Spec Q(i).
+(iv) The preimage of the generic point is again one reduced point, but of “size
+2 over the residue ﬁeld”, as we verify now.
+Spec Q[x, y]/(y2 −x) ⊗Q[x] Q(x) ∼= Spec Q[y] ⊗Q[y2] Q(y2)
+
+
+[[page 259]]
+November 18, 2017 draft
+259
+i.e., (informally) the Spec of the ring of polynomials in y divided by polynomials
+in y2. A little thought shows you that in this ring you may invert any polynomial
+in y, as if f(y) is any polynomial in y, then
+1
+f(y) =
+f(−y)
+f(y)f(−y),
+and the latter denominator is a polynomial in y2. Thus
+Q[x, y]/(y2 −x) ⊗Q[x] Q(x) ∼= Q(y)
+which is a degree 2 ﬁeld extension of Q(x) (note that Q(x) = Q(y2)).
+(You might want to work through the preimages of other points of A1
+Q, such
+as [(x3 −4)] and [(x2 −2)].)
+Notice the following interesting fact: in each of the four cases, the number of
+preimages can be interpreted as 2, where you count to two in several ways: you
+can count points (as in the case of the preimage of 1); you can get nonreduced
+behavior (as in the case of the preimage of 0); or you can have a ﬁeld extension of
+degree 2 (as in the case of the preimage of −1 or the generic point). In each case, the
+ﬁber is an afﬁne scheme whose dimension as a vector space over the residue ﬁeld
+of the point is 2. Number theoretic readers may have seen this behavior before.
+We will discuss this example again in §17.4.9. This is going to be symptomatic of
+a very important kind of morphism (a ﬁnite ﬂat morphism, see Remark 24.4.8 and
+§24.4.12).
+Try to draw a picture of this morphism if you can, so you can develop a picto-
+rial shorthand for what is going on. A good ﬁrst approximation is the parabola of
+Figure 9.2, but you will want to somehow depict the peculiarities of (iii) and (iv).
+9.3.4. Remark: Finite morphisms have ﬁnite ﬁbers. If you haven’t done Exercise 7.3.K,
+that ﬁnite morphisms have ﬁnite ﬁbers, now would be a good time to do it, as you
+will ﬁnd it more straightforward given what you know now.
+9.3.D. EXERCISE (IMPORTANT FOR THOSE WITH MORE ARITHMETIC BACKGROUND).
+What is the scheme-theoretic ﬁber of Spec Z[i] →Spec Z over the prime (p)? Your
+answer will depend on p, and there are four cases, corresponding to the four cases
+of Example 9.3.3. (Can you draw a picture?)
+9.3.E. EXERCISE.
+(This exercise will give you practice in computing a ﬁbered
+product over something that is not a ﬁeld.) Consider the morphism of schemes
+X = Spec k[t] →Y = Spec k[u] corresponding to k[u] →k[t], u (→t2, where
+char k ̸= 2. Show that X ×Y X has two irreducible components. (What happens if
+char k = 2? See Exercise 9.5.A for a clue.)
+9.3.5. A ﬁrst view of a blow-up.
+9.3.F. IMPORTANT CONCRETE EXERCISE.
+(The discussion here immediately gen-
+eralizes to An
+A.) Deﬁne a closed subscheme Bl(0,0) A2
+k of A2
+k ×k P1
+k as follows (see
+Figure 9.3). If the coordinates on A2
+k are x, y, and the projective coordinates on P1
+k
+are u, v, this subscheme is cut out in A2
+k×kP1
+k by the single equation xv = yu. (You
+may wish to interpret Bl(0,0) A2
+k as follows. The P1
+k parametrizes lines through the
+origin. The blow-up corresponds to ordered pairs of (point p, line ℓ) such that
+(0, 0) and p both lie on ℓ.) Describe the ﬁber of the morphism Bl(0,0) A2
+k →P1
+k over
+
+
+[[page 260]]
+260
+The Rising Sea: Foundations of Algebraic Geometry
+each closed point of P1
+k. Show that the morphism Bl(0,0) A2
+k →A2
+k is an isomor-
+phism away from (0, 0) ∈A2
+k. Show that the ﬁber over (0, 0) is an effective Cartier
+divisor (§8.4.1, a closed subscheme that is locally cut out by a single equation,
+which is not a zerodivisor). It is called the exceptional divisor. We will discuss
+blow-ups in Chapter 22. This particular example will come up in the motivating
+example of §22.1, and in Exercise 20.2.D.
+FIGURE 9.3. A ﬁrst example of a blow-up
+We haven’t yet discussed regularity, but here is a hand-waving argument sug-
+gesting that the Bl(0,0) A2
+k is “smooth”: the preimage above either standard open
+set Ui ⊂P1 is isomorphic to A2. Thus “the blow-up is a surgery that takes the
+smooth surface A2
+k, cuts out a point, and glues back in a P1, in such a way that the
+outcome is another smooth surface.”
+9.3.6. General ﬁbers, generic ﬁbers, generically ﬁnite morphisms.
+The phrases “generic ﬁber” and “general ﬁber” parallel the phrases “generic
+point” and “general point” (Deﬁnition 3.6.11). Suppose π: X →Y is a morphism of
+schemes. When one says the general ﬁber (or a general ﬁber) of π a has a certain
+property, this means that there exists a dense open subset U ⊂Y such that the
+ﬁbers above any point in U have that property.
+When one says the generic ﬁber of π: X →Y, this implicitly means that Y
+is irreducible, and the phrase refers to the ﬁber over the generic point. General
+ﬁber and generic ﬁber are not the same thing! Clearly if something holds for the
+general ﬁber, then it holds for the generic ﬁber, but the converse is not always true.
+However, in good circumstances, it can be — properties of the generic ﬁber extend
+to an honest open neighborhood. For example, if Y is irreducible and Noetherian,
+and π is ﬁnite type, then if the generic ﬁber of π is empty (resp. nonempty), then
+the general ﬁber is empty (resp. nonempty), by Chevalley’s Theorem 7.4.2 (or more
+simply, by Exercise 7.4.L).
+If π: X →Y is ﬁnite type, we say π is generically ﬁnite if π is ﬁnite after base
+change to the generic point of each irreducible component (or equivalently, by
+Exercise 7.4.D, if the preimage of the generic point of each irreducible component
+of Y is a ﬁnite set). (The notion of generic ﬁniteness can be deﬁned in more general
+circumstances, see [Stacks, tag 073A].)
+
+
+[[page 261]]
+November 18, 2017 draft
+261
+9.3.G. EXERCISE (“GENERICALLY FINITE” USUALLY MEANS “GENERALLY FINITE”).
+Suppose π: X →Y is an afﬁne, ﬁnite type, generically ﬁnite morphism of locally
+Noetherian schemes, and Y is reduced. Show that there is an open neighborhood
+of each generic point of Y over which π is actually ﬁnite. (The hypotheses can be
+weakened considerably, see [Stacks, tag 02NW].) Hint: reduce to the case where Y
+is Spec B, where B is an integral domain. Then X is afﬁne, say X = Spec A. Write
+A = B[x1, . . . , xn]/I. Now A ⊗B K(B) is a ﬁnite K(B)-module (ﬁnite-dimensional
+vector space) by hypothesis, so there are monic polynomials fi(t) ∈K(B)[t] such
+that fi(xi) = 0 in A ⊗B K(B). Let b be the product of the (ﬁnite number of) denom-
+inators appearing in the coefﬁcients in the fi(x). By replacing B by Bb, argue that
+you can assume that fi(t) ∈B[t]. Then fi(xi) = 0 in A⊗BK(B), meaning that fi(xi)
+is annihilated by some nonzero element of B. By replacing B by its localization at
+the product of these n nonzero elements (“shrinking Spec B further”), argue that
+fi(xi) = 0 in A. Then conclude.
+9.3.7. ⋆⋆Finitely presented families (morphisms) are locally pullbacks of partic-
+ularly nice families. If you are macho and are embarrassed by Noetherian rings,
+the following exercise can be used to extend results from the Noetherian case to
+locally ﬁnitely presented situations. Exercise 9.3.I, an extension of Chevalley’s The-
+orem 7.4.2, is a good example.
+9.3.H. EXERCISE. Suppose π: X →Spec B is a ﬁnitely presented morphism. Show
+that there exists a base change diagram of the form
+X
+π
+"
+% X′
+π ′
+"
+Spec B
+ρ
+% Spec Z[x1, . . . , xN]
+where N is some integer, and π′ is ﬁnitely presented (= ﬁnite type as the target
+is Noetherian, see §7.3.17). Thus each ﬁnitely presented morphism is locally (on
+the base) a pullback of a ﬁnite type morphism to a Noetherian scheme. Hence
+any result proved for Noetherian schemes and stable under base change is auto-
+matically proved for locally ﬁnitely presented morphisms to arbitrary schemes.
+Hint: think about the case where X is afﬁne ﬁrst.
+If X = Spec A, then A =
+B[y1, . . . , yn]/(f1, . . . , fr). Choose one variable xi for each coefﬁcient of fi ∈B[y1, . . . , yn].
+What is X′ in this case? Then consider the case where X is the union of two afﬁne
+open sets, that intersect in an afﬁne open set. Then consider more general cases
+until you solve the full problem. You will need to use every part of the deﬁnition
+of ﬁnite presentation. (Exercise 28.2.L extends this result.)
+9.3.I. EXERCISE (CHEVALLEY’S THEOREM FOR LOCALLY FINITELY PRESENTED MOR-
+PHISMS).
+(a) Suppose that A is a ﬁnitely presented B-algebra (B not necessarily Noetherian),
+so A = B[x1, . . . , xn]/(f1, . . . , fr). Show that the image of Spec A →Spec B is a
+ﬁnite union of locally closed subsets of Spec B. Hint: Exercise 9.3.H (the simpler
+afﬁne case).
+(b) Show that if π: X →Y is a quasicompact locally ﬁnitely presented morphism,
+and Y is quasicompact, then π(X) is a ﬁnite union of locally closed subsets. (For
+
+
+[[page 262]]
+262
+The Rising Sea: Foundations of Algebraic Geometry
+hardened experts only: [Gr-EGA, 0III.9.1] gives a deﬁnition of local constructibil-
+ity, and of constructibility in more generality. The general form of Chevalley’s
+Constructibility Theorem [Gr-EGA, IV1.1.8.4] is that the image of a locally con-
+structible subset, under a ﬁnitely presented map, is also locally constructible.)
+9.4 Properties preserved by base change
+All reasonable properties of morphisms are preserved under base change. (In
+fact, one might say that a property of morphisms cannot be reasonable if it is not
+preserved by base change, cf. §7.1.1.) We discuss this, and in §9.5 we will explain
+how to ﬁx those that don’t ﬁt this pattern.
+We have already shown that the notion of “open embedding” is preserved by
+base change (Exercise 7.1.B). We did this by explicitly describing what the ﬁbered
+product of an open embedding is: if Y "→Z is an open embedding, and ψ: X →Z
+is any morphism, then we checked that the open subscheme ψ−1(Y) of X satisﬁes
+the universal property of ﬁbered products.
+We have also shown that the notion of “closed embedding” is preserved by
+base change (§9.2 (3)). In other words, given a Cartesian diagram
+W
+%
+"
+Y" #
+cl. emb.
+"
+X
+% Z
+where Y "→Z is a closed embedding, W →X is as well.
+9.4.A. EASY EXERCISE.
+Show that locally principal closed subschemes (Deﬁni-
+tion 8.4.1) pull back to locally principal closed subschemes.
+Similarly, other important properties are preserved by base change.
+9.4.B. EXERCISE. Show that the following properties of morphisms are preserved
+by base change.
+(a) quasicompact
+(b) quasiseparated
+(c) afﬁne morphism
+(d) ﬁnite
+(e) integral
+(f) locally of ﬁnite type
+(g) ﬁnite type
+⋆⋆(h) locally of ﬁnite presentation
+⋆⋆(i) ﬁnite presentation
+9.4.C. ⋆EXERCISE. Show that the notion of “quasiﬁnite morphism” (ﬁnite type +
+ﬁnite ﬁbers, Deﬁnition 7.3.14) is preserved by base change. (Warning: the notion
+of “ﬁnite ﬁbers” is not preserved by base change. Spec Q →Spec Q has ﬁnite
+ﬁbers, but Spec Q ⊗Q Q →Spec Q has one point for each element of Gal(Q/Q),
+see Exercise 9.2.E.) Hint: reduce to the case Spec A →Spec B. Reduce to the case
+
+
+[[page 263]]
+November 18, 2017 draft
+263
+φ: Spec A →Spec k. By Exercise 7.4.D, such φ are actually ﬁnite, and ﬁniteness is
+preserved by base change.
+9.4.D. EXERCISE. Show that surjectivity is preserved by base change. (Surjectivity
+has its usual meaning: surjective as a map of sets.) You may end up showing that
+for any ﬁelds k1 and k2 containing k3, k1 ⊗k3 k2 is nonzero, and using the Axiom
+of Choice to ﬁnd a maximal ideal in k1 ⊗k3 k2.
+9.4.1. On the other hand, injectivity is not preserved by base change — witness the
+bijection Spec C →Spec R, which loses injectivity upon base change by Spec C →
+Spec R (see Example 9.2.3). This can be rectiﬁed (see §9.5.24).
+9.4.E. EXERCISE (CF. EXERCISE 9.2.D). Suppose X and Y are integral ﬁnite type k-
+schemes. Show that X×kY is an integral ﬁnite type k-scheme. (Once we deﬁne “va-
+riety”, this will become the important fact that the product of irreducible varieties
+over an algebraically closed ﬁeld is an irreducible variety, Exercise 10.1.E. The fact
+that the base ﬁeld k is algebraically closed is important, see §9.5. See Exercise 9.5.M
+for an improvement.) Hint: reduce to the case where X and Y are both afﬁne, say
+X = Spec A and Y = Spec B with A and B integral domains. You might ﬂip ahead
+to Easy Exercise 9.5.L to see how to do this. Suppose (, ai ⊗bi)
+), a′
+j ⊗b′
+j
+*
+= 0
+in A ⊗k B with ai, a′
+j ∈A, bi, b′
+j ∈B, where both {bi} and {b′
+j} are linearly in-
+dependent over k, and a1 and a′
+1 are nonzero. Show that D(a1a′
+1) ⊂Spec A is
+nonempty. By the Weak Nullstellensatz 3.2.4, there is a maximal m ⊂A in D(a1a′
+1)
+with A/m = k. By reducing modulo m, deduce (, ai ⊗bi)
+), a′j ⊗b′
+j
+*
+= 0 in B,
+where the overline indicates residue modulo m. Show that this contradicts the fact
+that B is an integral domain.
+9.4.F. EXERCISE.
+If P is a property of morphisms preserved by base change and
+composition, and X →Y and X′ →Y ′ are two morphisms of S-schemes with
+property P, show that X ×S X′ →Y ×S Y ′ has property P as well.
+9.5 ⋆Properties not preserved by base change, and how to ﬁx
+them
+There are some notions that you should reasonably expect to be preserved by
+pullback based on your geometric intuition. Given a family in the topological cate-
+gory, ﬁbers pull back in reasonable ways. So for example, any pullback of a family
+in which all the ﬁbers are irreducible will also have this property; ditto for con-
+nected. Unfortunately, both of these fail in algebraic geometry, as Example 9.2.3
+shows:
+Spec C # Spec C
+%
+"
+Spec C
+"
+Spec C
+% Spec R
+The family on the right (the vertical map) has irreducible and connected ﬁbers, and
+the one on the left doesn’t. The same example shows that the notion of “integral
+
+
+[[page 264]]
+264
+The Rising Sea: Foundations of Algebraic Geometry
+ﬁbers” also doesn’t behave well under pullback. And we used it in 9.4.1 to show
+that injectivity isn’t preserved by Base Change.
+9.5.A. EXERCISE.
+Suppose k is a ﬁeld of characteristic p, so k(u)/k(up) is an
+inseparable extension. By considering k(u) ⊗k(up) k(u), show that the notion of
+“reduced ﬁbers” does not necessarily behave well under pullback. (We will soon
+see that this happens only in characteristic p, in the presence of inseparability.)
+We rectify this problem as follows.
+9.5.1. A geometric point of a scheme X is deﬁned to be a morphism Spec k →X
+where k is an algebraically closed ﬁeld. Awkwardly, this is now the third kind
+of “point” of a scheme! There are just plain points, which are elements of the
+underlying set; there are Z-valued points (Z a scheme), which are maps Z →X,
+§6.3.9; and there are geometric points. Geometric points are clearly a ﬂavor of a
+scheme-valued point, but they are also an enriched version of a (plain) point: they
+are the data of a point with an inclusion of the residue ﬁeld of the point in an
+algebraically closed ﬁeld.
+A geometric ﬁber of a morphism X →Y is deﬁned to be the ﬁber over a geo-
+metric point of Y, i.e., the ﬁbered product with the geometric point Spec k →Y. A
+morphism has connected (resp. irreducible, integral, reduced) geometric ﬁbers
+if all its geometric ﬁbers are connected (resp. irreducible, integral, reduced). One
+usually says that the morphism has geometrically connected (resp. geometrically
+irreducible, geometrically integral, geometrically reduced) ﬁbers. A k-scheme X
+is geometrically connected (resp. geometrically irreducible, geometrically inte-
+gral, geometrically reduced) if the structure morphism X →Spec k has geometri-
+cally connected (resp. irreducible, integral, reduced) ﬁbers. We will soon see that
+to check any of these conditions, we need only base change to k.
+(Warning: in some sources, in the deﬁnition of “geometric point”, “algebraically
+closed” is replaced by “separably closed”.)
+9.5.B. EXERCISE.
+Show that the notion of “connected (resp. irreducible, integral,
+reduced) geometric ﬁbers” behaves well under base change.
+9.5.C. EXERCISE FOR THE ARITHMETICALLY-MINDED.
+Show that for the mor-
+phism Spec C →Spec R, all geometric ﬁbers consist of two reduced points. (Cf.
+Example 9.2.3.) Thus Spec C is a geometrically reduced but not geometrically irre-
+ducible R-scheme.
+9.5.D. EASY EXERCISE. Give examples of k-schemes that:
+(a) are reduced but not geometrically reduced;
+(b) are connected but not geometrically connected;
+(c) are integral but not geometrically integral.
+9.5.E. EXERCISE (TO CONVINCE GEOMETERS WHY GEOMETRIC FIBERS ARE MEAN-
+INGFUL). Recall Example 9.3.3, the projection of the parabola y2 = x to the x-axis,
+corresponding to the map of rings Q[x] →Q[y], with x (→y2. Show that the geo-
+metric ﬁbers of this map are always two points, except for those geometric ﬁbers
+“over 0 = [(x)]”. (Note that Spec C →Spec Q[x] and Spec Q →Spec Q[x], both
+corresponding to ring maps with x (→0, are both geometric points “above 0”.)
+
+
+[[page 265]]
+November 18, 2017 draft
+265
+Checking whether a k-scheme is geometrically connected etc. seems annoying:
+you need to check every single algebraically closed ﬁeld containing k. However, in
+each of these four cases, the failure of nice behavior of geometric ﬁbers can already
+be detected after a ﬁnite extension of ﬁelds. For example, Spec Q(i) →Spec Q is
+not geometrically connected, and in fact you only need to base change by Spec Q(i)
+to see this. We make this precise as follows.
+Suppose X is a k-scheme. If K/k is a ﬁeld extension, deﬁne XK = X ×k Spec K.
+Consider the following twelve statements.
+• XK is reduced:
+(Ra) for all ﬁelds K,
+(Rb) for all algebraically closed ﬁelds K (X is geometrically reduced),
+(Rc) for K = k,
+(Rd) for K = kp (where kp is the perfect closure of k)
+• XK is irreducible:
+(Ia) for all ﬁelds K,
+(Ib) for all algebraically closed ﬁelds K (X is geometrically irreducible),
+(Ic) for K = k,
+(Id) for K = ks (where ks is the separable closure of k).
+• XK is connected:
+(Ca) for all ﬁelds K,
+(Cb) for all algebraically closed ﬁelds K (X is geometrically connected),
+(Cc) for K = k,
+(Cd) for K = ks.
+Trivially (Ra) implies (Rb) implies (Rc), and (Ra) implies (Rd), and similarly with
+“reduced” replaced by “irreducible” and “connected”. Note also that if char k = 0,
+then k = kp = ks.
+9.5.F. EXERCISE.
+(a) Suppose that E/F is a ﬁeld extension, and A is an F-algebra. Show that A is a
+subalgebra of A ⊗F E. (Hint: think of these as vector spaces over F.)
+(b) Show that: (Rb) implies (Ra) and (Rc) implies (Rd).
+(c) Show that: (Ib) implies (Ia) and (Ic) implies (Id).
+(d) Show that: (Cb) implies (Ca) and (Cc) implies (Cd).
+Possible hint: You may use the fact that if Y is a nonempty F-scheme, then Y ×F
+Spec E is nonempty, cf. Exercise 9.4.D.
+Thus for example a k-scheme is geometrically integral if and only if it remains
+integral under any ﬁeld extension.
+9.5.2. Hard fact. In fact, (Rd) implies (Ra), and thus (Ra) through (Rd) are all equiv-
+alent, and similarly for the other two rows. The explanation is below. On a ﬁrst
+reading, you may want to read only Corollary 9.5.11 on connectedness, Proposi-
+tion 9.5.14 on irreducibility, Proposition 9.5.20 on reducedness, and Theorem 9.5.23
+on varieties, and then to use them to solve Exercise 9.5.N. You can later come back
+and read the proofs, which include some useful tricks turning questions about
+general schemes over a ﬁeld to questions about ﬁnite type schemes.
+
+
+[[page 266]]
+266
+The Rising Sea: Foundations of Algebraic Geometry
+The following exercise may help even the geometrically-minded reader appre-
+ciate the utility of these notions. (There is nothing important about the dimension
+2 and the degree 4 in this exercise!)
+9.5.G. ⋆EXERCISE.
+Recall from Remark 4.5.3 that the quartic curves in P2
+k are
+parametrized by a P14
+k . (This will be made much more precise in §28.3.5.) Show
+that the points of P14
+k corresponding to geometrically irreducible curves form an
+open subset. Explain the necessity of the modiﬁer “geometrically” (even if k is
+algebraically closed).
+9.5.3. ⋆⋆The rest of §9.5 is double-starred.
+9.5.4. Proposition. — Suppose A and B are ﬁnite type k-algebras. Then Spec A ×k
+Spec B →Spec B is an open map.
+This is the one fact we will not prove here. We could (it isn’t too hard), but
+instead we leave it until Remark 24.5.3.
+9.5.5. Preliminary discussion.
+9.5.6. Lemma. — Suppose X is a k-scheme. Then X →Spec k is universally open, i.e.,
+remains open after any base change.
+Proof. If S is an arbitrary k-scheme, we wish to show that XS →S is open. It sufﬁces
+to consider the case X = Spec A and S = Spec B. To show that φ: Spec A ⊗k B →
+Spec B is open, it sufﬁces to show that the image of a distinguished open set D(f)
+(f ∈A ⊗k B) is open.
+We come to a trick we will use repeatedly, which we will call the tensor-
+ﬁniteness trick. Write f = , ai ⊗bi, where the sum is ﬁnite. It sufﬁces to replace
+A by the subring generated by the ai. (Reason: if this ring is A′, then factor φ
+through Spec(A′ ⊗k B).) Thus we may assume A is ﬁnitely generated over k. Then
+use Proposition 9.5.4.
+□
+9.5.7. Lemma. — Suppose the ﬁeld extension E/F is purely inseparable polynomial
+over F with only one root, perhaps with multiplicity). Suppose X is any F-scheme. Then
+φ: XE →X is a homeomorphism.
+Proof. The morphism φ is a bijection, so we may identify the points of X and XE.
+(Reason: for any point p ∈X, the scheme-theoretic ﬁber φ−1(p) is a single point,
+by the deﬁnition of pure inseparability.) The morphism φ is continuous (so opens
+in X are open in XE), and by Lemma 9.5.6, φ is open (so opens in X are open in
+XE).
+□
+9.5.8. Connectedness.
+Recall that a connected component of a topological space is a maximal con-
+nected subset §3.6.12.
+9.5.H. EXERCISE (PROMISED IN REMARK 3.6.13).
+Show that every point is con-
+tained in a connected component, and that connected components are closed. (Hint:
+see the hint for Exercise 3.6.O.)
+
+
+[[page 267]]
+November 18, 2017 draft
+267
+9.5.I. TOPOLOGICAL EXERCISE.
+Suppose φ: X →Y is open, and has nonempty
+connected ﬁbers. Then φ induces a bijection of connected components.
+9.5.9. Lemma. — Suppose X is geometrically connected over k. Then for any scheme
+Y/k, X ×k Y →Y induces a bijection of connected components.
+Proof. Combine Lemma 9.5.6 and Exercise 9.5.I.
+□
+9.5.J. EXERCISE (PROMISED IN REMARK 3.6.3).
+Show that a scheme X is discon-
+nected if and only if there exists a function e ∈Γ(X, OX) that is an idempotent
+(e2 = e) distinct from 0 and 1. (Hint: if X is the disjoint union of two open sets X0
+and X1, let e be the function that is 0 on X0 and 1 on X1. Conversely, given such
+an idempotent, deﬁne X0 = V(e) and X1 = V(1 −e).)
+9.5.10. Proposition. — Suppose k is separably closed, and A is a k-algebra with Spec A
+connected. Then Spec A is geometrically connected over k.
+Proof. We wish to show that Spec A ⊗k K is connected for any ﬁeld extension K/k.
+It sufﬁces to assume that K is algebraically closed (as Spec A ⊗k K →Spec A ⊗k K
+is surjective). By choosing an embedding k "→K and considering the diagram
+Spec A ⊗k K
+%
+"
+Spec A ⊗k k
+"
+homeo.
+by Lem. 9.5.7
+% Spec A
+"
+Spec K
+% Spec k
+% Spec k
+it sufﬁces to assume k is algebraically closed.
+If Spec A⊗kK is disconnected, then A⊗kK contains an idempotent e ̸= 0, 1 (by
+Exercise 9.5.J). By the tensor-ﬁniteness trick, we may assume that A is a ﬁnitely gen-
+erated algebra over k, and K is a ﬁnitely generated ﬁeld extension. Write K = K(B)
+for some integral domain B of ﬁnite type over k. Then by the tensor-ﬁniteness
+trick, by considering the ﬁnite number of denominators appearing in a represen-
+tative of e as a sum of decomposable tensors, e ∈A ⊗k B[1/b] for some nonzero
+b ∈B, so Spec A ⊗k B[1/b] is disconnected, say with open subsets U and V with
+U # V = Spec A ⊗k B[1/b].
+Now φ: Spec A ⊗k B[1/b] →Spec B[1/b] is an open map (Proposition 9.5.4),
+so φ(U) and φ(V) are nonempty open sets. As Spec B[1/b] is connected, the in-
+tersection φ(U) ∩φ(V) is a nonempty open set, which has a closed point p (with
+residue ﬁeld k, as k = k). But then φ−1(p) ∼= Spec A, and we have covered Spec A
+with two disjoint open sets, yielding a contradiction.
+□
+9.5.11. Corollary. — If k is separably closed, and Y is a connected k-scheme, then Y is
+geometrically connected.
+Proof. We wish to show that for any ﬁeld extension K/k, YK is connected. By Propo-
+sition 9.5.10, Spec K is geometrically connected over k. Then apply Lemma 9.5.9
+with X = Spec K.
+□
+9.5.12. Irreducibility.
+
+
+[[page 268]]
+268
+The Rising Sea: Foundations of Algebraic Geometry
+9.5.13. Proposition. — Suppose k is separably closed, A is a k-algebra with Spec A
+irreducible, and K/k is a ﬁeld extension. Then Spec A ⊗k K is irreducible.
+Proof. We follow the philosophy of the proof of Proposition 9.5.10. As in the ﬁrst
+paragraph of that proof, it sufﬁces to assume that K and k are algebraically closed.
+If A⊗kK is not irreducible, then we can ﬁnd x and y with V(x), V(y) ̸= Spec A⊗kK
+and V(x) ∪V(y) = Spec A ⊗k K. As in the second paragraph of the proof of
+Proposition 9.5.10, we may assume that A is a ﬁnitely generated algebra over k,
+and K = K(B) for an integral domain B of ﬁnite type over k, and x, y ∈A⊗k B[1/b]
+for some nonzero b ∈B. Then D(x) and D(y) are nonempty open subsets of
+Spec A ⊗k B[1/b], whose image in Spec B[1/b] are nonempty opens, and thus their
+intersection is nonempty and contains a closed point p. But then φ−1(p) ∼= Spec A,
+and we have covered Spec A with two proper closed sets (the restrictions of V(x)
+and V(y)), yielding a contradiction.
+□
+9.5.K. EXERCISE. Suppose k is separably closed, and A and B are k-algebras, both
+irreducible (with irreducible Spec, i.e., with one minimal prime). Show that A⊗kB
+is irreducible too. (Hint: reduce to the case where A and B are ﬁnite type over k.
+Extend the proof of the previous proposition.)
+9.5.L. EASY EXERCISE.
+Show that a scheme X is irreducible if and only if there
+exists an open cover X = ∪Ui with Ui irreducible for all i, and Ui ∩Uj ̸= ∅for all
+i, j.
+9.5.14. Proposition. — Suppose K/k is a ﬁeld extension of a separably closed ﬁeld and
+Xk is irreducible. Then XK is irreducible.
+Proof. Take an open cover Xk = ∪Ui by pairwise intersecting irreducible afﬁne
+open subsets. The base change of each Ui to K is irreducible by Proposition 9.5.13,
+and they pairwise intersect. The result then follows from Exercise 9.5.L.
+□
+9.5.M. EXERCISE.
+Suppose B is a geometrically integral k-algebra, and A is an
+integral k-algebra. Show that A ⊗k B is integral. (Once we deﬁne “variety”, this
+will imply that the product of a geometrically integral variety with an integral
+variety is an integral variety.) Hint: revisit the proof of Exercise 9.4.E.
+9.5.15. Reducedness.
+We recall the following fact from ﬁeld theory, which is a reﬁned version of
+the basics of transcendence theory developed in Exercise 11.2.A. Because this is a
+starred section, we content ourselves with a reference rather than a proof.
+9.5.16. Algebraic Fact: ﬁnitely generated extensions of perfect ﬁelds are separa-
+bly generated, see [E, Cor. 16.17(b)] or [vdW, §19.7]. — Suppose E/F is a ﬁnitely
+generated extension of a perfect ﬁeld. Then it can be factored into a ﬁnite separable part
+and a purely transcendent part: E/F(t1, . . . , tn)/F.
+9.5.17. Proposition. — Suppose B is a geometrically reduced k-algebra, and A is a
+reduced k-algebra. Then A ⊗k B is reduced.
+(Compare this to Exercise 9.5.M.)
+
+
+[[page 269]]
+November 18, 2017 draft
+269
+Proof. Reduce to the case where A is ﬁnitely generated over k using the tensor-
+ﬁniteness trick. (Suppose we have x ∈A ⊗k B with xn = 0. Then x = , ai ⊗bi.
+Let A′ be the ﬁnitely generated subring of A generated by the ai. Then A′ ⊗k B
+is a subring of A ⊗k B. Replace A by A′.) Then A is a subring of the product
+" Ki of the function ﬁelds of its irreducible components. (One can see this as
+follows: the kernel of A →" A/pi is the intersection of the primes pi, which
+is the ideal of nilpotents N by Theorem 3.2.12; but n = 0 as A is reduced. And
+A/pi "→K(A/pi) = Ki clearly. Alternatively, this is clear from our discussion of
+associated points: Theorem 5.5.10(b), see also Exercise 5.5.G). So it sufﬁces to prove
+it for A a product of ﬁelds. Then it sufﬁces to prove it when A is a ﬁeld. But then
+we are done, by the deﬁnition of geometric reducedness.
+□
+9.5.18. Proposition. — Suppose A is a reduced k-algebra. Then:
+(a) A ⊗k k(t) is reduced.
+(b) If E/k is a ﬁnite separable extension, then A ⊗k E is reduced.
+Proof. (a) Clearly A ⊗k[t] is reduced, and localization preserves reducedness (as
+reducedness is stalk-local, Exercise 5.2.A).
+(b) Working inductively, we can assume E is generated by a single element,
+with minimal polynomial p(t). By the tensor-ﬁniteness trick, we can assume A
+is ﬁnitely generated over k. Then by the same trick as in the proof of Proposi-
+tion 9.5.17, we can replace A by the product of its function ﬁelds of its components,
+and then we can assume A is a ﬁeld. But then A[t]/p(t) is reduced by the deﬁnition
+of separability of p.
+□
+9.5.19. Lemma. — Suppose E/k is a ﬁeld extension of a perfect ﬁeld, and A is a reduced
+k-algebra. Then A ⊗k E is reduced.
+Proof. By the tensor-ﬁniteness trick, we may assume E is ﬁnitely generated over
+k. By Algebraic Fact 9.5.16, we can factor E/k into extensions of the forms of
+Proposition 9.5.18 (a) and (b). We then apply Proposition 9.5.18.
+□
+9.5.20. Proposition. — Suppose E/k is an extension of a perfect ﬁeld, and X is a reduced
+k-scheme. Then XE is reduced.
+Proof. Reduce to the case where X is afﬁne. Use Lemma 9.5.19.
+□
+9.5.21. Corollary. — Suppose k is perfect, and A and B are reduced k-algebras. Then
+A ⊗k B is reduced.
+Proof.
+By Lemma 9.5.19, A is a geometrically reduced k-algebra.
+Then apply
+Lemma 9.5.17.
+□
+9.5.N. EXERCISE (COMPLETING HARD FACT 9.5.2).
+Show that (Rd) implies (Ra),
+(Id) implies (Ia), and (Cd) implies (Ca).
+9.5.O. EXERCISE.
+Suppose that A and B are two integral domains that are k-
+algebras. Show that A ⊗k B is an integral domain.
+
+
+[[page 270]]
+270
+The Rising Sea: Foundations of Algebraic Geometry
+9.5.22. Varieties.
+9.5.23. Theorem. —
+(a) If k is perfect, the product of afﬁne k-varieties (over Spec k) is an afﬁne k-variety.
+(b) If k is separably closed, the product of irreducible afﬁne k-varieties is an irreducible
+afﬁne k-variety.
+(c) If k is separably closed, the product of connected afﬁne k-varieties is a connected afﬁne
+k-variety.
+Once we deﬁne varieties in general, in Deﬁnition 10.1.7, you will be able to
+remove the adjective “afﬁne” throughout this statement of Theorem 9.5.23. (We
+also remark that (b) was proven in Exercise 9.4.E under the stronger hypothesis
+that k is algebraically closed.)
+Proof. (a) The ﬁnite type and separated statements are straightforward, as both
+properties are preserved by base change and composition. For reducedness, re-
+duce to the afﬁne case, then use Corollary 9.5.21.
+(b) It only remains to show irreducibility. Reduce to the afﬁne case using Exer-
+cise 9.5.L (as in the proof of Proposition 9.5.14). Then use Exercise 9.5.K.
+(c) This follows from Corollary 9.5.11.
+□
+9.5.24. Universally injective (radicial) morphisms.
+As remarked in §9.4.1, in-
+jectivity is not preserved by base change. A better notion is that of universally
+injective morphisms: morphisms that are injections of sets after any base change.
+In keeping with the traditional agricultural terminology (sheaves, germs, ..., cf.
+Remark 2.4.4), these morphisms were named radicial after one of the lesser root
+vegetables.
+As a ﬁrst example: all locally closed embeddings are universally in-
+jective (as they are injective, and remain locally closed embeddings upon any base
+change). If you wish, you can show more generally that all monomorphisms are
+universally injective. (Hint: show that monomorphisms are injective, and that the
+class of monomorphisms is preserved by base change.)
+Universal injectivity is the algebro-geometric generalization of the notion of
+purely inseparable extensions of ﬁelds. A ﬁeld extension K/L is purely insepara-
+ble if L is separably closed in K, or equivalently, if for every α ∈K \ L, the minimal
+polynomial of α is not a separable polynomial. This is obviously more interesting
+in positive characteristic.
+9.5.P. EXERCISE.
+If K/L is an extension of ﬁelds. Show that Spec K →Spec L is
+universally injective if and only if K/L is purely inseparable.
+9.5.Q. EXERCISE.
+Suppose π: X →Y is a morphism of schemes. Show that the
+following are equivalent.
+(i) The morphism π is universally injective.
+(ii) For every ﬁeld K, the induced map Hom(Spec K, X) →Hom(Spec K, Y) is
+injective.
+(iii) The morphism π is injective, and for each p ∈X, the ﬁeld extension
+κ(p)/κ(π(p)) is purely inseparable.
+
+
+[[page 271]]
+November 18, 2017 draft
+271
+Possible hint: Connect i) and ii), and connect ii) and iii). Side Remark: in ii), you
+can show that it sufﬁces to take K to be algebraically closed, so “universally injec-
+tive” is the same as “injective on geometric points”.
+9.5.R. EASY EXERCISE.
+Show that the class of universally injective morphisms
+is stable under composition, base change, and products. Show that this notion is
+local on the target. Thus the class of universally injective morphisms is reasonable
+in the sense of §7.1.1.
+Exercise 10.1.P shows that universal injectivity is really a property of the diag-
+onal morphism, and explores the consequences of this.
+9.6 Products of projective schemes: The Segre embedding
+We next describe products of projective A-schemes over A. (The case of great-
+est initial interest is if A = k.) To do this, we need only describe Pm
+A ×APn
+A, because
+any projective A-scheme has a closed embedding in some Pm
+A , and closed embed-
+dings behave well under base change, so if X "→Pm
+A and Y "→Pn
+A are closed
+embeddings, then X ×A Y "→Pm
+A ×A Pn
+A is also a closed embedding, cut out by
+the equations of X and Y (§9.2(3)). We will describe Pm
+A ×A Pn
+A, and see that it too
+is a projective A-scheme. (Hence if X and Y are projective A-schemes, then their
+product X ×A Y over A is also a projective A-scheme.)
+Before we do this, we will get some motivation from classical projective spaces
+(nonzero vectors modulo nonzero scalars, Exercise 4.4.F) in a special case. Our
+map will send [x0, x1, x2] × [y0, y1] to a point in P5, whose coordinates we think of
+as being entries in the “multiplication table”
+[
+x0y0,
+x1y0,
+x2y0,
+x0y1,
+x1y1,
+x2y1
+].
+This is indeed a well-deﬁned map of sets. Notice that the resulting matrix is rank
+one, and from the matrix, we can read off [x0, x1, x2] and [y0, y1] up to scalars. For
+example, to read off the point [x0, x1, x2] ∈P2, we take the ﬁrst row, unless it is
+all zero, in which case we take the second row. (They can’t both be all zero.) In
+conclusion: in classical projective geometry, given a point of Pm and Pn, we have
+produced a point in Pmn+m+n, and from this point in Pmn+m+n, we can recover
+the points of Pm and Pn.
+Suitably motivated, we return to algebraic geometry. We deﬁne a map
+Pm
+A ×A Pn
+A →Pmn+m+n
+A
+by
+([x0, . . . , xm], [y0, . . . , yn]) (→[z00, z01, . . . , zij, . . . , zmn]
+= [x0y0, x0y1, . . . , xiyj, . . . xmyn].
+More explicitly, we consider the map from the afﬁne open set Ui × Vj (where Ui =
+D(xi) and Vj = D(yj) to the afﬁne open set Wij = D(zij) by
+(x0/i, . . . , xm/i, y0/j, . . . , yn/j) (→(x0/iy0/j, . . . , xi/iyj/j, . . . , xm/iyn/j)
+or, in terms of algebras, zab/ij (→xa/iyb/j.
+
+
+[[page 272]]
+272
+The Rising Sea: Foundations of Algebraic Geometry
+9.6.A. EXERCISE.
+Check that these maps glue to give a well-deﬁned morphism
+Pm
+A ×A Pn
+A →Pmn+m+n
+A
+.
+9.6.1. We next show that this morphism is a closed embedding. We can check this
+on an open cover of the target (the notion of being a closed embedding is afﬁne-
+local, Exercise 8.1.D). Let’s check this on the open set where zij ̸= 0. The preimage
+of this open set in Pm
+A × Pn
+A is the locus where xi ̸= 0 and yj ̸= 0, i.e., Ui × Vj. As
+described above, the map of rings is given by zab/ij (→xa/iyb/j; this is clearly a
+surjection, as zaj/ij (→xa/i and zib/ij (→yb/j. (A generalization of this ad hoc
+description will be given in Exercise 16.4.D.)
+This map is called the Segre morphism or Segre embedding.
+If A is a ﬁeld,
+the image is called the Segre variety.
+9.6.B. EXERCISE. Show that the Segre scheme (the image of the Segre embedding)
+is cut out (scheme-theoretically) by the equations corresponding to
+rank
+⎛
+⎜
+⎝
+a00
+· · ·
+a0n
+...
+...
+...
+am0
+· · ·
+amn
+⎞
+⎟
+⎠= 1,
+i.e., that all 2 × 2 minors vanish. Hint: suppose you have a polynomial in the aij
+that becomes zero upon the substitution aij = xiyj. Give a recipe for subtracting
+polynomials of the form “monomial times 2 × 2 minor” so that the end result is 0.
+(The analogous question for the Veronese embedding in special cases is the content
+of Exercises 8.2.J and 8.2.L.)
+9.6.2. Important Example.
+Let’s consider the ﬁrst nontrivial example, when m =
+n = 1. We get P1
+k ×k P1
+k "→P3
+k (where k is a ﬁeld). We get a single equation
+rank
+"a00
+a01
+a10
+a11
+#
+= 1,
+i.e., a00a11 −a01a10 = 0. We again meet our old friend, the quadric surface
+(§8.2.9)! Hence: the smooth quadric surface wz −xy = 0 (Figure 8.2) is isomorphic
+to P1
+k ×k P1
+k. Recall from Exercise 8.2.M that the quadric surface has two families
+(rulings) of lines. You may wish to check that one family of lines corresponds to
+the image of {x}×k P1
+k as x varies, and the other corresponds to the image P1
+k ×k {y}
+as y varies.
+If k is an algebraically closed ﬁeld of characteristic not 2, then by diagonaliz-
+ability of quadratics (Exercise 5.4.J), all rank 4 (“full rank”) quadratics in 4 vari-
+ables are isomorphic, so all rank 4 quadric surfaces over an algebraically closed
+ﬁeld of characteristic not 2 are isomorphic to P1
+k ×k P1
+k.
+Note that this is not true over a ﬁeld that is not algebraically closed. For exam-
+ple, over R, w2 + x2 + y2 + z2 = 0 (in P3
+R) is not isomorphic to P1
+R ×R P1
+R. Reason:
+the former has no real points, while the latter has lots of real points.
+You may wish to do the next two exercises in either order. The second can be
+used to show the ﬁrst, but the ﬁrst may give you insight into the second.
+9.6.C. EXERCISE: A COORDINATE-FREE DESCRIPTION OF THE SEGRE EMBEDDING.
+Show that the Segre embedding can be interpreted as PV × PW →P(V ⊗W) via
+
+
+[[page 273]]
+November 18, 2017 draft
+273
+the surjective map of graded rings
+Sym•(V∨⊗W∨)
+% % ⊕∞
+i=0
+$
+Symi V∨%
+⊗
+$
+Symi W∨%
+“in the opposite direction”.
+9.6.D. EXERCISE: A COORDINATE-FREE DESCRIPTION OF PRODUCTS OF PROJEC-
+TIVE A-SCHEMES IN GENERAL.
+Suppose that S• and T• are ﬁnitely generated
+graded rings over A. Describe an isomorphism
+(Proj S•) ×A (Proj T•) ∼= Proj ⊕∞
+n=0 (Sn ⊗A Tn)
+(where hopefully the deﬁnition of multiplication in the graded ring ⊕∞
+n=0(Sn ⊗A
+Tn) is clear).
+9.7 Normalization
+We discuss normalization now only because the central construction gives
+practice with the central idea behind the construction in §9.1 of the ﬁbered product
+(see Exercises 9.7.B and 9.7.I).
+Normalization is a means of turning a reduced scheme into a normal scheme.
+(Unimportant remark: reducedness is not a necessary hypothesis, and is included
+only to avoid distraction. If you care, you can follow through the construction,
+and realize that the normalization of a scheme factors through the reduction, and
+is the normalization of the reduction.) A normalization of a reduced scheme X is a
+morphism ν: 3X →X from a normal scheme, where ν induces a bijection of irre-
+ducible components of 3X and X, and ν gives a birational morphism on each of the
+irreducible components. It will satisfy a universal property, and hence it will be
+unique up to unique isomorphism. Figure 7.4 is an example of a normalization.
+We begin with the case where X is irreducible, and hence (by Exercise 5.2.F)
+integral. (We will then deal with a more general case, and also discuss normaliza-
+tion in a function ﬁeld extension.) In this case of irreducible X, the normalization
+ν: 3X →X is a dominant morphism (not just dominant rational map!) from an irre-
+ducible normal scheme to X, such that any other such morphism factors through
+ν:
+normal
+Y
+dominant
+F❂❂❂❂❂❂❂❂
+∃!
+% 3X
+ν dominant
+G✁✁✁✁✁✁✁✁
+normal
+X
+Thus if the normalization exists, then it is unique up to unique isomorphism.
+We now have to show that it exists, and we do this in a way that will look familiar.
+We deal ﬁrst with the case where X is afﬁne, say X = Spec A, where A is an integral
+domain. Then let 3A be the integral closure of A in its fraction ﬁeld K(A).
+9.7.A. EXERCISE.
+(Recall that A is an integral domain.) Show that ν: Spec 3A →
+Spec A satisﬁes the universal property of normalization. (En route, you might
+show that the global sections of an irreducible normal scheme are also “normal”,
+i.e., integrally closed.)
+
+
+[[page 274]]
+274
+The Rising Sea: Foundations of Algebraic Geometry
+9.7.B. IMPORTANT (BUT SURPRISINGLY EASY) EXERCISE.
+Show that normaliza-
+tions of integral schemes exist in general. (Hint: Ideas from the existence of ﬁbered
+products, §9.1, may help.)
+9.7.C. EASY EXERCISE.
+Show that normalizations are integral and surjective.
+(Hint for surjectivity: the Lying Over Theorem, see §7.2.6.)
+We will soon see that normalization of integral ﬁnite type k-schemes is always
+a birational morphism, in Exercise 9.7.N.
+9.7.D. EXERCISE.
+Explain (by deﬁning a universal property) how to extend the
+notion of normalization to the case where X is a reduced scheme, with possibly
+more than one component, but under the hypothesis that every afﬁne open subset
+of X has ﬁnitely many irreducible components. Note that this includes all locally
+Noetherian schemes. (If you wish, you can show that the normalization exists in
+this case. See [Stacks, tag 035Q] for more.)
+Here are some examples.
+9.7.E. EXERCISE (NORMALIZATION OF THE NODAL CUBIC). Suppose that char k ̸=
+2. Show that Spec k[t] →Spec k[x, y]/(y2 −x2(x + 1)) given by (x, y) (→(t2 −
+1, t(t2 −1)) (see Figure 7.4) is a normalization. The target curve is called the nodal
+cubic curve. (Hint: show that k[t] and k[x, y]/(y2 −x2(x + 1)) have the same
+fraction ﬁeld. Show that k[t] is integrally closed. Show that k[t] is contained in the
+integral closure of k[x, y]/(y2 −x2(x + 1)).)
+You will see from the previous exercise that once we guess what the normal-
+ization is, it isn’t hard to verify that it is indeed the normalization. Perhaps a few
+words are in order as to where the polynomials t2 −1 and t(t2 −1) arose in the
+previous exercise. The key idea is to guess t = y/x. (Then t2 = x + 1 and y = xt
+quickly.) This idea comes from three possible places. We begin by sketching the
+curve, and noticing the “node” at the origin. (“Node” will be formally deﬁned in
+§29.3.1.) (a) The function y/x is well-deﬁned away from the node, and at the node,
+the two branches have “values” y/x = 1 and y/x = −1. (b) We can also note that if
+t = y/x, then t2 is a polynomial, so we will need to adjoin t in order to obtain the
+normalization. (c) The curve is cubic, so we expect a general line to meet the cubic
+in three points, counted with multiplicity. (We will make this precise when we dis-
+cuss B´ezout’s Theorem, Exercise 18.6.K, but in this case we have already gotten a
+hint of this in Exercise 6.5.G.) There is a P1 parametrizing lines through the origin
+(with coordinate equal to the slope of the line, y/x), and most such lines meet the
+curve with multiplicity two at the origin, and hence meet the curve at precisely
+one other point of the curve. So this “coordinatizes” most of the curve, and we try
+adding in this coordinate.
+9.7.F. EXERCISE.
+Find the normalization of the cusp y2 = x3 (see Figure 9.4).
+(“Cusp” will be formally deﬁned in Deﬁnition 29.3.3.)
+9.7.G. EXERCISE.
+Suppose char k ̸= 2. Find the normalization of the tacnode
+y2 = x4, and draw a picture analogous to Figure 9.4. (“Tacnode” will be formally
+deﬁned in Deﬁnition 29.3.3.)
+
+
+[[page 275]]
+November 18, 2017 draft
+275
+FIGURE 9.4. Normalization of a cusp
+(Although we haven’t deﬁned “singularity”, “smooth”, “curve”, or “dimen-
+sion”, you should still read this.) Notice that in the previous examples, normaliza-
+tion “resolves” the singularities (“non-smooth” points) of the curve. In general, it
+will do so in dimension one (in reasonable Noetherian circumstances, as normal lo-
+cal Noetherian integral domains of dimension one are all discrete valuation rings,
+§12.5), but won’t do so in higher dimension (the cone z2 = x2 + y2 over a ﬁeld k
+of characteristic not 2 is normal, Exercise 5.4.I(b)).
+9.7.H. EXERCISE.
+Suppose X = Spec Z[15i]. Describe the normalization 3X →X.
+(Hint: Z[i] is a unique factorization domain, §5.4.6(0), and hence is integrally
+closed by Exercise 5.4.F.) Over what points of X is the normalization not an iso-
+morphism?
+Another exercise in a similar vein is the normalization of the “pinched plane”,
+Exercise 12.5.I.
+9.7.I. EXERCISE (NORMALIZATION IN A FUNCTION FIELD EXTENSION, AN IMPOR-
+TANT GENERALIZATION).
+Suppose X is an integral scheme. The normalization
+ν: 3X →X of X in a given algebraic ﬁeld extension L of the function ﬁeld K(X) of
+X is a dominant morphism from a normal integral scheme 3X with function ﬁeld L,
+such that ν induces the inclusion K(X) "→L, and that is universal with respect to
+this property.
+Spec L
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+Spec K(Y)
+%
+∼
+"
+Y
+∃! "
+5
+normal
+Spec K(3X)
+%
+"
+3X
+"
+normal
+Spec K(X)
+% X
+Show that the normalization in a ﬁnite extension of ﬁelds exists.
+The following two examples, one arithmetic and one geometric, show that this
+is an interesting construction.
+
+
+[[page 276]]
+276
+The Rising Sea: Foundations of Algebraic Geometry
+9.7.J. EXERCISE. Suppose X = Spec Z (with function ﬁeld Q). Find its integral clo-
+sure in the ﬁeld extension Q(i). (There is no “geometric” way to do this; it is purely
+an algebraic problem, although the answer should be understood geometrically.)
+9.7.1. Remark: Rings of integers in number ﬁelds. A ﬁnite extension K of Q is called a
+number ﬁeld, and the integral closure of Z in K the ring of integers in K, denoted
+OK. (This notation is awkward given our other use of the symbol O.)
+Spec K
+"
+% Spec OK
+"
+Spec Q
+% Spec Z
+By the previous exercises, OK is a normal integral domain, and we will see soon
+(Theorem 9.7.3(a)) that it is Noetherian, and later (Exercise 11.1.F) that it has “di-
+mension 1”. This is an example of a Dedekind domain, see §12.5.15. We will think
+of it as a “smooth” curve as soon as we deﬁne what “smooth” (really, regular) and
+“curve” mean.
+9.7.K. EXERCISE.
+Find the ring of integers in Q(√n), where n is square-free and
+n ≡3 (mod 4). (Hint: Exercise 5.4.I(a), where you will also be able to ﬁgure out
+the answer for square-free n in general.)
+9.7.L. EXERCISE. Suppose char k ̸= 2 for convenience (although it isn’t necessary).
+(a) Suppose X = Spec k[x] (with function ﬁeld k(x)). Find its normalization in the
+ﬁeld extension k(y), where y2 = x2 + x. (Again we get a Dedekind domain.) Hint:
+this can be done without too much pain. Show that Spec k[x, y]/(x2 + x −y2)
+is normal, possibly by identifying it as an open subset of P1
+k, or possibly using
+Exercise 5.4.H.
+(b) Suppose X = P1, with distinguished open Spec k[x]. Find its normalization
+in the ﬁeld extension k(x, y), where y2 = x2 + x. (Part (a) involves computing
+the normalization over one afﬁne open set; now ﬁgure out what happens over the
+“other” afﬁne open set, and how to glue.)
+9.7.2. Fancy fact: Finiteness of integral closure.
+The following fact is useful.
+9.7.3. Theorem (ﬁniteness of integral closure). — Suppose A is a Noetherian integral
+domain, K = K(A), L/K is a ﬁnite extension of ﬁelds, and B is the integral closure of A in
+L (“the integral closure of A in the ﬁeld extension L/K”, i.e., those elements of L integral
+over A).
+(a) If A is integrally closed and L/K is separable, then B is a ﬁnitely generated A-module.
+(b) (E. Noether) If A is a ﬁnitely generated k-algebra, then B is a ﬁnitely generated A-
+module.
+Eisenbud gives a proof in a page and a half: (a) is [E, Prop. 13.14] and (b) is [E,
+Cor. 13.13]. A sketch is given in §9.7.5.
+9.7.4. Warning.
+Part (b) does not hold for Noetherian A in general. In fact, the
+integral closure of a Noetherian ring need not be Noetherian (see [E, p. 299] for
+
+
+[[page 277]]
+November 18, 2017 draft
+277
+some discussion). This is alarming. The existence of such an example is a sign that
+Theorem 9.7.3 is not easy.
+9.7.M. EXERCISE.
+(a) Show that if X is an integral ﬁnite type k-scheme, then its normalization ν: 3X →
+X is a ﬁnite morphism.
+(b) Suppose X is a locally Noetherian integral scheme. Show that if X is normal,
+then the normalization in a ﬁnite separable ﬁeld extension is a ﬁnite morphism.
+Show that if X is an integral ﬁnite type k-scheme, then the normalization in a ﬁnite
+extension of ﬁelds is a ﬁnite morphism.
+In particular, once we deﬁne “variety”
+(Deﬁnition 10.1.7), you will see that this implies that the normalization of a variety
+(including in a ﬁnite ﬁeld extension) is a variety.
+9.7.N. EXERCISE.
+Show that if X is an integral ﬁnite type k-scheme, then the nor-
+malization morphism is birational. (Hint: Proposition 6.5.7; or solve Exercise 9.7.O
+ﬁrst.)
+9.7.O. EXERCISE. Suppose that X is an integral ﬁnite type k-scheme. Show that the
+normalization map of X is an isomorphism on an open dense subset of X.
+Hint:
+Proposition 6.5.5.
+9.7.P. EXERCISE.
+Suppose ρ: Z →X is a ﬁnite birational morphism from an
+irreducible variety to an irreducible normal variety. Show that ρ extends to an
+isomorphism.
+9.7.5. ⋆⋆Sketch of proof of ﬁniteness of integral closure, Theorem 9.7.3.
+Here is a
+sketch to show the structure of the argument. It uses commutative algebra ideas
+from Chapter 11, so you should only glance at this to see that nothing fancy is
+going on. Part (a): reduce to the case where L/K is Galois, with group {σ1, . . . , σn}.
+Choose b1, . . . , bn ∈B forming a K-vector space basis of L. Let M be the matrix
+(familiar from Galois theory) with ijth entry σibj, and let d = det M. Show that
+the entries of M lie in B, and that d2 ∈K (as d2 is Galois-ﬁxed). Show that d ̸= 0
+using linear independence of characters. Then complete the proof by showing
+that B ⊂d−2(Ab1 + · · · + Abn) (submodules of ﬁnitely generated modules over
+Noetherian rings are also Noetherian, Exercise 3.6.X) as follows. Suppose b ∈B,
+and write b = , cibi (ci ∈K). If c is the column vector with entries ci, show
+that the ith entry of the column vector Mc is σib ∈B. Multiplying Mc on the
+left by adj M (see the trick of the proof of Lemma 7.2.1), show that dci ∈B. Thus
+d2ci ∈B ∩K = A (as A is integrally closed), as desired.
+For (b), use the Noether Normalization Lemma 11.2.4 to reduce to the case
+A = k[x1, . . . , xn]. Reduce to the case where L is normally closed over K. Let L′ be
+the subextension of L/K so that L/L′ is Galois and L′/K is purely inseparable. Use
+part (a) to reduce to the case L = L′. If L′ ̸= K, then for some q, L′ is generated
+over K by the qth root of a ﬁnite set of rational functions. Reduce to the case L′ =
+k′(x1/q
+1
+, . . . , x1/q
+n
+) where k′/k is a ﬁnite purely inseparable extension. In this case,
+show that B = k′[x1/q
+1
+, . . . , x1/q
+n
+], which is indeed ﬁnite over k[x1, . . . , xn].
+□
+
+
+[[page 278]]

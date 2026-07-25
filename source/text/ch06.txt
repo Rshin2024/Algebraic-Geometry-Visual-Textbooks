@@ -1,0 +1,1333 @@
+# Morphisms of schemes  (pages 177-200)
+
+[[page 177]]
+CHAPTER 6
+Morphisms of schemes
+6.1 Introduction
+We now describe the morphisms between schemes. We will deﬁne some easy-
+to-state properties of morphisms, but leave more subtle properties for later.
+Recall that a scheme is (i) a set, (ii) with a topology, (iii) and a (structure) sheaf
+of rings, and that it is sometimes helpful to think of the deﬁnition as having three
+steps. In the same way, the notion of morphism of schemes X →Y may be deﬁned
+(i) as a map of sets, (ii) that is continuous, and (iii) with some further informa-
+tion involving the sheaves of functions. In the case of afﬁne schemes, we have
+already seen the map as sets (§3.2.9) and later saw that this map is continuous
+(Exercise 3.4.H).
+Here are two motivations for how morphisms should behave. The ﬁrst is alge-
+braic, and the second is geometric.
+6.1.1. Algebraic motivation.
+We will want morphisms of afﬁne schemes Spec A →
+Spec B to be precisely the ring maps B →A. We have already seen that ring maps
+B →A induce maps of topological spaces in the opposite direction (Exercise 3.4.H);
+the main new ingredient will be to see how to add the structure sheaf of functions
+into the mix. Then a morphism of schemes should be something that “on the level
+of afﬁne open sets, looks like this”.
+6.1.2. Geometric motivation.
+Motivated by the theory of differentiable manifolds
+(§3.1.1), which like schemes are ringed spaces, we want morphisms of schemes
+at the very least to be morphisms of ringed spaces; we now motivate what these
+are. (We will formalize this in the next section.) Notice that if π: X →Y is a
+map of differentiable manifolds, then a differentiable function on Y pulls back to
+a differentiable function on X. More precisely, given an open subset U ⊂Y, there
+is a natural map Γ(U, OY) →Γ(π−1(U), OX). This behaves well with respect to
+restriction (restricting a function to a smaller open set and pulling back yields
+the same result as pulling back and then restricting), so in fact we have a map
+of sheaves on Y: OY →π∗OX. Similarly a morphism of schemes π: X →Y should
+induce a map OY →π∗OX. But in fact in the category of differentiable manifolds
+a continuous map π: X →Y is a map of differentiable manifolds precisely when
+differentiable functions on Y pull back to differentiable functions on X (i.e., the
+pullback map from differentiable functions on Y to functions on X in fact lies in the
+subset of differentiable functions, i.e., the continuous map π induces a pullback of
+differential functions, which can be interpreted as a map OY →π∗OX), so this map
+177
+
+
+[[page 178]]
+178
+The Rising Sea: Foundations of Algebraic Geometry
+of sheaves characterizes morphisms in the differentiable category. So we could use
+this as the deﬁnition of morphism in the differentiable category (see Exercise 3.1.A).
+But how do we apply this to the category of schemes? In the category of differ-
+entiable manifolds, a continuous map π: X →Y induces a pullback of (the sheaf of)
+functions, and we can ask when this induces a pullback of differentiable functions.
+However, functions are odder on schemes, and we can’t recover the pullback map
+just from the map of topological spaces. The right patch is to hardwire this into
+the deﬁnition of morphism, i.e., to have a continuous map π: X →Y, along with a
+pullback map π♯: OY →π∗OX. This leads to the deﬁnition of the category of ringed
+spaces.
+One might hope to deﬁne morphisms of schemes as morphisms of ringed
+spaces. This isn’t quite right, as then Motivation 6.1.1 isn’t satisﬁed: as desired,
+to each morphism A →B there is a morphism Spec B →Spec A, but there can be
+additional morphisms of ringed spaces Spec B →Spec A not arising in this way
+(see Exercise 6.2.E). A revised deﬁnition as morphisms of ringed spaces that lo-
+cally look of this form will work, but this is awkward to work with, and we take a
+different approach. However, we will check that our eventual deﬁnition actually
+is equivalent to this (Exercise 6.3.C).
+We begin by formally deﬁning morphisms of ringed spaces.
+6.2 Morphisms of ringed spaces
+6.2.1. Deﬁnition.
+A morphism of ringed spaces π: X →Y is a continuous map
+of topological spaces (which we unfortunately also call π) along with a map OY →
+π∗OX, which we think of as a “pullback map”. By adjointness (§2.7.1), this is the
+same as a map π−1OY →OX. (It can be convenient to package this information as
+in the diagram (2.7.2.1).) There is an obvious notion of composition of morphisms,
+so ringed spaces form a category. Hence we have notion of automorphisms and
+isomorphisms. You can easily verify that an isomorphism of ringed spaces means
+the same thing as it did before (Deﬁnition 4.3.1).
+If U ⊂Y is an open subset, then there is a natural morphism of ringed spaces
+(U, OY|U) →(Y, OY) (which implicitly appeared earlier in Exercise 2.7.G). More
+precisely, if U →Y is an isomorphism of U with an open subset V of Y, and we are
+given an isomorphism (U, OU) ∼= (V, OY|V) (via the isomorphism U ∼= V), then the
+resulting map of ringed spaces is called an open embedding (or open immersion)
+of ringed spaces, and the morphism U →Y is often written U "→Y.
+6.2.A. EXERCISE (MORPHISMS OF RINGED SPACES GLUE).
+Suppose (X, OX) and
+(Y, OY) are ringed spaces, X = ∪iUi is an open cover of X, and we have morphisms
+of ringed spaces πi : Ui →Y that “agree on the overlaps”, i.e., πi|Ui∩Uj = πj|Ui∩Uj.
+Show that there is a unique morphism of ringed spaces π: X →Y such that π|Ui =
+πi. (Exercise 2.2.F essentially showed this for topological spaces.)
+6.2.B. EASY IMPORTANT EXERCISE: O-MODULES PUSH FORWARD.
+Given a mor-
+phism of ringed spaces π: X →Y, show that sheaf pushforward induces a functor
+ModOX →ModOY.
+
+
+[[page 179]]
+November 18, 2017 draft
+179
+6.2.C. EASY IMPORTANT EXERCISE. Given a morphism of ringed spaces π: X →Y
+with π(p) = q, show that there is a map of stalks (OY)q →(OX)p.
+6.2.D. KEY EXERCISE.
+Suppose π♯: B →A is a morphism of rings. Deﬁne a
+morphism of ringed spaces π: Spec A →Spec B as follows. The map of topo-
+logical spaces was given in Exercise 3.4.H. To describe a morphism of sheaves
+OSpec B →π∗OSpec A on Spec B, it sufﬁces to describe a morphism of sheaves on the
+distinguished base of Spec B. On D(g) ⊂Spec B, we deﬁne
+OSpec B(D(g)) →OSpec A(π−1D(g)) = OSpec A(D(π♯g))
+by Bg →Aπ♯g. Verify that this makes sense (e.g., is independent of g), and that
+this describes a morphism of sheaves on the distinguished base. (This is the third
+in a series of exercises. We saw that a morphism of rings induces a map of sets
+in §3.2.9, a map of topological spaces in Exercise 3.4.H, and now a map of ringed
+spaces here.)
+The map of ringed spaces of Key Exercise 6.2.D is really not complicated. Here
+is an example. Consider the ring map C[y] →C[x] given by y (→x2 (see Figure 3.6).
+We are mapping the afﬁne line with coordinate x to the afﬁne line with coordinate
+y. The map is (on closed points) a (→a2. For example, where does [(x −3)] go to?
+Answer: [(y −9)], i.e., 3 (→9. What is the preimage of [(y −4)]? Answer: those
+prime ideals in C[x] containing [(x2 −4)], i.e., [(x−2)] and [(x+2)], so the preimage
+of 4 is indeed ±2. This is just about the map of sets, which is old news (§3.2.9), so
+let’s now think about functions pulling back. What is the pullback of the function
+3/(y −4) on D([(y −4)]) = A1 −{4}? Of course it is 3/(x2 −4) on A1 −{−2, 2}.
+The construction of Key Exercise 6.2.D will soon be an example of morphism
+of schemes! In fact we could make that deﬁnition right now. Before we do, we
+point out (via the next exercise) that not every morphism of ringed spaces between
+afﬁne schemes is of the form of Key Exercise 6.2.D. (In the language of §6.3, this
+morphism of ringed spaces is not a morphism of locally ringed spaces.)
+6.2.E. UNIMPORTANT EXERCISE. Recall (Exercise 3.4.K) that Spec k[y](y) has two
+points, [(0)] and [(y)], where the second point is closed, and the ﬁrst is not. De-
+scribe a map of ringed spaces Spec k(x) →Spec k[y](y) sending the unique point
+of Spec k(x) to the closed point [(y)], where the pullback map on global sections
+sends k to k by the identity, and sends y to x. Show that this map of ringed spaces
+is not of the form described in Key Exercise 6.2.D.
+6.2.2. Tentative Deﬁnition we won’t use (cf. Motivation 6.1.1 in §6.1).
+A mor-
+phism of schemes π: (X, OX) →(Y, OY) is a morphism of ringed spaces that “lo-
+cally looks like” the maps of afﬁne schemes described in Key Exercise 6.2.D. Pre-
+cisely, for each choice of afﬁne open sets Spec A ⊂X, Spec B ⊂Y, such that
+π(Spec A) ⊂Spec B, the induced map of ringed spaces should be of the form
+shown in Key Exercise 6.2.D.
+We would like this deﬁnition to be checkable on an afﬁne cover, and we might
+hope to use the Afﬁne Communication Lemma to develop the theory in this way.
+This works, but it will be more convenient to use a clever trick: in the next section,
+we will use the notion of locally ringed spaces, and then once we have used it, we
+will discard it like yesterday’s garbage.
+
+
+[[page 180]]
+180
+The Rising Sea: Foundations of Algebraic Geometry
+6.3 From locally ringed spaces to morphisms of schemes
+In order to prove that morphisms behave in a way we hope, we will use the
+notion of a locally ringed space. It will not be used later, although it is useful else-
+where in geometry. The notion of locally ringed spaces (and maps between them)
+is inspired by what we know about manifolds (see Exercise 3.1.B). If π: X →Y
+is a morphism of manifolds, with π(p) = q, and f is a function on Y vanishing
+at q, then the pulled back function π♯(f) on X should vanish on p. Put differently:
+germs of functions (at q ∈Y) vanishing at q should pull back to germs of functions
+(at p ∈X) vanishing at p.
+6.3.1. Deﬁnition.
+Recall (Deﬁnition 4.3.6) that a locally ringed space is a ringed
+space (X, OX) such that the stalks OX,p are all local rings. A morphism of locally
+ringed spaces π: X →Y is a morphism of ringed spaces such that the induced map
+of stalks π♯: OY,q →OX,p (Exercise 6.2.C) sends the maximal ideal of the former
+into the maximal ideal of the latter (a “morphism of local rings”). This means
+something rather concrete and intuitive: “if p (→q, and g is a function vanishing
+at q, then it will pull back to a function vanishing at p.” (Side Remark: you would
+also want: “if p (→q, and g is a function not vanishing at q, then it will pull back
+to a function not vanishing at p.” This follows from our deﬁnition — can you see
+why?) Note that locally ringed spaces form a category.
+To summarize: we use the notion of locally ringed space only to deﬁne mor-
+phisms of schemes, and to show that morphisms have reasonable properties. The
+main things you need to remember about locally ringed spaces are (i) that the func-
+tions have values at points, and (ii) that given a map of locally ringed spaces, the
+pullback of where a function vanishes is precisely where the pulled back function
+vanishes.
+6.3.A. EXERCISE.
+Show that morphisms of locally ringed spaces glue (cf. Exer-
+cise 6.2.A). (Hint: your solution to Exercise 6.2.A may work without change.)
+6.3.B. EASY IMPORTANT EXERCISE.
+(a) Show that Spec A is a locally ringed space. (Hint: Exercise 4.3.F.)
+(b) Show that the morphism of ringed spaces π: Spec A →Spec B deﬁned by a
+ring morphism π♯: B →A (Exercise 6.2.D) is a morphism of locally ringed spaces.
+6.3.2. Key Proposition. — If π: Spec A →Spec B is a morphism of locally ringed
+spaces then it is the morphism of locally ringed spaces induced by the map π♯: B =
+Γ(Spec B, OSpec B) →Γ(Spec A, OSpec A) = A as in Exercise 6.3.B(b).
+(Aside: Exercise 4.3.A is a special case of Key Proposition 6.3.2. You should
+look back at your solution to Exercise 4.3.A, and see where you implicitly used
+ideas about locally ringed spaces.)
+Proof. Suppose π: Spec A →Spec B is a morphism of locally ringed spaces. We
+wish to show that it is determined by its map on global sections π♯: B →A. We
+ﬁrst need to check that the map of points is determined by global sections. Now
+a point p of Spec A can be identiﬁed with the prime ideal of global functions van-
+ishing on it. The image point π(p) in Spec B can be interpreted as the unique point
+q of Spec B, where the functions vanishing at q are precisely those that pull back
+
+
+[[page 181]]
+November 18, 2017 draft
+181
+to functions vanishing at p. (Here we use the fact that π is a map of locally ringed
+spaces.) This is precisely the way in which the map of sets Spec A →Spec B in-
+duced by a ring map B →A was deﬁned (§3.2.9).
+Note in particular that if b ∈B, π−1(D(b)) = D(π♯b), again using the hypoth-
+esis that π is a morphism of locally ringed spaces.
+It remains to show that π♯: OSpec B →π∗OSpec A is the morphism of sheaves
+given by Exercise 6.2.D (cf. Exercise 6.3.B(b)). It sufﬁces to check this on the dis-
+tinguished base (Exercise 2.5.C(a)). We now want to check that for any map of
+locally ringed spaces inducing the map of sheaves OSpec B →π∗OSpec A, the map of
+sections on any distinguished open set D(b) ⊂Spec B is determined by the map
+of global sections B →A.
+Consider the commutative diagram
+B
+Γ(Spec B, OSpec B)
+π♯
+Spec B%
+resSpec B,D(b)
+"
+Γ(Spec A, OSpec A)
+resSpec A,D(π♯b)
+"
+A
+Bb
+Γ(D(b), OSpec B)
+π♯
+D(b)% Γ(D(π♯b), OSpec A)
+Aπ♯b = A ⊗B Bb.
+The vertical arrows (restrictions to distinguished open sets) are localizations by
+b, so the lower horizontal map π♯
+D(b) is determined by the upper map (it is just
+localization by b).
+□
+We are ready for our deﬁnition.
+6.3.3. Deﬁnition.
+If X and Y are schemes, then a morphism π: X →Y as locally
+ringed spaces is called a morphism of schemes. We have thus deﬁned the category
+of schemes, which we denote Sch. (We then have notions of isomorphism — just
+the same as before, §4.3.6 — and automorphism. The target Y of π is sometimes
+called the base scheme or the base, when we are interpreting π as a “family of
+schemes parametrized by Y” — this may become clearer once we have deﬁned the
+ﬁbers of morphisms in §9.3.2.)
+The deﬁnition in terms of locally ringed spaces easily implies Tentative Deﬁ-
+nition 6.2.2:
+6.3.C. IMPORTANT EXERCISE.
+Show that a morphism of schemes π: X →Y is
+a morphism of ringed spaces that looks locally like morphisms of afﬁne schemes.
+Precisely, if Spec A is an afﬁne open subset of X and Spec B is an afﬁne open subset
+of Y, and π(Spec A) ⊂Spec B, then the induced morphism of ringed spaces is a
+morphism of afﬁne schemes. (In case it helps, note: if W ⊂X and Y ⊂Z are both
+open embeddings of ringed spaces, then any morphism of ringed spaces X →Y
+induces a morphism of ringed spaces W →Z, by composition W →X →Y →Z.)
+Show that it sufﬁces to check on a set (Spec Ai, Spec Bi) where the Spec Ai form
+an open cover of X and the Spec Bi form an open cover of Y.
+In practice, we will use the afﬁne cover interpretation, and forget completely
+about locally ringed spaces. In particular, put imprecisely, the category of afﬁne
+schemes is the category of rings with the arrows reversed. More precisely:
+
+
+[[page 182]]
+182
+The Rising Sea: Foundations of Algebraic Geometry
+6.3.D. EXERCISE.
+Show that the category of rings and the opposite category of
+afﬁne schemes are equivalent (see §1.2.21 to read about equivalence of categories).
+In particular: there can be many different maps from one point to another! For
+example, here are two different maps from the point Spec C to the point Spec C: the
+identity (corresponding to the identity C →C), and complex conjugation. (There
+are even more such maps!)
+It is clear (from the corresponding facts about locally ringed spaces) that mor-
+phisms glue (Exercise 6.3.A), and the composition of two morphisms is a mor-
+phism. Isomorphisms in this category are precisely what we deﬁned them to be
+earlier (§4.3.6).
+6.3.E. ENLIGHTENING EXERCISE. (This exercise can give you some practice with
+understanding morphisms of schemes by cutting up into afﬁne open sets.) Make
+sense of the following sentence: “An+1
+k
+\ {⃗0} →Pn
+k given by
+(x0, x1, . . . , xn) (→[x0, x1, . . . , xn]
+is a morphism of schemes.” Caution: you can’t just say where points go; you have
+to say where functions go. So you may have to divide these up into afﬁnes, and
+describe the maps, and check that they glue. (Can you generalize to the case where
+k is replaced by a general ring B? See Exercise 6.3.M for an answer.)
+6.3.4. Morphisms to afﬁne schemes.
+The following result shows that it is easy to describe morphisms to an afﬁne
+scheme without working hard to cover the source with afﬁne open sets.
+6.3.F. ESSENTIAL EXERCISE.
+Show that morphisms X →Spec A are in natural
+bijection with ring morphisms A →Γ(X, OX). Hint: Show that this is true when X
+is afﬁne. Use the fact that morphisms glue, Exercise 6.3.A. (This is even true in the
+category of locally ringed spaces. You are free to prove it in this generality, but it
+is easier in the category of schemes.)
+In particular, there is a canonical morphism from a scheme to Spec of its ring of
+global sections. (Warning: Even if X is a ﬁnite type k-scheme, the ring of global sec-
+tions might be nasty! In particular, it might not be ﬁnitely generated, see 19.11.13.)
+The canonical morphism X →Spec Γ(X, OX) is an isomorphism if and only if X is
+afﬁne (i.e., isomorphic to Spec A for some ring A), and in this case it is the isomor-
+phism hinted at in Remark 4.3.2.
+6.3.G. EASY EXERCISE.
+Show that this deﬁnition of A-scheme given in §6.3.7
+agrees with the earlier deﬁnition of §5.3.6.
+6.3.H. EASY EXERCISE.
+If S• is a ﬁnitely generated graded A-algebra, describe a
+natural “structure morphism” Proj S• →Spec A.
+6.3.I. EASY EXERCISE.
+Show that Spec Z is the ﬁnal object in the category of
+schemes. In other words, if X is any scheme, there exists a unique morphism
+to Spec Z. (Hence the category of schemes is isomorphic to the category of Z-
+schemes.) If k is a ﬁeld, show that Spec k is the ﬁnal object in the category of
+k-schemes.
+
+
+[[page 183]]
+November 18, 2017 draft
+183
+6.3.5. Remark. From Essential Exercise 6.3.F, it is one small step to show that some
+products of schemes exist: if A and B are rings, then Spec A × Spec B = Spec(A ⊗Z
+B); and if A and B are C-algebras, then Spec A ×Spec C Spec B = Spec(A ⊗C B). But
+we are in no hurry, so we wait until Exercise 9.1.B to discuss this properly.
+6.3.6. ⋆⋆Side fact for experts: Γ and Spec are adjoints.
+We have a contravariant
+functor Spec from rings to locally ringed spaces, and a contravariant functor Γ
+from locally ringed spaces to rings. In fact (Γ, Spec) is an adjoint pair! (Caution:
+we have only discussed adjoints for covariant functors; if you care, you will have
+to ﬁgure out how to deﬁne adjoints for contravariant functors.) Thus we could
+have deﬁned Spec by requiring it to be right-adjoint to Γ. (Fun but irrelevant side
+question: if you used ringed spaces rather than locally ringed spaces, Γ again has
+a right adjoint. What is it?)
+Our ability to easily describe morphisms to afﬁne schemes will allow us to
+revisit our earlier discussions of schemes over a given ﬁeld or ring (§5.3.6).
+6.3.7. The category of complex schemes (or more generally the category of k-
+schemes where k is a ﬁeld, or more generally the category of A-schemes where
+A is a ring, or more generally the category of S-schemes where S is a scheme).
+The category of S-schemes SchS (where S is a scheme) is deﬁned as follows. The
+objects (S-schemes) are morphisms of the form
+X
+"
+S
+(The morphism to S is called the structure morphism. A motivation for this termi-
+nology is the fact that if S = Spec A, the structure morphism gives the functions
+on each open set of X the structure of an A-algebra, cf. §5.3.6.) The morphisms in
+the category of S-schemes are deﬁned to be commutative diagrams
+X
+"
+% Y
+"
+S
+=
+% S
+which is more conveniently written as a commutative diagram
+X
+%
+8❅
+❅
+❅
+❅
+❅
+❅
+❅
+Y
+5⑧⑧⑧⑧⑧⑧⑧
+S.
+When there is no confusion (if the base scheme is clear), simply the top row of
+the diagram is given. In the case where S = Spec A, where A is a ring, we get
+the notion of an A-scheme, which is the same as the same deﬁnition as in §5.3.6
+(Exercise 6.3.G), but in a more satisfactory form. For example, complex geometers
+may consider the category of C-schemes.
+6.3.8. Morphisms from (some) afﬁne schemes.
+
+
+[[page 184]]
+184
+The Rising Sea: Foundations of Algebraic Geometry
+Morphisms from afﬁne schemes are not quite as simple as morphisms to afﬁne
+schemes, but some cases are worth pointing out.
+6.3.J. EXERCISE.
+(a) Suppose p is a point of a scheme X. Describe a canonical (choice-free) morphism
+Spec OX,p →X. (Hint: do this for afﬁne X ﬁrst. But then for general X be sure to
+show that your morphism is independent of choice.)
+(b) Deﬁne a canonical morphism Spec κ(p) →X. (This is often written p →X; one
+gives p the obvious interpretation as a scheme, Spec κ(p).)
+6.3.K. EXERCISE (MORPHISMS FROM Spec OF A LOCAL RING TO X).
+Suppose
+X is a scheme, and (A, m) is a local ring. Suppose we have a scheme morphism
+π: Spec A →X sending [m] to p. Show that any open set containing p contains the
+image of π. Show that there is a bijection between Mor(Spec A, X) and
+{p ∈X, local homomorphisms OX,p →A}.
+(Possible hint: Exercise 6.3.J(a).)
+These exercises lead us to the notion of ﬁeld-valued points, and more generally
+ring-valued points, and more generally still, scheme-valued points.
+6.3.9. Deﬁnition: The functor of points, and scheme-valued points (and ring-
+valued points, and ﬁeld-valued points) of a scheme.
+If Z is a scheme, then
+Z-valued points of a scheme X, denoted X(Z), are deﬁned to be maps Z →X. If A
+is a ring, then A-valued points of a scheme X, denoted X(A), are deﬁned to be the
+(Spec A)-valued points of the scheme. (The most common case of this is when A
+is a ﬁeld.)
+If you are working over a base scheme B — for example, complex algebraic
+geometers will consider only schemes and morphisms over B = Spec C — then in
+the above deﬁnition, there is an implicit structure map Z →B (or Spec A →B in
+the case of X(A)). For example, for a complex geometer, if X is a scheme over C,
+the C(t)-valued points of X correspond to commutative diagrams of the form
+Spec C(t)
+%
+ξ
+#❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+❑
+X
+π
+C③③③③③③③③③
+Spec C
+where π: X →Spec C is the structure map for X, and ξ corresponds to the obvious
+inclusion of rings C →C(t). (Warning: a k-valued point of a k-scheme X is some-
+times called a “rational point” of X, which is dangerous, as for most of the world,
+“rational” refers to Q. We will use the safer phrase “k-valued point” of X.)
+The terminology “Z-valued point” (and A-valued point) is unfortunate, be-
+cause we earlier deﬁned the notion of points of a scheme, and Z-valued points
+(and A-valued points) are not (necessarily) points!
+But these usages are well-
+established in the literature. (Look in the index under “point” to see even more
+inconsistent use of adjectives that modify this word.)
+6.3.L. EXERCISE.
+(a) (easy) Show that a morphism of schemes X →Y induces a map of Z-valued
+points X(Z) →Y(Z).
+
+
+[[page 185]]
+November 18, 2017 draft
+185
+(b) Note that morphisms of schemes X →Y are not determined by their “underly-
+ing” map of points. (What is an example?) Show that they are determined by their
+induced maps of Z-valued points, as Z varies over all schemes. (Hint: pick Z = X.
+In the course of doing this exercise, you will largely prove Yoneda’s Lemma in the
+guise of Exercise 9.1.C.)
+6.3.10. Furthermore, we will see that “products of Z-valued points” behave as you
+might hope (§9.1.3). A related reason this language is suggestive: the notation X(Z)
+suggests the interpretation of X as a (contravariant) functor hX from schemes to
+sets — the functor of (scheme-valued) points of the scheme X (cf. Example 1.2.20).
+Here is a low-brow reason A-valued points are a useful notion: the A-valued
+points of an afﬁne scheme Spec Z[x1, . . . , xn]/(f1, . . . , fr) (where fi ∈Z[x1, . . . , xn] are
+relations) are precisely the solutions to the equations
+f1(x1, . . . , xn) = · · · = fr(x1, . . . , xn) = 0
+in the ring A. For example, the rational solutions to x2 + y2 = 16 are precisely the
+Q-valued points of Spec Z[x, y]/(x2 + y2 −16). The integral solutions are precisely
+the Z-valued points. So A-valued points of an afﬁne scheme (ﬁnite type over Z)
+can be interpreted simply. In the special case where A is local, A-valued points of
+a general scheme have a good interpretation too:
+On the other hand, Z-valued points of projective space can be subtle. There
+are some maps we can write down easily, as shown by applying the next exercise
+in the case X = Spec A, where A is a B-algebra.
+6.3.M. EASY (BUT SURPRISINGLY ENLIGHTENING) EXERCISE (CF. EXERCISE 6.3.E).
+(a) Suppose B is a ring. If X is a B-scheme, and f0, ..., fn are n + 1 functions
+on X with no common zeros, then show that [f0, . . . , fn] gives a morphism of B-
+schemes X →Pn
+B.
+(b) Suppose g is a nowhere vanishing function on X, and fi are as in part (a). Show
+that the morphisms [f0, . . . , fn] and [gf0, . . . , gfn] to Pn
+B are the same.
+6.3.11. Example (Exercise 6.3.E revisited).
+Consider the n + 1 functions x0, ..., xn
+on An+1 (otherwise known as n + 1 sections of the trivial bundle). They have no
+common zeros on An+1 −0. Hence they determine a morphism An+1 −0 →Pn.
+6.3.12. You might hope that Exercise 6.3.M(a) gives all morphisms to projective
+space (over B). But this isn’t the case. Indeed, even the identity morphism X =
+P1
+k →P1
+k isn’t of this form, as the source P1 has no nonconstant global functions
+with which to build this map. (There are similar examples with an afﬁne source.)
+However, there is a correct generalization (characterizing all maps from schemes
+to projective schemes) in Theorem 16.4.1. This result roughly states that this works,
+so long as the fi are not quite functions, but sections of a line bundle. Our desire
+to understand maps to projective schemes in a clean way will be one important
+motivation for understanding line bundles.
+We will see more ways to describe maps to projective space in the next sec-
+tion. A different description directly generalizing Exercise 6.3.M(a) will be given
+in Exercise 15.3.F, which will turn out (in Theorem 16.4.1) to be a “universal” de-
+scription.
+
+
+[[page 186]]
+186
+The Rising Sea: Foundations of Algebraic Geometry
+Incidentally, before Grothendieck, it was considered a real problem to ﬁgure
+out the right way to interpret points of projective space with “coordinates” in a
+ring. These difﬁculties were due to a lack of functorial reasoning. And the clues
+to the right answer already existed (the same problems arise for maps from a man-
+ifold to RPn) — if you ask such a geometric question (for projective space is geo-
+metric), the answer is necessarily geometric, not purely algebraic!
+6.3.13. Visualizing schemes III: picturing maps of schemes when nilpotents are present.
+You now know how to visualize the points of schemes (§3.3), and nilpotents (§4.2
+and §5.5). The following imprecise exercise will give you some sense of how to vi-
+sualize maps of schemes when nilpotents are involved. Suppose a ∈C. Consider
+the map of rings C[x] →C[ϵ]/ϵ2 given by x (→aϵ. Recall that Spec C[ϵ]/(ϵ2) may
+be pictured as a point with a tangent vector (§4.2). How would you picture this
+map if a ̸= 0? How does your picture change if a = 0? (The tangent vector should
+be “crushed” in this case.)
+Exercise 12.1.I will extend this considerably. You may enjoy reading its state-
+ment now.
+6.3.N. ⋆⋆EXERCISE FOR THOSE WITH APPROPRIATE BACKGROUND: THE ANALYTI-
+FICATION FUNCTOR. Recall the analytiﬁcation construction of Exercise 5.3.G. For
+each morphism of reduced ﬁnite type C-schemes π: X →Y (over C), deﬁne a mor-
+phism of complex analytic prevarieties πan : Xan →Yan (the analytiﬁcation of
+π). Show that analytiﬁcation gives a functor from the category of reduced ﬁnite
+type C-schemes to the category of complex analytic prevarieties. (Remark: Two
+nonisomorphic varieties can have isomorphic analytiﬁcations. For example, Serre
+described two different algebraic structures on the complex manifold C∗× C∗, see
+[Ha2, p. 232] and [MO68421]; one is “the obvious one”, and the other is a P1-
+bundle over an elliptic curve, with a section removed. For an example of a smooth
+complex surface with inﬁnitely many algebraic structures, see §19.11.3. On the
+other hand, a compact complex variety can have only one algebraic structure (see
+[Se3, §19]).)
+6.4 Maps of graded rings and maps of projective schemes
+As maps of rings correspond to maps of afﬁne schemes in the opposite direc-
+tion, maps of graded rings (over a base ring A) sometimes give maps of projective
+schemes in the opposite direction. This is an imperfect generalization: not every
+map of graded rings gives a map of projective schemes (§6.4.2); not every map
+of projective schemes comes from a map of graded rings (§19.11.9); and different
+maps of graded rings can yield the same map of schemes (Exercise 6.4.C).
+You may ﬁnd it helpful to think through Examples 6.4.1 and 6.4.2 while work-
+ing through the following exercise.
+6.4.A. ESSENTIAL EXERCISE. Suppose that φ: S•
+% R• is a morphism of (Z≥0-
+)graded rings. (By map of graded rings, we mean a map of rings that preserves
+the grading as a map of “graded semigroups” (or “graded monoids”). In other
+words, there is a d > 0 such that Sn maps to Rdn for all n.) Show that this induces
+
+
+[[page 187]]
+November 18, 2017 draft
+187
+a morphism of schemes (Proj R•) \ V(φ(S+)) →Proj S•. (Hint: Suppose f is a
+homogeneous element of S+. Deﬁne a map D(φ(f)) →D(f). Show that they glue
+together (as f runs over all homogeneous elements of S+). Show that this deﬁnes
+a map from all of Proj R• \ V(φ(S+)).) In particular, if
+(6.4.0.1)
+V(φ(S+)) = ∅,
+then we have a morphism Proj R• →Proj S•. From your solution, it will be clear
+that if φ is furthermore a morphism of A-algebras, then the induced morphism
+Proj R• \ V(φ(S•)) →Proj S• is a morphism of A-schemes.
+6.4.1. Example.
+Let’s see Exercise 6.4.A in action. We will scheme-theoretically
+interpret the map of complex projective manifolds CP1 to CP2 given by
+CP1
+% CP2
+[s, t] ✤
+% [s20, s9t11, t20]
+Notice ﬁrst that this is well-deﬁned: [λs, λt] is sent to the same point of CP2 as
+[s, t]. The reason for it to be well-deﬁned is that the three polynomials s20, s9t11,
+and t20 are all homogeneous of degree 20.
+Algebraically, this corresponds to a map of graded rings in the opposite direc-
+tion
+C[x, y, z] →C[s, t]
+given by x (→s20, y (→s9t11, z (→t20. You should interpret this in light of your
+solution to Exercise 6.4.A, and compare this to the afﬁne example of §3.2.10.
+6.4.2. Example.
+Notice that there is no map of complex manifolds CP2 →CP1
+given by [x, y, z] (→[x, y], because the map is not deﬁned when x = y = 0. This
+corresponds to the fact that the map of graded rings C[s, t] →C[x, y, z] given by
+s (→x and t (→y, doesn’t satisfy hypothesis (6.4.0.1).
+6.4.B. EXERCISE. Show that if φ: S• →R• satisﬁes
+&
+(φ(S+)) = R+, then hypoth-
+esis (6.4.0.1) is satisﬁed. (Hint: Exercise 4.5.I.) This algebraic formulation of the
+more geometric hypothesis can sometimes be easier to verify.
+6.4.C. UNIMPORTANT EXERCISE.
+This exercise shows that different maps of
+graded rings can give the same map of schemes. Let R• = k[x, y, z]/(xz, yz, z2)
+and S• = k[a, b, c]/(ac, bc, c2), where every variable has degree 1. Show that
+Proj R• ∼= Proj S• ∼= P1
+k. Show that the maps S• →R• given by (a, b, c) (→(x, y, z)
+and (a, b, c) (→(x, y, 0) give the same (iso)morphism Proj R• →Proj S•. (The real
+reason is that all of these constructions are insensitive to what happens in a ﬁnite
+number of degrees. This will be made precise in a number of ways later, most
+immediately in Exercise 6.4.F.)
+6.4.3. Unimportant remark.
+Exercise 16.4.H shows that not every morphism of
+schemes Proj R• →Proj S• comes from a map of graded rings S• →R•, even in
+quite reasonable circumstances.
+6.4.4. Veronese subrings.
+
+
+[[page 188]]
+188
+The Rising Sea: Foundations of Algebraic Geometry
+Here is a useful construction. Suppose S• is a ﬁnitely generated graded ring.
+Deﬁne the nth Veronese subring of S• by Sn• = ⊕∞
+j=0Snj. (The “old degree” n is
+“new degree” 1.)
+6.4.D. EXERCISE. Show that the map of graded rings Sn• "→S• induces an isomor-
+phism Proj S• →Proj Sn•. (Hint: if f ∈S+ is homogeneous of degree divisible by n,
+identify D(f) on Proj S• with D(f) on Proj Sn•. Why do such distinguished open
+sets cover Proj S•?)
+6.4.E. EXERCISE. If S• is generated in degree 1, show that Sn• is also generated in
+degree 1. (You may want to consider the case of the polynomial ring ﬁrst.)
+6.4.F. EXERCISE.
+Show that if R• and S• are the same ﬁnitely generated graded
+rings except in a ﬁnite number of nonzero degrees (make this precise!), then Proj R• ∼=
+Proj S•.
+6.4.G. EXERCISE. Suppose S• is generated over S0 by f1, ..., fn. Find a d such that
+Sd• is ﬁnitely generated in “new” degree 1 (= “old” degree d). (This is surprisingly
+tricky, so here is a hint. Suppose there are generators x1, ..., xn of degrees d1, ...,
+dn respectively. Show that any monomial xa1
+1 · · · xan
+n
+of degree at least nd1 . . . dn
+has ai ≥("
+j dj)/di for some i. Show that the (nd1 . . . dn)th Veronese subring is
+generated by elements in “new” degree 1.)
+Exercise 6.4.G, in combination with Exercise 6.4.D, shows that there is little
+harm in assuming that ﬁnitely generated graded rings are generated in degree 1,
+as after a regrading (or more precisely, keeping only terms of degree a multiple of
+d, then dividing the degree by d), this is indeed the case. This is handy, as it means
+that, using Exercise 6.4.D, we can assume that any ﬁnitely generated graded ring
+is generated in degree 1. Exercise 8.2.G will later imply as a consequence that we
+can embed every Proj in some projective space.
+6.4.H. LESS IMPORTANT EXERCISE. Suppose S• is a ﬁnitely generated ring. Show
+that Sn• is a ﬁnitely generated graded ring. (Possible approach: use the previous
+exercise, or something similar, to show there is some N such that SnN• is generated
+in degree 1, so the graded ring SnN• is ﬁnitely generated. Then show that for each
+0 < j < N, SnN•+nj is a ﬁnitely generated module over SnN•.)
+6.5 Rational maps from reduced schemes
+Informally speaking, a “rational map” is “a morphism deﬁned almost every-
+where”, much as a rational function (Deﬁnition 5.5.6) is a name for a function
+deﬁned almost everywhere. We will later see that in good situations, just as with
+rational functions, where a rational map is deﬁned, it is uniquely deﬁned (the
+Reduced-to-Separated Theorem 10.2.2), and has a largest “domain of deﬁnition” (§10.2.3).
+For this section only, we assume X to be reduced. A key example will be irreducible
+varieties (§6.5.6), and the language of rational maps is most often used in this case.
+6.5.1. Deﬁnition. A rational map π from X to Y, denoted π: X ""# Y, is a morphism
+on a dense open set, with the equivalence relation (α: U →Y) ∼(β: V →Y) if
+
+
+[[page 189]]
+November 18, 2017 draft
+189
+there is a dense open set Z ⊂U∩V such that α|Z = β|Z. (In §10.2.3, we will improve
+this to: if α|U∩V = β|U∩V in good circumstances — when Y is separated.) People
+often use the word “map” for “morphism”, which is quite reasonable, except that a
+rational map need not be a map. So to avoid confusion, when one means “rational
+map”, one should never just say “map”.
+We will also discuss rational maps of S-schemes for a scheme S. The deﬁnition
+is the same, except now X and Y are S-schemes, and α: U →Y is a morphism of
+S-schemes.
+6.5.2. ⋆Rational maps more generally. Just as with rational functions, Deﬁnition 6.5.1
+can be extended to where X is not reduced, as is (using the same name, “rational
+map”), or in a version that imposes some control over what happens over the
+nonreduced locus (pseudo-morphisms, [Stacks, tag 01RX]). We will see in §10.2 that
+rational maps from reduced schemes to separated schemes behave particularly
+well, which is why they are usually considered in this context. The reason for
+the deﬁnition of pseudo-morphisms is to extend these results to when X is nonre-
+duced. We will not use the notion of pseudo-morphism.
+6.5.3. An obvious example of a rational map is a morphism. Another important
+example is the projection Pn
+A ""# Pn−1
+A
+given by [x0, · · · , xn] (→[x0, · · · , xn−1].
+(How precisely is this a rational map in the sense of Deﬁnition 6.5.1? What is its
+domain of deﬁnition?)
+A rational map π: X ""# Y is dominant (or in some sources, dominating) if
+for some (and hence every) representative U →Y, the image is dense in Y. A
+morphism is a dominant morphism (or dominating morphism) if it is dominant as
+a rational map.
+6.5.A. EXERCISE.
+Show that a rational map π: X ""# Y of irreducible schemes is
+dominant if and only if π sends the generic point of X to the generic point of Y.
+A little thought will convince you that you can compose (in a well-deﬁned
+way) a dominant map π: X ""# Y from an irreducible scheme X to an irreducible
+scheme Y with a rational map ρ: Y ""# Z. Furthermore, the composition ρ ◦π
+will be dominant if ρ is dominant. Integral schemes and dominant rational maps
+between them form a category which is geometrically interesting.
+6.5.B. EASY EXERCISE.
+Show that dominant rational maps of integral schemes
+give morphisms of function ﬁelds in the opposite direction.
+In “suitably classical situations” (integral ﬁnite type k-schemes — and in par-
+ticular, irreducible varieties, to be deﬁned in §10.1.7) — this is reversible: dominant
+rational maps correspond to inclusions of function ﬁelds in the opposite direction.
+We make this precise in §6.5.6 below. But it is not true that morphisms of function
+ﬁelds always give dominant rational maps, or even rational maps. For example,
+Spec k[x] and Spec k(x) have the same function ﬁeld k(x), but there is no corre-
+sponding rational map Spec k[x] ""# Spec k(x) of k-schemes. Reason: such a ra-
+tional map would correspond to a morphism from an open subset U of Spec k[x],
+say Spec k[x, 1/f(x)], to Spec k(x). But there is no map of rings k(x) →k[x, 1/f(x)]
+(sending k identically to k and x to x) for any one f(x).
+
+
+[[page 190]]
+190
+The Rising Sea: Foundations of Algebraic Geometry
+(If you want more evidence that the topologically-deﬁned notion of domi-
+nance is simultaneously algebraic, you can show that if φ: A →B is a ring mor-
+phism, then the corresponding morphism Spec B →Spec A is dominant if and
+only if φ has kernel contained in the nilradical of A.)
+6.5.4. Deﬁnition. A rational map π: X ""# Y is said to be birational if it is dominant,
+and there is another rational map (a “rational inverse”) ψ that is also dominant,
+such that π ◦ψ is (in the same equivalence class as) the identity on Y, and ψ ◦
+π is (in the same equivalence class as) the identity on X. This is the notion of
+isomorphism in the category of integral schemes and dominant rational maps. (We
+note in passing that in the differentiable category, this is a useless notion — any
+connected differentiable manifolds of dimension d have isomorphic dense open
+sets. To show this, use the fact that every smooth manifold admits a triangulation,
+see [Wh, p. 124-135].) A morphism is birational if it is birational as a rational map.
+(Note that the “inverse” to a birational morphism may be only a rational map, not
+a morphism.)
+We say X and Y are birational (to each other) if there exists a birational map
+X ""# Y. If X and Y are irreducible, then birational maps induce isomorphisms
+of function ﬁelds. The fact that maps of function ﬁelds correspond to rational
+maps in the opposite direction for integral ﬁnite type k-schemes, to be proved in
+Proposition 6.5.7, shows that a map between integral ﬁnite type k-schemes that
+induces an isomorphism of function ﬁelds is birational. An integral ﬁnite type
+k-scheme is said to be rational if it is birational to An
+k for some n.
+6.5.5. Proposition. — Suppose X and Y are reduced schemes. Then X and Y are bira-
+tional if and only if there is a dense open subscheme U of X and a dense open subscheme V
+of Y such that U ∼= V.
+Proposition 6.5.5 tells you how to think of birational maps. Just as a rational
+map is a “mostly deﬁned function”, two birational reduced schemes are “mostly
+isomorphic”. For example, a reduced ﬁnite type k-scheme (such as a reduced
+afﬁne variety over k) is rational if it has a dense open subscheme isomorphic to
+an open subscheme of An
+k.
+Proof. The “if” direction is trivial, so we prove the “only if” direction.
+Step 1. Because X and Y are birational, we can ﬁnd some dense open sub-
+schemes X1 ⊂X and Y1 ⊂Y, along with F: X1 →Y and G: Y1 →X whose com-
+position in either order is the identity morphism on some dense open subscheme
+where it makes sense. Replace X1 and Y1 by those dense open subschemes.
+We have thus found dense open subschemes X1 ⊂X and Y1 ⊂Y, along with
+morphisms F: X1 →Y and G: Y1 →X, whose composition in either order is the
+identity on the open subset where it is deﬁned. (More precisely, if X2 = F−1(Y1),
+and Y2 = G−1(X1), then G ◦F|X2 = idX2, and F ◦G|Y2 = idY2.)
+Step 2. For n > 1, inductively deﬁne Xn+1 = F−1(Yn) and Yn+1 = G−1(Xn).
+Informally, Xn is the (dense) open subset of points of X that can be mapped n
+times by F and G alternately, and analogously for Yn. Deﬁne X∞= ∩n≥1Xn, and
+Y∞= ∩n≥1Yn. Then X∞= X2, as G ◦F is the identity on X2 (so any point of
+X2 can be acted on by F and G alternately any number of times), and similarly
+Y∞= Y2. Thus F and G deﬁne maps between X2 and Y2, and these are inverse
+maps by assumption.
+□
+
+
+[[page 191]]
+November 18, 2017 draft
+191
+6.5.6. Rational maps of irreducible varieties.
+6.5.7. Proposition. — Suppose X is an integral k-scheme and Y is an integral ﬁnite type
+k-scheme, and we are given an extension of function ﬁelds φ♯: K(Y) "→K(X) preserving
+k. Then there exists a dominant rational map of k-schemes φ: X ""# Y inducing φ♯.
+Proof. By replacing Y with an open subset, we may assume that Y is afﬁne, say
+Spec B, where B is generated over k by ﬁnitely many elements y1, ..., yn. Since
+we only need to deﬁne φ on an open subset of X, we may similarly assume that
+X = Spec A is afﬁne. Then φ♯gives an inclusion φ♯: B "→K(A). Write φ♯(yi) as
+fi/gi (fi, gi ∈A), and let g := " gi. Then φ♯further induces an inclusion B "→Ag.
+Therefore φ: Spec Ag →Spec B induces φ♯. The morphism φ is dominant because
+the inverse image of the zero ideal under the inclusion B "→Ag is the zero ideal,
+so φ takes the generic point of X to the generic point of Y.
+□
+6.5.C. EXERCISE.
+Let K be a ﬁnitely generated ﬁeld extension of k. (Recall that a
+ﬁeld extension K over k is ﬁnitely generated if there is a ﬁnite “generating set” x1,
+..., xn in K such that every element of K can be written as a rational function in x1,
+..., xn with coefﬁcients in k.) Show that there exists an irreducible afﬁne k-variety
+with function ﬁeld K. (Hint: Consider the map k[t1, . . . , tn] →K given by ti (→xi,
+and show that the kernel is a prime ideal p, and that k[t1, . . . , tn]/p has fraction
+ﬁeld K. Interpreted geometrically: consider the map Spec K →Spec k[t1, . . . , tn]
+given by the ring map ti (→xi, and take the closure of the one-point image.)
+6.5.D. EXERCISE. Describe equivalences of categories among the following.
+(a) the category with objects “integral k-varieties”, and morphisms “domi-
+nant rational maps deﬁned over k”;
+(b) the category with objects “integral afﬁne k-varieties”, and morphisms “dom-
+inant rational maps deﬁned over k”; and
+(c) the opposite (“arrows-reversed”) category with objects “ﬁnitely gener-
+ated ﬁeld extensions of k”, and morphisms “inclusions extending the
+identity on k”.
+In particular, an integral afﬁne k-variety X is rational if its function ﬁeld K(X)
+is a purely transcendental extension of k, i.e., K(X) ∼= k(x1, . . . , xn) for some n.
+(This needs to be said more precisely: the map k "→K(X) induced by X →Spec k
+should agree with the “obvious” map k "→k(x1, . . . , xn) under this isomorphism.)
+6.5.8. More examples of rational maps.
+A recurring theme in these examples is that domains of deﬁnition of rational
+maps to projective schemes extend over regular codimension one points. We will
+make this precise in the Curve-to-Projective Extension Theorem 16.5.1, when we
+discuss curves.
+The ﬁrst example is the classical formula for Pythagorean triples. Suppose you
+are looking for rational points on the circle C given by x2+y2 = 1 (Figure 6.1). One
+rational point is p = (1, 0). If q is another rational point, then pq is a line of rational
+(non-inﬁnite) slope. This gives a rational map from the conic C (now interpreted
+as Spec Q[x, y]/(x2 +y2 −1)) to A1
+Q, given by (x, y) (→y/(x−1). (Something subtle
+just happened: we were talking about Q-points on a circle, and ended up with a
+
+
+[[page 192]]
+192
+The Rising Sea: Foundations of Algebraic Geometry
+slope m
+x
+y
+p
+q
+C
+FIGURE 6.1. Finding primitive Pythagorean triples using geometry
+rational map of schemes.) Conversely, given a line of slope m through p, where m
+is rational, we can recover q by solving the equations y = m(x −1), x2 + y2 = 1.
+We substitute the ﬁrst equation into the second, to get a quadratic equation in x.
+We know that we will have a solution x = 1 (because the line meets the circle at
+(x, y) = (1, 0)), so we expect to be able to factor this out, and ﬁnd the other factor.
+This indeed works:
+x2 + (m(x −1))2
+=
+1
+=⇒
+(m2 + 1)x2 + (−2m2)x + (m2 −1)
+=
+0
+=⇒
+(x −1)((m2 + 1)x −(m2 −1))
+=
+0
+The other solution is x = (m2 −1)/(m2 +1), which gives y = −2m/(m2 +1). Thus
+we get a birational map between the conic C and A1 with coordinate m, given by
+f: (x, y) (→y/(x −1) (which is deﬁned for x ̸= 1), and with inverse rational map
+given by m (→((m2 −1)/(m2 + 1), −2m/(m2 + 1)) (which is deﬁned away from
+m2 + 1 = 0).
+We can extend this to a rational map C ""# P1
+Q via the “inclusion” A1
+Q →P1
+Q
+(which we later call an open embedding). Then f is given by (x, y) (→[y, x−1]. We
+then have an interesting question: what is the domain of deﬁnition of f? It appears
+to be deﬁned everywhere except for where y = x −1 = 0, i.e., everywhere but p.
+But in fact it can be extended over p! Note that (x, y) (→[x + 1, −y] (where (x, y) ̸=
+(−1, 0)) agrees with f on their common domains of deﬁnition, as [x + 1, −y] =
+[y, x −1]. Hence this rational map can be extended farther than we at ﬁrst thought.
+This will be a special case of the Curve-to-Projective Extension Theorem 16.5.1.
+6.5.E. EXERCISE.
+Use the above to ﬁnd a “formula” yielding all Pythagorean
+triples.
+6.5.F. EXERCISE.
+Show that the conic x2 + y2 = z2 in P2
+k is isomorphic to P1
+k for
+any ﬁeld k of characteristic not 2. (Aside: What happens in characteristic 2?)
+
+
+[[page 193]]
+November 18, 2017 draft
+193
+6.5.9. In fact, any conic in P2
+k with a k-valued point (i.e., a point with residue ﬁeld
+k) of rank 3 (after base change to k, so “rank” makes sense, see Exercise 5.4.J) is iso-
+morphic to P1
+k. (The hypothesis of having a k-valued point is certainly necessary:
+x2 + y2 + z2 = 0 over k = R is a conic that is not isomorphic to P1
+k.
+6.5.G. EXERCISE. Find all rational solutions to y2 = x3+x2, by ﬁnding a birational
+map to A1
+Q, mimicking what worked with the conic. Hint: what point should you
+project from? (In Exercise 19.10.F, we will see that these points form a group, and
+that this is a degenerate elliptic curve.)
+You will obtain a rational map to P1
+Q that is not deﬁned over the node x =
+y = 0, and cannot be extended over this codimension 1 set. This is an example of
+the limits of our future result, the Curve-to-Projective Extension Theorem 16.5.1,
+showing how to extend rational maps to projective space over codimension 1 sets:
+the codimension 1 sets have to be regular.
+6.5.H. EXERCISE.
+Use a similar idea to ﬁnd a birational map from the quadric
+surface Q = {x2 + y2 = w2 + z2} ⊂P3
+Q to P2
+Q. Use this to ﬁnd all rational points
+on Q. (This illustrates a good way of solving Diophantine equations. You will ﬁnd
+a dense open subset of Q that is isomorphic to a dense open subset of P2, where
+you can easily ﬁnd all the rational points. There will be a closed subset of Q where
+the rational map is not deﬁned, or not an isomorphism, but you can deal with this
+subset in an ad hoc fashion.)
+6.5.I. EXERCISE (THE CREMONA TRANSFORMATION, A USEFUL CLASSICAL CON-
+STRUCTION). Consider the rational map P2
+k ""# P2
+k, given by [x, y, z] →[1/x, 1/y, 1/z].
+What is the the domain of deﬁnition? (It is bigger than the locus where xyz ̸= 0!)
+You will observe that you can extend it over “codimension 1 sets” (ignoring the
+fact that we don’t yet know what codimension means). This again foreshadows
+the Curve-to-Projective Extension Theorem 16.5.1.
+6.5.10. ⋆Complex curves that are not rational (fun but inessential).
+We now describe two examples of curves C that do not admit a nonconstant
+rational map from P1
+C. (Admittedly, we do not yet know what “curve” means, but
+no matter.) Both proofs are by Fermat’s method of inﬁnite descent. These results
+can be interpreted (as you will later be able to check using Theorem 17.4.3) as the
+fact that these curves have no “nontrivial” C(t)-valued points, where by this, we
+mean that any C(t)-valued point is secretly a C-valued point. You may notice
+that if you consider the same examples with C(t) replaced by Q (and where C
+is a curve over Q rather than C), you get two fundamental questions in number
+theory and geometry. The analog of Exercise 6.5.L is the question of rational points
+on elliptic curves, and you may realize that the analog of Exercise 6.5.J is even
+more famous. Also, the arithmetic analog of Exercise 6.5.L(a) is the “Four Squares
+Theorem” (there are not four integer squares in arithmetic progression), ﬁrst stated
+by Fermat. These examples will give you a glimpse of how and why facts over
+number ﬁelds are often parallelled by facts over function ﬁelds of curves. This
+parallelism is a recurring deep theme in the subject.
+6.5.J. EXERCISE.
+If n > 2, show that P1
+C has no dominant rational maps to the
+“Fermat curve” xn + yn = zn in P2
+C. Hint: reduce this to showing that there is
+
+
+[[page 194]]
+194
+The Rising Sea: Foundations of Algebraic Geometry
+no “nonconstant” solution (f(t), g(t), h(t)) to f(t)n + g(t)n = h(t)n, where f(t),
+g(t), and h(t) are rational functions in t (that is, elements of C(t)). By clearing
+denominators, reduce this to showing that there is no nonconstant solution where
+f(t), g(t), and h(t) are relatively prime polynomials. For this, assume there is a
+solution, and consider one of the lowest positive degree. Then use the fact that
+C[t] is a unique factorization domain, and h(t)n −g(t)n = "n
+i=1(h(t) −ζig(t)),
+where ζ is a primitive nth root of unity. Argue that each h(t) −ζig(t) is an nth
+power. Then use
+(h(t) −g(t)) + α (h(t) −ζg(t)) = β
+)
+h(t) −ζ2g(t)
+*
+for suitably chosen α and β to get a solution of smaller degree. (How does this
+argument fail for n = 2?)
+6.5.K. EXERCISE. Give two smooth complex curves X and Y so that no nonempty
+open subset of X is isomorphic to a nonempty open subset of Y. (Try not to be both-
+ered by the fact that we have not yet deﬁned “smoothness”.) Hint: Exercise 6.5.J.
+6.5.L. EXERCISE.
+Suppose a, b, and c are distinct complex numbers. By the
+following steps, show that if x(t) and y(t) are two rational functions of t such that
+(6.5.10.1)
+y(t)2 = (x(t) −a)(x(t) −b)(x(t) −c),
+then x(t) and y(t) are constants (x(t), y(t) ∈C). (Here C may be replaced by any
+ﬁeld K of characteristic not 2; slight extra care is needed if K is not algebraically
+closed.)
+(a) Suppose P, Q ∈C[t] are relatively prime polynomials such that four linear
+combinations of them are perfect squares, no two of which are constant multi-
+ples of each other. Show that P and Q are constant (i.e., P, Q ∈C). Hint: By
+renaming P and Q, show that you may assume that the perfect squares are P, Q,
+P −Q, P −λQ (for some λ ∈C). Deﬁne u and v to be square roots of P and
+Q respectively. Show that u −v, u + v, u −
+√
+λv, u +
+√
+λv are perfect squares,
+and that u and v are relatively prime. If P and Q are not both constant, note that
+0 < max(deg u, deg v) < max(deg P, deg Q). Assume from the start that P and Q
+were chosen as a counterexample with minimal max(deg P, deg Q) to obtain a con-
+tradiction. (Aside: It is possible to have three distinct linear combinations that are
+perfect squares. Such examples essentially correspond to primitive Pythagorean
+triples in C(t) — can you see how?)
+(b) Suppose (x, y) = (p/q, r/s) is a solution to (6.5.10.1), where p, q, r, s ∈C[t],
+and p/q and r/s are in lowest terms. Clear denominators to show that r2q3 =
+s2(p−aq)(p−bq)(p−cq). Show that s2|q3 and q3|s2, and hence that s2 = δq3 for
+some δ ∈C. From r2 = δ(p −aq)(p −bq)(p −cq), show that (p −aq), (p −bq),
+(p −cq) are perfect squares. Show that q is also a perfect square, and then apply
+part (a).
+A much better geometric approach to Exercises 6.5.J and 6.5.L is given in Exer-
+cise 21.7.H.
+6.6 ⋆Representable functors and group schemes
+
+
+[[page 195]]
+November 18, 2017 draft
+195
+6.6.1. Maps to A1 correspond to functions.
+If X is a scheme, there is a bijection
+between the maps X →A1 and global sections of the structure sheaf: by Exer-
+cise 6.3.F, maps π: X →A1
+Z correspond to maps to ring maps π♯: Z[t] →Γ(X, OX),
+and π♯(t) is a function on X; this is reversible.
+This map is very natural in an informal sense: you can even picture this map
+to A1 as being given by the function. (By analogy, a function on a manifold is a
+map to R.) But it is natural in a more precise sense: this bijection is functorial in X.
+We will ponder this example at length, and see that it leads us to two important
+sophisticated notions: representable functors and group schemes.
+6.6.A. EASY EXERCISE.
+Suppose X is a C-scheme. Verify that there is a natural
+bijection between maps X →A1
+C in the category of C-schemes and functions on X.
+(Here the base ring C can be replaced by any ring A.)
+This interpretation can be extended to rational maps, as follows.
+6.6.B. UNIMPORTANT EXERCISE. Interpret rational functions on an integral scheme
+(Exercise 5.5.Q, see also Deﬁnition 5.5.6) as rational maps to A1
+Z.
+6.6.2. Representable functors.
+We restate the bijection of §6.6.1 as follows. We
+have two different contravariant functors from Sch to Sets: maps to A1 (i.e., H: X (→
+Mor(X, A1
+Z)), and functions on X (F: X (→Γ(X, OX)). The “naturality” of the bijec-
+tion — the functoriality in X — is precisely the statement that the bijection gives a
+natural isomorphism of functors (§1.2.21): given any π: X →X′, the diagram
+H(X′)
+"
+H(π) % H(X)
+"
+F(X′)
+F(π) % F(X)
+(where the vertical maps are the bijections given in §6.6.1) commutes.
+More generally, if Y is an element of a category C (we care about the spe-
+cial case C = Sch), recall the contravariant functor hY : C →Sets deﬁned by
+hY(X) = Mor(X, Y) (Example 1.2.20). We say a contravariant functor from C to
+Sets is represented by Y if it is naturally isomorphic to the functor hY. We say it is
+representable if it is represented by some Y.
+The bijection of §6.6.1 may now be restated as: the global section functor is repre-
+sented by A1.
+6.6.C. IMPORTANT EASY EXERCISE (REPRESENTING OBJECTS ARE UNIQUE UP TO
+UNIQUE ISOMORPHISM). Show that if a contravariant functor F is represented by
+Y and by Z, then we have a unique isomorphism Y →Z induced by the natural
+isomorphism of functors hY →hZ. Hint: this is a version of the universal prop-
+erty arguments of §1.3: once again, we are recognizing an object (up to unique
+isomorphism) by maps to that object. This exercise is essentially Exercise 1.3.Z(b).
+(This extends readily to Yoneda’s Lemma in this setting, Exercise 9.1.C. You are
+welcome to try that now.)
+You have implicitly seen this notion before: you can interpret the existence of
+products and ﬁbered products in a category as examples of representable functors.
+
+
+[[page 196]]
+196
+The Rising Sea: Foundations of Algebraic Geometry
+(You may wish to work out how a natural isomorphism hY×Z ∼= hY × hZ induces
+the projection maps Y × Z →Y and Y × Z →Z.)
+6.6.D. EXERCISE (WARM-UP).
+Suppose F is the contravariant functor Sch →Sets
+deﬁned by F(X) = {Grothendieck, A.} for all schemes X. Show that F is repre-
+sentable. (What is it representable by?)
+6.6.E. EXERCISE. In this exercise, Z may be replaced by any ring.
+(a) (Afﬁne n-space represents the functor of n functions.) Show that the contravariant
+functor from (Z-)schemes to Sets
+X (→{(f1, . . . , fn) : fi ∈Γ(X, OX)}
+is represented by An
+Z . Show that A1
+Z ×Z A1
+Z ∼= A2
+Z, i.e., that A2 satisﬁes the universal
+property of A1 × A1. (You will undoubtedly be able to immediately show that
+" Ami
+Z
+∼= A
+$ mi
+Z
+.)
+(b) (The functor of invertible functions is representable.) Show that the contravariant
+functor from (Z-)schemes to Sets taking X to invertible functions on X is repre-
+sentable by Spec Z[t, t−1].
+6.6.3. Deﬁnition. The scheme deﬁned in Exercise 6.6.E(b) is called the multiplica-
+tive group Gm. “Gm over a ﬁeld k” (“the multiplicative group over k”) means
+Spec k[t, t−1], with the same group operations. Better: it represents the group of
+invertible functions in the category of k-schemes. We can similarly deﬁne Gm over
+an arbitrary ring or even arbitrary scheme.
+6.6.F. LESS IMPORTANT EXERCISE.
+Fix a ring A. Consider the functor H from the
+category of locally ringed spaces to Sets given by H(X) = {A →Γ(X, OX)}. Show
+that this functor is representable (by Spec A). This gives another (admittedly odd)
+motivation for the deﬁnition of Spec A, closely related to that of §6.3.6.
+6.6.4. ⋆⋆Group schemes (or more generally, group objects in a category).
+(The rest of §6.6 should be read only for entertainment.) We return again to
+Example 6.6.1. Functions on X are better than a set: they form a group. (Indeed
+they even form a ring, but we will worry about this later.) Given a morphism
+X →Y, pullback of functions Γ(Y, OY) →Γ(X, OX) is a group homomorphism.
+So we should expect A1 to have some group-like structure. This leads us to the
+notion of group scheme, or more generally a group object in a category, which we
+now deﬁne.
+Suppose C is a category with a ﬁnal object Z and with products. (We know
+that Sch has a ﬁnal object Z = Spec Z, by Exercise 6.3.I. We will later see that it has
+products, §9.1. But in Exercise 6.6.K we will give an alternative characterization of
+group objects that applies in any category, so we won’t worry about this.)
+A group object in C is an element X along with three morphisms:
+• multiplication: m: X × X →X
+• inverse: i: X →X
+• identity element: e: Z →X (not the identity map)
+These morphisms are required to satisfy several conditions.
+
+
+[[page 197]]
+November 18, 2017 draft
+197
+(i) associativity axiom:
+X × X × X
+(m,id)
+%
+(id,m)
+"
+X × X
+m
+"
+X × X
+m
+% X
+commutes. (Here id means the equality X →X.)
+(ii) identity axiom:
+X
+∼
+% Z × X
+e×id % X × X
+m
+% X
+and
+X
+∼
+% X × Z
+id×e % X × X
+m
+% X
+are both the identity map X →X. (This corresponds to the group axiom: “multi-
+plication by the identity element is the identity map”.)
+(iii) inverse axiom:
+X
+i,id % X × X
+m
+% X and X
+id,i % X × X
+m
+% X are
+both the map that is the composition X
+% Z
+e
+% X .
+As motivation, you can check that a group object in the category of sets is in
+fact the same thing as a group. (This is symptomatic of how you take some notion
+and make it categorical. You write down its axioms in a categorical way, and if
+all goes well, if you specialize to the category of sets, you get your original notion.
+You can apply this to the notion of “rings” in an exercise below.)
+A group scheme is deﬁned to be a group object in the category of schemes. A
+group scheme over a ring A (or a scheme S) is deﬁned to be a group object in the
+category of A-schemes (or S-schemes).
+6.6.G. EXERCISE.
+Give A1
+Z the structure of a group scheme, by describing the
+three structural morphisms, and showing that they satisfy the axioms. (Hint: the
+morphisms should not be surprising. For example, inverse is given by t (→−t.
+Note that we know that the product A1
+Z × A1
+Z exists, by Exercise 6.6.E(a).)
+6.6.H. EXERCISE. Show that if G is a group object in a category C , then for any X ∈
+C , Mor(X, G) has the structure of a group, and the group structure is preserved by
+pullback (i.e., Mor(·, G) is a contravariant functor to Groups).
+6.6.I. EXERCISE. Show that the group structure described by the previous exercise
+translates the group scheme structure on A1
+Z to the group structure on Γ(X, OX),
+via the bijection of §6.6.1.
+6.6.J. EXERCISE.
+Deﬁne the notion of abelian group scheme, and ring scheme.
+(You will undoubtedly at the same time ﬁgure out how to deﬁne the notion of
+abelian group object and ring object in any category C. You may discover a more
+efﬁcient approach to such questions after reading §6.6.5.)
+The language of scheme-valued points (Deﬁnition 6.3.9) has the following ad-
+vantage: notice that the points of a group scheme need not themselves form a group
+(consider A1
+Z). But Exercise 6.6.H shows that the Z-valued points of a group scheme
+(where Z is any given scheme) indeed form a group.
+
+
+[[page 198]]
+198
+The Rising Sea: Foundations of Algebraic Geometry
+6.6.5. Group schemes, more functorially. There was something unsatisfactory about
+our discussion of the “group-respecting” nature of the bijection in §6.6.1: we ob-
+served that the right side (functions on X) formed a group, then we developed
+the axioms of a group scheme, then we cleverly ﬁgured out the maps that made
+A1
+Z into a group scheme, then we showed that this induced a group structure on
+the left side of the bijection (Mor(X, A1)) that precisely corresponded to the group
+structure on the right side (functions on X).
+The picture is more cleanly explained as follows.
+6.6.K. EXERCISE. Suppose we have a contravariant functor F from Sch (or indeed
+any category) to Groups. Suppose further that F composed with the forgetful func-
+tor Groups →Sets is represented by an object Y. Show that the group operations
+on F(X) (as X varies through Sch) uniquely determine m: Y × Y →Y, i: Y →Y,
+e: Z →Y satisfying the axioms deﬁning a group scheme, such that the group op-
+eration on Mor(X, Y) is the same as that on F(X).
+In particular, the deﬁnition of a group object in a category was forced upon
+us by the deﬁnition of group. More generally, you should expect that any class of
+objects that can be interpreted as sets with additional structure should ﬁt into this
+picture.
+You should apply this exercise to A1
+Z, and see how the explicit formulas you
+found in Exercise 6.6.G are forced on you.
+6.6.L. EXERCISE.
+Work out the maps m, i, and e in the group schemes of Exer-
+cise 6.6.E.
+6.6.M. EXERCISE. Explain why the product of group objects in a category can be
+naturally interpreted as a group object in that category.
+6.6.N. EXERCISE.
+(a) Deﬁne morphism of group schemes.
+(b) Recall that if A is a ring, then GLn(A) (the general linear group over A) is the
+group of invertible n × n matrices with entries in the ring A. Figure out the right
+deﬁnition of the group scheme GLn (over a ring A), and describe the determinant
+map det: GLn →Gm.
+(c) Make sense of the statement: “(·n): Gm →Gm given by t (→tn is a morphism
+of group schemes.”
+The language of Exercise 6.6.N(a) suggests that group schemes form a cate-
+gory; feel free to prove this if you want. In fact, the category of group schemes has
+a zero object. What is it?
+6.6.O. EXERCISE (KERNELS OF MAPS OF GROUP SCHEMES). Suppose F: G1 →G2
+is a morphism of group schemes. Consider the contravariant functor Sch →Groups
+given by X (→ker(Mor(X, G1) →Mor(X, G2)). If this is representable, by a group
+scheme G0, say, show that G0 →G1 is the kernel of F in the category of group
+schemes.
+6.6.P. EXERCISE.
+Show that the kernel of (·n) (Exercise 6.6.N) is representable. If
+n > 0, show that over a ﬁeld k of characteristic p dividing n, this group scheme is
+
+
+[[page 199]]
+November 18, 2017 draft
+199
+nonreduced. (This group scheme, denoted µn, is important, although we will not
+use it.)
+6.6.Q. EXERCISE.
+Show that the kernel of det: GLn →Gm is representable. This
+is the group scheme SLn. (You can do this over Z, or over a ﬁeld k, or even over
+an arbitrary ring A; the algebra is the same.)
+6.6.R. EXERCISE. Show (as easily as possible) that A1
+k is a ring k-scheme. (Here k
+can be replaced by any ring.)
+6.6.S. EXERCISE.
+(a) Deﬁne the notion of a (left) group scheme action (of a group scheme on a
+scheme).
+(b) Suppose A is a ring. Show that specifying an integer-valued grading on A
+is equivalent to specifying an action of Gm on Spec A. (This interpretation of a
+grading is surprisingly enlightening. Caution: there are two possible choices of
+the integer-valued grading, and there are reasons for both. Both are used in the
+literature.)
+6.6.6. Aside: Hopf algebras.
+Here is a notion that we won’t use, but it is easy
+enough to deﬁne now. Suppose G = Spec A is an afﬁne group scheme, i.e., a group
+scheme that is an afﬁne scheme. The categorical deﬁnition of group scheme can be
+restated in terms of the ring A. (This requires thinking through Remark 6.3.5; see
+Exercise 9.1.B.) Then these axioms deﬁne a Hopf algebra. For example, we have a
+“comultiplication map” A →A ⊗A.
+6.6.T. EXERCISE.
+As A1
+Z is a group scheme, Z[t] has a Hopf algebra structure.
+Describe the comultiplication map Z[t] →Z[t] ⊗Z Z[t].
+6.7 ⋆⋆The Grassmannian (initial construction)
+The Grassmannian is a useful geometric construction that is “the geometric
+object underlying linear algebra”. In (classical) geometry over a ﬁeld K = R or
+C, just as projective space parametrizes one-dimensional subspaces of a given
+n-dimensional vector space, the Grassmannian parametrizes k-dimensional sub-
+spaces of n-dimensional space. The Grassmannian G(k, n) is a manifold of dimen-
+sion k(n −k) (over the ﬁeld). The manifold structure is given as follows. Given a
+basis (v1, . . . , vn) of n-space, “most” k-planes can be described as the span of the
+k vectors
+(6.7.0.1)
+1
+v1 +
+n
+.
+i=k+1
+a1ivi, v2 +
+n
+.
+i=k+1
+a2ivi, . . . , vk +
+n
+.
+i=k+1
+akivi
+2
+.
+(Can you describe which k-planes are not of this form? Hint: row reduced echelon
+form. Aside: the stratiﬁcation of G(k, n) by normal form is the decomposition of
+the Grassmannian into Schubert cells. You may be able to show using the normal
+form that each Schubert cell is isomorphic to an afﬁne space.) Any k-plane of
+this form can be described in such a way uniquely. We use this to identify those k-
+planes of this form with the manifold Kk(n−k) (with coordinates aji). This is a large
+
+
+[[page 200]]
+200
+The Rising Sea: Foundations of Algebraic Geometry
+afﬁne patch on the Grassmannian (called the “open Schubert cell” with respect to
+this basis). As the vi vary, these patches cover the Grassmannian (why?), and the
+manifold structures agree (a harder fact).
+We now deﬁne the Grassmannian in algebraic geometry, over a ring A. Sup-
+pose v = (v1, . . . , vn) is a basis for A⊕n. More precisely: vi ∈A⊕n, and the map
+A⊕n →A⊕n given by (a1, . . . , an) (→a1v1 + · · · + anvn is an isomorphism.
+6.7.A. EXERCISE.
+Show that any two bases are related by an invertible n × n
+matrix over A — a matrix with entries in A whose determinant is an invertible
+element of A.
+For each such basis v, we consider the scheme Uv ∼= Ak(n−k)
+A
+, with coordinates
+aji (k + 1 ≤i ≤n, 1 ≤j ≤k), which we imagine as corresponding to the k-plane
+spanned by the vectors (6.7.0.1).
+6.7.B. EXERCISE.
+Given two bases v and w, explain how to glue Uv to Uw along
+appropriate open sets. You may ﬁnd it convenient to work with coordinates aji
+where i runs from 1 to n, not just k + 1 to n, but imposing aji = δji (i.e., 1 when
+i = j and 0 otherwise) when i ≤k. This convention is analogous to coordinates
+xi/j on the patches of projective space (§4.4.9). Hint: the relevant open subset of
+Uv will be where a certain determinant doesn’t vanish.
+6.7.C. EXERCISE/DEFINITION.
+By checking triple intersections, verify that these
+patches (over all possible bases) glue together to a single scheme (Exercise 4.4.A).
+This is the Grassmannian G(k, n) over the ring A. Because it can be interpreted as
+a space of linear “Pk−1
+A
+’s” in Pn−1
+A
+, it is often also written G(k −1, n −1). (You will
+see that this is wise notation in Exercise 11.2.K, for example.)
+Although this deﬁnition is pleasantly explicit (it is immediate that the Grass-
+mannian is covered by Ak(n−k)’s), and perhaps more “natural” than our original
+deﬁnition of projective space in §4.4.9 (we aren’t making a choice of basis; we use
+all bases), there are several things unsatisfactory about this deﬁnition of the Grass-
+mannian. In fact the Grassmannian is projective; this isn’t obvious with this deﬁ-
+nition. Furthermore, the Grassmannian comes with a natural morphism to P(
+n
+k)−1
+(which is an example of a closed embedding, to be deﬁned later), called the Pl¨ucker
+embedding. Finally, there is an action of GLn on the space of k-planes in n-space, so
+we should be able to see this in our algebraic incarnation. We will address these
+issues in §16.7, by giving a better description, as a moduli space.
+6.7.1. (Partial) ﬂag varieties. Just as the Grassmannian “parametrizes” k-planes in
+n-space, the ﬂag variety parametrizes “ﬂags”: nested sequences of subspaces of
+n-space
+F0 ⊂F1 ⊂· · · ⊂Fn
+where dim Fi = i. Generalizing both of these is the notion of a partial ﬂag variety
+associated to some data 0 ≤a1 < · · · < aℓ≤n, which parametrizes nested
+sequences of subspaces of n-space
+Fa1 ⊂· · · ⊂Faℓ
+where dim Fai = ai. You should be able to generalize all of the discussion in §6.7
+to this setting.

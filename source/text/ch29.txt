@@ -1,0 +1,1249 @@
+# Power series and the Theorem on Formal Functions  (pages 725-748)
+
+[[page 725]]
+CHAPTER 29
+Power series and the Theorem on Formal Functions
+29.1 Introduction
+Power series are a central tool in analytic geometry. Their analog in algebraic
+geometry, completion, is similarly useful. We will only touch on some aspects of
+the subject.
+In §29.2, we deal with some algebraic preliminaries. In §29.3, we use comple-
+tions to (ﬁnally) give a deﬁnition of various singularities, such as nodes. (We won’t
+use these deﬁnitions in what follows.) In §29.4, we state the main technical result
+of the chapter, the Theorem on Formal Functions 29.4.2. The subsequent three sec-
+tions give applications. In §29.5, we prove Zariski’s Connectedness Lemma 29.5.1
+and the Stein Factorization Theorem 29.5.3. In §29.6, we prove a commonly used
+version of (Grothendieck’s version of) Zariski’s Main Theorem 29.6.1; we rely on
+§29.5.
+In §29.7, we prove Castelnuovo’s Criterion for contracting (−1)-curves,
+which we used in Chapter 27. The proof of Castelnuovo’s Criterion also uses §29.5.
+Finally, in §29.8, we prove the Theorem on Formal Functions 29.4.2.
+There are deliberately many small sections in this chapter, so you can see that
+they tend not to be as hard at they look, with the exception of the proof of the The-
+orem on Formal Functions itself, and possibly Theorem 29.2.6 relating completion
+to exactness and ﬂatness.
+29.2 Algebraic preliminaries
+Suppose A is a ring, and J1 ⊃J2 ⊃· · · is a decreasing sequence of ideals.
+Then we may take the limit lim
+←−A/Jn. This ring is often denoted ^A, and is called
+the completion of A (for this sequence of ideals); the sequence of ideals is left
+implicit. The most important case of completion is if Jn = In, where I is an ideal
+of A. The limit lim
+←−A/In is called the I-adic completion of A, or the completion
+of A along I or at I.
+29.2.1. Example. We deﬁne k[[x1, . . . , xn]] as the completion of k[x1, . . . , xn] at the
+maximal ideal (x1, . . . , xn). This is the ring of formal power series in n variables
+over k.
+The p-adic numbers (Example 1.4.3) are another example.
+725
+
+
+[[page 726]]
+726
+The Rising Sea: Foundations of Algebraic Geometry
+29.2.A. EXERCISE. Suppose that J′
+1 ⊃J′
+2 ⊃· · · is a decreasing series of ideals that
+is coﬁnal with Jn. In other words, for every Jn, there is some J′
+N with Jn ⊃J′
+N,
+and for every J′
+n, there is some JN with J′
+n ⊃JN. Show that there is a canonical
+isomorphism lim
+←−A/J′
+n ∼= lim
+←−A/Jn. Thus what matters is less the speciﬁc sequence
+of ideals than the “coﬁnal” equivalence class.
+29.2.2. Preliminary remarks. We have an obvious morphism A →^A.
+If we put the discrete topology on A/Jn, then ^A naturally has the structure of
+a topological ring (a ring that is a topological space, where all the ring operations
+are continuous, or equivalently, a ring object in the category of topological spaces).
+We then can have the notion of a topological module M over a topological ring A′
+— a module over the underlying ring A′, with a topology, such that the action of
+A′ on M is continuous.
+In the case of completion at an ideal I, if A →^A is an injection, we say that A is
+I-adically separated or complete with respect to I, if the map is an isomorphism?
+although we won’t use this phrase. (For example, the Krull Intersection Theorem
+implies that if I is a proper ideal of a Noetherian integral domain or a Noetherian
+local ring, then A is I-adically separated, see Exercise 12.9.A(b).)
+29.2.B. EXERCISE.
+Suppose m is a maximal ideal of a ring A. Show that the
+completion of A at m is canonically isomorphic to the completion of Am at m.
+If (A, m) is a Noetherian local ring, then the natural map A →^A is an injec-
+tion: anything in the kernel must lie in ∩mi, which is 0 by the Krull Intersection
+Theorem (Exercise 12.9.A(b)). Thus “no information is lost by completing”, just as
+analytic functions are (locally) determined by their power series expansion.
+29.2.C. EXERCISE.
+Suppose that (A, m) is Noetherian local ring containing its
+residue ﬁeld k (i.e., it is a k-algebra), of dimension d. Let x1, ..., xn be elements of
+A whose images are a basis for m/m2. Show that the map of k-algebras
+(29.2.2.1)
+k[[t1, . . . , tn]] →^A
+deﬁned by ti (→xi is a surjection. (First explain why there is such a map!) As
+usual, for local rings, the completion is assumed to be at the maximal ideal.
+Exercise 29.2.C is a special case of the Cohen Structure Theorem. (See [E, §7.4]
+for more on this topic.)
+29.2.D. EXERCISE.
+Let X be a locally Noetherian scheme over k, let p ∈X be
+a rational (k-valued) point.
+Suppose p ∈X is regular of codimension d (i.e.,
+dim OX,p = d). Describe an isomorphism ^
+OX,p ∼= k[[x1, . . . , xd]] as topological
+rings. (Hint: As in Exercise 29.2.C, choose d elements of m that restrict to a basis
+of m/m2; these will be your x1, .. ., xd. Show that the map (29.2.2.1) has no kernel.
+It may help to identify mn/mn+1 with Symn(m/m2) using Theorem 22.3.8.)
+The converse also holds: if (A, m, k) is a Noetherian local ring that is a k-
+algebra, and ^A ∼= k[[x1, . . . , xd]], then A is a regular local ring of dimension d;
+see [AtM, Prop. 11.24] for the key step.
+29.2.3. Remark.
+Suppose p is a smooth rational (k-valued) point of a k-variety of
+dimension d, and f ∈OX,p (f is a “local function”). By way of the isomorphism of
+
+
+[[page 727]]
+November 18, 2017 draft
+727
+Exercise 29.2.D, we can interpret f as an element of k[[x1, . . . , xd]]. This should be
+interpreted as the “power series expansion of f at p”, in the “local coordinates x1,
+..., xd”.
+29.2.4. Aside: Some more geometric motivation.
+Exercise 29.2.D may give some motivation for completion: “in the completion,
+regular schemes look like afﬁne space”. This is often stated in the suggestive lan-
+guage of “formally locally, regular schemes are isomorphic to afﬁne space”; this
+will be made somewhat more precise in §29.4.1.
+We now give a little more geometric motivation for completion, that we will
+not use later on. Recall from §12.6.1 that ´etale morphisms are designed to look like
+“local isomorphisms” in differential geometry. But Exercise 12.6.F showed that this
+metaphor badly fails in one important way. More precisely, let Y = Spec k[t], and
+X = Spec k[u, 1/u], and let p ∈X be given by u = 1, and q ∈Y be given by t = 1.
+The morphism π: X →Y induced by t (→u2 is ´etale, and π(p) = q. But there is no
+open neighborhood of p that π maps isomorphically onto an open neighborhood
+of q. However, the following Exercise shows that π induces an isomorphism of
+completions (an isomorphism of “formal neighborhoods”).
+29.2.E. EXERCISE. Continuing the notation of the previous paragraph, show that
+π induces an isomorphism of completions ^
+OY,q →^
+OX,p.
+29.2.F. EXERCISE. Suppose Y = Spec A, and X = Spec A[t]/(f(t)), and π: X →Y is
+the morphism induced by A →A[t]/(f(t)). Suppose p ∈X is a closed point, q ∈Y
+is a closed point, π(p) = q, and π is ´etale at p and induces an isomorphism of
+residue ﬁelds. Show that π induces an isomorphism of completions ^
+OY,q →^
+OX,p.
+(If you are not familiar with Hensel’s Lemma, you will rediscover its central idea
+in the course of solving this exercise.)
+With a little more care, you can show more generally that if π: X →Y is an
+´etale morphism, π(p) = q, and π induces an isomorphism of residue ﬁelds at p,
+then π induces an isomorphism of completions ^
+OY,q →^
+OX,p. (You may even wish
+to think about how to remove the hypothesis of isomorphism of residue ﬁelds.)
+These ideas are close to the deﬁnition of “formal ´etaleness” discussed in §25.2.6.
+You can interpret these results as a statement that “the implicit function the-
+orem works formally locally”, even though it doesn’t work Zariski-locally. (The
+´etale topology is somewhere between these two; it is partially designed so that the
+implicit function theorem in this sense always holds, essentially by ﬁat. But this is
+not the place to discuss the ´etale topology.)
+29.2.5. Completion and exactness.
+We conclude this section with an interesting and useful statement.
+29.2.6. Theorem. — Suppose A is a Noetherian ring, and I ⊂A is an ideal. For any
+A-module M, let ^M = lim
+←−M/IjM be the completion of M with respect to I.
+(a) The completion ^A (of A with respect to I) is ﬂat over A.
+(b) If M is ﬁnitely generated, then the natural map ^A ⊗A M →^M is an isomorphism.
+(c) If 0 →M →N →P →0 is a short exact sequence of ﬁnitely generated A-modules,
+then 0 →^M →^N →^P →0 is exact. (Thus completion preserves exact sequences of
+ﬁnitely generated modules, by Exercise 1.6.E.)
+
+
+[[page 728]]
+728
+The Rising Sea: Foundations of Algebraic Geometry
+We will use (a) in §29.3, and (b) in §29.8.
+29.2.7. Remark.
+Before proving Theorem 29.2.6, we make some remarks. Parts
+(a) and (b) together clearly imply part (c), but we will use (c) to prove (a) and
+(b). Also, note a delicate distinction (which helps me remember the statement): if
+0 →M →N →P →0 is an exact sequence of A-modules, not necessarily ﬁnitely
+generated, then
+(29.2.7.1)
+0 →^A ⊗A M →^A ⊗A N →^A ⊗A P →0
+is always exact, but
+(29.2.7.2)
+0 →^M →^N →^P →0
+need not be exact — and when it is exact, it is often because the modules are ﬁnitely
+generated, and thus (29.2.7.2) is really (29.2.7.1).
+Caution: completion is not always exact. Consider the exact sequence of k[t]-
+modules
+0
+% ⊕∞
+n=1k[t]
+×(t,t2,t3,... ) % ⊕∞
+n=1k[t]
+% ⊕∞
+n=1k[t]/(tn)
+% 0.
+After completion with respect to the ideal ((t, t, t, . . . )), the sequence is no longer
+exact in the middle: (t2, t3, t4, . . .) maps to 0, but is not in the image of the comple-
+tion of the previous term.
+⋆⋆Proof. The key step is to prove (c), which we do through a series of exercises.
+Suppose that 0 →M →N →P →0 is a short exact sequence of ﬁnitely generated
+A-modules.
+29.2.G. EXERCISE.
+Show that ^N →^P is surjective. Hint: consider an element of
+^P as a sequence (pj ∈P/IjP)j≥0, where the image of pj+1 is pj, cf. Exercise 1.4.B.
+Build a preimage (nj ∈N/IjN)j≥0 by induction on j.
+We now wish to identify ker( ^N →^P) with ^M.
+29.2.H. EXERCISE. Show that for each j ≥0,
+(29.2.7.3)
+0 →M/(M ∩IjN) →N/IjN →P/IjP →0
+is exact. (Possible hint: show that 0 →M ∩IjN →M →N/IjN →P/IjP →0 is
+exact.)
+The short exact sequences (29.2.7.3) form an inverse system as j varies. Its limit
+is left-exact (because limits always are), but it is also right-exact by Exercise 1.6.M,
+as the “transition maps on the left” M/(M ∩Ij+1N) →M/(M ∩IjN) are clearly
+surjective. Thus
+(29.2.7.4)
+0 →lim
+←−M/(M ∩IjN) →^N →^P →0
+is exact. To complete the proof of (c), it sufﬁces (by Exercise 29.2.A) to show that
+the sequence of submodules IjM is coﬁnal with the sequence M ∩IjN, so that the
+term lim
+←−M/(M ∩IjN) on the left of (29.2.7.4) is naturally identiﬁed with ^M.
+29.2.I. EXERCISE. Prove this. Hint: clearly IjM ⊂M ∩IjN. By Corollary 12.9.4 to
+the Artin-Rees Lemma 12.9.3, for some integer s, M ∩Ij+sN = Ij(M ∩IsN) for all
+j ≥0, and clearly Ij(M ∩IsN) ⊂IjM.
+
+
+[[page 729]]
+November 18, 2017 draft
+729
+This completes the proof of part (c) of Theorem 29.2.6.
+For part (b), present M as
+(29.2.7.5)
+A⊕m
+α
+% A⊕n
+% M
+% 0
+where α is an m × n matrix with coefﬁcients in A. Completion is exact in this case
+by part (c), and clearly commutes with ﬁnite direct sums, so
+^A⊕m
+% ^A⊕n
+% ^M
+% 0
+is exact. Tensor product is right-exact, and commutes with direct sums (Exer-
+cise 1.3.M), so
+^A⊕m
+% ^A⊕n
+% ^A ⊗A M
+% 0
+is exact as well. Notice that the maps from ^A⊕m to ^A⊕n in both right-exact se-
+quences are the same; they are both α. Thus their cokernels are identiﬁed, and (b)
+follows.
+Finally, to prove (a), we need to extend the ideal-theoretic criterion for ﬂatness
+(Theorem 24.4.1) slightly. Recall (§24.4.2) that it is equivalent to the fact that an
+A-module M is ﬂat if and only if for all ideals I, the natural map I ⊗A M →M is
+an injection.
+29.2.J. EXERCISE (STRONGER FORM OF THE IDEAL-THEORETIC CRITERION FOR FLAT-
+NESS). Show that an A-module M is ﬂat if and only if for all ﬁnitely generated ideals
+I, the natural map I ⊗A M →M is an injection. (Hint: if there is a counterexample
+for an ideal J that is not ﬁnitely generated, use it to ﬁnd another counterexample
+for an ideal I that is ﬁnitely generated.)
+By this criterion, to prove (a) it sufﬁces to prove that the multiplication map
+I ⊗A ^A →^A is an injection for all ﬁnitely generated ideals I. But by part (b), this is
+the same showing that ^I →^A is an injection; and this follows from part (c).
+□
+29.3 Deﬁning types of singularities
+Singularities are best deﬁned in terms of completions. As an important ﬁrst
+example, we ﬁnally deﬁne “node”.
+29.3.1. Deﬁnition.
+Suppose X is a dimension 1 variety over k, and p ∈X is a
+closed point. We say that X has a node at p if the completion of OX,p at mX,p is
+isomorphic (as topological rings) to k[[x, y]]/(xy).
+29.3.A. EXERCISE.
+Suppose k = k and char k ̸= 2. Show that the curve in A2
+k cut
+out by (y2 −x2 −x3), (which we have been studying repeatedly since Figure 7.4)
+has a node at the origin.
+29.3.B. EXERCISE.
+Suppose k = k and char k ̸= 2, and we have f(x, y) ∈k[x, y].
+Show that Spec k[x, y]/(f(x, y)) has a node at the origin if and only if f has no terms
+of degree 0 or 1, and the degree 2 terms are not a perfect square. (This generalizes
+Exercise 29.3.A.)
+
+
+[[page 730]]
+730
+The Rising Sea: Foundations of Algebraic Geometry
+The deﬁnition of node outside the case of varieties over algebraically closed
+ﬁelds is more problematic, and we give some possible ways forward. For varieties
+over a non-algebraically closed ﬁeld k, one can always base change to the closure
+k. As an alternative approach, if p is a k-valued point of a variety over k (not
+necessarily algebraically closed), then we could take the same Deﬁnition 29.3.1;
+this might reasonably be called a split node, because the branches (or more pre-
+cisely, the tangent directions) are distinguished. Those singularities that are not
+split nodes, but which become nodes after base change to k (such as the origin in
+Spec R[x, y]/(x2 + y2)) might reasonably be called non-split nodes.
+29.3.2. Other singularities. We may deﬁne other singularities similarly. To avoid
+complications, we do so over an algebraically closed ﬁeld.
+29.3.3. Deﬁnition.
+Suppose X is a variety over k, and p is a closed point of X,
+where char k ̸= 2, 3. We say that X has a cusp (resp. tacnode, triple point) at p
+if ^
+OX,p is isomorphic to the completion of the curve Spec k[x, y]/(y2 −x3) (resp.
+Spec k[x, y]/(y2 −x4), Spec k[x, y]/(y3 −x3)). We say that X has an ordinary mul-
+tiple point of multiplicity m, or ordinary m-fold point, if ^
+OX,p is isomorphic to
+the completion of the curve Spec k[x, y]/(f(x, y)) where f is a homogeneous poly-
+nomial of degree m with no repeated roots. (You can see quickly that an ordinary
+2-fold point — or ordinary double point — is precisely a node, and an ordinary 3-fold
+point is a triple point.)
+29.3.C. TRIVIAL EXERCISE.
+(For this exercise, work over an algebraically closed
+ﬁeld for simplicity.) Deﬁne An curve singularity (see §22.4.4). Deﬁne An surface
+singularity (see Exercise 22.4.F). Deﬁne Dn, E6, E7, and E8 surface and curve sin-
+gularities (see Remark 22.4.5).
+29.3.4. Using this deﬁnition. We now give an example of how this deﬁnition can
+be used.
+29.3.D. EXERCISE. Suppose X is a k-variety with a node at a closed point p. Show
+that the blow up of X at p yields a morphism β: ˜X →X, where the exceptional
+divisor β−1(p) consists of two reduced smooth points. Hint: use the fact that com-
+pletion is ﬂat (Theorem 29.2.6(a)), and that blowing up commutes with ﬂat base
+change (Exercise 24.2.P(a)), to turn this into a calculation on the “formal model” of
+the node, Spec k[[x, y]]/(xy).
+29.3.E. EXERCISE.
+Continuing the terminology of the previous exercise, describe
+an exact sequence
+(29.3.4.1)
+0 →OX →β∗O ˜X →Op →0.
+Hint: cohomology commutes with ﬂat base change, Theorem 24.2.8 (or more sim-
+ply, the afﬁne case version Exercise 18.8.B(b)).
+29.3.F. EXERCISE. We continue the terminology of the previous two exercises. If X
+is a pure-dimensional reduced projective curve, show that pa(X) = pa( ˜X) + 1.
+Thus “resolving a node” of a curve reduces the arithmetic genus of the curve
+by 1. If you wish, you can readily show that “resolving a cusp” reduces the genus
+by 1, and “resolving a tacnode” reduces the genus by 2. In general, for each type of
+
+
+[[page 731]]
+November 18, 2017 draft
+731
+curve singularity, the contribution it makes to the genus — the difference between
+the genus of the curve and that of its normalization, when the curve is projective
+— is called the δ-invariant. Thus δ for a node or cusp is 1, and δ for a tacnode is 2.
+29.3.G. EXERCISE. Show that for any singularity type (other than a smooth point),
+δ > 0.
+29.3.H. EXERCISE. Show that a reduced irreducible degree d plane curve can have
+at most
+)d−1
+2
+*
+singularities.
+29.3.I. EXERCISE.
+Here is a trick for speedily working out the genus of a nodal
+(projective reduced) curve when it comes up in examples. (The description will
+be informal.) Assuming it is possible, draw a sketch on a piece of paper (i.e., the
+real plane) where nodes “look like nodes”, and a curve of genus g is drawn with
+g holes, as in Figure 29.1. (In Figure 29.1, we see three irreducible components,
+of geometric genus 0, 2, and 3 respectively. The ﬁrst two components are smooth,
+while the third meets itself twice. There are also three additional nodes, joining
+each pair of the irreducible components.) Then if the curve is connected, count the
+number of holes visible in the picture. Prove that this recipe works. (Feel free to
+ﬁgure out what to do if the curve is not connected.)
+FIGURE 29.1. This curve has genus 8 (count the “holes”!)
+This can be quite useful. For example, the sketches in Figure 29.2 can remind
+you that a degree d plane curve has arithmetic genus
+)d−1
+2
+*
+, the curve on P1 × P1
+coming from a section of O(a, b) (§16.4.8) has genus (a −1)(b −1), and a curve in
+class 2C + 2F on the Hirzebruch surface F2 (using the language of Exercise 20.2.M)
+has arithmetic genus 3. In each case, we are taking a suitable curve in the class, tak-
+ing advantage of the fact that arithmetic genus is constant in ﬂat families (Crucial
+Exercise 24.7.B).
+29.3.5. Other deﬁnitions.
+If k = C, then deﬁnitions of this sort agree with the
+analytic deﬁnitions (see [Ar1, §1]). For example, a complex algebraic curve singu-
+larity is a node if and only if it is analytically isomorphic to an open neighborhood
+of xy = 0 in C2. There is also a notion of isomorphism “´etale-locally”, which we
+
+
+[[page 732]]
+732
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 29.2. These curves have arithmetic genus 6, 6, and 3 respectively
+do not deﬁne here. Once again, this leads to the same deﬁnition of these types of
+singularities (see [Ar2, §2]).
+29.4 The Theorem on Formal Functions
+Suppose π: X →Y is proper morphism of locally Noetherian schemes, and F is
+a coherent sheaf on X, so Riπ∗F is a coherent sheaf (Grothendieck’s Coherence
+Theorem 18.9.1). Fix a point q ∈Y. We already have a sense that there is an
+imperfect relationship between the ﬁber of Riπ∗F at q and the cohomology of F
+“on the ﬁber Xq”, and much of Chapter 28 was devoted to making this precise.
+The Theorem on Formal Functions deals with this issue in a different way.
+Rather than comparing the ﬁber of Riπ∗F with the cohomology of F restricted
+to the ﬁber, it gives a precise isomorphism between information on “inﬁnitesimal
+thickenings” of the situation.
+29.4.1. We now make this more precise. If Z is a closed subscheme of W cut out by
+ideal sheaf I , we say that the closed subscheme cut out by I n+1 is the nth order
+formal (or inﬁnitesimal) neighborhood (or thickening) of Z (in W). The phrase
+“formal neighborhood” without mention of an “order” refers to the information
+contained in all of these neighborhoods at once, often in the form of a limit of the
+sort we will soon describe. (This also leads us to the notion of formal schemes, an
+important notion we will nonetheless not need.)
+We turn now to our situation of interest. Rather than the ﬁber of Riπ∗F at q,
+we consider its completion: we take the stalk at q, and complete it at mY,q. Rather
+than the cohomology of F along the ﬁber, we consider the cohomology of F when
+restricted to the nth formal neighborhood Xn of the ﬁber, and take the limit. The
+Theorem of Formal Functions says that these are canonically identiﬁed.
+Before we state the Theorem on Formal Functions, we need to be precise about
+what these limits are, and how they are deﬁned. To concentrate on the essential,
+we do this in the special case where q is a closed point of Y, and leave the (mild)
+extension to the general case to you (Exercise 29.4.A).
+We deal ﬁrst with Riπ∗F. It is helpful to note that by Exercise 29.2.B, we
+can compute the restriction to the nth formal neighborhood either by restrict-
+ing/tensoring to the stalk Spec OY,q, or in any afﬁne open neighborhood of q ∈Y.
+
+
+[[page 733]]
+November 18, 2017 draft
+733
+For convenience, we pick an afﬁne open neighborhood Spec B ⊂Y of q. (Again,
+by Exercise 29.2.B, it won’t matter which afﬁne open subset we take.)
+Deﬁne
+XB := π−1(Spec B) for convenience. Let m ⊂B be the maximal ideal correspond-
+ing to q. Then Riπ∗(F)^
+q is canonically the completion of the coherent B-module
+Hi(XB, F|XB) at m:
+Riπ∗(F)^
+q = lim
+←−Hi(XB, F|XB)/mnHi(XB, F|XB).
+We turn next to the cohomology of F on thickenings of the ﬁber. We have
+closed embeddings Xn "→Xn+1, and thus maps of cohomology groups Hi(Xn+1, F|Xn+1) →
+Hi(Xn, F|Xn). We have base change maps
+(29.4.1.1)
+Hi(XB, F|XB)/mnHi(XB, F|XB) →Hi(Xn, F|Xn)
+(see (28.1.0.3)) such that the square
+Hi(XB, F|XB)/mn+1Hi(XB, F|XB)
+%
+"
+Hi(Xn+1, F|Xn+1)
+"
+Hi(XB, F|XB)/mnHi(XB, F|XB)
+% Hi(Xn, F|Xn)
+commutes. (Do you see why? Basically, this is again because they are base change
+maps.) Thus we have an induced map of limits:
+(29.4.1.2)
+Riπ∗(F)^
+q →lim
+←−Hi(Xn, F|Xn).
+29.4.A. EXERCISE.
+Extend the previous discussion to the case where q is not
+closed.
+The Theorem on Formal Functions states that this is an isomorphism.
+29.4.2. Theorem on Formal Functions. — Suppose π: X →Y is a proper morphism
+of locally Noetherian schemes, F is a coherent sheaf on X, and q ∈Y. Then (29.4.1.2) is
+an isomorphism for all i ≥0.
+Warning: the Theorem on Formal Functions does not imply anything about
+the maps “at ﬁnite level”, i.e., about (29.4.1.1) for “ﬁnite n”.
+The proof of Theorem 29.4.2 is quite subtle, and is postponed to the double-
+starred §29.8. We ﬁrst give some important applications.
+29.5 Zariski’s Connectedness Lemma and Stein Factorization
+We now state and prove Zariski’s Connectedness Lemma, which was men-
+tioned in §28.1.8.
+29.5.1. Zariski’s Connectedness Lemma. — If a proper morphism π: X →Y of
+locally Noetherian schemes is O-connected (see §28.1.7), then π−1(q) is connected for
+every q ∈Y.
+The proof requires the following result.
+
+
+[[page 734]]
+734
+The Rising Sea: Foundations of Algebraic Geometry
+29.5.A. EASY EXERCISE (THE COMPLETION OF A LOCAL RING IS A LOCAL RING).
+Suppose (A, m) is a Noetherian local ring. Show that the completion of A along
+m, ^A := lim
+←−A/mn, is a local ring, with maximal ideal m^A. Hint: show that any
+element of ^A not in m^A is invertible.
+Proof. Assume otherwise that there is some q ∈Y such that π−1(q) is not con-
+nected, say π−1(q) = X1
+# X2 (where X1 and X2 are nonempty open subsets of
+the ﬁber, see Figure 29.3). Then the nth order formal neighborhood of π−1(q), hav-
+ing the same topological space, is also disconnected. We use the useful trick of
+idempotents (Remark 3.6.3). Let e1 be the function 1 on X1 and 0 on X2, and let
+e2 be the function 1 on X2 and 0 on X1. These functions make sense for any order
+formal neighborhood, and they have natural images in the inverse limit. Thus we
+get nonzero elements e1, e2 ∈
+^
+OY,q with e1 + e2 = 1, e1e2 = 0. Now,
+^
+OY,q is a local
+ring (Exercise 29.5.A). But e1e2 = 0 implies that neither e1 nor e2 is invertible (or
+else the other one would be 0), so both e1 and e2 are in the maximal ideal, and
+hence e1 + e2 can’t be 1. We thus have a contradiction.
+□
+FIGURE 29.3. “Formal neighborhoods” of X1 and X2 in the proof
+of Zariski’s Connectedness Lemma 29.5.1
+29.5.2. Stein factorization. We next show the existence of a Stein factorization. We
+could have given this construction long before, but now Zariski’s Connectedness
+Lemma 29.5.1 will give us some impressive consequences.
+29.5.3. Stein Factorization Theorem. — Any proper morphism π: X →Y of locally
+Noetherian schemes can be factored into β◦α, where α: X →Y ′ is proper and O-connected
+(hence has connected ﬁbers, by Zariski’s Connectedness Lemma 29.5.1), and β: Y ′ →Y is
+a ﬁnite morphism.
+(29.5.3.1)
+X
+π
+8❃❃❃❃❃❃❃❃
+α
+O-conn.
+% Y ′
+ﬁnite
+β
+5⑦⑦⑦⑦⑦⑦⑦⑦
+Y
+FIGURE 29.4. Stein Factorization
+
+
+[[page 735]]
+November 18, 2017 draft
+735
+We note that by the Cancellation Theorem 10.1.19 for projective morphisms, if
+π is projective, then so is α (as δβ, being a closed embedding, is projective).
+Although it is not in the statement of the theorem, the proof produces a speciﬁc
+factorization, which is called the Stein factorization of π. The picture to have in
+mind is that the Stein factorization (roughly) contracts the continuous parts of the
+ﬁbers, in some canonical way; see Figure 29.4.
+As usual, the Noetherian hypotheses can be removed (see [Stacks, tag 03H2]).
+Proof of the Stein Factorization Theorem 29.5.3. By Grothendieck’s Coherence Theo-
+rem 18.9.1, π∗OX is a coherent sheaf (of algebras) on Y. Deﬁne Y ′ := Spec π∗OX,
+so (as π∗OX is ﬁnite type) the structure morphism β: Y ′ →Y is ﬁnite. We have a
+factorization
+X
+π
+8❃❃❃❃❃❃❃❃
+α
+% Y ′
+ﬁnite
+β
+5⑦⑦⑦⑦⑦⑦⑦⑦
+Y
+Finally, we show that α is O-connected. By the quasicoherence of both OY ′ and
+α∗OX, it sufﬁces to check on an afﬁne cover of Y ′. We choose as our afﬁne cover
+of Y ′ the pullback of an afﬁne cover of Y. If U is an afﬁne open subset of Y ′,
+then on β−1(U), on the level of rings, OY ′ →α∗OX is precisely the isomorphism
+Γ(U, π∗OX) →Γ(U, π∗OX).
+□
+29.5.B. EXERCISE. Suppose π: X →Y is a proper morphism of locally Noetherian
+schemes, that is an isomorphism over a dense open subset of Y. Suppose further
+that Y is normal. Show that π is O-connected. (This applies, for example, to blow-
+ups of smooth varieties under smooth centers.) Hence, by Zariski’s Connectedness
+Lemma 29.5.1, for every q ∈Y, π−1(q) is connected. This is called Zariski’s Main
+Theorem (the version for birational morphisms). Hint: Exercise 9.7.P.
+29.5.C. EXERCISE. Suppose π: X →Y and π′ : X →Y ′ are two proper morphisms
+of locally Noetherian schemes, each contracting the same connected set of X (and
+an isomorphism elsewhere), and suppose Y and Y ′ are normal. Show that π and
+π′ are the same (or more precisely, that there is an isomorphism i: Y →Y ′ such
+that π′ = i ◦π). Informal translation: If X →Y has connected ﬁbers, then Y is
+determined by just knowing the locus contracted on X. Hint: Identify Y and Y ′ as
+topological spaces, and then identify π and π′ as maps of topological spaces. Use
+Stein factorization to recover the structure sheaf as π∗OX.
+29.5.D. EXERCISE.
+Show that the construction of the Stein factorization of a
+morphism π: X →Y of locally Noetherian schemes commutes with any ﬂat base
+change Z →Y of locally Noetherian schemes.
+29.5.4. Resolution of singularities of curves.
+If C is a reduced projective curve over a ﬁeld k, then we can resolve its singu-
+larities by normalization: ν: ˜C →C. (See Remark 22.4.6 for some discussion of
+resolution of singularities, and Theorem 12.5.8 for the reason why normal curves
+are nonsingular.) But as we have seen from examples, it requires luck and insight
+to ﬁgure out how to take an integral closure, and I often have neither. We now take
+
+
+[[page 736]]
+736
+The Rising Sea: Foundations of Algebraic Geometry
+the (inspired) guesswork out of desingularization by explaining how to desingu-
+larize by blowing up. The algorithm is simple: we ﬁnd a singular point, then blow
+it up, then look for more singular points to repeat the process. Clearly if there are
+no singular points to be found, then we are done; the problem is to show that this
+is guaranteed to terminate. We do this by making use of an integer invariant: the
+arithmetic genus. We must show (i) that if pa(C) = pa( ˜C), then ν is an isomor-
+phism — C is already nonsingular; (ii) if C′ →C is a birational morphism, then
+pa(C′) ≤pa(C) (so pa( ˜C) will be a lower bound for the arithmetic genus through-
+out the process); and (iii) that blowing up a singular point decreases the arithmetic
+genus.
+To set up these results, we consider the following situation. Suppose π: C′ →
+C is a ﬁnite morphism (where C is as described in the previous paragraph, and C′
+is a reduced curve), that is an isomorphism away from a ﬁnite closed subset of C.
+Then the pullback map OC →π∗OC ′ has no kernel, as C is reduced, and the map
+is an isomorphism on the generic points of the components of C. The cokernel G
+is supported on a ﬁnite set of closed points, and thus Hi(C, G ) = 0 for i > 0, and if
+H0(C, G ) = 0, then G = 0. From the exact sequence
+0 →OC →π∗OC ′ →G →0,
+and the fact that π is afﬁne, χ(C′, OC ′) = χ(C, OC) + χ(C, G ), from which pa(C) ≥
+pa(C′), with equality if and only if π is O-connected (i.e., G = 0).
+29.5.E. EXERCISE. Show that if π is O-connected, then π is an isomorphism. Hint:
+use Zariski’s Connectedness Lemma 29.5.1 to show that the ﬁbers are connected,
+and hence that π is bijective. Identify C and C′ as topological spaces. Then use the
+isomorphism OC →π∗OC to identify C and C′ as ringed spaces.
+To complete our strategy, it remains to show that if β: C′ →C is the blow-
+up of C at a point p, and β is an isomorphism, then C is already nonsingular
+at that point. But if β is an isomorphism, then p is the exceptional divisor, and
+hence effective Cartier, and hence cut out locally by a singular equation. But then
+mC,p ⊂OC,p is principal, so OC,p is a regular local ring of dimension 1.
+(You should verify that we have completed our strategy. Can you extend this
+argument to the case where C is not projective?)
+Resolution of singularities for surfaces will be brieﬂy discussed in §29.7.4.
+29.6 Zariski’s Main Theorem
+Zariski’s Main Theorem is misnamed in all possible ways (although not hor-
+ribly so). It is not a single Theorem, because there are many results that go by this
+name, and they often seem quite unrelated. What they have in common is that
+they are intellectual descendants of a particular result of Zariski. This result is
+not the Main Theorem of Zariski’s proliﬁc career; the name comes because it was
+the Main Theorem of a particular paper, [Z]. And ﬁnally, it is not Zariski’s in any
+stronger sense than this; the modern versions are due to Grothendieck.
+We have already seen one version of Zariski’s Main Theorem: the “birational”
+form of Exercise 29.5.B. Our goal in this section is to prove a strong statement that
+is close to the optimal version of the one most often used.
+
+
+[[page 737]]
+November 18, 2017 draft
+737
+Before we start, we note that the ﬁber of a proper morphism over a point q ∈Y
+is a proper (hence ﬁnite type) scheme over the residue ﬁeld κ(q), and we say that
+a point is isolated in its ﬁber if it forms a component of the ﬁber of dimension 0.
+29.6.1. Zariski’s Main Theorem (Grothendieck’s form). — Suppose π: X →Y is a
+proper morphism of locally Noetherian schemes.
+(a) The set of points of X that are isolated in their ﬁber forms an open subset X0 ⊂X.
+(b) The morphism π|X0 : X0 →Y factors into an open embedding X0 "→Y ′ followed by a
+ﬁnite morphism Y ′ →Y. Moreover, the morphism π: X →Y factors through Y ′.
+(29.6.1.1)
+X
+α
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+π
+_
+X0
+π|X0
+8❅
+❅
+❅
+❅
+❅
+❅
+❅
+❅4 5
+open
+L
+-+
+open
+T⑦
+⑦
+⑦
+⑦
+⑦
+⑦
+⑦
+⑦
+Y ′
+β ﬁnite
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Y
+As with Stein factorization, the proof of the theorem yields a speciﬁc factoriza-
+tion.
+If π is a morphism of varieties, we already know part (a), by upper semiconti-
+nuity of ﬁber dimension Theorem 11.4.2(a). For this reason, the proof in the case
+of varieties is easier, and (even if you are interested in the more general case) you
+are advised to read the proof restricting to this simpler case, to concentrate on the
+main ideas. But even in the case of varieties, we will need some of the ideas arising
+in the proof of (a), so you should read it until advised to skip ahead to (b).
+Proof. (a) Take the Stein factorization (29.5.3.1) of π:
+X
+π
+"
+α
+O-conn.
+1❅
+❅
+❅
+❅
+❅
+❅
+❅
+Y ′
+ﬁnite
+β
+a⑦⑦⑦⑦⑦⑦⑦⑦
+Y.
+By the ﬁniteness of β, a point of X is an isolated point in its ﬁber of π if and only if it
+is an isolated point in its ﬁber of α. Thus we may replace by π by α. (Basically, we
+are reducing to the case where π is O-connected, but we prefer to carefully call the
+morphism under consideration α so we can return to considering π in the proof of
+(b).)
+Because ﬁbers of proper O-connected morphisms of locally Noetherian schemes
+are connected (Zariski’s Connectedness Lemma 29.5.1), a point is isolated in its
+ﬁber of α if and only if it is its ﬁber.
+If you are considering only the variety case, at this point you should jump to
+the proof of part (b).
+To show that X0 is open, we will identify it with the locus where Ωα = 0 (the
+unramiﬁed locus of α — not of π!), which is open by Exercise 21.6.H.
+
+
+[[page 738]]
+738
+The Rising Sea: Foundations of Algebraic Geometry
+29.6.A. EXERCISE. If Ωα|p = 0, show that p is isolated in its ﬁber of α (and hence
+of π).
+We now show the other direction. Suppose p is isolated in its ﬁber, and let
+r ∈Y ′ be α(p). We will show that α induces an isomorphism α♯: OY ′,r →OX,p, so
+ΩOX,p/OY ′,r = 0. As the construction of Ωbehaves well with respect to localization
+on the source and target (Exercise 21.2.L), this implies that (Ωα)p = 0, so Ωα is 0
+at p.
+The stalk OY ′,r is obtained by taking the limit (of sections of O) over all open
+subsets of Y ′ containing r.
+For any such open subset V ⊂Y ′, the condition
+α∗OX = OY ′ gives an isomorphism Γ(V, OY ′) ∼= Γ(α−1(V), OX) (compatible with
+inclusions). We will show that the system of open subsets α−1(V) (as V varies
+through open neighborhoods of r), which each necessarily contain p, is coﬁnal
+with the system of open neighborhoods of p in X. To do this, we must show that
+for any open neighborhood U of p in X, there is an open neighborhood V of r in
+Y such that α−1(V) ⊂U. To do this, note that X \ U is closed in X, so α(X \ U) is
+closed in Y (as α is proper), so its complement V := Y \ α(X \ U) is open. Simply
+note that α−1(V) ⊂U (implicitly using that α, being proper and O-connected, is
+surjective, see Exercise 28.1.G), and we are done.
+(b) In our proof of (a), we have established that α gives a bijection between
+X0 and an open subset of Y ′. Notice that this is furthermore a homeomorphism:
+any open subset of Y ′ pulls back to an open subset of X0 by the continuity of
+α; and if U is an open subset of X0, then α(X \ U) is a closed subset of Y ′, so
+its complement (which is α(U), using that proper O-connected morphisms are
+surjective, Exercise 28.1.G) is open.
+Using this isomorphism of topological spaces, the condition of O-connectedness
+of α (restricted to α(X0)) shows that α gives an isomorphism of ringed spaces (i.e.,
+of schemes) X0 →α(X0). We have found our desired factorization.
+□
+29.6.B. EXERCISE.
+Prove Zariski’s Main Theorem with Y afﬁne, say Spec A, and
+X a quasiprojective A-scheme. (Hint: by the Deﬁnition 4.5.9 of quasiprojective A-
+scheme, we can ﬁnd an open embedding X "→X′ into a projective A-scheme. Ap-
+ply Theorem 29.6.1 to X′ →Spec A.)
+For the next two applications (Exercises 29.6.D and 29.6.E), we will need an an-
+noying hypothesis, which is foreshadowed by the previous exercise. We say that
+a morphism π: X →Y of locally Noetherian schemes satisﬁes (†) if for all afﬁnes
+Ui in some open cover of Y, the restriction π|π−1(Ui) : π−1(Ui) →Ui factors as
+an open embedding into a scheme proper over Ui. A morphism satisfying (†) is
+necessarily separated and ﬁnite type. It turns out that this is sufﬁcient: Nagata’s
+Compactiﬁcation Theorem states that every separated ﬁnite type morphism of Noe-
+therian schemes π: X →Y can be factored into an open embedding into a scheme
+proper over Y. (See [L¨u] for a proof. The Noetherian hypotheses can be replaced
+by the condition that Y is quasicompact and quasiseparated, see [Co].)
+29.6.C. EXERCISE.
+Show that if π: X →Y is a morphism of varieties over k, and
+X is an open subset of a proper variety Z, then π satisﬁes (†). (Hint: X is an open
+subscheme of its closure in Z ×k Y.)
+
+
+[[page 739]]
+November 18, 2017 draft
+739
+29.6.D. EXERCISE. Suppose π: X →Y is a quasiﬁnite birational morphism of inte-
+gral locally Noetherian schemes, and that Y is normal. Suppose further π satisﬁes
+(†). Show that π is an open embedding. (Hence if furthermore π is a bijection, then
+π must be an isomorphism.)
+29.6.E. EXERCISE.
+Suppose π: X →Y is a quasiﬁnite morphism of Noetherian
+schemes satisfying (†). Show that π factors as an open embedding into a ﬁnite
+morphism.
+X
+π
+8❃❃❃❃❃❃❃❃! "
+open
+% Y ′
+ﬁnite
+5⑦⑦⑦⑦⑦⑦⑦⑦
+Y
+This shows that it is reasonable to think of quasiﬁnite morphisms as “open subsets
+of ﬁnite morphisms”, as promised in §7.3.15.
+As a ﬁnal application of Zariski’s Main Theorem, we can ﬁnally prove a char-
+acterization of ﬁnite morphisms that we have mentioned a number of times.
+29.6.2. Theorem. —
+Suppose π: X →Y is a morphism of locally Noetherian schemes.
+The following are equivalent.
+(a) π is ﬁnite.
+(b) π is afﬁne and proper.
+(c) π is proper and quasiﬁnite.
+As usual, Noetherian hypotheses can be removed: [Gr-EGA, IV3.8.11.1] shows
+that proper, quasiﬁnite, locally ﬁnitely presented morphisms are ﬁnite.
+Proof. Finite morphisms are afﬁne by deﬁnition, and proper by Proposition 10.3.3,
+so (a) implies (b).
+To show that (b) implies (c), we need only show that afﬁne proper morphisms
+have ﬁnite ﬁbers (as the “ﬁnite type” part of the deﬁnition of quasiﬁniteness is
+taken care of by properness). This was shown in Exercise 18.9.A.
+Finally, we assume (c), that π is proper and quasiﬁnite, and show (a), that π is
+ﬁnite. By Zariski’s Main Theorem 29.6.1, we have a factorization (29.6.1.1).
+X0
+π
+8❅
+❅
+❅
+❅
+❅
+❅
+❅
+❅
+! "
+γ
+open
+% Y ′
+ﬁnite
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Y
+Now X = X0. (Do you see why? Hint: Exercise 7.4.D followed by Exercise 7.3.H.)
+By the Cancellation Theorem 10.1.19 for proper morphisms (using that Y ′ →Y is
+ﬁnite hence separated), γ is proper.
+29.6.F. EXERCISE.
+Show that proper quasicompact open embeddings are closed
+embeddings. Hint: use Corollary 8.3.5 to show that the image is open and closed
+in the target.
+Applying this to our situation, we see that X →Y is the composition of two
+ﬁnite morphisms γ: X "→Y ′ and Y ′ →Y, and is thus ﬁnite itself.
+□
+
+
+[[page 740]]
+740
+The Rising Sea: Foundations of Algebraic Geometry
+29.6.3. ⋆⋆Other versions of Zariski’s Main Theorem.
+The Noetherian conditions in Theorem 29.6.1 can be relaxed (see [Gr-EGA,
+IV3.8.12.6] or [GW, Thm. 12.73]): if π: X →Y is a separated morphism of ﬁnite
+type, and Y is quasicompact and quasiseparated, then the set of points X0 isolated
+in their ﬁber is open in X, and for every quasicompact open subset U of X0, there
+is a factorization
+U
+γ
+%
+π|U
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+Y ′
+β
+ﬁnite
+5⑦⑦⑦⑦⑦⑦⑦⑦
+Y
+such that β is ﬁnite, γ|U is a quasicompact open embedding, and γ−1(γ(U)) = U.
+There are also topological and power series forms of Zariski’s Main Theorem,
+see [Mu7, §III.9].
+29.7 Castelnuovo’s Criterion for contracting (−1)-curves
+We now prove a result used in Chapter 27. We showed in Exercise 22.4.O that if we
+blow up a regular point of a surface at a (reduced) point, the exceptional divisor is
+a (−1)-curve (see Deﬁnition 20.2.7: it is isomorphic to P1, and has normal bundle
+OC(−1)). Castelnuovo’s Criterion is the converse: if we have a quasiprojective
+surface containing a (−1)-curve, that surface is obtained by blowing up another
+surface at a reduced regular point. We say that we can blow down the (−1)-curve.
+29.7.1. Theorem (Castelnuovo’s Criterion). — Let C ⊂X be a (−1)-curve on a
+smooth projective surface over k. Then there exists a birational morphism π: X →Y such
+that Y is a smooth projective surface, π(C) is a k-valued point, π is the blow-up of Y at
+that point, and C is the exceptional divisor of the blow-up.
+By Exercise 29.5.C, there is only one way to “blow down C”: this contraction
+is unique.
+Proof. The proof is in three steps. Step 1. We construct π: X →Y that contracts C to
+a point q (and is otherwise an isomorphism). At this point we will know that Y is a
+projective variety. Step 2. Then we show that Y is smooth; this is the hard step, and
+requires the Theorem on Formal Functions 29.4.2. Step 3. Finally, we recognize π
+as the blow-up Blq Y →Y.
+Step 1. We do this by ﬁnding an invertible sheaf L whose complete linear
+series will do the job. We start with a very ample invertible sheaf H on X such
+that H1(X, H ) = 0. We can ﬁnd such an invertible sheaf H by choosing any
+very ample invertible sheaf, and then taking a suitably large multiple, invoking
+Exercise 16.6.C (very ample ⊗very ample = very ample) and Serre vanishing (The-
+orem 18.1.4(ii)). Let k = H ·C; k > 0 by the very ampleness of H (Exercise 20.1.K).
+29.7.A. EXERCISE. Show that H1(X, H (iC)) = 0 for 0 ≤i ≤k. Hint: use induction
+on i, using
+(29.7.1.1)
+0 →H ((i −1)C) →H (iC) →H (iC)|C →0.
+Hint: Note that H (iC) is a line bundle on C ∼= P1; which O(n) is it?
+
+
+[[page 741]]
+November 18, 2017 draft
+741
+Deﬁne L := H (kC). We will use the sections of H to obtain sections of L ,
+via the map φ: H0(X, H ) →H0(X, H (kC)).
+29.7.B. EXERCISE.
+Show that L is base-point-free. Hint: To show that L has
+no base points away from C, consider the image of φ. To show that L has no
+base points on C, use that from (29.7.1.1) for i = k, we have that H0(X, L ) →
+H0(C, L |C) is surjective, and L |C ∼= OC.
+Thus the complete linear series |L | yields a morphism π′ from X to some pro-
+jective space PN.
+29.7.C. EXERCISE. Show that π′ precisely contracts C to a point q′. More explicitly,
+show that π′ sends C to a point q′, and π′|X\C : X \ C →PN \ {q′} is a closed em-
+bedding. Hint: To show that π′ gives a closed embedding away from C: consider
+the image of φ. To show that C is contracted by π′, use the fact that deg L |C = 0.
+Let Y ′ be the image of π′, so we have a morphism X →Y ′ (which we also
+call π′). Let ν: Y →Y ′ be the normalization of Y ′, so π′ lifts to π: X →Y by the
+universal property of normalization (§9.7). (We are normalizing in order to use
+Exercise 29.5.B in Step 2.)
+29.7.D. EASY EXERCISE. Show that ν−1(q′) ⊂Y is a single point, which we call q;
+and that π(C) = q. (Hint: the image of π is closed, and π(C) is connected.)
+29.7.E. EXERCISE. Let X be a smooth projective surface, containing a curve C ⊂X
+isomorphic to P1
+k. If C·C < 0, show that there is a morphism π: X →X′ contracting
+C to a point, and leaving the rest of X unchanged. (This will not be used, and is
+included to give practice with the argument of Step 1.)
+Step 2. We now show that Y is a smooth surface. As Y is normal, we have
+that π∗OX ∼= OY (π: X →Y is O-connected), by Exercise 29.5.B. We will show
+that Y is smooth at q by showing that ^
+OY,p ∼= k[[x, y]] as topological rings, as
+then dimk(m/m2) = 2.
+By the Theorem on Formal Functions 29.4.2,
+^
+OY,p ∼=
+lim
+←−H0(C′
+n, OC ′n), where C′
+n is the closed subscheme of X that is the scheme-theoretic
+pullback of the nth order neighborhood of q.
+We are not precisely sure what the nth order neighborhood is, but that is ﬁne;
+this inverse system is coﬁnal with O(−nC) = I n
+C/X (do you see why?), so we can
+take this inverse limit instead (by Exercise 29.2.A). It sufﬁces to show that for all
+n ≥0, H0(Cn, OCn) ∼= k[[x, y]]/(x, y)n where Cn is deﬁned as 0 →O(−nC) →
+OX →OCn →0.
+We do this by induction on n. As a k-vector space, this is easy, using
+0 →I n/I n+1 →OCn+1 →OCn →0
+(the closed subscheme exact sequence (13.5.4.1) for Cn in Cn+1), using the canon-
+ical isomorphism H0(P1, OP1(n)) = Symn )
+H0(P1, OP1(1))
+*
+. The tricky thing is
+that we want this isomorphism as rings.
+29.7.F. EXERCISE.
+Prove this. (This may remind you of how we found the ring
+of functions on the total space of an invertible sheaf in Exercise 19.11.E. This is no
+coincidence.)
+Hence we have smoothness, completing Step 2.
+
+
+[[page 742]]
+742
+The Rising Sea: Foundations of Algebraic Geometry
+Step 3. We now must recognize π as the blow-up of Y at q. As C is an effective
+Cartier divisor on X, by the universal property of blowing up means that there is
+a unique morphism α making the following diagram commute
+X
+π
+F❂❂❂❂❂❂❂❂
+α
+% Blq Y
+β
+b④④④④④④④④
+Y
+By the Cancellation Theorem 10.1.19 for projective morphisms, α is projective.
+29.7.G. EXERCISE. Show that α has ﬁnite ﬁbers.
+As projective morphisms with ﬁnite ﬁbers are ﬁnite (Theorem 18.1.8), α is a
+ﬁnite morphism. But then α is a birational ﬁnite morphism to a normal scheme,
+and thus an isomorphism by Exercise 9.7.P.
+□
+So far we have only used the Theorem on Formal Functions 29.4.2 for H0. The
+next exercise will give you a chance to see it in action for other cohomology groups.
+29.7.H. EXERCISE.
+(a) Suppose β: X = Blq Y →Y is the blow-up of a smooth surface over k at a
+smooth k-valued point. Show that R1β∗OX = R2β∗OX = 0.
+(b) Suppose further that Y is projective. Show that the natural maps β∗: H1(Y, OY) →
+H1(X, OX) and β∗: H2(Y, OY) →H2(X, OX) are isomorphisms.
+29.7.2. Elementary transformations.
+Recall the deﬁnition of the Hirzebruch surfaces Fn (over a ﬁeld k) from Exam-
+ple 17.2.4. If n > 0, then on Fn, we have a unique curve E of maximally negative
+self-intersection (Exercise 20.2.R). It has self-intersection E · E = −n. It is a section
+of the projection π: Fn →P1. (If n = 0, so Fn ∼= P1 × P1, E is usually deﬁned as
+any “constant” section of π: P1 × P1 →P1 — it is not unique.)
+Suppose q is a k-valued point of Fn. Let F be the ﬁber of π containing q.
+29.7.I. EXERCISE. Show that F · F = 0.
+Let β: Blq Fn →Fn be the blow-up at q, and let Z be the exceptional divisor
+(as the name “E” is taken). Let F′ be the proper transform of F, and let E′ be the
+proper transform of E.
+29.7.J. EXERCISE. Show that F′ · F′ = −1.
+Thus by Castelnuovo’s Criterion, we can blow down F′, to obtain a new sur-
+face Y.
+29.7.K. EXERCISE.
+Suppose n > 0. If q /∈E, show that Y ∼= Fn−1. If q ∈E,
+show that Y ∼= Fn+1. Possible hint: If you knew that Y was a Hirzebruch surface
+Fm, you could recognize it by the self-intersection of the unique curve of negative
+self-intersection if m > 0.
+29.7.L. EXERCISE. Suppose n = 0. Show that Y ∼= F1. Hint: Exercise 22.4.K.
+This discussion can be generalized to P1-bundles over more general curves.
+The following is just a ﬁrst step in the story.
+
+
+[[page 743]]
+November 18, 2017 draft
+743
+29.7.M. EXERCISE. Suppose C is a smooth curve over k, π: X →C is a P1-bundle
+over C. If q is a k-valued point of C, then we can blow up q and blow down the
+proper transform of the ﬁber through q. Show that the result is another P1-bundle
+X′ over C. (This is called an elementary transformation of the ruled surface.)
+29.7.N. EXERCISE.
+Suppose X = Proj C(L ⊕M ), and q lies on the section corre-
+sponding to
+0 →L →L ⊕M →M →0.
+Show that X′ ∼= Proj C(L (π(q)) ⊕M )).
+Can you speculate (or show) what happens if you are just told that X ∼= Proj C V ,
+where V is a locally free sheaf of rank 2, and q lies on a section corresponding to
+(20.2.8.1)?
+29.7.3. Minimal models of surfaces.
+A surface over an algebraically closed ﬁeld is called minimal if it has no (−1)-
+curves.
+If a surface X is not minimal, then we can choose a (−1)-curve, and
+blow it down. If the resulting surface is not minimal, we can again blow down
+a (−1)-curve, and so on. By the ﬁniteness of the Picard number ρ (which we have
+admittedly not proved, see §18.4.10), as blowing down reduces ρ by 1 (by Exer-
+cise 22.4.O), this process must terminate. By this means we construct a minimal
+model of X — a minimal surface birational to X. If minimal models were unique,
+this would provide a means of classifying surfaces up to birationality: if X and X′
+were smooth projective surfaces, to see if they were birational, we would ﬁnd their
+minimal models, and see if they were isomorphic.
+Sadly, minimal models are not unique. The example of P1 × P1 and P2 show
+that there can be more than one minimal model in a birational equivalence class.
+(Why are these two surfaces minimal?) Furthermore, the isomorphism between
+the blow-up of P2 at two points with the blow-up of P1 × P1 at one point (Exer-
+cise 22.4.K) shows that a smooth surface can have more than one minimal model.
+Nonetheless, the failure of uniqueness is well-understood: it was shown by
+Zariski that the only surfaces with more than one minimal model are those bira-
+tional to C×P1 for some curve C. This is part of the Enriques-Kodaira classiﬁcation
+of surfaces. For more on this, see [Be], [Ba], or [BPV, §6].
+29.7.4. Here are two more facts worth mentioning but not proving here. First, sin-
+gular surfaces can be desingularized by normalizing and then repeatedly blowing
+up points; this explicit desingularization is analogous to the version for curves
+in §29.5.4, and is generalized by Hironaka’s Theorem on resolution of singularities
+(Remark 22.4.6). Second, birational maps X (
+%❴
+❴
+❴
+Y between smooth surfaces can
+be factored into a ﬁnite number of blow-ups followed by a ﬁnite number of blow-
+downs. As a consequence, by Exercise 29.7.H, birational projective surfaces have
+the same Hi(O) for i = 0, 1, 2. (Using facts stated in §21.5.10, you can show that
+over C, this implies that the entire Hodge diamond except for h1,1 is a birational
+invariant of surfaces.)
+29.8 ⋆⋆Proof of the Theorem on Formal Functions 29.4.2
+
+
+[[page 744]]
+744
+The Rising Sea: Foundations of Algebraic Geometry
+In this section, we will prove the following.
+29.8.1. Theorem. — Suppose X →Spec B is a proper morphism, with B Noetherian,
+and F is a coherent sheaf on X. Suppose I is an ideal of B, and ^B is the I-adic completion
+lim
+←−B/In of B. Let Xn := X ×B (B/In+1) (the nth order formal neighborhood of the ﬁber
+X0) and let Fn be the pullback of F to Xn. Then for all i, the natural map
+(29.8.1.1)
+Hi(X, F) ⊗B ^B →lim
+←−Hi(Xn, Fn)
+is an isomorphism.
+29.8.A. EXERCISE.
+Prove that Theorem 29.8.1 implies Theorem 29.4.2. (This is
+essentially immediate if q is a closed point, and might require a little thought if q
+is not closed; cf. Exercise 29.4.A.)
+On the right side of (29.8.1.1), we have morphisms X1 "→X2 "→· · · "→X, from
+which we get restriction maps Hi(X1, F1) ←Hi(X2, F2) ←· · · ←Hi(X, F). But
+notice that the Xi are all supported on the same underlying set, and it is helpful to
+keep in mind that the Fi’s are all sheaves on the same topological space.
+We will most often apply this in the case where I is a maximal ideal. But we
+may as well prove the result in this generality. The result can be relativized (with B
+and I replaced by a scheme and a closed subscheme), but we won’t bother giving
+a precise statement.
+Our proof will only use properness through the fact that the pushforward of
+coherent sheaves under proper morphisms are coherent (Grothendieck’s Coher-
+ence Theorem 18.9.1), which required hard work. If you haven’t read that proof,
+you can retreat to the projective case with little loss.
+We will show that both sides of (29.8.1.1) are ^B-modules, and that the map of
+(29.8.1.1) is an isomorphism of topological ^B-modules.
+Write InF for the coherent sheaf on X deﬁned as you might expect: if I is
+the pullback of 3I from Spec B to X, InF is the image of I n ⊗F →F. Then
+Hi(Xn, Fn) can be interpreted as Hi(X, F/InF) (by §18.1 property (v)), so the
+terms in the limit on the right side of (29.8.1.1) all live on the single space X. From
+now on we work on X.
+The map in the statement of the theorem arises from the restriction Hi(X, F) →
+Hi(X, F/InF). This appears in the long exact sequence associated to
+0 →InF →F →F/InF →0,
+and in particular in the portion
+Hi(X, InF)
+un
+% Hi(X, F)
+% Hi(X, F/InF)
+% Hi+1(X, InF)
+vn
+% Hi+1(X, F).
+We shrink this further to:
+(29.8.1.2)
+0
+% Hi(X, F)/ im(un)
+% Hi(X, F/InF)
+% ker(vn)
+% 0
+and then apply lim
+←−to both sides. Limits are left-exact (§1.6.12), so the result is
+left-exact. But the situation is even better than that. The transition maps of the left
+term for our exact sequences,
+Hi(X, F)/ im(un+1) →Hi(X, F)/ im(un),
+
+
+[[page 745]]
+November 18, 2017 draft
+745
+are clearly surjective, so by Exercise 1.6.M we have an exact sequence
+(29.8.1.3)
+0
+% lim
+←−Hi(X, F)/ im(un)
+µ
+% lim
+←−Hi(X, F/InF)
+% lim
+←−ker(vn)
+% 0.
+Two key facts will imply our result. (i) We will show that {im(un)} is coﬁnal
+with the I-adic topology on Hi(X, F). Thus by Exercise 29.2.A, we have a natural
+isomorphism of the left side of (29.8.1.3) with
+lim
+←−Hi(X, F)/InHi(X, F) ∼= Hi(X, F)^.
+Because Hi(X, F) is a ﬁnitely generated B-module (by Grothendieck’s Coherence
+Theorem 18.9.1, or more simply Exercise 18.1.A in the projective case), this is iso-
+morphic to Hi(X, F) ⊗B ^B by Theorem 29.2.6(b), the left side of (29.8.1.1). (ii) We
+will show that there is some d such that the transition map ker(vn+d) →ker(vn)
+is the zero map for n ≫0. This implies that the right term lim
+←−ker(vn) in (29.8.1.3)
+is 0. (Do you see why?) As a result, the map µ in (29.8.1.3) becomes our desired
+isomorphism. We now begin these two tasks.
+(i) We will show that there is some n0 such that for n ≥n0,
+InHi(X, F) ⊂im(un) ⊂In−n0Hi(X, F).
+The ﬁrst inclusion is straightforward: note that Hi(X, F) →Hi(X, F/InF) is B-
+linear with kernel im(un), and target annihilated by In.
+We will make use of the ring R• := B⊕I⊕I2 ⊕· · · (the Rees algebra, deﬁned in
+§12.9.1). It is a graded ring generated in degree 1. Because I is a ﬁnitely generated
+ideal of B, R• is a ﬁnitely generated B-algebra, and thus Noetherian.
+For each a ∈Im, we have a commutative diagram of quasicoherent sheaves
+InF
+×a %
+" #
+"
+In+mF
+" #
+"
+F
+×a
+% F
+which induces a commutative diagram of B-modules
+Hi(X, InF)
+×a %
+"
+Hi(X, In+mF)
+"
+Hi(X, F)
+×a
+% Hi(X, F).
+In this way, ⊕n≥0Hi(X, InF) and ⊕n≥0Hi(X, F) are graded R•-modules (where
+a is considered as an element of Rm). Then ⊕n≥0 im(un) is the image of the map
+of R•-modules
+(29.8.1.4)
+⊕Hi(X, InF) →⊕Hi(X, F),
+and is thus itself an R•-module.
+We will show that ⊕n≥0Hi(X, InF) is a ﬁnitely generated R•-module. This will
+imply that its image ⊕n≥0 im(un) is also ﬁnitely generated, and thus by Proposi-
+tion 12.9.2, for some n0 im(un+1) = I im(un) for n ≥n0, which in turn implies (by
+induction) that for n ≥n0, we have im(un) ⊂In−n0Hi(X, F), completing task (i).
+
+
+[[page 746]]
+746
+The Rising Sea: Foundations of Algebraic Geometry
+Now cohomology of quasicoherent sheaves commutes with direct sums (§18.1
+(vii)), so ⊕n≥0Hi(X, InF) = Hi(X, ⊕n≥0InF).
+29.8.B. EXERCISE. Consider the ﬁbered diagram
+X ×B R•
+σ
+%
+ρ
+"
+X
+"
+Spec R•
+% Spec B.
+Interpret ⊕nHi(X, InF) as ρ∗σ∗F. (Be sure to check that the R•-action determined
+by the pushforward agrees with the R•-action on ⊕nHi(X, InF) described above!)
+But σ∗F is coherent (pullback takes ﬁnite type quasicoherent sheaves to ﬁ-
+nite type quasicoherent sheaves, and all schemes here are locally Noetherian),
+so ρ∗σ∗F is coherent (proper pushforward of coherent sheaves on Noetherian
+schemes are coherent, by Grothendieck’s Coherence Theorem 18.9.1). We have
+now completed task (i).
+(ii) For the same reason that ⊕n≥0Hi(X, InF) is a coherent R•-module, ⊕n≥0Hi+1(X, InF)
+is a coherent R•-module. (Just replace i with i+1 throughout the discussion in (i).)
+Notice that ⊕n≥0 ker vn is the kernel of the map of graded R•-modules
+⊕n≥0Hi+1(X, InF)
+⊕n≥0vn
+% ⊕n≥0Hi+1(X, F)
+(which is just (29.8.1.4) with i replaced by i + 1) and thus itself has the struc-
+ture of a graded R•-module. It is a submodule of the ﬁnitely generated module
+⊕Hi+1(X, InF), so ⊕n≥0 ker vn is ﬁnitely generated as well. We invoke Propo-
+sition 12.9.2 a second time, to show that there is some d such that ker(vn+1) =
+I ker(vn) for n ≥d, from which
+(29.8.1.5)
+ker(vA+B) = IA ker vB
+for
+A ≥0
+and
+B ≥d.
+For any a ∈Id, the map
+×a: InF →In+dF
+induces a map Hi+1(X, InF) →Hi+1(X, In+dF), which sends ker(vn) to ker(vn+d).
+(This can be interpreted as coming from the action of R• on the module ⊕ker(vn),
+taking a as an element of Rd.) As a runs through Id, the B-linear spans of the
+images of
+ker(vn)
+% Hi+1(X, InF)
+×a % Hi+1(X, In+dF)
+for n ≥d is Id ker(vn) = ker(vn+d) by (29.8.1.5). The composition
+Hi+1(X, InF)
+×a % Hi+1(X, In+dF)
+% Hi+1(X, InF)
+(the latter map coming from inclusion of sheaves) is exactly the map
+×a: Hi+1(X, InF) →Hi+1(X, InF).
+
+
+[[page 747]]
+November 18, 2017 draft
+747
+Thus the image of ker(vn+d) →ker(vn) is exactly the B-linear span of the images
+of the composition maps
+ker(vn)! "
+% Hi+1(X, InF)
+×a % Hi+1(X, InF)
+as a runs through Id.
+It thus sufﬁces to show that the multiplication by a ∈Id on Hi+1(X, InF) an-
+nihilates ker(vn) for n ≥d. Because ker(vn) = In−d ker(vd) for all n ≥d ((29.8.1.5)
+again), it sufﬁces to show that any element a of Id annihilates ker(vd). But ker(vd)
+is the image of Hi(X, F/IdF) (from the long exact sequence, see (29.8.1.2)), and
+thus is annihilated by any element of Id, as desired.
+□
+
+
+[[page 748]]

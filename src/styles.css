@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, ui-serif, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-stone-50 text-stone-900 antialiased;
+  font-family: var(--font-serif);
+}
+
+/* MathJax ------------------------------------------------------------------ */
+mjx-container[jax='CHTML'] {
+  outline: 0;
+}
+mjx-container[jax='CHTML'][display='true'] {
+  margin: 0.35em 0 !important;
+}
+.mj-inline {
+  white-space: nowrap;
+}
+.mj-display {
+  text-align: center;
+}
+
+/* Body copy ---------------------------------------------------------------- */
+.prose-book p {
+  @apply text-[16.5px] leading-[1.72] text-stone-800;
+  text-align: justify;
+  hyphens: auto;
+}
+.prose-book p + p {
+  text-indent: 1.25em;
+}
+.prose-book ul,
+.prose-book ol {
+  @apply my-2 space-y-1 pl-6 text-[16.5px] leading-[1.65];
+}
+.prose-book ul {
+  list-style: disc;
+}
+.prose-book ol {
+  list-style: decimal;
+}
+
+/* Tooltip cards use tighter, unjustified copy so they stay scannable. */
+.concept-body p {
+  @apply text-[13.5px] leading-[1.55];
+  text-align: left;
+  text-indent: 0;
+  hyphens: none;
+}
+.concept-body ul,
+.concept-body ol {
+  @apply my-1.5 space-y-0.5 pl-5 text-[13px];
+}
+.concept-body ul {
+  list-style: disc;
+}
+
+/* Scrollbars in tooltip cards */
+.concept-body::-webkit-scrollbar {
+  width: 8px;
+}

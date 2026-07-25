@@ -1,0 +1,582 @@
+# Preface  (pages 11-20)
+
+[[page 11]]
+Preface
+This book is intended to give a serious and reasonably complete introduction
+to algebraic geometry, not just for (future) experts in the ﬁeld. The exposition
+serves a narrow set of goals (see §0.4), and necessarily takes a particular point of
+view on the subject.
+It has now been four decades since David Mumford wrote that algebraic ge-
+ometry “seems to have acquired the reputation of being esoteric, exclusive, and
+very abstract, with adherents who are secretly plotting to take over all the rest of
+mathematics! In one respect this last point is accurate ...” ([Mu4, preface] and
+[Mu7, p. 227]). The revolution has now fully come to pass, and has fundamentally
+changed how we think about many ﬁelds of pure mathematics. A remarkable
+number of celebrated advances rely in some way on the insights and ideas force-
+fully articulated by Alexander Grothendieck, Jean-Pierre Serre, and others.
+For a number of reasons, algebraic geometry has earned a reputation of being
+inaccessible. The power of the subject comes from rather abstract heavy machin-
+ery, and it is easy to lose sight of the intuitive nature of the objects and methods.
+Many in nearby ﬁelds have only a vague sense of the fundamental ideas of the
+subject. Algebraic geometry itself has fractured into many parts, and even within
+algebraic geometry, new researchers are often unaware of the basic ideas in sub-
+ﬁelds removed from their own.
+But there is another more optimistic perspective to be taken. The ideas that al-
+low algebraic geometry to connect several parts of mathematics are fundamental,
+and well-motivated. Many people in nearby ﬁelds would ﬁnd it useful to develop
+a working knowledge of the foundations of the subject, and not just at a super-
+ﬁcial level. Within algebraic geometry itself, there is a canon (at least for those
+approaching the subject from this particular direction), that everyone in the ﬁeld
+can and should be familiar with. The rough edges of scheme theory have been
+sanded down over the past half century, although there remains an inescapable
+need to understand the subject on its own terms.
+0.0.1. The importance of exercises.
+This book has a lot of exercises. I have found
+that unless I have some problems I can think through, ideas don’t get ﬁxed in my
+mind. Some exercises are trivial — some experts ﬁnd this offensive, but I ﬁnd
+this desirable. A very few necessary ones may be hard, but the reader should have
+been given the background to deal with them — they are not just an excuse to push
+hard material out of the text. The exercises are interspersed with the exposition,
+not left to the end. Most have been extensively ﬁeld-tested. The point of view here
+is one I explored with Kedlaya and Poonen in [KPV], a book that was ostensibly
+about problems, but secretly a case for how one should learn and do and think
+about mathematics. Most people learn by doing, rather than just passively reading.
+11
+
+
+[[page 12]]
+12
+The Rising Sea: Foundations of Algebraic Geometry
+Judiciously chosen problems can be the best way of guiding the learner toward
+enlightenment.
+0.0.2. Structure.
+You will quickly notice that everything is numbered by chapter
+and section, and everything is numbered the same way after that (for ease of refer-
+ence), except exercises are indicated by letters (and are sprinkled throughout the
+text, rather than at the end of sections). Individual paragraphs often get numbers
+for ease of reference, or to indicate a new topic. Deﬁnitions are in bold, and are
+sometimes given in passing.
+0.0.3. Acknowledgments.
+This one is going to be really hard, so I’ll write this later. (Mike Stay is the au-
+thor of Jokes 1.3.11 and 21.5.2.) The phrase “The Rising Sea” is due to Grothendieck
+[Gr6, p. 552-3], with this particular translation by McLarty [Mc, p. 1], and popu-
+larized as the title of Daniel Murfet’s excellent blog [Mur].
+0.1 For the reader
+This is your last chance. After this, there is no turning back. You take the blue pill,
+the story ends, you wake up in your bed and believe whatever you want to believe. You
+take the red pill, you stay in Wonderland and I show you how deep the rabbit-hole goes.
+— Morpheus
+The contents of this book are intended to be a collection of communal wisdom,
+necessarily distilled through an imperfect ﬁlter. I wish to say a few words on how
+you might use it, although it is not clear to me if you should or will follow this
+advice.
+Before discussing details, I want to say clearly at the outset: the wonderful
+machine of modern algebraic geometry was created to understand basic and naive
+questions about geometry (broadly construed). The purpose of this book is to
+give you a thorough foundation in these powerful ideas. Do not be seduced by the
+lotus-eaters into infatuation with untethered abstraction. Hold tight to your geometric
+motivation as you learn the formal structures which have proved to be so effective
+in studying fundamental questions. When introduced to a new idea, always ask
+why you should care. Do not expect an answer right away, but demand an answer
+eventually. Try at least to apply any new abstraction to some concrete example
+you can understand well.
+Understanding algebraic geometry is often thought to be hard because it con-
+sists of large complicated pieces of machinery. In fact the opposite is true; to switch
+metaphors, rather than being narrow and deep, algebraic geometry is shallow but
+extremely broad. It is built out of a large number of very small parts, in keeping
+with Grothendieck’s vision of mathematics. It is a challenge to hold the entire
+organic structure, with its messy interconnections, in your head.
+A reasonable place to start is with the idea of “afﬁne complex varieties”: sub-
+sets of Cn cut out by some polynomial equations. Your geometric intuition can im-
+mediately come into play — you may already have some ideas or questions about
+dimension, or smoothness, or solutions over subﬁelds such as R or Q. Wiser heads
+
+
+[[page 13]]
+November 18, 2017 draft
+13
+would counsel spending time understanding complex varieties in some detail be-
+fore learning about schemes. Instead, I encourage you to learn about schemes
+immediately, learning about afﬁne complex varieties as the central (but not exclu-
+sive) example. This is not ideal, but can save time, and is surprisingly workable.
+An alternative is to learn about varieties elsewhere, and then come back later.
+The intuition for schemes can be built on the intuition for afﬁne complex vari-
+eties. Allen Knutson and Terry Tao have pointed out that this involves three differ-
+ent simultaneous generalizations, which can be interpreted as three large themes
+in mathematics. (i) We allow nilpotents in the ring of functions, which is basically
+analysis (looking at near-solutions of equations instead of exact solutions). (ii) We
+glue these afﬁne schemes together, which is what we do in differential geometry
+(looking at manifolds instead of coordinate patches). (iii) Instead of working over
+C (or another algebraically closed ﬁeld), we work more generally over a ring that
+isn’t an algebraically closed ﬁeld, or even a ﬁeld at all, which is basically number
+theory (solving equations over number ﬁelds, rings of integers, etc.).
+Because our goal is to be comprehensive, and to understand everything one
+should know after a ﬁrst course, it will necessarily take longer to get to interesting
+sample applications. You may be misled into thinking that one has to work this
+hard to get to these applications — it is not true! You should deliberately keep an
+eye out for examples you would have cared about before. This will take some time
+and patience.
+As you learn algebraic geometry, you should pay attention to crucial stepping
+stones. Of course, the steps get bigger the farther you go.
+Chapter 1. Category theory is only language, but it is language with an em-
+bedded logic. Category theory is much easier once you realize that it is designed
+to formalize and abstract things you already know. The initial chapter on cate-
+gory theory prepares you to think cleanly. For example, when someone names
+something a “cokernel” or a “product”, you should want to know why it deserves
+that name, and what the name really should mean. The conceptual advantages of
+thinking this way will gradually become apparent over time. Yoneda’s Lemma —
+and more generally, the idea of understanding an object through the maps to it —
+will play an important role.
+Chapter 2. The theory of sheaves again abstracts something you already un-
+derstand well (see the motivating example of §2.1), and what is difﬁcult is under-
+standing how one best packages and works with the information of a sheaf (stalks,
+sheaﬁﬁcation, sheaves on a base, etc.).
+Chapters 1 and 2 are a risky gamble, and they attempt a delicate balance. Attempts
+to explain algebraic geometry often leave such background to the reader, refer to
+other sources the reader won’t read, or punt it to a telegraphic appendix. Instead,
+this book attempts to explain everything necessary, but as little as possible, and
+tries to get across how you should think about (and work with) these fundamental
+ideas, and why they are more grounded than you might fear.
+Chapters 3–5. Armed with this background, you will be able to think cleanly
+about various sorts of “spaces” studied in different parts of geometry (includ-
+ing differentiable real manifolds, topological spaces, and complex manifolds), as
+ringed spaces that locally are of a certain form. A scheme is just another kind
+
+
+[[page 14]]
+14
+The Rising Sea: Foundations of Algebraic Geometry
+of “geometric space”, and we are then ready to transport lots of intuition from
+“classical geometry” to this new setting. (This also will set you up to later think
+about other geometric kinds of spaces in algebraic geometry, such as complex an-
+alytic spaces, algebraic spaces, orbifolds, stacks, rigid analytic spaces, and formal
+schemes.) The ways in which schemes differ from your geometric intuition can be
+internalized, and your intuition can be expanded to accomodate them. There are
+many properties you will realize you will want, as well as other properties that
+will later prove important. These all deserve names. Take your time becoming
+familiar with them.
+Chapters 6–10. Thinking categorically will lead you to ask about morphisms
+of schemes (and other spaces in geometry). One of Grothendieck’s fundamental
+lessons is that the morphisms are central. Important geometric properties should
+really be understood as properties of morphisms. There are many classes of mor-
+phisms with special names, and in each case you should think through why that
+class deserves a name.
+Chapters 11–12. You will then be in a good position to think about fundamen-
+tal geometric properties of schemes: dimension and smoothness. You may be sur-
+prised that these are subtle ideas, but you should keep in mind that they are subtle
+everywhere in mathematics.
+Chapters 13–21. Vector bundles are ubiquitous tools in geometry, and algebraic
+geometry is no exception. They lead us to the more general notion of quasicoher-
+ent sheaves, much as free modules over a ring lead us to modules more generally.
+We study their properties next, including cohomology. Chapter 19, applying these
+ideas to study curves, may help make clear how useful they are.
+Chapters 23–30. With this in hand, you are ready to learn more advanced tools
+widely used in the subject. Many examples of what you can do are given, and
+the classical story of the 27 lines on a smooth cubic surface (Chapter 27) is a good
+opportunity to see many ideas come together.
+The rough logical dependencies among the chapters are shown in Figure 0.1.
+(Caution: this should be taken with a grain of salt. For example, you can avoid
+using much of Chapter 19 on curves in later chapters, but it is a crucial source of
+examples, and a great way to consolidate your understanding. And Chapter 29 on
+completions uses Chapters 19, 20 and 22 only in the discussion of Castelnuovo’s
+Criterion 29.7.1.)
+In general, I like having as few hypotheses as possible. Certainly a hypothesis
+that isn’t necessary to the proof is a red herring. But if a reasonable hypothesis can
+make the proof cleaner and more memorable, I am willing to include it.
+In particular, Noetherian hypotheses are handy when necessary, but are oth-
+erwise misleading. Even Noetherian-minded readers (normal human beings) are
+better off having the right hypotheses, as they will make clearer why things are
+true.
+We often state results particular to varieties, especially when there are tech-
+niques unique to this situation that one should know.
+But restricting to alge-
+braically closed ﬁelds is useful surprisingly rarely. Geometers needn’t be afraid
+of arithmetic examples or of algebraic examples; a central insight of algebraic ge-
+ometry is that the same formalism applies without change.
+
+
+[[page 15]]
+November 18, 2017 draft
+15
+1 −7
+!①①①①①①①①①①
+"
+#❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+8
+$❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+11 −12
+"
+9 −10
+"
+13 −15
+% 16 −17
+"
+&✹✹✹✹✹✹✹✹✹✹✹✹✹✹✹✹✹
+19
+'✡
+✡
+✡
+✡
+✡
+✡
+✡
+✡
+✡
+18
+(
+)tttttttttttt
+"
+*❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥
+20
++■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+■
+"✤
+✤
+✤
+21
+"
+,✽✽✽✽✽✽✽✽✽✽✽✽✽✽✽✽✽✽
+!✇✇✇✇✇✇✇✇✇
+-✡✡✡✡✡✡✡✡✡✡✡✡✡✡✡✡✡
+23 −24
+.✝✝✝✝✝✝✝✝✝✝✝✝✝✝✝✝✝✝
+"
+$●
+●
+●
+●
+●
+●
+●
+●
+●
+22
+/❣❣❣❣❣❣❣❣❣❣❣❣❣❣❣❣❣
+-✡✡✡✡✡✡✡✡✡✡✡✡✡✡✡✡✡
+29
+0❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+❚
+26
+*❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥
+"
+28
+30
+25
+27
+FIGURE 0.1. Important logical dependences among chapters (or
+more precisely, a directed graph showing which chapter should
+be read before which other chapter)
+Pathological examples are useful to know. On mountain highways, there are
+tall sticks on the sides of the road designed for bad weather. In winter, you cannot
+see the road clearly, and the sticks serve as warning signs: if you cross this line,
+you will die! Pathologies and (counter)examples serve a similar goal. They also
+serve as a reality check, when confronting a new statement, theorem, or conjecture,
+whose veracity you may doubt.
+When working through a book in algebraic geometry, it is particularly helpful
+to have other algebraic geometry books at hand, to see different approaches and
+to have alternate expositions when things become difﬁcult. This book may serve
+as a good secondary book. If it is your primary source, then two other excellent
+books with what I consider a similar philosophy are [Liu] and [GW]. De Jong’s
+encyclopedic online reference [Stacks] is peerless. There are many other outstand-
+ing sources out there, perhaps one for each approach to the subject; you should
+browse around and ﬁnd one you ﬁnd sympathetic.
+If you are looking for a correct or complete history of the subject, you have
+come to the wrong place. This book is not intended to be a complete guide to
+the literature, and many important sources are ignored or left out, due to my own
+ignorance and laziness.
+
+
+[[page 16]]
+16
+The Rising Sea: Foundations of Algebraic Geometry
+Finally, if you attempt to read this without working through a signiﬁcant num-
+ber of exercises (see §0.0.1), I will come to your house and pummel you with
+[Gr-EGA] until you beg for mercy. It is important to not just have a vague sense of
+what is true, but to be able to actually get your hands dirty. To quote Mark Kisin:
+“You can wave your hands all you want, but it still won’t make you ﬂy.” Note: The
+hints may help you, but sometimes they may not.
+0.2 For the expert
+If you use this book for a course, you should of course adapt it to your own
+point of view and your own interests. In particular, you should think about an
+application or theorem you want to reach at the end of the course (which may
+well not be in this book), and then work toward it. You should feel no compulsion
+to sprint to the end; I advise instead taking more time, and ending at the right
+place for your students. (Figure 0.1, showing large-scale dependencies among the
+chapters, may help you map out a course.) I have found that the theory of curves
+(Chapter 19) and the 27 lines on the cubic surface (Chapter 27) have served this
+purpose well at the end of winter and spring quarters. This was true even if some
+of the needed background was not covered, and had to be taken by students as
+some sort of black box.
+Faithfulness to the goals of §0.4 required a brutal triage, and I have made a
+number of decisions you may wish to reverse. I will brieﬂy describe some choices
+made that may be controversial.
+Decisions on how to describe things were made for the sake of the learners.
+If there were two approaches, and one was “correct” from an advanced point of
+view, and one was direct and natural from a naive point of view, I went with the
+latter.
+On the other hand, the theory of varieties (over an algebraically closed ﬁeld,
+say) was not done ﬁrst and separately. This choice brought me close to tears, but
+in the end I am convinced that it can work well, if done in the right spirit.
+Instead of spending the ﬁrst part of the course on varieties, I spent the time
+in a different way. It is tempting to assume that students will either arrive with
+great comfort and experience with category theory and sheaf theory, or that they
+should pick up these ideas on their own time. I would love to live in that world.
+I encourage you to not skimp on these foundational issues. I have found that
+although these ﬁrst lectures felt painfully slow to me, they were revelatory to a
+number of the students, and those with more experience were not bored and did
+not waste their time. This investment paid off in spades when I was able to rely
+on their ability to think cleanly and to use these tools in practice. Furthermore, if
+they left the course with nothing more than hands-on experience with these ideas,
+the world was still better off for it.
+For the most part, we will state results in the maximal generality that the proof
+justiﬁes, but we will not give a much harder proof if the generality of the stronger
+result will not be used. There are a few cases where we work harder to prove
+a somewhat more general result that many readers may not appreciate. For ex-
+ample, we prove a number of theorems for proper morphisms, not just projective
+
+
+[[page 17]]
+November 18, 2017 draft
+17
+morphisms. But in such cases, readers are invited or encouraged to ignore the
+subtleties required for the greater generality.
+I consider line bundles (and maps to projective space) more fundamental than
+divisors. General Cartier divisors are not discussed (although effective Cartier divi-
+sors play an essential role).
+Cohomology is done ﬁrst using the ˇCech approach (as Serre ﬁrst did), and de-
+rived functor cohomology is introduced only later. I am well aware that Grothendieck
+thinks of the fact that the agreement of ˇCech cohomology with derived functor co-
+homology “should be considered as an accidental phenomenon”, and that “it is
+important for technical reasons not to take as deﬁnition of cohomology the ˇCech
+cohomology”, [Gr4, p. 108]. But I am convinced that this is the right way for most
+people to see this kind of cohomology for the ﬁrst time. (It is certainly true that
+many topics in algebraic geometry are best understood in the language of derived
+functors. But this is a view from the mountaintop, looking down, and not the best
+way to explore the forests. In order to appreciate derived functors appropriately,
+one must understand the homological algebra behind it, and not just take it as a
+black box.)
+We restrict to the Noetherian case only when it is necessary, or (rarely) when it
+really saves effort. In this way, non-Noetherian people will clearly see where they
+should be careful, and Noetherian people will realize that non-Noetherian things
+are not so terrible. Moreover, even if you are interested primarily in Noetherian
+schemes, it helps to see “Noetherian” in the hypotheses of theorems only when
+necessary, as it will help you remember how and when this property gets used.
+There are some cases where Noetherian readers will suffer a little more than
+they would otherwise. As an inﬂammatory example, instead of using Noetherian
+hypotheses, the notion of quasiseparatedness comes up early and often. The cost
+is that one extra word has to be remembered, on top of an overwhelming number
+of other words. But once that is done, it is not hard to remember that essentially
+every scheme anyone cares about is quasiseparated. Furthermore, whenever the
+hypotheses “quasicompact and quasiseparated” turn up, the reader will immedi-
+ately guess a key idea of the proof. As another example, coherent sheaves and
+ﬁnite type (quasicoherent) sheaves are the same in the Noetherian situation, but
+are still worth distinguishing in statements of the theorems and exercises, for the
+same reason: to be clearer on what is used in the proof.
+Many important topics are not discussed. Valuative criteria are not proved
+(see §12.7), and their statement is relegated to an optional section. Completely
+omitted: d´evissage, formal schemes, and cohomology with supports. Sorry!
+0.3 Background and conventions
+“Should you just be an algebraist or a geometer?” is like saying “Would you rather
+be deaf or blind?”
+— M. Atiyah, [At2, p. 659]
+All rings are assumed to be commutative unless explicitly stated otherwise.
+All rings are assumed to contain a unit, denoted 1. Maps of rings must send 1 to
+1. We don’t require that 0 ̸= 1; in other words, the “0-ring” (with one element)
+
+
+[[page 18]]
+18
+The Rising Sea: Foundations of Algebraic Geometry
+is a ring. (There is a ring map from any ring to the 0-ring; the 0-ring only maps
+to itself. The 0-ring is the ﬁnal object in the category of rings.) The deﬁnition of
+“integral domain” includes 1 ̸= 0, so the 0-ring is not an integral domain. We
+accept the Axiom of Choice. In particular, any proper ideal in a ring is contained
+in a maximal ideal. (The Axiom of Choice also arises in the argument that the
+category of A-modules has enough injectives, see Exercise 23.2.G.)
+The reader should be familiar with some basic notions in commutative ring
+theory, in particular the notion of ideals (including prime and maximal ideals) and
+localization. Tensor products and exact sequences of A-modules will be important.
+We will use the notation (A, m) or (A, m, k) for local rings (rings with a unique
+maximal ideal) — A is the ring, m its maximal ideal, and k = A/m its residue ﬁeld.
+We will use the structure theorem for ﬁnitely generated modules over a principal
+ideal domain A: any such module can be written as the direct sum of principal
+modules A/(a). Some experience with ﬁeld theory will be helpful from time to
+time.
+0.3.1. Caution about foundational issues. We will not concern ourselves with subtle
+foundational issues (set-theoretic issues, universes, etc.). It is true that some peo-
+ple should be careful about these issues. But is that really how you want to live
+your life? (If you are one of these rare people, a good start is [KS2, §1.1].)
+0.3.2. Further background.
+It may be helpful to have books on other subjects at
+hand that you can dip into for speciﬁc facts, rather than reading them in advance.
+In commutative algebra, [E] is good for this. Other popular choices are [AtM] and
+[Mat2]. The book [Al] takes a point of view useful to algebraic geometry. For
+homological algebra, [Weib] is simultaneously detailed and readable.
+Background from other parts of mathematics (topology, geometry, complex
+analysis, number theory, ...) will of course be helpful for intuition and grounding.
+Some previous exposure to topology is certainly essential.
+0.3.3. Nonmathematical conventions.
+“Unimportant” means “unimportant for the
+current exposition”, not necessarily unimportant in the larger scheme of things.
+Other words may be used idiosyncratically as well.
+There are optional starred sections of topics worth knowing on a second or
+third (but not ﬁrst) reading. They are marked with a star: ⋆. Starred sections are
+not necessarily harder, merely unimportant. You should not read double-starred
+sections (⋆⋆) unless you really really want to, but you should be aware of their
+existence. (It may be strange to have parts of a book that should not be read!)
+Let’s now ﬁnd out if you are taking my advice about double-starred sections.
+0.4 ⋆⋆The goals of this book
+There are a number of possible introductions to the ﬁeld of algebraic geome-
+try: Riemann surfaces; complex geometry; the theory of varieties; a nonrigorous
+examples-based introduction; algebraic geometry for number theorists; an abstract
+functorial approach; and more. All have their place. Different approaches suit dif-
+ferent students (and different advisors). This book takes only one route.
+
+
+[[page 19]]
+November 18, 2017 draft
+19
+Our intent is to cover a canon completely and rigorously, with enough exam-
+ples and calculations to help develop intuition for the machinery. This is often
+the content of a second course in algebraic geometry, and in an ideal world, peo-
+ple would learn this material over many years, after having background courses
+in commutative algebra, algebraic topology, differential geometry, complex analy-
+sis, homological algebra, number theory, and French literature. We do not live in
+an ideal world. For this reason, the book is written as a ﬁrst introduction, but a
+challenging one.
+This book seeks to do a very few things, but to try to do them well. Our goals
+and premises are as follows.
+The core of the material should be digestible over a single year. After a
+year of blood, sweat, and tears, readers should have a broad familiarity with the
+foundations of the subject, and be ready to attend seminars, and learn more ad-
+vanced material. They should not just have a vague intuitive understanding of
+the ideas of the subject; they should know interesting examples, know why they
+are interesting, and be able to work through their details. Readers in other ﬁelds
+of mathematics should know enough to understand the algebro-geometric ideas
+that arise in their area of interest.
+This means that this book is not encyclopedic, and even beyond that, hard
+choices have to be made. (In particular, analytic aspects are essentially ignored,
+and are at best dealt with in passing without proof. This is a book about algebraic
+algebraic geometry.)
+This book is usable (and has been used) for a course, but the course should
+(as always) take on the personality of the instructor. With a good course, people
+should be able to leave early and still get something useful from the experience.
+With this book, it is possible to leave without regret after learning about category
+theory, or about sheaves, or about geometric spaces, having become a better per-
+son.
+The book is also usable (and has been used) for learning on your own. But
+most mortals cannot learn algebraic geometry fully on their own; ideally you
+should read in a group, and even if not, you should have someone you can ask
+questions to (both stupid and smart questions).
+There is certainly more than a year’s material here, but I have tried to make
+clear which topics are essential, and which are not. Those teaching a class will
+choose which “inessential” things are important for the point they wish to get
+across, and use them.
+There is a canon (at least for this particular approach to algebraic geometry). I
+have been repeatedly surprised at how much people in different parts of algebraic
+geometry agree on what every civilized algebraic geometer should know after a
+ﬁrst (serious) year. (There are of course different canons for different parts of the
+subject, e.g., complex algebraic geometry, combinatorial algebraic geometry, com-
+putational algebraic geometry, etc.) There are extra bells and whistles that different
+instructors might add on, to prepare students for their particular part of the ﬁeld
+or their own point of view, but the core of the subject remains uniﬁed, despite the
+diversity and richness of the subject. There are some serious and painful compro-
+mises to be made to reconcile this goal with the previous one.
+
+
+[[page 20]]
+20
+The Rising Sea: Foundations of Algebraic Geometry
+Algebraic geometry is for everyone (with the appropriate deﬁnition of “ev-
+eryone”). Algebraic geometry courses tend to require a lot of background, which
+makes them inaccessible to all but those who know they will go deeply into the
+subject. Algebraic geometry is too important for that; it is essential that many of
+those in nearby ﬁelds develop some serious familiarity with the foundational ideas
+and tools of the subject, and not just at a superﬁcial level. (Similarly, algebraic ge-
+ometers uninterested in any nearby ﬁeld are necessarily arid, narrow thinkers. Do
+not be such a person!)
+For this reason, this book attempts to require as little background as possible.
+The background required will, in a technical sense, be surprisingly minimal — ide-
+ally just some commutative ring theory and point-set topology, and some comfort
+with things like prime ideals and localization. This is misleading of course — the
+more you know, the better. And the less background you have, the harder you will
+have to work — this is not a light read. On a related note...
+The book is intended to be as self-contained as possible. I have tried to
+follow the motto: “if you use it, you must prove it”. I have noticed that most
+students are human beings: if you tell them that some algebraic fact is in some late
+chapter of a book in commutative algebra, they will not immediately go and read
+it. Surprisingly often, what we need can be developed quickly from scratch, and
+even if people do not read it, they can see what is involved. The cost is that the
+book is much denser, and that signiﬁcant sophistication and maturity is demanded
+of the reader. The beneﬁt is that more people can follow it; they are less likely to
+reach a point where they get thrown. On the other hand, people who already have
+some familiarity with algebraic geometry, but want to understand the foundations
+more completely, should not be bored, and can focus on more subtle issues.
+As just one example, Krull’s Principal Ideal Theorem 11.3.3 is an important
+tool. I have included an essentially standard proof (§11.5). I do not want people
+to read it (unless they really really want to), and signal this by a double-star in the
+title: ⋆⋆. Instead, I want people to skim it and realize that they could read it, and
+that it is not seriously hard.
+This is an important goal because it is important not just to know what is true,
+but to know why things are true, and what is hard, and what is not hard. Also,
+this helps the previous goal, by reducing the number of prerequisites.
+The book is intended to build intuition for the formidable machinery of al-
+gebraic geometry. The exercises are central for this (see §0.0.1). Informal language
+can sometimes be helpful. Many examples are given. Learning how to think
+cleanly (and in particular categorically) is essential. The advantages of appropriate
+generality should be made clear by example, and not by intimidation. The mo-
+tivation is more local than global. For example, there is no introductory chapter
+explaining why one might be interested in algebraic geometry, and instead there
+is an introductory chapter explaining why you should want to think categorically
+(and how to actually do this).
+Balancing the above goals is already impossible. We must thus give up any
+hope of achieving any other desiderata. There are no other goals.

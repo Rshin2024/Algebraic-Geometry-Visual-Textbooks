@@ -1,0 +1,569 @@
+# Depth and Cohen-Macaulayness  (pages 685-696)
+
+[[page 685]]
+CHAPTER 26
+Depth and Cohen-Macaulayness
+We now introduce the notion of depth. Depth is an algebraic rather than geo-
+metric concept, so we concentrate on developing some geometric sense of what
+it means. Most important is the geometric bound on depth by dimension of (clo-
+sures of) associated points (Theorem 26.1.2). A central tool to understanding depth
+is the Koszul complex, but we avoid this approach, as we can prove what we need
+directly.
+When the depth of a local ring equals its dimension, the ring is said to be
+Cohen-Macaulay, and this is an important way in which schemes can be “nice”.
+For example, regular local rings are Cohen-Macaulay (§26.2.5), as are regular em-
+beddings in smooth varieties (Proposition 26.2.6). Cohen-Macaulayness will be
+key to the proof of Serre duality in Chapter 30, through the Miracle Flatness Theo-
+rem 26.2.11.
+Another application of depth is Serre’s R1 + S2 criterion for normality (Theo-
+rem 26.3.2), which we will use to prove that regular schemes are normal (§26.3.5)
+without having to show that regular local rings are factorial (the Auslander-Buchsbaum
+Theorem, Fact 12.8.5), and to prove that regular embeddings in smooth schemes
+are normal if they are regular in codimension 1 (§26.3.3).
+26.1 Depth
+Recall the theory of regular sequences from §8.4.3.
+26.1.1. Deﬁnition.
+Suppose (A, m) is a Noetherian local ring, and M is a ﬁnitely
+generated A-module. The depth of M (denoted depth M) is the length of the
+longest M-regular sequence with elements in m. (More generally, if R is a Noe-
+therian ring, I ⊂R is an ideal, and M is a ﬁnitely generated R-module, then the
+I-depth of M, denoted depthI M, is the length of the longest M-regular sequence
+with elements in I. We won’t need this.)
+26.1.A. IMPORTANT EXERCISE. Suppose M is a nonzero ﬁnitely generated module
+over a Noetherian local ring (A, m). Show that depth M = 0 if and only if every
+element of m is a zerodivisor of M if and only if m is an associated prime of M.
+26.1.B. EXERCISE.
+Suppose M is a ﬁnitely generated module over a Noetherian
+local ring A. Show that depth M ≤dim Supp M. In particular,
+(26.1.1.1)
+depth A ≤dim A.
+Hint: Krull’s Principal Ideal Theorem 11.3.3. (We will improve this result in Theo-
+rem 26.1.6.)
+685
+
+
+[[page 686]]
+686
+The Rising Sea: Foundations of Algebraic Geometry
+At this point, it is hard to determine the depth of an A-module M. You can
+start trying to build an M-regular sequence by successively choosing x1, x2, ...,
+but how do you know you have made the right choices to ﬁnd the longest one?
+The happy answer is that you can’t go wrong; this is the content of the next result.
+(We then describe how to ﬁnd the depth of a module M in practice, in §26.1.4.)
+26.1.2. Theorem. — Suppose M is a ﬁnitely generated module over a Noetherian local
+ring (A, m). Then all maximal M-regular sequences contained in m (M-regular sequences
+x1, . . . , xn in m that cannot be extended to x1, . . . , xn+1) have the same length. Thus the
+depth of M is the length of any maximal M-regular sequence.
+We prove Theorem 26.1.2 by giving a cohomological criterion, Theorem 26.1.3,
+for a regular sequence to be maximal. (You will then prove Theorem 26.1.2 in Ex-
+ercise 26.1.D.) We will also use this criterion to give a better bound on the depth in
+Theorem 26.1.6. Theorem 26.1.2 is the key technical result of this Chapter. An im-
+portant moral is that depth should be understood as a “cohomological” property.
+26.1.3. Theorem (cohomological criterion for existence of regular sequences). —
+Suppose (A, m) is a Noetherian local ring, and M is a ﬁnitely generated A-module. The
+following are equivalent.
+(i) For every ﬁnitely generated A-module N with Supp N = {[m]} (i.e., N has ﬁnite
+length), Exti
+A(N, M) = 0 for all i < n.
+(ii) Exti
+A(A/m, M) = 0 for all i < n.
+(iii) There exists an M-regular sequence in m of length n.
+This result can be extended in various ways, see for example [Mat1, Thm. 28].
+Proof. Clearly (i) implies (ii).
+26.1.C. EXERCISE.
+Prove that (ii) implies (i). Hint: apply Exercise 5.5.M to N,
+so that it admits a ﬁltration with each subquotient isomorphic to A/m, or see Ex-
+ercise 18.4.R. Use induction on the length of the ﬁltration, and the long exact se-
+quence for Exti
+A(·, M).
+Proof that (iii) implies (ii). The case n = 0 is vacuous. We inductively prove the
+result for all n. Suppose (iii) is satisﬁed, where n ≥1, and assume that we know
+(ii) for “all smaller n”. Choose a regular sequence x1, ..., xn of length n. Then x1
+is a non-zerodivisor on M, so we have an exact sequence
+(26.1.3.1)
+0
+% M
+×x1 % M
+% M/x1M
+% 0.
+Then M/x1M has a regular sequence x2, ..., xn−1 of length n −1, so by the induc-
+tive hypothesis, Exti
+A(A/m, M/x1M) = 0 for i < n −1. Taking the Ext long exact
+sequence for Exti
+A(A/m, ·) for (26.1.3.1), we ﬁnd that
+Exti
+A(A/m, M)
+×x1 % Exti
+A(A/m, M)
+is an injection for i < n. Now Exti
+A(A/m, M) can be computed by taking an in-
+jective resolution of M, and applying HomA(A/m, ·). Hence as x1 lies in m (and
+thus annihilates A/m), multiplication by x1 is the zero map. Thus (ii) holds for n
+as well.
+
+
+[[page 687]]
+November 18, 2017 draft
+687
+Proof that (ii) implies (iii). The case n = 0 is vacuous.
+We deal next with the case n = 1, by showing the contrapositive. Assume
+that there are no non-zerodivisors in m on M, so by Exercise 26.1.A, m is an asso-
+ciated prime of M. Thus from §5.5.9 we have an injection A/m "→M, yielding
+HomA(A/m, M) ̸= 0 as desired.
+We now inductively prove the result for all n > 1. Suppose (ii) is satisﬁed,
+where n ≥2, and assume that we know (iii) for “all smaller n” . Then by the case
+n = 1, there exists a non-zerodivisor x1 on M, so we have a short exact sequence
+(26.1.3.1). A portion of the Ext long exact sequence for Exti
+A(A/m, ·) for (26.1.3.1)
+is
+Exti
+A(A/m, M)
+% Exti
+A(A/m, M/x1M)
+% Exti+1
+A (A/m, M).
+By assumption, both Exti
+A(A/m, M) and Exti+1
+A (A/m, M) are 0 for i < n −1, so
+Exti
+A(A/m, M/x1M) = 0 for i < n −1, so by the inductive hypothesis, we have an
+(M/x1M)-regular sequence x2, ..., xn of length n −1 in m. Adding x1 to the front
+of this sequence, we are done.
+□
+26.1.D. EXERCISE.
+Prove Theorem 26.1.2. Hint: by Theorem 26.1.3 (notably, the
+equivalence of (ii) and (iii)), you have control of how long an M-regular sequence
+in m can be. Use the criterion, and the long exact sequence used in the proof of
+Theorem 26.1.3, to show that any M-regular sequence in m can be extended to this
+length.
+26.1.E. EXERCISE.
+Suppose M is a ﬁnitely generated module over a Noether-
+ian local ring (A, m). If x is a non-zerodivisor in m, show that depth(M/xM) =
+depth M −1. Hint: Theorem 26.1.2.
+26.1.4. Finding the depth of a module.
+We can now compute the depth of M by
+successively ﬁnding non-zerodivisors, as follows. Is there a non-zerodivisor x on
+M in m?
+(a) If not, then depth M = 0 (Exercise 26.1.A).
+(b) If so, then choose any such x, and (using the previous exercise) repeat the
+process with M/xM.
+The process must terminate by Exercise 26.1.B.
+26.1.F. IMPORTANT EXERCISE. Suppose (A, m) is a dimension d regular local ring.
+Show that depth A = d. Hint: Exercise 12.2.B.
+26.1.G. EXERCISE (CF. EXERCISE 24.4.I). Suppose X = Spec R, where
+R = k[w, x, y, z]/(wy, wz, xy, xz),
+the union of two co-ordinate two-planes in A4
+k meeting at the origin. Show that
+the depth of the local ring of X at the origin is 1. Hint: Show that w −y is not a
+zerodivisor, and that R/(w −y) has an embedded point at the origin.
+26.1.5. Depth is bounded by the dimension of associated prime ideals.
+Theorem 26.1.3 can be used to give an important improvement of the bound
+(26.1.1.1) on depth by the dimension:
+
+
+[[page 688]]
+688
+The Rising Sea: Foundations of Algebraic Geometry
+26.1.6. Theorem. — The depth of a module M is at most the smallest dim A/p as p runs
+over the associated prime ideals of M.
+(The example of two planes meeting at a point in Exercise 26.1.G shows that
+this bound is not sharp.) The key step in the proof of Theorem 26.1.6 is the follow-
+ing result of Ischebeck.
+26.1.7. Lemma. — Suppose (A, m) is a Noetherian local ring, and M and N are nonzero
+ﬁnitely generated A-modules. Then Exti
+A(N, M) = 0 for i < depth M −dim Supp N.
+Proof. Consider the following statements.
+(generalr) Lemma 26.1.7 holds for dim Supp N ≤r.
+(primer) Lemma 26.1.7 holds for dim Supp N ≤r and N = A/p for some prime p.
+Note that (general0) (and hence (prime0)) is true, as in this case Supp N = {[m]},
+and the result follows from Theorem 26.1.3 (from “(iii) implies (i)”).
+26.1.H. EXERCISE. Use Exercise 5.5.M, and Exercise 5.5.L (or the easier fact that if
+0 →M′ →M →M′′ →0 is a short exact sequence of A-modules, then Supp M =
+Supp M′ ∪Supp M′′), to show that (primer) implies (generalr).
+We conclude the proof by showing that (generalr−1) implies (primer) for r ≥1.
+Fix a prime p ⊂A with dim A/p = r. Since dim A/p > 0, we can choose x ∈m \ p.
+Consider the exact sequence
+(26.1.7.1)
+0
+% A/p
+×x % A/p
+% A/(p + (x))
+% 0,
+noting that dim Supp A/(p+(x)) ≤r−1 (do you see why?). Then the Ext long exact
+sequence obtained by applying HomA(·, M) to (26.1.7.1), along with the vanishing
+of Exti
+A(A/(p + (x))), M) for i < depth M −r + 1 (by (generalr−1)), implies that
+Exti
+A(A/p, M)
+×x % Exti
+A(A/p, M)
+is an isomorphism for i < depth M −r. But Exti
+A(A/p, M) is a ﬁnitely generated
+A-module (Exercise 23.2.F), so by Nakayama’s Lemma 7.2.8, Exti
+A(A/p, M) = 0 for
+i < depth M −r.
+□
+26.1.I. EASY EXERCISE.
+Prove Theorem 26.1.6. Hint: from §5.5.9, if p ∈Ass(M),
+then HomA(A/p, M) ̸= 0.
+26.2 Cohen-Macaulay rings and schemes
+26.2.1. Deﬁnition.
+A Noetherian local ring (A, m) is Cohen-Macaulay (or often
+CM for short) if depth A = dim A, i.e., if equality holds in (26.1.1.1). (One may
+deﬁne Cohen-Macaulay module similarly, but we won’t need this concept.) A
+locally Noetherian scheme is Cohen-Macaulay if all of its local rings are Cohen-
+Macaulay.
+
+
+[[page 689]]
+November 18, 2017 draft
+689
+26.2.A. EXERCISE.
+Show that every locally Noetherian scheme of dimension 0 is
+Cohen-Macaulay. Show that a locally Noetherian scheme of dimension 1 is Cohen-
+Macaulay if and only if it has no embedded points.
+26.2.2. (Counter)example.
+Let X be the example of Exercise 26.1.G — two planes
+meeting at a point. By Exercise 26.1.G, X is not Cohen-Macaulay.
+26.2.B. EXERCISE.
+Suppose A is Cohen-Macaulay Noetherian local ring. Use
+Theorem 26.1.6 to show that Spec A is equidimensional, and has no embedded
+points. (It is not true that Noetherian local rings of pure dimension having no
+embedded prime ideals are Cohen-Macaulay, see Example 26.2.2.)
+26.2.3. Theorem (slicing criterion for Cohen-Macaulayness). — Suppose (A, m) is
+a Noetherian local ring, and x ∈m is a non-zerodivisor. Then (A, m) is Cohen-Macaulay
+if and only if (A/x, m) is Cohen-Macaulay.
+Compare this to the slicing criteria for regularity and ﬂatness (Exercise 12.2.C
+and Theorem 24.6.5 respectively).
+26.2.4. Geometric interpretation of the slicing criterion.
+Suppose X is a locally Noe-
+therian scheme, and D is an effective Cartier divisor. If X is Cohen-Macaulay, then
+so is D. If D is Cohen-Macaulay, then X is Cohen-Macaulay at the points of D.
+26.2.C. EXERCISE. Prove Theorem 26.2.3, using Theorem 26.1.2, the fact that max-
+imal regular sequences (in m) all have the same length.
+26.2.D. EXERCISE. Show that if (A, m) is Cohen-Macaulay, then a set of elements
+x1, . . . , xr ∈m is a regular sequence (for A) if and only if dim A/(x1, . . . , xr) =
+dim A −r.
+26.2.5. By Exercise 26.1.F, regular local rings (Noetherian by deﬁnition) are Cohen-
+Macaulay. In particular, as smooth schemes over a ﬁeld k are regular (Theorem 12.2.10(b)),
+we see that smooth k-schemes are Cohen-Macaulay. (In combination with Exer-
+cise 26.2.B, this explains why effective Cartier divisors on smooth varieties have
+no embedded points, which justiﬁes a comment made in Aside 20.2.2.) Combining
+this with Exercise 26.2.D or §26.2.4, we have the following.
+26.2.6. Proposition. — Regular embeddings in smooth k-schemes are Cohen-Macaulay.
+26.2.7. As a consequence of Proposition 26.2.6 and the fact that Cohen-Macaulay
+schemes have no embedded points (Exercise 26.2.B), we see that regular embed-
+dings in smooth k-schemes (in An
+k or Pn
+k for example) have no embedded points,
+generalizing Exercise 5.5.I (the hypersurface in An
+k case). This is not clear with-
+out the theory of Cohen-Macaulayness! (This fact was used in Exercise 25.2.A, see
+§25.2.1.)
+26.2.8.
+Alternate deﬁnition of Cohen-Macaulayness.
+The slicing criterion (Theo-
+rem 26.2.3) gives an enlightening alternative inductive deﬁnition of Cohen-Macaulayness
+in terms of effective Cartier divisors, in the spirit of the method of §26.1.4 for com-
+puting depth. Suppose as before that (A, m) is a Noetherian local ring.
+(i) If dim A = 0, then A is Cohen-Macaulay (Exercise 26.2.A).
+
+
+[[page 690]]
+690
+The Rising Sea: Foundations of Algebraic Geometry
+(iia) If dim A > 0, and every element of m is a zerodivisor, then A is not Cohen-
+Macaulay (by Exercise 26.1.A).
+(iib) Otherwise, choose any non-zerodivisor x in m. Then A is Cohen-Macaulay
+if and only if A/(x) (necessarily of dimension dim A −1 by Krull’s Prin-
+cipal Ideal Theorem 11.3.3) is Cohen-Macaulay.
+The following example could have been stated (but not proved) before we
+knew any algebraic geometry at all. (We work over C rather than over an arbitrary
+ﬁeld simply to ensure that the statement requires as little background as possible.)
+26.2.E. FUN EXERCISE (MAX NOETHER’S AF + BG THEOREM).
+Suppose f, g ∈
+C[x0, x1, x2] are two homogeneous polynomials, cutting out two curves in P2
+C that
+meet “transversely”, i.e., at a ﬁnite number of reduced points.
+Suppose h ∈
+C[x0, x1, x2] is a homogeneous polynomial vanishing at these points. Show that
+h ∈(f, g). Hint: show that the intersection of the afﬁne cones V(f) and V(g) in
+A3 has no embedded points. (This problem is quite nontrivial to do without the
+theory developed in this chapter! As a sign that this is subtle: you can easily con-
+struct three quadratics e, f, g ∈C[x0, x1, x2] cutting out precisely the two points
+[1, 0, 0] and [0, 1, 0] ∈P2
+C, yet the line z = 0 is not in the ideal (e, f, g) for degree
+reasons.)
+26.2.9. Miracle ﬂatness.
+We conclude with a remarkably simple and useful criterion for ﬂatness, which
+we shall use in the proof of Serre duality. The main content is the following alge-
+braic result.
+26.2.10. Miracle Flatness Theorem (algebraic version). — Suppose φ: (B, n) →
+(A, m) is a (local) homomorphism of Noetherian local rings, such that A is Cohen-Macaulay,
+and B is regular, and A/nA = A ⊗B (B/n) (the ring corresponding to the ﬁber) has pure
+dimension dim A −dim B. Then φ is ﬂat.
+Proof. We prove Theorem 26.2.10 by induction on dim B. If dim B = 0, then B is a
+ﬁeld (Exercise 12.2.A), so the result is immediate, as everything is ﬂat over a ﬁeld
+(Exercise 24.2.A(a)). Assume next that dim B > 0, and we have proved the result
+for all “B of smaller dimension”. Choose x ∈n −n2, so B/x is a regular local ring
+of dimension dim B −1 . Then
+dim A/xA
+≤
+dim B/(x) + dim A/nA
+(Key Exercise 11.4.A)
+=
+dim B −1 + dim A/nA
+(Krull’s Principal Ideal Theorem 11.3.3)
+=
+dim A −1
+(by hypothesis of Theorem 26.2.10).
+By Krull’s Principal Ideal Theorem 11.3.3, dim A/xA ≥dim A −1, so we have
+dim A/xA = dim B/(x) + dim A/nA = dim A −1. By Exercise 26.2.D, A/xA is a
+Cohen-Macaulay ring, and x is a non-zerodivisor on A. The inductive hypothesis
+then applies to (B/(x), n) →(A/xA, m), so A/xA is ﬂat over B/(x). Then by the
+local slicing criterion for ﬂatness (Theorem 24.6.5), B →A is ﬂat, as desired.
+□
+26.2.11. Miracle Flatness Theorem. —
+Suppose π: X →Y is a morphism of equidi-
+mensional ﬁnite type k-schemes, where X is Cohen-Macaulay, Y is regular, and the ﬁbers
+of π have dimension dim X −dim Y. Then π is ﬂat.
+
+
+[[page 691]]
+November 18, 2017 draft
+691
+26.2.F. EXERCISE. Prove the Miracle Flatness Theorem 26.2.11. (Do not forget that
+schemes usually have non-closed points!)
+The geometric situation in the Miracle Flatness Theorem 26.2.11 is part of the
+following pretty package.
+26.2.G. EXERCISE.
+Suppose π: X →Y is a map of locally ﬁnite type k-schemes,
+where both X and Y are equidimensional, and Y is regular. Show that if any two of
+the following hold, then the third does as well:
+(i) π is ﬂat of relative dimension dim X −dim Y.
+(ii) X is Cohen-Macaulay.
+(iii) Every ﬁber Xy is Cohen-Macaulay of pure dimension dim X −dim Y.
+Hint: if φ: B →A is a ﬂat ring map, then φ sends non-zerodivisors to non-
+zerodivisors (Observation 24.2.2).
+The statement of Exercise 26.2.G can be improved, at the expense of killing the
+symmetry. In the implication (ii) and (iii) imply (i), the Cohen-Macaulay hypothe-
+ses in (iii) are not needed.
+26.2.12. Example.
+As an example of Exercise 26.2.G in action, we consider the
+example of two planes meeting a point, continuing the notation of Exercise 26.1.G.
+Consider the morphism π: X →Y := A2 given by (w −y, x −z). Then Y is regu-
+lar (by the Smoothness-Regularity Comparison Theorem 12.2.10(b)). But X is not
+Cohen-Macaulay (Exercise 26.1.G) and π is not ﬂat (Exercise 24.4.I), so by Exer-
+cise 26.2.G, you can use either of these to prove the other.
+26.2.13. Fancy properties of Cohen-Macaulayness.
+We mention a few additional properties of Cohen-Macaulayness without proof.
+They are worth seeing, but we will not use them.
+If X is a locally Noetherian scheme, the locus of Cohen-Macaulay points is
+open, see [Mat2, Thm 24.5] (and also [Stacks, tag 00RD]). In particular:
+26.2.14. Fact (cf. Fact 12.8.5). — Any localization of a Cohen-Macaulay Noetherian
+local ring at a prime ideal is also Cohen-Macaulay.
+(See [Stacks, tag 00NB], [E, Prop. 18.8], [Mat2, Thm. 17.3(iii)], or [Mat1, Thm. 30]
+for a direct proof.) In particular, for quasicompact schemes, Cohen-Macaulayness
+may be checked at closed points. The fact that Cohen-Macaulayness is preserved
+by localization can be used to quickly show that Cohen-Macaulay local rings are
+catenary (see [E, Cor. 18.10], [Mat1, Thm. 31(ii)], or [Mat2, Thm. 17.9]). A ring A
+is Cohen-Macaulay if and only if A[x] is Cohen-Macaulay ([E, Prop 18.9], [Mat2,
+Thm 17.7], [Mat1, Thm. 33]), if and only A[[x]] is [Mat2, p. 137]. A local ring is
+Cohen-Macaulay if and only if its completion is Cohen-Macaulay ([E, Prop. 18.8],
+[Mat2, Thm 17.5]).
+26.3 ⋆Serre’s R1 + S2 criterion for normality
+The notion of depth yields a useful criterion for normality, due to Serre.
+
+
+[[page 692]]
+692
+The Rising Sea: Foundations of Algebraic Geometry
+26.3.1. Deﬁnition.
+Suppose A is a Noetherian ring, and k ∈Z≥0. We say A has
+property Rk (A is regular in codimension ≤k, or more sloppily, A is regular in
+codimension k) if for every prime p ⊂A of codimension at most k, Ap is regular.
+(In light of Fact 12.8.2, a Noetherian local ring is regular and only if it has property
+Rk for all k.)
+We say A has property Sk if for every prime p ⊂A, the local ring Ap has
+depth at least min(k, dim Ap) — “the local rings are Cohen-Macaulay up until
+codimension k, and have depth at least k thereafter”. (In light of Fact 26.2.14, a
+Noetherian local ring is Cohen-Macaulay if and only if it has property Sk for all
+k.)
+26.3.A. EASY EXERCISE. Note that a Noetherian ring A trivially always has prop-
+erty S0. Show that a Noetherian ring A has property R0 if Spec A is “generically
+reduced”: it is reduced at the generic point of each of its irreducible components.
+Show that a Noetherian ring A has property S1 if and only if Spec A has no embed-
+ded points. (Possible hint: Exercise 26.1.A.)
+26.3.B. EXERCISE.
+Show that a Noetherian ring A has no nilpotents (Spec A is
+reduced) if and only if it has properties R0 and S1. (Hint: show that a Noetherian
+scheme is reduced if and only if each irreducible component is generically reduced,
+and it has no embedded points. Another hint: Exercise 5.5.K.)
+Incrementing the subscripts in Exercise 26.3.B yields Serre’s criterion.
+26.3.2. Theorem (Serre’s criterion for normality). — A Noetherian ring A is normal
+if and only if it has properties R1 and S2.
+(Recall that a Noetherian ring A is normal if its localizations Ap at all primes
+p are integrally closed domains.) Thus failure of normality can have two possible
+causes: it can be failure of R1 (something we already knew, from the equivalence
+of (a) and (g) in Theorem 12.5.8), or it can be the more subtle failure of S2. Exam-
+ples of varieties satisfying R1 but not S2 are given in Example 26.3.4 (two planes
+meeting at a point) and Exercise 26.3.D (the pinched plane).
+26.3.3. Applications.
+As usual, before giving a proof, we give some applications
+to motivate the result. First, it implies that Cohen-Macaulay schemes are normal
+if and only if they are regular in codimension 1. Thus to check normality of hy-
+persurfaces (or more generally, regular embeddings) in Pn
+k (or more generally, in
+any smooth variety), it sufﬁces to check that their singular locus has codimen-
+sion greater than one. (You should think through the details of why these state-
+ments are true.) In particular, this gives a new (more complicated) proof of Exer-
+cise 5.4.I(b) and (c).
+26.3.C. EXERCISE (PRACTICE WITH THE CONCEPT).
+Show that two-dimensional
+normal varieties are Cohen-Macaulay.
+26.3.4. Example: two planes meeting at a point. The variety X of Exercise 26.1.G (two
+planes meeting at a point) is not normal (why?), but it is regular away from the
+origin. This implies that X does not have property S2 (and hence is not Cohen-
+Macaulay), without the algebraic manipulations of Exercise 26.1.G.
+
+
+[[page 693]]
+November 18, 2017 draft
+693
+We already knew that this example was not Cohen-Macaulay, but the same
+idea can show that the pinched plane Spec k[x3, x2, xy, y] (appearing in Exercise 12.5.I)
+is not Cohen-Macaulay. Because of the “extrinsic” description of the ring, it is dif-
+ﬁcult to do this in another way.
+26.3.D. EXERCISE: THE PINCHED PLANE IS NOT COHEN-MACAULAY.
+Let A be
+the subring k[x3, x2, xy, y] of k[x, y]. Show that A is not Cohen-Macaulay. Hint:
+Exercise 12.5.I showed that A is not integrally closed.
+26.3.5. Regular local rings are integrally closed.
+Serre’s criterion can be used to
+show that regular local rings are integrally closed without going through the hard
+Fact 12.8.5 (the Auslander-Buchsbaum Theorem) that they are unique factoriza-
+tion domains. Regular local rings are Cohen-Macaulay (§26.2.5), and (by Exer-
+cise 26.3.B) regular in codimension 0 as they are integral domains (Theorem 12.2.13),
+so we need only show that regular local rings are regular in codimension 1. We
+can invoke a different hard Fact 12.8.2 that localizations of regular local rings are
+again regular, but at least we have shown this for localizations of ﬁnitely generated
+algebras over a perfect ﬁeld (see Theorem 12.8.3 and Exercise 21.3.G).
+26.3.6. Caution.
+As is made clear by the following exercise, the condition S2 is a
+condition on all prime ideals, not just those of codimension at most 2.
+26.3.E. EXERCISE. Give an example of a variety satisfying R1, and Cohen-Macaulay
+at all points of codimension at most 2, which is not normal.
+26.3.7. Proof of Theorem 26.3.2.
+The proof of Serre’s criterion will take us until
+the end of this section.
+26.3.8. Normal implies R1 + S2.
+Suppose ﬁrst that A is normal. It is reduced, and thus satisﬁes (R0 and) S1 by
+Exercise 26.3.B. It satisﬁes R1 from the equivalence of (a) and (g) in Theorem 12.5.8.
+All that is left is to verify property S2. We thus must show that if (A, m) is a normal
+Noetherian local ring of dimension greater than 1, then A has depth at least 2.
+Choose any nonzero x ∈m. (Don’t forget that normality implies that the local
+ring A is an integral domain.) We wish to show that depth A/(x) > 0. Assume
+otherwise that depth A/(x) = 0, so (by Exercise 26.1.A) m is an associated prime of
+A/(x). Thus there is some nonzero y ∈A/(x) (i.e., y /∈(x)) with ym = 0 in A/(x),
+i.e., multiplying any element z ∈m by y gives you a multiple of x. Let w = y/x ∈K(A).
+We will show that w ∈A, and thus that y ∈(x), yielding a contradiction.
+For each prime ideal p ⊂A of codimension 1, choose any z ∈m \ p. Then
+zw = zy/x ∈(y/x)m ⊂A by the italicized statement in the previous paragraph,
+so w ∈Ap. Thus w ∈Ap for all codimension 1 prime ideals p ⊂A, so by Algebraic
+Hartogs’s Lemma 11.3.11 (using the hypothesis that A is integrally closed), w ∈A
+as desired.
+26.3.9. R1 + S2 implies normal: the integral domain case.
+Normality is a stalk-local
+condition by deﬁnition, so it sufﬁces to show:
+(†) if (A, m) is a dimension d Noetherian local ring satisfying R1 and S2 then
+it is an integrally closed integral domain.
+(As A satisﬁes R0 and S1, A is reduced by Exercise 26.3.B.)
+
+
+[[page 694]]
+694
+The Rising Sea: Foundations of Algebraic Geometry
+The case in which A is an integral domain is notably easier, and may help
+motivate the statement of the criterion, so we deal with this case ﬁrst, and leave the
+general case as something to read when you have too much time on your hands.
+Note that this case sufﬁces for many of the consequences we discuss, notably the
+normality of regular schemes (§26.3.5).
+Suppose now that A is an integral domain. Suppose x ∈K(A) is integral over
+A. We must prove that x ∈A. Write x = f/g, where f, g ∈A. We wish to show that
+f ∈(g), or equivalently that f restricts to 0 on the closed subscheme W := V(g) of
+Spec A.
+26.3.F. EXERCISE.
+Show that W := V(g) has no embedded points. Translation:
+A/(g) satisﬁes S1.
+Let η1, ..., ηm be the generic points of the irreducible components of W, cor-
+responding to prime ideals p1, ..., pm of A. By Exercise 26.3.F, η1,..., ηm are all
+the associated points of W, so the natural map
+(26.3.9.1)
+A/(g) →
+m
+&
+i=1
+OW,ηi =
+m
+&
+i=1
+(A/(g))pi
+is an injection, by Theorem 5.5.10(b).
+The ring Api is regular in codimension 1, so by parts (a) and (g) of Theo-
+rem 12.5.8, Api is integrally closed. Now x is integral over A and thus over Api, so
+by the integral closedness of Api, x ∈Api. Hence f is 0 in each Api/(g) = (A/(g))pi.
+From the injectivity of (26.3.9.1), we have that f is 0 on W as desired.
+26.3.10. ⋆⋆R1 + S2 implies normal: the general case. We prove (†) by induction on d.
+26.3.G. EXERCISE. Prove the desired result if d = 0 and d = 1.
+Our next step is to show that A is integrally closed in its total fraction ring,
+the localization of A at the multiplicative subset of non-zerodivisors (deﬁned in
+§5.5.7). Suppose we have f, g ∈A, with g a non-zerodivisor, such that f/g satisﬁes
+the monic equation
+(26.3.10.1)
+(f/g)n +
+n
+.
+i=1
+ai(f/g)n−i = 0
+with ai ∈A. We prove f ∈(g) by induction on d. The cases d = 0 and 1 follow
+from Exercise 26.3.G. Assume now that d > 1, and that the result is known for
+“smaller d”.
+As depth A ≥2, depth A/(g) ≥1, so there is a non-zerodivisor t on A/(g)
+with t ∈m. Consider the localization of (26.3.10.1) at all the prime ideals corre-
+sponding to points of D(t) (those prime ideals not containing t), each of which
+has codimension < d. By the inductive hypothesis, f ∈(g) in each of these local-
+izations, so f is zero in (A/(g))t. But as t is a non-zerodivisor on A/(g), the map
+A/(g) →(A/(g))t is an injection (Exercise 1.3.C), so f is zero in A/(g), as desired.
+We have thus shown that A is integrally closed in its total fraction ring.
+26.3.11. Lemma. — Suppose R is a reduced ring with ﬁnitely many minimal prime ideals
+p1, ..., pn. If R is integrally closed in its total fraction ring, then R is a ﬁnite product of
+integral domains.
+
+
+[[page 695]]
+November 18, 2017 draft
+695
+26.3.12. Proof of Lemma 26.3.11.
+The pi are the associated prime ideals of R, by
+Exercise 5.5.C, so the natural map φ: R →"n
+i=1 Rpi is an inclusion (by Theo-
+rem 5.5.10(b)).
+26.3.H. EXERCISE. Show that the map φ identiﬁes the total fraction ring of R with
+"n
+i=1 Rpi.
+Suppose ei is the ith idempotent of the total fraction ring " Rpi (i.e., (0, . . . , 0, 1, 0, . . . , 0),
+where the 1 is in the ith spot). Since R is integrally closed in its total fraction ring,
+it contains each of the ei.
+26.3.I. EXERCISE.
+Conclude the proof of Lemma 26.3.11, by describing R =
+"n
+i=1 Rei, and showing that each Rei is an integrally closed integral domain. Pos-
+sible hint: Remark 3.6.3.
+□
+We now return to our proof of Serre’s criterion. By Lemma 26.3.11, we now
+know that A is a product of integral domains. But Spec A is connected (A is a local
+ring!), so A is an integral domain.
+□
+
+
+[[page 696]]

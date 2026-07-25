@@ -1,0 +1,1812 @@
+# Application: Curves  (pages 505-542)
+
+[[page 505]]
+CHAPTER 19
+Application: Curves
+We now use what we have developed to study something explicit — curves.
+Throughout this chapter, we will assume that all curves are projective, geometri-
+cally integral, regular curves over a ﬁeld k. We will sometimes add the hypothesis
+that k is algebraically closed. Most people are happy with working over alge-
+braically closed ﬁelds, and those people should ignore the adverb “geometrically”.
+We certainly do not need the massive machinery we have developed in order
+to understand curves, but with the perspective we have gained, the development
+is quite clean. The key ingredients we will need are as follows. We use a crite-
+rion for a morphism to be a closed embedding, that we prove in §19.1. We use
+the “black box” of Serre duality (to be proved in Chapter 30). In §19.2, we use this
+background to observe a very few useful facts, which we will use repeatedly. Fi-
+nally, in the course of applying them to understand curves of various genera, we
+develop the theory of hyperelliptic curves in a hands-on way (§19.5), in particular
+proving a special case of the Riemann-Hurwitz formula.
+If you are jumping into this chapter without reading much beforehand, you should
+skip §19.1, taking Theorem 19.1.1 as a black box. Depending on your background, you
+may want to skip §19.2 as well, taking the “crucial tools” as a black box.
+19.1 A criterion for a morphism to be a closed embedding
+We will repeatedly use a criterion for when a morphism is a closed embedding,
+which is not special to curves. Before stating it, we recall some facts about closed
+embeddings. Suppose π: X →Y is a closed embedding. Then π is projective, and it
+is injective on points. This is not enough to ensure that it is a closed embedding, as
+the example of the normalization of the cusp shows (Figure 9.4). Another example
+is the following.
+19.1.A. EXERCISE (FROBENIUS, CF. §7.3.16).
+Show that π: A1
+Fp →A1
+Fp given by
+x (→xp is a bijection on points, and induces an isomorphism of residue ﬁelds on
+closed points, yet is not a closed embedding.
+The additional information you need to ensure that a morphism π is a closed
+embedding is that the tangent map is injective at all closed points.
+19.1.B. EXERCISE.
+Show (directly, not invoking Theorem 19.1.1) that in the two
+examples described above (the normalization of a cusp and the Frobenius mor-
+phism), the tangent map is not injective at all closed points.
+505
+
+
+[[page 506]]
+506
+The Rising Sea: Foundations of Algebraic Geometry
+19.1.1. Theorem. — Suppose k = k, and π: X →Y is a projective morphism of ﬁnite
+type k-schemes that is injective on closed points and injective on tangent vectors at closed
+points. Then π is a closed embedding.
+(Remark: In this case of ﬁnite type schemes over an algebraically closed ﬁeld,
+“injective on tangent vectors at closed points” is equivalent to “unramiﬁed”, see
+Exercise 21.6.I. We will deﬁne unramiﬁed in §21.6.)
+The example Spec C →Spec R shows that we need the hypothesis that k is
+algebraically closed in Theorem 19.1.1. Those allergic to algebraically closed ﬁelds
+should still pay attention, as we will use this to prove things about curves over k
+where k is not necessarily algebraically closed (see also Exercises 9.2.J and 19.1.E).
+We need the hypothesis that the morphism be projective, as shown by the
+example of Figure 19.1. It is the normalization of the node, except we erase one of
+the preimages of the node. We map A1 to the plane, so that its image is a curve
+with one node. We then consider the morphism we get by discarding one of the
+preimages of the node. Then this morphism is an injection on points, and is also
+injective on tangent vectors, but it is not a closed embedding. (In the world of
+differential geometry, this fails to be an embedding because the map doesn’t give
+a homeomorphism onto its image.)
+FIGURE 19.1. The projectivity hypothesis in Theorem 19.1.1 can-
+not be dropped
+Theorem 19.1.1 appears to be fundamentally a statement about varieties, but
+it isn’t. We will reduce it to the following result.
+19.1.2. Theorem. — Suppose π: X →Y is a ﬁnite morphism of Noetherian schemes
+whose degree at every point of Y (§13.7.5) is 0 or 1. Then π is a closed embedding.
+19.1.C. EXERCISE. Suppose π: X →Y is a ﬁnite morphism whose degree at every
+point of Y is 0 or 1. Show that π is injective on points (easy). If p ∈X is any point,
+show that π induces an isomorphism of residue ﬁelds κ(π(p)) →κ(p). Show that
+π induces an injection of tangent spaces. Thus key hypotheses of Theorem 19.1.1
+are implicitly in the hypotheses of Theorem 19.1.2.
+19.1.3. Reduction of Theorem 19.1.1 to Theorem 19.1.2. The property of being a closed
+embedding is local on the base, so we may assume that Y is afﬁne, say Spec B.
+
+
+[[page 507]]
+November 18, 2017 draft
+507
+I next claim that π has ﬁnite ﬁbers, not just ﬁnite ﬁbers above closed points: the
+ﬁber dimension for projective morphisms is upper semicontinuous (Exercise 18.1.B,
+or Theorem 11.4.2(b)), so the locus where the ﬁber dimension is at least 1 is a closed
+subset, so if it is nonempty, it must contain a closed point of Y. Thus the ﬁber over
+any point is a dimension 0 ﬁnite type scheme over that point, hence a ﬁnite set.
+Hence π is a projective morphism with ﬁnite ﬁbers, thus ﬁnite by Theorem 18.1.8.
+But the degree of a ﬁnite morphism is upper semicontinuous, (§13.7.5), and is
+at most 1 at closed points of Y, hence is at most 1 at all points.
+19.1.4. Proof of Theorem 19.1.2.
+The problem is local on Y, so we may assume
+Y is afﬁne, say Y = Spec B. Thus X is afﬁne too, say Spec A, and π corresponds
+to a ring morphism B →A. We wish to show that this is a surjection of rings, or
+(equivalently) of B-modules. Let K be the cokernel of this morphism of B-modules:
+(19.1.4.1)
+B →A →K →0.
+We wish to show that K = 0. It sufﬁces to show that for any maximal ideal n of B,
+Kn = 0. (Do you remember why?) Localizing (19.1.4.1) at n, we obtain the exact
+sequence
+Bn →An →Kn →0.
+Applying the right-exact functor ⊗Bn (Bn/nBn), we obtain
+(19.1.4.2)
+Bn/nBn
+α
+% An/nAn
+% Kn/nKn
+% 0.
+Now Spec An/nAn is the scheme theoretic preimage of [n] ∈Spec B, so by hypoth-
+esis, it is either empty, or the map α is an isomorphism (in which case we will
+see that the map α will turn out to be the map of residue ﬁelds). In the ﬁrst case,
+An/nAn = 0, from which Kn/nKn = 0. In the second case, Kn/nKn = 0 as well. Ap-
+plying Nakayama’s Lemma 7.2.9 (noting that A is a ﬁnitely generated B-module,
+hence K is too, hence Kn is a ﬁnitely generated Bn-module), Kn = 0 as desired.
+□
+Exercise 9.2.J can be used to extend Theorem 19.1.1 to general ﬁelds k, not
+necessarily algebraically closed.
+19.1.D. EXERCISE. Use Theorem 19.1.1 to show that the dth Veronese embedding
+from Pn
+k, corresponding to the complete linear series |OPn
+k (d)|, is a closed embed-
+ding. Do the same for the Segre embedding from Pm
+k ×Spec k Pn
+k. (This is just for
+practice for using this criterion. It is a weaker result than we had before; we have
+earlier checked both of these statements over an arbitrary base ring in Remark 8.2.8
+and §9.6 respectively, and we are now checking it only over algebraically closed
+ﬁelds. However, see Exercise 19.1.E below.)
+19.1.E. LESS IMPORTANT EXERCISE. Using the ideas from this section, prove that
+the dth Veronese embedding from Pn
+Z (over the integers!), is a closed embedding.
+(Again, we have done this before. This exercise is simply to show that these meth-
+ods can easily extend to work more generally.)
+19.2 A series of crucial tools
+
+
+[[page 508]]
+508
+The Rising Sea: Foundations of Algebraic Geometry
+We are now ready to start understanding curves in a hands-on way. We will
+repeatedly make use of the following series of crucial remarks, and it will be im-
+portant to have them at the tip of your tongue.
+19.2.1. In what follows, C will be a projective, geometrically regular, geometrically inte-
+gral curve over a ﬁeld k, and L is an invertible sheaf on C.
+19.2.2. Reminder: Serre duality.
+Serre duality (Theorem 18.5.1) on a geometri-
+cally irreducible regular genus g curve C over k involves an invertible sheaf ωC
+(of degree 2g−2, with g sections, Exercise 18.5.A), such that for any coherent sheaf
+F on C, hi(C, F) = h1−i(C, ωC ⊗F ∨) for i = 0, 1. (Better: there is a duality be-
+tween the two cohomology groups.)
+19.2.3. Negative degree line bundles have no nonzero section.
+If deg L < 0,
+then h0(C, L ) = 0. Reason: deg L is the number of zeros minus the number
+of poles (suitably counted) of any rational section (Important Exercise 18.4.C). If
+there is a regular section (i.e., with no poles), then this is necessarily non-negative.
+Reﬁning this argument yields the following.
+19.2.4. Degree 0 line bundles, and recognizing when they are trivial. If deg L =
+0, then h0(C, L ) = 0 or 1; and if h0(C, L ) = 1 then L ∼= OC. Reason: if there
+is a nonzero section s, it has no poles, and hence no zeros, because deg L = 0.
+Then div s = 0, so L ∼= OC(div s) = OC. (Recall how this works, cf. Important
+Exercise 14.2.E: s gives a trivialization for the invertible sheaf. We have a natural
+bijection for any open set Γ(U, L ) ↔Γ(U, OU), where the map from left to right is
+s′ (→s′/s, and the map from right to left is f (→sf.) Conversely, for a geometrically
+integral projective variety, h0(O) = 1. (§10.3.7 shows this for k algebraically closed
+— this is where geometric integrality is used — and Exercise 18.2.H shows that
+cohomology commutes with base ﬁeld extension.)
+Serre duality turns these statements about line bundles of degree at most 0
+into statements about line bundles of degree at least 2g −2, as follows.
+19.2.5. We know h0(C, L ) if the degree is sufﬁciently high.
+If deg L > 2g −2,
+then
+(19.2.5.1)
+h0(C, L ) = deg L −g + 1.
+So we know h0(C, L ) if deg L ≫0. (This is important — remember this!) Reason:
+h1(C, L ) = h0(C, ωC⊗L ∨); but ωC⊗L ∨has negative degree (as ωC has degree
+2g−2), and thus this invertible sheaf has no sections. The result then follows from
+the Riemann-Roch Theorem in the guise of (18.4.2.1).
+19.2.A. USEFUL EXERCISE (RECOGNIZING ωC AMONG DEGREE 2g −2 LINE BUN-
+DLES). Suppose L is a degree 2g −2 invertible sheaf. Show that it has g −1 or g
+sections, and it has g sections if and only if L ∼= ωC.
+19.2.6. Twisting L by a (degree 1) point changes h0 by at most 1.
+Suppose p
+is any closed point of degree 1 (i.e., the residue ﬁeld of p is k). Then h0(C, L ) −
+h0(C, L (−p)) = 0 or 1. (The twist of L by a divisor, such as L (−p), was deﬁned
+in §14.2.11.) Reason: consider 0 →OC(−p) →OC →O|p →0, tensor with L (this
+
+
+[[page 509]]
+November 18, 2017 draft
+509
+is exact as L is locally free) to get
+0 →L (−p) →L →L |p →0.
+Then h0(C, L |p) = 1, so as the long exact sequence of cohomology starts off
+0 →H0(C, L (−p)) →H0(C, L ) →H0(C, L |p),
+we are done.
+19.2.7. A numerical criterion for L to be base-point-free.
+Suppose for this
+remark that k is algebraically closed, so all closed points have degree 1 over k.
+Then if h0(C, L ) −h0(C, L (−p)) = 1 for all closed points p, then L is base-point-
+free, and hence induces a morphism from C to projective space (Theorem 16.4.1).
+Reason: given any p, our equality shows that there exists a section of L that does
+not vanish at p — so by deﬁnition, p is not a base point of L .
+19.2.8.
+Next, suppose p and q are distinct (closed) points of degree 1.
+Then
+h0(C, L ) −h0(C, L (−p −q)) = 0, 1, or 2 (by repeating the argument of Re-
+mark 19.2.6 twice). If h0(C, L ) −h0(C, L (−p −q)) = 2, then necessarily
+(19.2.8.1)
+h0(C, L ) = h0(C, L (−p)) + 1 = h0(C, L (−q)) + 1 = h0(C, L (−p −q)) + 2.
+Then the linear series L separates points p and q, i.e., the corresponding map f to
+projective space satisﬁes f(p) ̸= f(q). Reason: there is a hyperplane of projective
+space passing through q but not passing through p, or equivalently, there is a
+section of L vanishing at q but not vanishing at p. This is because of the last
+equality in (19.2.8.1).
+19.2.9. By the same argument as above, if p is a (closed) point of degree 1, then
+h0(C, L ) −h0(C, L (−2p)) = 0, 1, or 2. I claim that if this is 2, then the map
+corresponding to L (which is already seen to be base-point-free at p from the
+above) separates the tangent vectors at p. To show this, we need to show that the
+cotangent map is surjective. To show surjectivity onto a one-dimensional vector
+space, we just need to show that the map is nonzero. So it sufﬁces to ﬁnd a function
+on the target vanishing at the image of p that pulls back to a function that vanishes
+at p to order 1 but not 2. In other words, we want a section of L vanishing at p
+to order 1 but not 2. But that is the content of the statement h0(C, L (−p)) −
+h0(C, L (−2p)) = 1.
+19.2.10. Criterion for L to be very ample.
+Combining some of our previous
+comments: suppose C is a curve over an algebraically closed ﬁeld k, and L is
+an invertible sheaf such that for all closed points p and q, not necessarily distinct,
+h0(C, L ) −h0(C, L (−p −q)) = 2, then L gives a closed embedding into projective
+space, as it separates points and tangent vectors, by Theorem 19.1.1.
+19.2.B. EXERCISE.
+Suppose that k is algebraically closed, so the previous remark
+applies. Show that C \ {p} is afﬁne. Hint: Show that if j ≫0, then O(jp) is base-
+point-free and has at least two linearly independent sections, one of which has
+divisor jp. Use these two sections to map to P1 so that the set-theoretic preimage
+of ∞is p. Argue that the map is ﬁnite, and that C \ {p} is the preimage of A1. (A
+trivial variation of this argument shows that C \ {p1, . . . , pn} is afﬁne if n > 0.)
+
+
+[[page 510]]
+510
+The Rising Sea: Foundations of Algebraic Geometry
+19.2.11. Conclusion.
+We can combine much of the above discussion to give the
+following useful fact. If k is algebraically closed, then deg L ≥2g implies that L
+is base-point-free (and hence determines a morphism to projective space). Also,
+deg L ≥2g + 1 implies that for any basis of sections s0, ..., sdeg L −g of L , the
+morphism given by (s0, . . . , sdeg L −g) is in fact a closed embedding into Pdeg L −g
+(so L is very ample). Remember this!
+19.2.C. EXERCISE (ON A PROJECTIVE, REGULAR, INTEGRAL CURVE OVER k, AMPLE
+= POSITIVE DEGREE).
+Show that an invertible sheaf L on a projective, regular,
+integral curve over k is ample if and only if deg L > 0.
+(This can be extended to curves over general ﬁelds using Exercise 19.2.D be-
+low.) Thus there is a blunt purely numerical criterion for ampleness of line bun-
+dles on curves. This generalizes to projective varieties of higher dimension; this is
+called the Nakai-Moishezon criterion for ampleness, Theorem 20.4.1.
+19.2.D. EXERCISE (EXTENSION TO NON-ALGEBRAICALLY CLOSED FIELDS).
+Show
+that the statements in §19.2.11 hold even without the hypothesis that k is alge-
+braically closed. (Hint: to show one of the facts about some curve C and line bun-
+dle L , consider instead C ×Spec k Spec k. Then show that if the pullback of L here
+has sections giving you one of the two desired properties, then there are sections
+downstairs with the same properties. You may want to use facts that we have used,
+such as the fact that base-point-freeness is independent of extension of base ﬁeld,
+Exercise 18.2.I, or that the property of an afﬁne morphism over k being a closed
+embedding holds if and only if it does after an extension of k, Exercise 9.2.J.)
+19.2.E. EXERCISE (EXTENDING EXERCISE 19.2.C).
+Suppose L is an invertible
+sheaf on a projective, geometrically regular, geometrically integral curve C (over a
+ﬁeld k). Show that L is ample if and only if deg L > 0. Hint: reduce to the case
+where k is algebraically closed, with the help of Exercise 9.2.J. (This was promised
+in Exercise 18.7.C.)
+We are now ready to take these facts and go to the races.
+19.3 Curves of genus 0
+We are now ready to (in some form) answer the question: what are the curves
+of genus 0?
+In §6.5.9, we saw a genus 0 curve (over a ﬁeld k) that was not isomorphic to P1:
+x2 +y2 +z2 = 0 in P2
+R. (It has genus 0 by (18.6.6.1).) We have already observed that
+this curve is not isomorphic to P1
+R, because it doesn’t have an R-valued point. On
+the other hand, we haven’t seen a genus 0 curve over an algebraically closed ﬁeld
+with this property. This is no coincidence: the lack of an existence of a k-valued
+point is the only obstruction to a genus 0 curve being P1.
+19.3.1. Proposition. — Suppose C is genus 0, and C has a k-valued (degree 1) point.
+Then C ∼= P1
+k.
+
+
+[[page 511]]
+November 18, 2017 draft
+511
+Thus we see that all genus 0 (integral, regular, projective) curves over an alge-
+braically closed ﬁeld are isomorphic to P1.
+Proof. Let p be the point, and consider L = O(p). Then deg L = 1, so we can
+apply what we know above: ﬁrst, h0(C, L ) = 2 (Remark 19.2.5), and second,
+these two sections give a closed embedding into P1
+k (Remark 19.2.11). But the only
+closed embedding of a curve into the integral curve P1
+k is an isomorphism!
+□
+As a bonus, Proposition 19.3.1 implies that x2+y2+z2 = 0 in P2
+R has no line bun-
+dles of degree 1 over R; otherwise, we could just apply the above argument to the
+corresponding line bundle. This example shows us that over a non-algebraically
+closed ﬁeld, there can be genus 0 curves that are not isomorphic to P1
+k. The next
+result lets us get our hands on them as well.
+19.3.2. Claim. — All genus 0 curves can be described as conics in P2
+k.
+Proof. Any genus 0 curve has a degree −2 line bundle — the dualizing sheaf ωC.
+Thus any genus 0 curve has a degree 2 line bundle: L = ω∨
+C. We apply Re-
+mark 19.2.11: deg L = 2 ≥2g + 1, so this line bundle gives a closed embedding
+into P2.
+□
+19.3.A. EXERCISE. Suppose C is a genus 0 curve (projective, geometrically integral
+and regular). Show that C has a point of degree at most 2. (The degree of a point
+was deﬁned in §5.3.8.)
+The geometric means of ﬁnding Pythagorean triples presented in §6.5.8 looked
+quite different, but was really the same. There was a genus 0 curve C (a plane
+conic) with a k-valued point p, and we proved that it was isomorphic to P1
+k. The
+line bundle used to show the isomorphism wasn’t the degree 1 line bundle OC(p);
+it was the degree 1 line bundle OP2(1)|C ⊗OC(−p).
+19.4 Classical geometry arising from curves of positive genus
+We will use the following Proposition and Corollary later, and we take this as
+an excuse to revisit some very classical geometry from a modern standpoint.
+19.4.1. Proposition. — Recall our standing assumptions for this chapter (§19.2.1), that
+C is a projective, geometrically regular, geometrically integral curve over a ﬁeld k. Suppose
+C is not isomorphic to P1
+k (with no assumptions on the genus of C), and L is an invertible
+sheaf of degree 1. Then h0(C, L ) < 2.
+Proof. Otherwise, let s1 and s2 be two (independent) sections. As the divisor of
+zeros of si is the degree of L , each vanishes at a single point pi (to order 1). But
+p1 ̸= p2 (or else s1/s2 has no poles or zeros, i.e., is a constant function, so s1 and
+s2 are linearly dependent). Thus s1 and s2 generate a base-point-free linear series,
+so we have an induced morphism C →P1. This is a ﬁnite degree 1 morphism
+from one regular curve to another (Exercise 17.4.F), which hence induces a degree
+1 extension of function ﬁelds, i.e., an isomorphism of function ﬁelds, which means
+
+
+[[page 512]]
+512
+The Rising Sea: Foundations of Algebraic Geometry
+that the curves are isomorphic (cf. Theorem 17.4.3). But we assumed that C is not
+isomorphic to P1
+k, so we have a contradiction.
+□
+19.4.2. Corollary. — If C is a projective, geometrically regular, geometrically integral
+curve over k, not isomorphic to P1
+k and p and q are degree 1 points, then OC(p) ∼= OC(q)
+if and only if p = q.
+19.4.A. EXERCISE. Show that if k is algebraically closed, then C has genus 0 if and
+only if all degree 0 line bundles are trivial.
+19.4.B. EXERCISE.
+Suppose C is a regular plane curve of degree e > 2, and D1
+and D2 are two plane curves of the same degree d not containing C. By B´ezout’s
+Theorem for plane curves (§18.6.3), Di meets C at de points, counted “correctly”.
+Suppose D1 and D2 meet C at de −1 of the “same points”, plus one more. Show
+that the remaining points are the same as well. More precisely, suppose there is
+a divisor E on C of degree de −1, and degree 1 (k-valued) points p1 and p2 such
+that Di ∩C = E + pi (as divisors on C). Show that p1 = p2. (The case d = e = 3
+is Chasles’ Theorem, and is the ﬁrst case of the Cayley-Bacharach Theorem, see
+[EGH].)
+As an entertaining application of Exercise 19.4.B, we can prove two classical re-
+sults. For convenience, in this discussion we will assume k is algebraically closed,
+although this assumption can be easily removed.
+19.4.3. Pappus’s Theorem (Pappus of Alexandria). — (See Figure 19.2.) Suppose
+ℓand m are distinct lines in the plane, and α, β, γ are distinct points on ℓ, and α′, β′,
+and γ′ are distinct points on m, and all six points are distinct from ℓ∩m. Then points
+x = αβ′ ∩α′β, y = aγ ∩αγ′, and z = βγ′ ∩β′γ are collinear.
+FIGURE 19.2. Pappus’ Theorem
+Pascal’s “Mystical Hexagon” Theorem was discovered by Pascal at age 16.
+(What were you doing at age 16?)
+19.4.4. Pascal’s “Mystical Hexagon” Theorem. — (See Figure 19.3.) If a hexagon
+αγ′βα′γβ′ is inscribed in a smooth conic K, and opposite pairs of sides are extended until
+
+
+[[page 513]]
+November 18, 2017 draft
+513
+they meet, the three intersection points x = αβ′∩α′β, y = α′γ∩αγ′, and z = βγ′∩β′γ
+are collinear.
+FIGURE 19.3. Pascal’s “Mystical Hexagon” Theorem
+Pappus’s Theorem can be seen as a degeneration of Pascal’s Theorem: the
+conic degenerates into the union of two lines, and the six points degenerate so
+that α, β, and γ are on one, and α′, β′, and γ′ are on the other. We thus prove
+Pascal’s Theorem, and you should check that the proof readily applies to prove
+Pappus’s Theorem.
+19.4.C. EXERCISE. Suppose α, β, γ, α′, β′ are ﬁve points in P2
+R, no three on a line.
+Show that there is a unique conic C passing through the ﬁve points. Show that C is
+regular. Explain how to construct the tangent to C at α using only a straightedge.
+(Hint for the last part: apply Pascal’s Theorem, taking γ′ = α. You may need to
+ﬁrst ﬁgure out why you can apply Pascal’s Theorem in this degenerate case.)
+In particular, given an ellipse C ⊂R2 and a point α ∈C, you will now be able
+to construct the tangent to C at α using only a straightedge.
+19.4.5. Proof of Pascal’s Theorem 19.4.4. We wish to show that the line xy meets βγ′
+and β′γ at the same point. Let C be the curve that is the union of X and the line
+xy. (Warning, cf. §19.2.1: for one time in this chapter, we are not assuming C to be
+regular!)
+Let D1 be the union of the three lines αβ′, βγ′, and γα′, and let D2 be the
+union of the three lines α′β, β′γ, and γ′α. Note that D1 meets C at the nine points
+α, β, γ, α′, β′, γ′, x, y, and xy ∩βγ′, and D2 meets C at the same nine points,
+except xy∩βγ′ is replaced by xy∩β′γ. Thus if we knew Corollary 19.4.2 so that it
+applied to our C (which is singular), then we would be done (cf. Exercise 19.4.B).
+So we extend Corollary 19.4.2 to our situation. So to do this, we extend Propo-
+sition 19.4.1 to our situation. We have a plane cubic C which is the union of a line
+L and a conic K, and two points p = xy ∩βγ′ and q = xy ∩β′γ, with O(p) ∼= O(q).
+(Reason: both are the restriction of OP2(3) to C, twisted by −(α + β + γ + α′ + β′ +
+γ′ + x + y).) Call this invertible sheaf L . Suppose p ̸= q. Then the two sections of
+
+
+[[page 514]]
+514
+The Rising Sea: Foundations of Algebraic Geometry
+L with zeros at p and q give a base-point-free linear series, and thus a morphism
+π: C →P1, with π−1(0) = p and π−1(∞) = q.
+By the argument in the proof of Proposition 19.4.1, π gives an isomorphism of
+L with P1. As π is proper, π(K) is closed, and as K is irreducible, π(K) is irreducible.
+As π(K) does not contain 0 (or ∞), it can’t be all of P1. Hence π(K) is a point.
+The conic K meets the line L in two points with multiplicity (by B´ezout’s Theo-
+rem, §18.6.3, or by simple algebra). If K∩L consists of two points a and b, we have
+a contradiction: K can’t be contracted to both π(a) and π(b). But what happens if
+K meets L at one point, i.e., if the conic is tangent to the line?
+19.4.D. EXERCISE. Finish the proof of Pascal’s Theorem by dealing with this case.
+Hint: nilpotents will come to the rescue. The intuition is as follows: K ∩L is a
+subscheme of L of length 2, but the scheme theoretic image π(K) can be shown to
+be a reduced closed point.
+□
+19.4.6. Remark.
+The key motivating fact that makes our argument work, Propo-
+sition 19.4.1, is centrally about curves not of genus 0, yet all the curves involved
+in Pappus’s Theorem and Pascal’s Theorem have genus 0. The insight to keep in
+mind is that union of curves of genus 0 need not have genus 0. In our case, it
+mattered that cubic curves have genus 1, even if they are union of P1’s.
+19.5 Hyperelliptic curves
+We next discuss an important class of curves, the hyperelliptic curves. In this
+section, we assume k is algebraically closed of characteristic not 2. (These hypotheses
+can be relaxed, at some cost.)
+A (projective regular integral) genus g curve C is hyperelliptic if it admits
+a double cover of (i.e., degree 2, necessarily ﬁnite, morphism to) P1
+k. For conve-
+nience, when we say C is hyperelliptic, we will implicitly have in mind a choice of
+double cover π: C →P1. (We will later see that if g ≥2, then there is at most one
+such double cover, Proposition 19.5.7, so this is not a huge assumption.) The map
+π is called the hyperelliptic map.
+By Exercise 17.4.D, the preimage of any closed point p of P1 consists of either
+one or two points. If π−1(p) is a single point, we say p is a branch point, and
+π−1(p) is a ramiﬁcation point of π. (The notion of ramiﬁcation will be deﬁned
+more generally in §21.6.)
+19.5.1. Theorem (hyperelliptic Riemann-Hurwitz formula). — Suppose k = k and
+char k ̸= 2, π: C →P1
+k is a double cover by a projective regular irreducible genus g curve
+over k. Then π has 2g + 2 branch points.
+This is a special case of the Riemann-Hurwitz formula, which we will state
+and prove in §21.7. You may have already heard about genus 1 complex curves
+double covering P1, branched over 4 points.
+To prove Theorem 19.5.1, we ﬁrst prove the following.
+
+
+[[page 515]]
+November 18, 2017 draft
+515
+19.5.2. Proposition. — Assume char k ̸= 2 and k = k. Given r distinct points
+p1, . . . , pr ∈P1, there is precisely one double cover branched at precisely these points if r
+is even, and none if r is odd.
+Proof. Pick points 0 and ∞of P1 distinct from the r branch points. All r branch
+points are in P1 −∞= A1 = Spec k[x]. Suppose we have a double cover of
+A1, C′ →A1, where x is the coordinate on A1. This induces a quadratic ﬁeld
+extension K over k(x). As char k ̸= 2, this extension is Galois. Let σ: K →K be
+the Galois involution. Let y be a nonzero element of K such that σ(y) = −y, so
+1 and y form a basis for K over the ﬁeld k(x), and are eigenvectors of σ. Now
+σ(y2) = y2, so y2 ∈k(x). We can replace y by an appropriate k(x)-multiple so that
+y2 is a polynomial, with no repeated factors, and monic. (This is where we use the
+hypothesis that k is algebraically closed, to get leading coefﬁcient 1.)
+Thus y2 = xN+aN−1xN−1+· · ·+a0, where the polynomial on the right (call it
+f(x)) has no repeated roots. The Jacobian criterion (in the guise of Exercise 12.2.E)
+implies that this curve C′
+0 in A2 = Spec k[x, y] is regular. Then C′
+0 is normal and
+has the same function ﬁeld as C′. Thus C′
+0 and C′ are both normalizations of A1 in
+the ﬁnite extension of ﬁelds generated by y, and hence are isomorphic. Thus we
+have identiﬁed C′ in terms of an explicit equation.
+The branch points correspond to those values of x for which there is exactly
+one value of y, i.e., the roots of f(x). In particular, N = r, and
+f(x) = (x −p1) · · · (x −pr),
+where the pi are interpreted as elements of k.
+Having mastered the situation over A1, we return to the situation over P1. We
+will examine the branched cover over the afﬁne open set P1\{0} = Spec k[u], where
+u = 1/x. The previous argument applied to Spec k[u] rather than Spec k[x] shows
+that any such double cover must be of the form
+C′′
+=
+Spec k[z, u]/
+)
+z2 −(u −1/p1) · · · (u −1/pr)
+*
+=
+Spec k[z, u]/
+$$&
+pi
+%
+z2 −(−u)r f (1/u)
+%
+→
+Spec k[u] = A1.
+So if there is a double cover over all of P1, it must be obtained by gluing C′′ to
+C′, “over” the gluing of Spec k[x] to Spec k[u] to obtain P1.
+Thus in K(C), we must have
+z2 = urf(1/u) = f(x)/xr = y2/xr
+from which z2 = y2/xr.
+If r is even, considering K(C) as generated by y and x, there are two possible
+values of z: z = ±y/xr/2. After renaming z by −z if necessary, there is a single way
+of gluing these two patches together (we choose the positive square root).
+If r is odd, the result follows from Exercise 19.5.A below.
+19.5.A. EXERCISE. Suppose char k ̸= 2. Show that x does not have a square root in
+the ﬁeld k(x)[y]/(y2 −f(x)), where f is a polynomial with nonzero roots p1, ..., pr.
+(Possible hint: why is
+√
+3 /∈Q(
+√
+2)?) Explain how this proves Proposition 19.5.2 in
+the case where r is odd.
+□
+
+
+[[page 516]]
+516
+The Rising Sea: Foundations of Algebraic Geometry
+For future reference, we collect here our explicit (two-afﬁne) description of the
+hyperelliptic cover C →P1.
+(19.5.2.1)
+Spec k[x, y]/(y2 −f(x))
+"
+z=y/xr/2
+y=z/ur/2 Spec k[u, z]/(z2 −urf(1/u))
+"
+Spec k[x]
+u=1/x
+x=1/u
+Spec k[u]
+19.5.3. If k is not algebraically closed. If k is not algebraically closed (but of character-
+istic not 2), the above argument shows that if we have a double cover of A1, then
+it is of the form y2 = af(x), where f is monic (and a ̸= 0). Furthermore, if a and a′
+differ (multiplicatively) by an element of (k×)2, then y2 = af(x) is isomorphic to
+y2 = a′f(x). You may be able to use this to show that (assuming that k× ̸= (k×)2)
+a double cover is not determined by its branch points. Moreover, this failure is
+classiﬁed by k×/(k×)2. Thus we have lots of curves that are not isomorphic over
+k, but become isomorphic over k. These are often called twists of each other.
+(In particular, once we deﬁne elliptic curves, you will be able to show that
+there exist two elliptic curves over Q with the same j-invariant, that are not iso-
+morphic, see Exercise 19.9.D.)
+19.5.4.
+Back to proving the hyperelliptic Riemann-Hurwitz formula, Theorem 19.5.1.
+Our explicit description of the unique double cover of P1 branched over r dif-
+ferent points will allow us to compute the genus, thereby completing the proof of
+Theorem 19.5.1.
+We continue the notation (19.5.2.1) of the proof of Proposition 19.5.2. Suppose
+P1 has afﬁne cover by Spec k[x] and Spec k[u], with u = 1/x, as usual. Suppose
+C →P1 is a double cover, given by y2 = f(x) over Spec k[x], where f has degree
+r, and z2 = urf(1/u). Then C has an afﬁne open cover by Spec k[x, y]/(y2 −f(x))
+and Spec k[u, z]/(z2 −urf(1/u)). The corresponding ˇCech complex for OC is
+0
+% k[x, y]/(y2 −f(x)) × k[u, z]/(z2 −urf(1/u))
+d
+%
+)
+k[x, y]/(y2 −f(x))
+*
+x
+% 0.
+The second (and last) nonzero part of the complex has basis consisting of mono-
+mials xnyϵ, where n ∈Z and ϵ = 0 or 1. To compute the genus g = h1(C, OC),
+we must compute coker d. We can use the ﬁrst factor k[x, y]/(y2 −f(x)) to hit the
+monomials xnyϵ where n ∈Z≥0, and ϵ = 0 or 1. The image of the second factor
+is generated by elements of the form umzϵ, where m ≥0 and ϵ = 0 or 1. But
+umzϵ = x−m(y/xr/2)ϵ. By inspection, the cokernel has basis generated by mono-
+mials x−1y, x−2y, ..., x−r/2+1y, and thus has dimension r/2−1. Hence g = r/2−1,
+from which Theorem 19.5.1 follows.
+□
+19.5.5. Curves of every genus.
+As a consequence of the hyperelliptic Riemann-
+Hurwitz formula (Theorem 19.5.1), we see that there are curves of every genus
+g ≥0 over an algebraically closed ﬁeld of characteristic not 2: to get a curve of
+
+
+[[page 517]]
+November 18, 2017 draft
+517
+genus g, consider the branched cover branched over 2g + 2 distinct points. The
+unique genus 0 curve is of this form, and we will see in §19.6.2 that every genus 2
+curve is of this form. We will soon see that every genus 1 curve (reminder: over an
+algebraically closed ﬁeld!) is too (§19.9.5). But it is too much to hope that all curves
+are of this form, and we will soon see (§19.7.2) that there are genus 3 curves that
+are not hyperelliptic, and we will even get heuristic evidence that “most” genus 3
+curves are not hyperelliptic. We will later give vague evidence (that can be made
+precise) that “most” genus g curves are not hyperelliptic if g > 2 (§19.8.3).
+19.5.B. EXERCISE. Verify that a curve C of genus at least 1 admits a degree 2 cover
+of P1 if and only if it admits a degree 2 invertible sheaf L with h0(C, L ) = 2.
+Possibly in the course of doing this, verify that if C is a curve of genus at least
+1, and C has a degree 2 invertible sheaf L with at least 2 (linearly independent)
+sections, then L has precisely two sections, and that this L is base-point-free and
+gives a hyperelliptic map.
+19.5.6. Proposition. — Assume g ≥2. If L corresponds to a hyperelliptic cover
+C →P1, then L ⊗(g−1) ∼= ωC.
+Proof. Compose the hyperelliptic map with the (g −1)th Veronese map:
+(19.5.6.1)
+C
+|L |
+% P1
+|OP1(g−1)| % Pg−1.
+The composition corresponds to L ⊗(g−1). This invertible sheaf has degree 2g −2
+(by Exercise 18.4.F). The pullback H0(Pg−1, O(1)) →H0(C, L ⊗(g−1)) is injective
+because the image of C in Pg−1 (a rational normal curve) is nondegenerate: if there
+were a hyperplane s ∈H0(Pg−1, O(1)) that pulled back to 0 on C, then the image of
+C would lie in that hyperplane, yet a rational normal curve cannot. Thus L ⊗(g−1)
+has at least g sections. But by Exercise 19.2.A, the only invertible sheaf of degree
+2g −2 with (at least) g sections is the dualizing sheaf.
+□
+As an added bonus, we see that the composition of (19.5.6.1) is the complete
+linear series |L ⊗(g−1)| — all sections of L ⊗(g−1) come up in this way.
+19.5.7. Proposition (a genus ≥2 curve can be hyperelliptic in only one way). —
+Any curve C of genus at least 2 admits at most one double cover of P1. More precisely, if
+L and M are two degree two line bundles yielding maps C →P1, then L ∼= M .
+Proof. If C is hyperelliptic, then we can recover the hyperelliptic map by consider-
+ing the canonical linear series given by ωC (the canonical map, which we will use
+again repeatedly in the next few sections): it is a double cover of a degree g −1 ra-
+tional normal curve (by the previous proposition), which is isomorphic to P1. This
+double cover is the hyperelliptic cover (also by the proof of the previous proposi-
+tion). Thus we have uniquely recovered the map C →P1, and this map must be
+induced by both L and M , from which we have L ∼= M (using Theorem 16.4.1,
+relating maps to projective space and line bundles).
+□
+19.5.8. The “space of hyperelliptic curves”. Thanks to Proposition 19.5.7, we can now
+classify hyperelliptic curves of genus at least 2. Hyperelliptic curves of genus g ≥2
+correspond to precisely 2g + 2 distinct points on P1 modulo S2g+2, and modulo
+
+
+[[page 518]]
+518
+The Rising Sea: Foundations of Algebraic Geometry
+automorphisms of P1. Thus “the space of hyperelliptic curves” has dimension
+2g + 2 −dim Aut P1 = 2g −1.
+This is not a well-deﬁned statement, because we haven’t rigorously deﬁned “the
+space of hyperelliptic curves” — it is an example of a moduli space. For now, take
+this as a plausibility statement. It is also plausible that this space is irreducible and
+reduced — it is the image of something irreducible and reduced.
+19.6 Curves of genus 2
+19.6.1. The reason for leaving genus 1 for later. It might make most sense to jump to
+genus 1 at this point, but the theory of elliptic curves is especially rich and subtle,
+so we will leave it for §19.9.
+In general, curves have quite different behaviors (topologically, arithmetically,
+geometrically) depending on whether g = 0, g = 1, or g ≥2. This trichotomy
+extends to varieties of higher dimension. We already have some inkling of it in
+the case of curves. Arithmetically, genus 0 curves can have lots and lots of ratio-
+nal points, genus 1 curves can have lots of rational points, and by Faltings’ Theo-
+rem (Mordell’s Conjecture) any curve of genus at least 2 has at most ﬁnitely many
+rational points. (Thus even before the proof of important cases of the Taniyama-
+Shimura conjecture [Wi, TWi], and hence Fermat’s Last Theorem, we knew that
+xn + yn = zn in P2 has at most ﬁnitely many rational solutions for n ≥4, as such
+curves have genus
+)n−1
+2
+*
+> 1, see (18.6.6.1).) In the language of differential geome-
+try, Riemann surfaces of genus 0 are positively curved, Riemann surfaces of genus
+1 are ﬂat, and Riemann surfaces of genus at least 2 are negatively curved. It is a
+fact that curves of genus at least 2 have ﬁnite automorphism groups (see §21.7.8),
+while curves of genus 1 have one-dimensional automorphism groups, see Ques-
+tion 19.10.6), and the unique curve of genus 0 over an algebraically closed ﬁeld
+has a three-dimensional automorphism group (see Exercises 16.4.B and 16.4.C).
+(See Exercise 21.5.G for more on this issue.)
+19.6.2. Back to curves of genus 2.
+Over an algebraically closed ﬁeld, we saw in §19.3 that there is only one genus
+0 curve. In §19.5 we established that there are hyperelliptic curves of genus 2. How
+can we get a hold of curves of genus 2? For example, are they all hyperelliptic?
+“How many” are there? We now tackle these questions.
+Fix a curve C of genus g = 2. Then ωC is degree 2g −2 = 2, and has 2 sections
+(Exercise 19.2.A). By Exercise 19.5.B, ωC is base-point-free, and thus induces a
+double cover C →P1 (unique up to automorphisms of P1, which we studied in
+Exercises 16.4.B and 16.4.C). Conversely, any double cover C →P1 arises from a
+degree 2 invertible sheaf with at least 2 sections. Hence if g(C) = 2, this invertible
+sheaf must be the dualizing sheaf, just because it is a degree 2g−2 = 2 line bundle
+with g = 2 sections (or alternatively, by the easiest case of Proposition 19.5.6).
+Hence we have a natural bijection between genus 2 curves and genus 2 double
+covers of P1 (up to automorphisms of P1). If the characteristic is not 2, the hyper-
+elliptic Riemann-Hurwitz formula (Theorem 19.5.1) shows that the double cover
+
+
+[[page 519]]
+November 18, 2017 draft
+519
+is branched over 2g + 2 = 6 geometric points. In particular, we have a “three-
+dimensional space of genus 2 curves”. This is not rigorous, but we can certainly
+show that there are an inﬁnite number of genus 2 curves. Precisely:
+19.6.A. EXERCISE. Fix an algebraically closed ﬁeld k of characteristic not 2. Show
+that there are an inﬁnite number of (pairwise) non-isomorphic genus 2 curves over
+k.
+19.6.B. EXERCISE. Show that every genus 2 curve (over any ﬁeld of characteristic
+not 2) has ﬁnite automorphism group.
+19.7 Curves of genus 3
+Suppose C is a curve of genus 3. Then ωC has degree 2g−2 = 4, and has g = 3
+sections.
+19.7.1. Claim. — The invertible sheaf ωC is base-point-free, and hence gives a map to
+P2.
+Proof. We check base-point-freeness by working over the algebraic closure k (which
+we can, by Exercise 18.2.I). For any point p, by Riemann-Roch,
+h0(C, ωC(−p)) −h0(C, O(p)) = deg(ωC(−p)) −g + 1 = 3 −3 + 1 = 1.
+But h0(C, O(p)) = 1 by Proposition 19.4.1, so
+h0(C, ωC(−p)) = 2 = h0(C, ωC) −1.
+Thus p is not a base point of ωC for any p, so by Criterion 19.2.7 ωC is base-point-
+free.
+□
+The next natural question is: Is this a closed embedding? Again, we can check
+over the algebraic closure. We use our “closed embedding test” of §19.1. If it isn’t
+a closed embedding, then we can ﬁnd two points p and q (possibly identical) such
+that
+h0(C, ωC) −h0(C, ωC(−p −q)) = 1 or 0,
+i.e., h0(C, ωC(−p −q)) = 2. But by Serre duality, this means that h0(C, O(p +
+q)) = 2. We have found a degree 2 divisor with 2 sections, so C is hyperelliptic.
+Conversely, if C is hyperelliptic, then we already know that ωC gives a double
+cover of a regular conic in P2, and hence ωC does not give a closed embedding.
+Thus we conclude that if (and only if) C is not hyperelliptic, then the canonical
+map describes C as a degree 4 curve in P2.
+Conversely, any quartic plane curve is canonically embedded. Reason: the
+curve has genus 3 (see (18.6.6.1)), and is mapped by an invertible sheaf of degree
+4 with 3 sections. But by Exercise 19.2.A, the only invertible sheaf of degree 2g −2
+with g sections is ωC.
+In particular, each nonhyperelliptic genus 3 curve can be described as a quartic
+plane curve in only one way (up to automorphisms of P2, which were described
+in Exercise 16.4.B).
+In conclusion, there is a bijection between nonhyperelliptic genus 3 curves,
+and plane quartic curves up to projective linear transformations.
+
+
+[[page 520]]
+520
+The Rising Sea: Foundations of Algebraic Geometry
+19.7.2. Remark. In particular, as there exist regular plane quartics (Exercise 12.3.E),
+there exist nonhyperelliptic genus 3 curves.
+19.7.A. EXERCISE (CF. §19.5.8). Give a heuristic (non-rigorous) argument that the
+nonhyperelliptic curves of genus 3 form a family of dimension 6. (Hint: Count
+the dimension of the family of regular quartic curves, and quotient by Aut P2 =
+PGL(3).)
+The genus 3 curves thus seem to come in two families: the hyperelliptic curves
+(a family of dimension 5), and the nonhyperelliptic curves (a family of dimension
+6). This is misleading — they actually come in a single family of dimension 6.
+In fact, hyperelliptic curves are naturally limits of nonhyperelliptic curves. We
+can write down an explicit family. (This explanation necessarily requires some
+hand-waving, as it involves topics we haven’t seen yet.) Suppose we have a hy-
+perelliptic curve branched over 2g+2 = 8 points of P1. Choose an isomorphism of
+P1 with a conic in P2. There is a regular quartic meeting the conic at precisely those
+8 points. (This requires a short argument using Bertini’s Theorem 12.4.2, which we
+omit.) Then if f is the equation of the conic, and g is the equation of the quartic,
+then f2 + t2g is a family of quartics that are smooth for most t (smoothness is an
+open condition in t, as we will see in Theorem 25.3.3 on generic smoothness). The
+t = 0 case is a double conic. Then it is a fact that if you normalize the total space of
+the family, the central ﬁber (above t = 0) turns into our hyperelliptic curve. Thus
+we have expressed our hyperelliptic curve as a limit of nonhyperelliptic curves.
+19.7.B. UNIMPORTANT EXERCISE.
+A (projective) curve (over a ﬁeld k) admitting
+a degree 3 cover of P1 is called trigonal. Show that every nonhyperelliptic genus
+3 complex curve is trigonal, by taking the quartic model in P2, and projecting to
+P1 from any point on the curve. Do this by choosing coordinates on P2 so that p is
+at [0, 0, 1]. (The same idea, applied to cubics rather than quartics, will be used in
+§19.9.9.)
+19.7.3. ⋆A genus 3 curve with no nontrivial automorphisms.
+We have seen that a (smooth projective integral) curve of genus at most 2 al-
+ways has nontrivial automorphisms. It turns out that there are genus 3 curves
+with no nontrivial automorphisms.
+19.7.C. EXERCISE.
+Suppose C′ ⊂P2 is a smooth plane quartic curve (over any
+ﬁeld k). Show that there is bijection between automorphisms of C′ and automor-
+phisms of P2 preserving C′ (as a set).
+Thus to ﬁnd a genus 3 curve with no nontrivial automorphisms, we need
+only ﬁnd a smooth quartic plane curve C′ such that the only automorphism of
+P2 ﬁxing C′ as a set must be the identity. Your intuition may (correctly) tell you
+that most quartics have this property. But exhibiting a speciﬁc C′ (with proof) re-
+quires rolling up our sleeves and getting to work. Poonen gives automorphism
+free curves over any ﬁeld in [P1]; an example in characteristic 0 is
+y3z −3yz3 = 3x4 −4x3z + z4.
+19.7.D. EXERCISE.
+Suppose C is a smooth projective curve with no nontrivial
+automorphisms. Show that no two distinct open subsets of C are isomorphic.
+
+
+[[page 521]]
+November 18, 2017 draft
+521
+19.7.4. Genus 3 curves with nontrivial automorphisms.
+Certainly genus 3 curves can have automorphisms: witness hyperelliptic curves.
+More impressive is the Klein quartic
+x3y + y3z + z3x = 0
+in P2
+C, which has 168 automorphisms. (Can you ﬁnd them all?) In fact, the auto-
+morphism group of the Klein quartic is the unique ﬁnite simple group of order
+168 (the second-smallest nonabelian ﬁnite simple group). In §21.7.8, we will see
+that no genus 3 curve can have more automorphisms (assuming the hard fact that
+curves of genus greater than 1 have ﬁnite automorphism groups).
+19.8 Curves of genus 4 and 5
+We begin with two exercises in general genus, then specialize to genus 4.
+19.8.A. EXERCISE.
+Assume k = k (purely to avoid distraction — feel free to
+remove this hypothesis). Suppose C is a genus g curve, with g > 1. Show that if C
+is not hyperelliptic, then the dualizing invertible sheaf gives a closed embedding
+C "→Pg−1. (In the hyperelliptic case, we have already seen that the dualizing
+sheaf gives us a double cover of a rational normal curve.) Hint: follow the genus 3
+case. Such a curve is called a canonical curve, and this closed embedding is called
+the canonical embedding of C.
+19.8.B. EXERCISE.
+Suppose C is a curve of genus g > 1, over a ﬁeld k that is not
+necessarily algebraically closed. Show that C has a closed point of degree at most
+2g −2 over the base ﬁeld. (For comparison: if g = 1, for any n, there is a genus 1
+curve over Q with no point of degree less than n!)
+We next consider nonhyperelliptic curves C of genus 4. Note that deg ωC = 6
+and h0(C, ωC) = 4, so the canonical map expresses C as a sextic curve in P3. Let
+i : C "→P3 be the canonical (closed) embedding. We shall see that all such C are
+complete intersections of quadric surfaces and cubic surfaces, and conversely all
+regular complete intersections of quadric surfaces and cubic surfaces are genus 4
+nonhyperelliptic curves, canonically embedded.
+By (19.2.5.1) (Riemann-Roch and Serre duality),
+h0(C, i∗OP3(2)) = h0(C, ω⊗2
+C ) = deg ω⊗2
+C −g + 1 = 12 −4 + 1 = 9.
+On the other hand, h0(P3, OP3(2)) =
+)3+2
+2
+*
+= 10. Thus the restriction map
+H0(P3, OP3(2)) →H0(C, i∗OP3(2))
+must have a nontrivial kernel, so there is at least one quadric surface Q in P3
+that contains our curve C. Now quadric surfaces are either double planes, or the
+union of two planes, or cones, or regular quadrics. (They correspond to quadric
+forms of rank 1, 2, 3, and 4 respectively. The rank of a quadratic form was deﬁned
+in Exercise 5.4.J.) But C can’t lie in a plane, so Q must be a cone or regular. In
+particular, Q is irreducible.
+Now C can’t lie on two (distinct) such quadrics, say Q and Q′. Otherwise, as
+Q and Q′ have no common components (they are irreducible and not the same!),
+
+
+[[page 522]]
+522
+The Rising Sea: Foundations of Algebraic Geometry
+Q ∩Q′ is a curve (not necessarily reduced or irreducible). By B´ezout’s Theorem
+(Exercise 18.6.K), Q ∩Q′ is a curve of degree 4. Thus our curve C, being of degree
+6, cannot be contained in Q ∩Q′. (If you don’t see why directly, Exercise 18.6.F
+might help.)
+19.8.1. We next consider cubic surfaces. By (19.2.5.1) again,
+h0(C, ω⊗3
+C ) = deg ω⊗3
+C −g + 1 = 18 −4 + 1 = 15.
+Now Sym3 Γ(C, ωC) has dimension
+)4+2
+3
+*
+= 20. Thus C lies on at least a 5-dimensional
+vector space of cubics. Now a 4-dimensional subspace comes from multiplying the
+quadratic form Q by a linear form (?w+?x+?y+?z). But hence there is still one cu-
+bic K whose underlying form is not divisible by the quadric form Q (i.e., K doesn’t
+contain Q.) Then K and Q share no component, so K∩Q is a complete intersection
+containing C as a closed subscheme. Now K ∩Q and C are both degree 6 (the for-
+mer by B´ezout’s Theorem, Exercise 18.6.K, and the latter because C is embedded
+by a degree 6 line bundle, Exercise 18.6.I). Also, K ∩Q and C both have arithmetic
+genus 4 (the former by Exercise 18.6.R). These two invariants determine the (lin-
+ear) Hilbert polynomial, so K∩Q and C have the same Hilbert polynomial. Hence
+C = K ∩Q by Exercise 18.6.F.
+We now show the converse, and that any regular complete intersection C of a
+quadric surface with a cubic surface is a canonically embedded genus 4 curve. By
+Exercise 18.6.R, such a complete intersection has genus 4.
+19.8.C. EXERCISE. Show that OC(1) has at least 4 sections. (Translation: C doesn’t
+lie in a hyperplane.)
+The only degree 2g−2 invertible sheaf with (at least) g sections is the dualizing
+sheaf (Exercise 19.2.A), so OC(1) ∼= ωC, and C is indeed canonically embedded.
+19.8.D. EXERCISE. Give a heuristic argument suggesting that the nonhyperelliptic
+curves of genus 4 “form a family of dimension 9”.
+On to genus 5!
+19.8.E. EXERCISE.
+Suppose C is a nonhyperelliptic genus 5 curve. Show that the
+canonical curve is degree 8 in P4. Show that it lies on a three-dimensional vec-
+tor space of quadrics (i.e., it lies on 3 linearly independent independent quadrics).
+Show that a regular complete intersection of 3 quadrics is a canonical(ly embed-
+ded) genus 5 curve.
+Unfortunately, not all canonical genus 5 curves are the complete intersection of
+3 quadrics in P4. But in the same sense that most genus 3 curves can be described
+as plane quartics, most canonical genus 5 curves are complete intersections of 3
+quadrics, and most genus 5 curves are nonhyperelliptic. The correct way to say
+this is that there is a dense Zariski-open locus in the moduli space of genus 5
+curves consisting of nonhyperelliptic curves whose canonical embedding is cut
+out by 3 quadrics.
+(Those nonhyperelliptic genus 5 canonical curves not cut out by a three-dimensional
+vector space of quadrics are precisely the trigonal curves, see Exercise 19.7.B. The
+triplets of points mapping to the same point of P1 under the trigonal map turn out
+to lie on a line in the canonical map. Any quadric vanishing along those 3 points
+
+
+[[page 523]]
+November 18, 2017 draft
+523
+must vanish along the line — basically, any quadratic polynomial with three zeros
+must be the zero polynomial.)
+19.8.F. EXERCISE.
+Assuming the discussion above, count complete intersections
+of three quadrics to give a heuristic argument suggesting that the curves of genus
+5 “form a family of dimension 12”.
+19.8.2. We have now understood curves of genus 3 through 5 by thinking of canon-
+ical curves as complete intersections. Sadly our luck has run out.
+19.8.G. EXERCISE. Show that if C ⊂Pg−1 is a canonical curve of genus g ≥6, then
+C is not a complete intersection. (Hint: B´ezout’s Theorem, Exercise 18.6.K.)
+19.8.3. Some discussion on curves of general genus. However, we still have some data.
+If Mg is this ill-deﬁned “moduli space of genus g curves”, we have heuristics to
+ﬁnd its dimension for low g. In genus 0, over an algebraically closed ﬁeld, there is
+only genus 0 curve (Proposition 19.3.1), so it appears that dim M0 = 0. In genus 1,
+over an algebraically closed ﬁeld, we will soon see that the elliptic curves are clas-
+siﬁed by the j-invariant (Exercise 19.9.C), so it appears that dim M1 = 1. We have
+also informally computed dim M2 = 3, dim M3 = 6, dim M4 = 9, dim M5 = 12.
+What is the pattern? In fact in some strong sense it was known by Riemann that
+dim Mg = 3g −3 for g > 1. What goes wrong in genus 0 and genus 1? As a clue,
+recall our insight when discussing Hilbert functions (§18.6) that whenever some
+function is “eventually polynomial”, we should assume that it “wants to be poly-
+nomial”, and there is some better function (usually an Euler characteristic) that
+is polynomial, and that cohomology-vanishing ensures that the original function
+and the better function “eventually agree”. Making sense of this in the case of
+Mg is far beyond the scope of our current discussion, so we will content ourselves
+by observing the following facts. Every regular curve of genus greater than 1 has
+a ﬁnite number of automorphisms — a zero-dimensional automorphism group.
+Every regular curve of genus 1 has a one-dimensional automorphism group (see
+Question 19.10.6). And the only regular curve of genus 0 has a three-dimensional
+automorphism group (Exercise 16.4.C). (See Aside 21.5.12 for more discussion.) So
+notice that for all g ≥0,
+dim Mg −dim Aut Cg = 3g −3
+where Aut Cg means the automorphism group of any curve of genus g.
+In fact, in the language of stacks (or orbifolds), it makes sense to say that the
+dimension of the moduli space of (smooth projective geometrically irreducible)
+genus 0 curves is −3, and the dimension of the moduli space of genus 1 curves is
+0.
+19.9 Curves of genus 1
+Finally, we come to the very rich case of curves of genus 1. We will present the
+theory by discussing interesting things about line bundles of steadily increasing
+degree.
+19.9.1. Line bundles of degree 0.
+
+
+[[page 524]]
+524
+The Rising Sea: Foundations of Algebraic Geometry
+Suppose C is a genus 1 curve. Then deg ωC = 2g −2 = 0 and h0(C, ωC) =
+g = 1 (by Exercise 19.2.A). But the only degree 0 invertible sheaf with a section
+is the structure sheaf (§19.2.4), so we conclude that ωC ∼= OC. (If you know that
+complex genus 1 curves are of the form C modulo a lattice, and Miracle 18.5.2 that
+the sheaf of differentials is dualizing, then you might not be surprised.)
+We move on to line bundles of higher degree. Next, note that if deg L > 0,
+then Riemann-Roch and Serre duality (19.2.5.1) give
+h0(C, L ) = deg L −g + 1 = deg L .
+19.9.2. Line bundles of degree 1.
+Each degree 1 (k-valued) point q determines a line bundle O(q), and two dis-
+tinct points determine two distinct line bundles (as a degree 1 line bundle has only
+one section, up to scalar multiples). Conversely, any degree 1 line bundle L is of
+the form O(q) (as L has a section — then just take its divisor of zeros).
+Thus we have a canonical bijection between degree 1 line bundles and degree
+1 (closed) points. (If k is algebraically closed, as all closed points have residue ﬁeld
+k, this means that we have a canonical bijection between degree 1 line bundles and
+closed points.)
+Deﬁne an elliptic curve to be a genus 1 curve E with a choice of k-valued point
+p. The choice of this point should always be considered part of the deﬁnition of
+an elliptic curve — “elliptic curve” is not a synonym for “genus 1 curve”. (Note: a
+genus 1 curve need not have any k-valued points at all! For example, the genus 1
+curve “compactifying” y2 = −x4−1 in A2
+Q has no R-points, and hence no Q-points.
+Of course, if k = k, then any closed point is k-valued, by the Nullstellensatz 3.2.4.)
+We will often denote elliptic curves by E rather than C.
+If (E, p) is an elliptic curve, then there is a canonical bijection between the set
+of degree 0 invertible sheaves (up to isomorphism) and the set of degree 1 points
+of E: simply the twist the degree 1 line bundles by O(−p). Explicitly, the bijection
+is given by
+L ✤
+% div(L (p))
+O(q −p) (
+✤q
+But the degree 0 invertible sheaves form a group (under tensor product), so
+we have proved:
+19.9.3. Proposition (the group law on the degree 1 points of an elliptic curve). —
+The above bijection deﬁnes an abelian group structure on the degree 1 points of an elliptic
+curve, where p is the identity.
+From now on, we will identify closed points of E with degree 0 invertible
+sheaves on E without comment.
+For those familiar with the complex analytic picture, this is not surprising: E
+is isomorphic to the complex numbers modulo a lattice: E ∼= C/Λ. (We haven’t
+shown this, of course.)
+Proposition 19.9.3 is currently just a bijection of sets. Given that E has a much
+richer structure (it has a generic point, and the structure of a variety), this is a sign
+that there should be a way of deﬁning some scheme Pic0(E), and that this should be
+
+
+[[page 525]]
+November 18, 2017 draft
+525
+an isomorphism of schemes. We will soon show (Theorem 19.10.4) that this group
+structure on the degree 1 points of E comes from a group variety structure on E.
+19.9.4. Aside: The Mordell-Weil Theorem, group, and rank.
+This is a good excuse to
+mention the Mordell-Weil Theorem: for any elliptic curve E over Q, the Q-points of
+E form a ﬁnitely generated abelian group, often called the Mordell-Weil group. By the
+classiﬁcation of ﬁnitely generated abelian groups (a special case of the classiﬁca-
+tion of ﬁnitely generated modules over a principal ideal domain, Remark 12.5.14),
+the Q-points are a direct sum of a torsion part, and of a free Z-module. The rank
+of the Z-module is called the Mordell-Weil rank.
+19.9.5. Line bundles of degree 2 (see Figure 19.4).
+Note that OE(2p) has 2 sections, so E admits a double cover of P1 (Exercise 19.5.B).
+One of the ramiﬁcation points is p: one of the sections of OE(2p) vanishes at p to
+order 2, so there is a point of P1 whose preimage consists of p (with multiplicity 2).
+Assume now that k = k and char k ̸= 2, so we can use the hyperelliptic Riemann-
+Hurwitz formula (Theorem 19.5.1), which implies that E has 4 ramiﬁcation points
+(p and three others). Conversely, given 4 points in P1, there exists a unique double
+cover branched at those 4 points (Proposition 19.5.2). Thus elliptic curves corre-
+spond to 4 distinct points in P1, where one is marked p, up to automorphisms of
+P1. Equivalently, by placing p at ∞, elliptic curves correspond to 3 points in A1,
+up to afﬁne maps x (→ax + b.
+FIGURE 19.4. Elliptic curves yield double covers of the projective
+line, branched at four points (§19.9.5)
+19.9.A. EXERCISE. Show that the other three ramiﬁcation points are precisely the
+(non-identity) 2-torsion points in the group law. (Hint: if one of the points is q,
+show that O(2q) ∼= O(2p), but O(q) is not congruent to O(p).)
+Thus (if char k ̸= 2 and k = k) every elliptic curve has precisely four 2-torsion
+points. If you are familiar with the complex picture E ∼= C/Λ, this isn’t surprising.
+19.9.6. Follow-up remark.
+An elliptic curve with full level n structure is an ellip-
+tic curve with an isomorphism of its n-torsion points with (Z/n)2. (This notion
+has problems if n is divisible by char k.) Thus an elliptic curve with full level 2
+structure is the same thing as an elliptic curve with an ordering of the three other
+
+
+[[page 526]]
+526
+The Rising Sea: Foundations of Algebraic Geometry
+branch points in its degree 2 cover description. Thus (if k = k) these objects are
+parametrized by the λ-line, which we discuss below.
+Follow-up to the follow-up. There is a notion of moduli spaces of elliptic curves
+with full level n structure. Such moduli spaces are smooth curves (where this is
+interpreted appropriately — they are stacks), and have smooth compactiﬁcations.
+A weight k level n modular form is a section of ω⊗k
+M where ωM is the dualizing (or
+canonical) sheaf of this moduli space (“modular curve”).
+19.9.7. The cross-ratio and the j-invariant.
+(We maintain the assumption that k is
+algebraically closed and characteristic not 2.) If the three other points are tem-
+porarily labeled q1, q2, q3, there is a unique automorphism of P1 taking p, q1, q2
+to (∞, 0, 1) respectively (as Aut P1 is three-transitive, Exercise 16.4.C). Suppose
+that q3 is taken to some number λ under this map, where necessarily λ ̸= 0, 1, ∞.
+The value λ is called the cross-ratio of the four points (p, q1, q2, q3) of P1 (ﬁrst
+deﬁned by W. Clifford, but implicitly known since the time of classical Greece).
+19.9.B. EXERCISE. Show that isomorphism classes of four ordered distinct (closed)
+points on P1 (over an algebraically closed ﬁeld k), up to projective equivalence
+(automorphisms of P1), are classiﬁed by the cross-ratio.
+We have not deﬁned the notion of moduli space, but the previous exercise illus-
+trates the fact that P1 −{0, 1, ∞} (the image of the cross-ratio map) is the moduli
+space for four ordered distinct points of P1 up to projective equivalence.
+Notice:
+• If we had instead sent p, q2, q1 to (∞, 0, 1), then q3 would have been sent
+to 1 −λ.
+• If we had instead sent p, q1, q3 to (∞, 0, 1), then q2 would have been sent
+to 1/λ.
+• If we had instead sent p, q3, q1 to (∞, 0, 1), then q2 would have been sent
+to 1 −1/λ = (λ −1)/λ.
+• If we had instead sent p, q2, q3 to (∞, 0, 1), then q1 would have been sent
+to 1/(1 −λ).
+• If we had instead sent p, q3, q2 to (∞, 0, 1), then q1 would have been sent
+to 1 −1/(1 −λ) = λ/(λ −1).
+Thus these six values (which correspond to S3, the symmetric group permut-
+ing q1, q2, and q3) yield the same elliptic curve, and this elliptic curve will (upon
+choosing an ordering of the other 3 branch points) yield one of these six values.
+This is fairly satisfactory already. To check if two elliptic curves (E, p), (E′, p′)
+over k = k are isomorphic, we write both as double covers of P1 ramiﬁed at p
+and p′ respectively, then order the remaining branch points, then compute their
+respective λ’s (say λ and λ′ respectively), and see if they are related by one of the
+six expressions above:
+(19.9.7.1)
+λ′ = λ, 1/λ, 1 −λ, 1/(1 −λ), (λ −1)/λ, or λ/(λ −1).
+It would be far more convenient if, instead of a “six-valued invariant” λ, there
+were a single invariant (let’s call it j), such that j(λ) = j(λ′) if and only if one of
+the equalities of (19.9.7.1) holds. This j-function should presumably be algebraic,
+so it would give a map j from the λ-line A1 −{0, 1} to the A1. By the Curve-to-
+Projective Extension Theorem 16.5.1, this would extend to a morphism j: P1 →P1.
+
+
+[[page 527]]
+November 18, 2017 draft
+527
+By Exercise 17.4.D, because this is (for most λ) a 6-to-1 map, the degree of this
+cover is 6 (or more correctly, at least 6).
+We can make this dream more precise as follows. The elliptic curves over k
+correspond to k-valued points of P1 −{0, 1, ∞}, modulo the action of S3 on λ given
+above. Consider the subﬁeld K of k(λ) ﬁxed by S3. Then the extension k(λ)/K
+is necessarily Galois (see for example [DF, §14.2, Thm. 9]), and degree 6. We are
+hoping that this subﬁeld is of the form k(j), and if so, we would obtain the j-map
+P1 →P1 as described above. One could show that K is ﬁnitely generated over k,
+and then invoke L¨uroth’s Theorem, which we will soon prove in Example 21.7.6;
+but we won’t need this.
+Instead, we will just hunt for such a j. Note that λ should satisfy a sextic poly-
+nomial over k(λ) (or more precisely given what we know right now, a polynomial
+of degree at least six), as for each j-invariant, there are six values of λ in general.
+As you are undoubtedly aware, there is such a j-invariant. Here is the formula
+for the j-invariant that everyone uses:
+(19.9.7.2)
+j = 28 (λ2 −λ + 1)3
+λ2(λ −1)2 .
+You can readily check that j(λ) = j(1/λ) = j(1 −λ) = · · · , and that as j (in
+lowest terms) has a degree 6 numerator and degree < 6 denominator, j indeeds
+determines a degree 6 map from P1 (with coordinate λ) to P1 (with coordinate j).
+But this complicated-looking formula begs the question: where did this formula
+come from? How did someone think of it? We will largely answer this, but we will
+ignore the 28. This, as you might imagine, arises from characteristic 2 issues, and
+in order to invoke the results of §19.5 we have been assuming char k ̸= 2. (To see
+why the 28 is forced upon us by characteristic 2, see [De, p. 64]. From a different,
+complex-analytic, point of view, the 28 comes from the fact that the q-expansion of
+j begins j = q−1 + 744 + · · · : the q−1 term has coefﬁcient 1; see [Se5, p. 90, Rem. 2].
+These seemingly different explanations are related by the theory of the Tate curve,
+see [Si2, Thm. V.3.1].)
+Rather than using the formula handed to us, let’s try to guess what j is. We
+won’t expect to get the same formula as (19.9.7.2), but our answer should differ by
+an automorphism of the j-line (P1) — we will get j′ = (aj + b)/(cj + d) for some a,
+b, c, d (Exercise 16.4.B).
+We are looking for some j′(λ) such that j′(λ) = j′(1/λ) = · · · . Hence we
+want some expression in λ that is invariant under this S3-action. A ﬁrst possibility
+would be to take the product of the six numbers
+λ · (1 −λ) · 1
+λ · λ −1
+λ
+·
+1
+1 −λ ·
+λ
+λ −1
+This is silly, as the product is obviously 1.
+A better idea is to add them all together:
+λ + (1 −λ) + 1
+λ + λ −1
+λ
++
+1
+1 −λ +
+λ
+λ −1
+This also doesn’t work, as they add to 3 — the six terms come in pairs adding to 1.
+(Another reason you might realize this can’t work: if you look at the sum, you
+will realize that you will get something of the form “degree at most 3” divided by
+“degree at most 2”. Then if j′ = p(λ)/q(λ), then λ is a root of a cubic over j. But we
+
+
+[[page 528]]
+528
+The Rising Sea: Foundations of Algebraic Geometry
+said that λ should satisfy a sextic over j′. The only way we avoid a contradiction
+is if j′ ∈k.)
+But you will undoubtedly have another idea immediately. One good idea is
+to take the second symmetric function in the six roots. An equivalent one that is
+easier to do by hand is to add up the squares of the six terms. Even before doing
+the calculation, we can see that this will work: it will clearly produce a fraction
+whose numerator and denominator have degree at most 6, and it is not constant,
+as when λ is some ﬁxed small number (say 1/2), the sum of squares is some small
+real number, while when λ is a large real number, the sum of squares will have to
+be some large real number (different from the value when λ = 1/2).
+When you add up the squares by hand (which is not hard), you will get
+j′ = 2λ6 −6λ5 + 9λ4 −8λ3 + 9λ2 −6λ + 2
+λ2(λ −1)2
+.
+Indeed k(j) ∼= k(j′): you can check (again by hand) that
+2j/28 = 2λ6 −6λ5 + 12λ4 −14λ3 + 12λ2 −6λ + 2
+λ2(λ −1)2
+.
+Thus 2j/28 −j′ = 3.
+19.9.C. EXERCISE.
+Explain why genus 1 curves over an algebraically closed ﬁeld
+of characteristic not 2 are classiﬁed (up to isomorphism) by j-invariant. (Caution:
+note that the problem says “genus 1”, not “elliptic”.)
+19.9.D. EXERCISE.
+Give (with proof) two elliptic curves over Q with the same
+j-invariant that are not isomorphic. (Hint: §19.5.3.)
+19.9.8. Line bundles of degree 3.
+In the discussion of degree 2 line bundles 19.9.5, we assumed char k ̸= 2 and
+k = k, in order to invoke the Riemann-Hurwitz formula. In this section, we will
+start with no assumptions, and add them as we need them. In this way, you will
+see what partial results hold with weaker assumptions.
+Consider the degree 3 invertible sheaf OE(3p). By Riemann-Roch (19.2.5.1),
+h0(E, OE(3p)) = deg(3p)−g+1 = 3. As deg E > 2g, this gives a closed embedding
+(Remark 19.2.11 and Exercise 19.2.D). Thus we have a closed embedding E "→
+P2
+k as a cubic curve. Moreover, there is a line in P2
+k meeting E at point p with
+multiplicity 3, corresponding to the section of O(3p) vanishing precisely at p with
+multiplicity 3. (A line in the plane meeting a smooth curve with multiplicity at
+least 2 is a tangent line, see Deﬁnition 12.3.2. A line in the plane meeting a smooth
+curve with multiplicity at least 3 is said to be a ﬂex line, and that point is a ﬂex
+point or ﬂex of the curve.) (See Figure 19.5.)
+
+
+[[page 529]]
+November 18, 2017 draft
+529
+FIGURE 19.5. Finding the Weierstrass cubic incarnation of an el-
+liptic curve
+Choose projective coordinates on P2
+k so that p maps to [0, 1, 0], and the ﬂex line
+is the line at inﬁnity z = 0. Then the cubic is of the following form:
+? x3
++
+0 x2y
++
+0 xy2
++
+0 y3
++
+? x2z
++
+? xyz
++
+? y2z
+= 0
++
+? xz2
++
+? yz2
++
+? z3
+The coefﬁcient of x3 is not 0 (or else this cubic is divisible by z). Dividing the
+entire equation by this coefﬁcient, we can assume that the coefﬁcient of x3 is 1.
+The coefﬁcient of y2z is not 0 either (or else this cubic is singular at x = z = 0).
+We can scale z (i.e., replace z by a suitable multiple) so that the coefﬁcient of y2z
+is −1. If the characteristic of k is not 2, then we can then replace y by y + ?x + ?z
+so that the coefﬁcients of xyz and yz2 are 0, and if the characteristic of k is not 3,
+we can replace x by x + ?z so that the coefﬁcient of x2z is also 0. In conclusion, if
+char k ̸= 2, 3, the elliptic curve may be written as
+(19.9.8.1)
+y2z = x3 + axz2 + bz3.
+This is called the Weierstrass normal form of the curve.
+19.9.9. From the Weierstrass cubic to the double cover. We see the hyperelliptic (double
+cover) description of the curve by setting z = 1, or more precisely, by working in
+the distinguished open set z ̸= 0 and using inhomogeneous coordinates. Here is
+the geometric explanation of why the double cover description is visible in the
+cubic description. Project the cubic from p = [0, 1, 0] (see Figure 19.6). This is a
+
+
+[[page 530]]
+530
+The Rising Sea: Foundations of Algebraic Geometry
+map E−p →P1 (given by [x, y, z] ""# [x, z]), and is basically the vertical projection
+of the cubic to the x-axis. (Figure 19.7 may help you visualize this.) By the Curve-
+to-Projective Extension Theorem 16.5.1, the morphism E −p →P1 extends over p.
+If L := O(3p) is the line bundle giving the morphism E "→P2 (via Theorem 16.4.1
+describing maps to projective space in terms of line bundles), then the two sections
+x and z giving the map to P1 vanish at p to order 1 and 3 respectively. To “resolve”
+the rational map into an honest morphism, we interpret x and z as sections of
+L (−p) = O(2p), and now they generate a base-point-free linear series, and thus a
+morphism to P1. (You may be able to interpret this as implementing the proof of
+Theorem 16.4.1 in a different language.) A similar idea, applied to quartics rather
+than cubics, was used in Exercise 19.7.B.
+FIGURE 19.6. From the Weierstrass cubic to the double cover in-
+terpretation of an elliptic curve
+As a consequence, with a little sweat, we can compute the j-invariant as a
+function of a and b:
+j(a, b) =
+2833a3
+4a3 + 27b2 .
+19.9.E. EXERCISE. Show that the ﬂexes of the cubic are the 3-torsion points in the
+group E. (“Flex” was deﬁned in §19.9.8: it is a point where the tangent line meets
+the curve with multiplicity at least 3 at that point. In fact, if k is algebraically closed
+and char k ̸= 3, there are nine of them. This won’t be surprising if you are familiar
+with the complex story, E ∼= C/Λ.)
+19.9.10. The group law, geometrically.
+The group law has a beautiful classical description in terms of the Weierstrass
+form. Consider Figure 19.7. In the Weierstrass coordinates, the origin p is the only
+point of E meeting the line at inﬁnity (z = 0); in fact the line at inﬁnity corresponds
+to the tautological section of O(3p). If a line meets E at three points p1, p2, p3, then
+O(p1 + p2 + p3) ∼= O(3p)
+from which (in the group law) p1 + p2 + p3 = 0.
+
+
+[[page 531]]
+November 18, 2017 draft
+531
+Hence to ﬁnd the inverse of a point s, we consider the intersection of E with
+the line sp; −s is the third point of intersection. To ﬁnd the sum of two points q
+and r, we consider the intersection of E with the line qr, and call the third point s.
+We then compute −s by connecting s to p, obtaining q + r.
+FIGURE 19.7. The group law on the elliptic curve, geometrically
+We could give this description of a group law on a cubic curve in Weierstrass
+normal form to anyone familiar with the notion of projective space, and the notion
+of a group, but we would then have to prove that the construction we are giving
+indeed deﬁnes a group. In particular, we would have to prove associativity, which
+is not a priori clear. But in this case, we have already established that the degree 1
+points form a group, by giving a bijection to Pic0 E, and we are merely interpreting
+the group law on Pic0 E.
+Note that this description works even in characteristic 2 and 3; we do not need
+the cubic to be in Weierstrass normal form, and we need only that O(3p) gives a
+closed embedding into P2.
+19.9.11. Degree 4 line bundles.
+You have probably forgotten that we began by
+studying line bundles degree by degree. The story doesn’t stop in degree 3. In the
+same way that we showed that a canonically embedded nonhyperelliptic curve of
+genus 4 is the complete intersection in P3
+k of a quadric surface and a cubic surface
+(§19.8), we can show the following.
+19.9.F. EXERCISE.
+Show that the complete linear series for O(4p) embeds E in
+P3 as the complete intersection of two quadrics. Hint: Show the image of E is
+contained in at least 2 linearly independent quadrics. Show that neither can be
+reducible, so they share no components. Use B´ezout’s Theorem (Exercise 18.6.K)
+and Exercise 18.6.F, as in §19.8.1.
+
+
+[[page 532]]
+532
+The Rising Sea: Foundations of Algebraic Geometry
+The beautiful structure doesn’t stop with degree 4, but it gets more compli-
+cated. For example, the degree 5 embedding is not a complete intersection (of
+hypersurfaces), but is the complete intersection of G(2, 5) under its Pl¨ucker em-
+bedding with ﬁve hyperplanes (or perhaps better, a codimension 5 linear space).
+In seemingly different terminology, its equations are 4×4 Pfafﬁans of a general 5×5
+skew-symmetric matrix of linear forms, although I won’t say what this means.
+19.10 Elliptic curves are group varieties
+Ever since 1949, I considered the construction of an algebraic theory of the Picard
+variety as the task of greatest urgency in abstract algebraic geometry.
+— A. Weil [Weil, p. 537]
+We initially described the group law on the degree 1 points of an algebraic
+curve in a rather abstract way. From that deﬁnition, it was not clear that over C the
+group operations (addition, inverse) are continuous. But the explicit description in
+terms of the Weierstrass cubic makes this clear. In fact we can observe even more:
+addition and inverse are algebraic in general. Better yet, elliptic curves are group
+varieties. (Thus they are abelian varieties, see Deﬁnition 10.3.11.)
+19.10.1. (This is a clue that Pic0(E) really wants to be a scheme, and not just a
+group. Once the notion of “moduli space of line bundles on a variety” is made
+precise, this can be shown, see for example [FGIKNV, Part 5].)
+We begin with the “group inverse” morphism, as a warm-up.
+19.10.2. Proposition. — If char k ̸= 2, 3, there is a morphism of k-varieties E →E
+sending a (degree 1) point to its inverse, and this construction behaves well under ﬁeld
+extension of k.
+In other words, the “inverse map” in the group law actually arises from a mor-
+phism of schemes — it isn’t just a set map. (You are welcome to think through the
+two remaining characteristics, and to see that essentially the same proof applies.
+But the proof of Theorem 19.10.4 will give you a better sense of how to proceed.)
+Proof. Consider the map (the hyperelliptic involution) y (→−y of the Weierstrass
+normal form.
+□
+The algebraic description of addition would be a big mess if we were to write
+it down. We will be able to show algebraicity by a trick — not by writing it down
+explicitly, but by thinking through how we could write it down explicitly. The
+main part of the trick is the following proposition. We give it in some generality
+just because it can be useful, but you may prefer to assume that k = k and C is a
+regular cubic.
+19.10.3. Proposition. — Suppose C ⊂P2
+k is a geometrically integral cubic curve (so
+in particular C contains no lines). Let Creg be the regular points of C. There is a unique
+morphism t: Creg × Creg →Creg such that
+
+
+[[page 533]]
+November 18, 2017 draft
+533
+(a) if p and q are distinct regular k-valued points of C, then t(p, q) is obtained by
+intersecting the line pq with C, and taking the third “residual” point of inter-
+section with C. More precisely, pq will meet C at three points with multiplicity
+(Exercise 8.2.E), including p and q; t(p, q) is the third point; and
+(b) this property remains true after extension to k.
+Furthermore, if p is a k-valued point of Creg, then t(p, p) is where the tangent line ℓto C
+at p meets C again. More precisely, ℓwill meet C at three points with multiplicity, which
+includes p with multiplicity 2; t(p, p) is the third point.
+We will need property (b) because C may have few enough k-valued points
+(perhaps none!) that the morphism t can not be determined by its behavior on
+them. In the course of the proof, we will see that (b) can be extended to “this
+property remains true after any ﬁeld extension of k”.
+Proof. We ﬁrst show (in this paragraph) that if p and q are distinct regular points,
+then the third point r of intersection of pq with C is also regular. If r = p or r = q,
+we are done. Otherwise, the cubic obtained by restricting C to pq has three distinct
+(hence reduced, i.e., multiplicity 1) roots, p, q, and r. Thus C ∩pq is regular at r,
+so r is a regular point of C by the slicing criterion for regularity, Exercise 12.2.C.
+We now assume that k = k, and leave the general case to the end. Fix p, q,
+and r, where p ̸= q, and r is the “third” point of intersection of pq with C. We will
+describe a morphism tp,q in an open neighborhood of (p, q) ∈Creg × Creg. By Ex-
+ercise 10.2.B, showing that morphisms of varieties over k are determined by their
+behavior on closed (k-valued) points, these morphisms glue together (uniquely)
+to give a morphism t, completing the proof in the case k = k.
+Choose projective coordinates on P2 in such a way that U0 ∼= Spec k[x1, x2]
+contains p, q, and r, and the line pq is not “vertical”. More precisely, in Spec k[x1, x2],
+say p = (p1, p2) (in terms of “classical coordinates” — more pedantically, p =
+[(x1−p1, x2−p2)]), q = (q1, q2), r = (r1, r2), and p1 ̸= q1. In these coordinates, the
+curve C is cut out by some cubic, which we also sloppily denote C: C(x1, x2) = 0.
+Now suppose P = (P1, P2) and Q = (Q1, Q2) are two points of C ∩U0 (not
+necessarily our p and q). We attempt to compute the third point of intersection of
+PQ with C, in a way that works on an open subset of C × C that includes (p, q). To
+do this explicitly requires ugly high school algebra, but because we know how it
+looks, we will be able to avoid dealing with any details!
+The line PQ is given by x2 = mx1 + b, where m = P2−Q2
+P1−Q1 and b = P2 −mP1
+are both rational functions of P and Q. Then m and b are deﬁned for all P and Q
+such that P1 ̸= Q1 (and hence for an open neighborhood of (p, q), as p1 ̸= q1, and
+as P1 ̸= Q1 is an open condition).
+Now we solve for C∩PQ, by substituting x2 = mx1+b into C, to get C(x1, mx1+
+b). This is a cubic in x1, say
+γ(x1) = Ax3
+1 + Bx2
+1 + Cx1 + D = 0.
+The coefﬁcients of γ are rational functions of P1, P2, Q1, and Q2. The cubic γ has 3
+roots (with multiplicity) so long as A ̸= 0 , which is a Zariski-open condition on m
+and b, and hence a Zariski-open condition on P1, P2, Q1, Q2. As P, Q ∈C∩PQ∩U0,
+P1 and Q1 are two of the roots of γ(x1) = 0. The sum of the roots of γ(x1) = 0
+is −B/A (by Vi`ete’s formula), so the third root of γ is R1 := −B/A −P1 −Q1.
+Thus if we take R2 = mR1 + b, we have found the third point of intersection of
+
+
+[[page 534]]
+534
+The Rising Sea: Foundations of Algebraic Geometry
+PQ with C (which happily lies in U0) We have thus described a morphism from
+the open subset of (Creg ∩U0) × (Creg ∩U0), containing (p, q), that does what we
+want. (Precisely, the open subset is deﬁned by A ̸= 0, which can be explicitly
+unwound.) We have thus completed the proof of Proposition 19.10.3 (except for
+the last paragraph) for k = k. (Those who believe they are interested only in
+algebraically closed ﬁelds can skip ahead.)
+We extend this to Proposition 19.10.3 for every ﬁeld k except F2. Suppose
+U[x1,x2]
+0
+= Spec k[x1, x2] is any afﬁne open subset of P2
+k, along with choice of coor-
+dinates. (The awkward superscript “[x1, x2]” is there to emphasize that the partic-
+ular coordinates are used in the construction.) Then the construction above gives a
+morphism deﬁned over k from an open subset of (Creg ∩U[x1,x2]
+0
+) × (Creg ∩U[x1,x2]
+0
+)
+(note that all of the hypothetical algebra was done over k), that sends P and Q to
+the third point of intersection of PQ with C. Note that this construction commutes
+with any ﬁeld extension, as the construction is insensitive to the ﬁeld we are work-
+ing over. Thus after base change to the algebraic closure, the map also has the
+property that it takes as input two points, and spits out the third point of intersec-
+tion of the line with the cubic. Furthermore, all of these maps (as U[x1,x2]
+0
+varies
+over all complements U0 of lines “with k-coefﬁcients”, and choices of coordinates
+on U0) can be glued together: they agree on their pairwise overlaps (as after base
+change to k they are the same, by our previous discussion, and two maps that are
+the same after base change to k were the same to begin with by Exercise 9.2.I), and
+this is what is required to glue them together (Exercise 6.2.A).
+We can geometrically interpret the open subset (Creg ∩U[x1,x2]
+0
+) × (Creg ∩
+U[x1,x2]
+0
+) by examining the construction: it is deﬁned in the locus {P = (P1, P2), Q =
+(Q1, Q2)} where (i) P1 ̸= Q1, and (ii) the third point of intersection R of PQ with C
+also lies in U0.
+So which points (P, Q) of Creg × Creg are missed? Condition (i) isn’t important;
+if (P, Q) satisﬁes (ii) but not (i), we can swap the roles of x1 and x2, and (P, Q) will
+then satisfy (i). The only way (P, Q) can not be covered by one of these open sets
+is if there is no U0 (a complement of a line deﬁned over k) that includes P, Q, and
+R.
+19.10.A. EXERCISE.
+Use |k| > 2 to show that there is a linear form on P2 with
+coefﬁcients in k that misses P, Q, and R. (This is sadly not true if k = F2 — do you
+see why?)
+19.10.B. EXERCISE. Prove the last statement of Proposition 19.10.3.
+19.10.C. ⋆⋆UNIMPORTANT EXERCISE.
+Complete the proof by dealing with the
+case k = F2. Hint: ﬁrst produce the morphism t over F4. The goal is then to
+show that this t is really “deﬁned over” F2 (“descends to” F2). The morphism
+t is initially described locally by considering the complement of a line deﬁned
+over F4 (and then letting the line vary). Instead, look at the map by looking at
+the complement of a line and its “conjugate”. The complement of the line and
+its conjugate is an afﬁne F2-variety. The partially-deﬁned map t on this afﬁne
+variety is a priori deﬁned over F4, and is preserved by conjugation. Show that this
+partially deﬁned map is “really” deﬁned over F2. (If you ﬁgure out what all of this
+means, you will have an important initial insight into the theory of “descent”.)
+
+
+[[page 535]]
+November 18, 2017 draft
+535
+□
+We can now use this to deﬁne the group variety structure on E.
+19.10.4. Theorem. — Suppose (E, p) is an elliptic curve (a regular genus 1 curve over
+k, with a k-valued point p). Take the Weierstrass embedding of E in P2
+k, via the complete
+linear series |OE(3p)|. Deﬁne the k-morphism e: Spec k →E by sending Spec k to p.
+Deﬁne the k-morphism i: E →E via q (→t(p, q), or more precisely, as the composition
+E
+(id,e)% E × E
+t
+% E.
+Deﬁne the k-morphism m: E × E →E via (q, r) (→t(p, t(q, r)). Then (E, e, i, m) is a
+group variety over k.
+By the construction of t, all of these morphisms “commute with arbitrary base
+extension”.
+Proof. We need to check that various pairs of morphisms described in axioms (i)–
+(iii) of §6.6.4 are equal. For example, in axiom (iii), we need to show that m ◦
+(i, id) = m ◦(id, i); all of the axioms are clearly of this sort.
+Assume ﬁrst that k = k. Then each of these pairs of morphisms agree as
+maps of k-points: Pic E is a group, and under the bijection between Pic E and E of
+Proposition 19.9.3, the group operations translate into the maps described in the
+statement of Theorem 19.10.4 by the discussion of §19.9.10.
+But morphisms of k-varieties are determined by their maps on the level of
+k-points (Exercise 10.2.B), so each of these pairs of morphisms are the same.
+For general k, we note that from the k case, these morphisms agree after base
+change to the algebraic closure. Then by Exercise 9.2.I, they must agree to begin
+with.
+□
+19.10.5. Features of this construction.
+The most common derivation of the proper-
+ties of an elliptic curve is to describe it as a cubic, and then to describe addition
+using the explicit construction with lines. Then one has to work to prove that the
+multiplication described is associative.
+Instead, we started with something that was patently a group (the degree 0
+line bundles). We interpreted the maps used in the deﬁnition of the group (ad-
+dition and inverse) geometrically using our cubic interpretation of elliptic curves.
+This allowed us to see that these maps were algebraic.
+As a bonus, we see that in some vague sense, the Picard group of an elliptic
+curve wants to be an algebraic variety.
+19.10.D. EXERCISE. Suppose p and q are k-points of a genus 1 curve E. Show that
+there is an automorphism of E sending p to q.
+19.10.E. EXERCISE. Suppose (E, p) is an elliptic curve over an algebraically closed
+ﬁeld k of characteristic not 2 or 3. Show that the automorphism group of (E, p)
+is isomorphic to Z/2, Z/4, or Z/6. (An automorphism of an elliptic curve (E, p)
+over k = k is an automorphism of E ﬁxing p scheme-theoretically, or equiva-
+lently, ﬁxing the k-valued point p by Exercise 10.2.B.) Hint: reduce to the ques-
+tion of automorphisms of P1 ﬁxing a point ∞and a set of distinct three points
+{p1, p2, p3} ∈P1 \ {∞}. (The algebraic closure of k is not essential, so feel free to
+
+
+[[page 536]]
+536
+The Rising Sea: Foundations of Algebraic Geometry
+remove this hypothesis, using Exercise 9.2.I. What happens if the characteristic is
+3?)
+19.10.6. Vague question. What are the possible automorphism groups of a genus 1
+curve over an algebraically closed k of characteristic not 2? You should be able to
+convince yourself that the group has “dimension 1”.
+19.10.F. IMPORTANT EXERCISE: A DEGENERATE ELLIPTIC CURVE.
+Consider the
+genus 1 curve C ⊂P2
+k given by y2z = x3+x2z, with the point p = [0, 1, 0]. Emulate
+the above argument to show that C \ {[0, 0, 1]} is a group variety (where the oper-
+ation is that given by tensoring line bundles). Show that it is isomorphic to Gm
+(the multiplicative group scheme Spec k[t, t−1], see Exercise 6.6.E) with coordinate
+t = y/x, by showing an isomorphism of schemes, and showing that multiplication
+and inverse in both group varieties agree under this isomorphism.
+19.10.G. EXERCISE: AN EVEN MORE DEGENERATE ELLIPTIC CURVE. Consider the
+genus 1 curve C ⊂P2
+k given by y2z = x3, with the point p = [0, 1, 0]. Emulate
+the above argument to show that C \ {[0, 0, 1]} is a group variety. Show that it
+is isomorphic to A1 (with additive group structure) with coordinate t = x/y, by
+showing an isomorphism of schemes, and showing that multiplication/addition
+and inverse in both group varieties agree under this isomorphism.
+19.10.7. ⋆Towards Poncelet’s Porism.
+These ideas lead to a beautiful classical fact, Poncelet’s Porism. (A porism is an
+archaic name for a type of mathematical result.)
+FIGURE 19.8. Poncelet’s Porism 19.10.8
+19.10.8. Poncelet’s Porism. — Suppose C and D are two ellipses in R2, with C contain-
+ing D. Choose any point p0 on C. Choose one of the two tangents ℓ1 from p0 to D. Then
+ℓ1 meets C at two points in total: p0 and another point p1. From p1, there are two tan-
+gents to D, ℓ1 and another line ℓ2. The line ℓ2 meets C at some other point p2. Continue
+this to get a sequence of points p0, p1, p2, .. .. Suppose this sequence starting with p0 is
+periodic, i.e., p0 = pn for some n. Then it is periodic with any starting point p ∈C (see
+Figure 19.8).
+It is possible to prove Poncelet’s Porism in an elementary manner, but a proof
+involving elliptic curves is quite beautiful, and gives connections to more sophisti-
+cated ideas. Rather than proving Poncelet’s Porism, we discuss some related facts.
+
+
+[[page 537]]
+November 18, 2017 draft
+537
+19.10.H. EXERCISE.
+Suppose E is a smooth degree 3 projective plane curve over
+an algebraically closed ﬁeld, q, r ∈E, and n is a positive integer. Let F: E →E
+be the morphism x (→t(r, t(q, x)). Suppose that Fn(p) = p for some closed point
+p ∈E. Show that Fn(x) = x for all points x ∈E.
+You should feel the urge to improve this result. (Can you show that if Fn(p) =
+p for some p ∈E, then Fn is the identity morphism on E? Can you extend this to
+the case where the base ﬁeld is not algebraically closed?)
+19.10.I. EXERCISE. Suppose E is an ellipse in R2. For each point (x, y) ∈E, there is
+another point G(x, y) := (x, y′) (possibly the same), with the same ﬁrst coordinate,
+corresponding to the “other” intersection of the vertical line through (x, y) with E.
+Similarly, there is another point H(x, y) := (x′, y), with the same second coordinate.
+Let F = G ◦H. Show that if F17(p) = p for some point p ∈E, then F17(x) = x for all
+points x ∈E. (See Figure 19.9, where 17 is replaced by 3.) Hint: this might be best
+done not using any fancy methods from algebraic geometry.
+Again, you should wish to improve this. To what extent is this dependent on
+the real numbers? What if the ellipse was instead a different conic section? (And
+what does this have to do with elliptic curves? Why is the conic called E?!)
+FIGURE 19.9. Exercise 19.10.I (with 17 replaced by 3)
+19.10.J. ⋆⋆EXERCISE. Let k be a ﬁeld, algebraically closed purely for convenience.
+Suppose Q is a smooth quadric surface in P3
+k, and K is a cone (a rank 3 quadric) in
+P3, such that E = Q ∩K is a smooth curve.
+(a) Show that E has genus 1.
+(b) If ℓis a line on Q, show that E meets ℓat two points (with multiplicity).
+(c) Fix one of the rulings (family of lines) of Q. Show that there exists a morphism
+G: E →E that takes a closed point p of E, and sends it to the other point of E on
+the line ℓin the ruling containing p.
+(d) Deﬁne H: E →E similarly, using the other ruling of Q. Fix a positive integer n.
+
+
+[[page 538]]
+538
+The Rising Sea: Foundations of Algebraic Geometry
+Let F = G ◦H. Show that if Fn(p) = p for one closed point p ∈E, then Fn(x) = x
+for all x ∈E.
+We now connect Exercise 19.10.J to Poncelet’s Porism 19.10.8. Let v be the
+cone point of K. Then v /∈Q, as otherwise v would be a singular point of Q ∩K
+(do you see why?). It is a fact that projection from v gives a morphism Q →P2
+k
+that is branched over a smooth conic D. (You may be able to make this precise,
+and prove it, after reading Chapter 21.) The lines on Q project to tangent lines
+to D in P2
+k. The projection from v contracts K \ {v} to a conic C. You may be
+able to interpret the statement of Poncelet’s Porism 19.10.8 (for this C and D) in
+terms of Exercise 19.10.J. (Caution: the ﬁeld is not algebraically closed in Poncelet’s
+Porism 19.10.8, and is algebraically closed in Exercise 19.10.J.) You may even be
+able to take an arbitrary C and D as in Poncelet’s Porism 19.10.8, and reverse-
+engineer K and Q as in Exercise 19.10.J, thereby proving Poncelet’s Porism (and
+discovering why there is an elliptic curve hidden in its statement).
+19.11 Counterexamples and pathologies using elliptic curves
+We now give some fun counterexamples using our understanding of elliptic
+curves. The main extra juice elliptic curves give us comes from the fact that elliptic
+curves are the simplest varieties with “continuous Picard groups”.
+19.11.1. An example of a scheme that is factorial, but such that no afﬁne open
+neighborhood of any point has ring that is a unique factorization domain.
+Suppose E is an elliptic curve over C (or some other uncountable algebraically
+closed ﬁeld). Consider p ∈E. The local ring OE,p is a discrete valuation ring
+and hence a unique factorization domain (Theorem 12.5.8). Then any afﬁne open
+neighborhood of E is of the form E −q1 −· · · −qn for some points q1, ..., qn. I
+claim that its Picard group is nontrivial. Recall the exact sequence:
+Z⊕n
+(a1,...,an)*→a1q1+···+anqn % Pic E
+% Pic(E −q1 −· · · −qn)
+% 0 .
+But the group on the left is countable, and the group in the middle is uncountable,
+so the group on the right, Pic(E −q1 −· · · −qn), is nonzero. We have shown
+that every nonempty open subset of E has nonzero line bundles, as promised in
+Remark 13.1.8.
+As E−q1 −· · ·−qn is afﬁne, by Exercise 14.2.T the corresponding ring is not a
+unique factorization domain. To summarize: complex elliptic curves are factorial,
+but no afﬁne open subset has a ring that has unique factorization, as promised in
+§5.4.5.
+19.11.A. EXERCISE.
+The above argument shows that over an uncountable ﬁeld,
+Pic E is not a ﬁnitely generated group. Show that even over the countable ﬁeld Q,
+Pic E is not a ﬁnitely generated group, as follows. If the elliptic curve E is generated
+by q1, ..., qn, then there is a ﬁnite extension of ﬁelds K of Q over which all qi are
+deﬁned (the compositum of the residue ﬁelds of the qi). Show that any point in
+the subgroup of E generated by the qi must also be deﬁned over K. Show that E
+
+
+[[page 539]]
+November 18, 2017 draft
+539
+has a point not deﬁned over K. Use this to show that Pic E is not ﬁnitely generated.
+(The same argument works with Q replaced by Fp.)
+19.11.2. Remark.
+In contrast to the above discussion, over Q, the Mordell-Weil
+Theorem states that Pic E is ﬁnitely generated (see Aside 19.9.4).
+19.11.3. ⋆⋆A complex surface with inﬁnitely many algebraic structures (for those
+with sufﬁcient complex geometric background).
+As remarked in Exercise 6.3.N, a complex manifold may have many algebraic
+structures. The following example of M. Kim gives an example with inﬁnitely
+many algebraic structures. Suppose E is an elliptic curve over C with origin p,
+and let L be a nontrivial line bundle on E −p. Then L is analytically trivial be-
+cause E −p is a Stein space, so the analytiﬁcation of the total space is independent
+of the choice of L . However, you know enough to show (with work) that there are
+inﬁnitely many pairwise (algebraically) nonisomorphic L , and also that their total
+spaces are likewise pairwise (algebraically) nonisomorphic. This gives a complex
+surface with inﬁnitely many algebraic structures (indeed a continuum of them).
+See [MO68421] for more details.
+19.11.4. Counterexamples using a non-torsion point.
+We next give a number of counterexamples using the existence of a non-torsion
+point of a complex elliptic curve. We ﬁrst show the existence of such a point.
+19.11.5. We have a “multiplication by n” map [n]: E →E, which sends p to np.
+If n = 0, the map [n] has degree 0 (even though [n] isn’t dominant, degree is still
+deﬁned, see Deﬁnition 11.2.2). If n = 1, the map [n] has degree 1. Given the
+complex picture of a torus, you might not be surprised that the degree of [n] is n2.
+If n = 2, we have almost shown that it has degree 4, as we have checked that there
+are precisely 4 points q such that 2p = 2q (Exercise 19.9.A). All that really shows
+(using Exercise 17.4.D(b)) is that the degree is at least 4. (We could check by hand
+that the degree is 4 is we really wanted to.)
+19.11.6. Proposition. — Suppose E is an elliptic curve over a ﬁeld k of characteristic not
+2. For each n > 0, the “multiplication by n” morphism [n] has positive degree, so there
+are only a ﬁnite number of n-torsion points.
+Proof. We may assume k = k, as the degree of a map of curves is independent of
+ﬁeld extension.
+We prove the result by induction; it is true for n = 1 and n = 2.
+If n is odd (2k + 1, say), then assume otherwise that nq = 0 for all closed
+points q. Let r be a non-trivial 2-torsion point, so 2r = 0. But nr = 0 as well, so
+r = (n −2k)r = 0, contradicting r ̸= 0.
+If n is even, then [n] = [2] ◦[n/2] (degree is multiplicative under composition
+of rational maps, §11.2.2), and by our inductive hypothesis both [2] and [n/2] have
+positive degree.
+□
+In particular, the total number of torsion points on E is countable. If k is an
+uncountable ﬁeld, then E has an uncountable number of closed points (consider an
+open subset of the curve as y2 = x3 + ax + b; there are uncountably many choices
+for x, and each of them has 1 or 2 choices for y). Thus we have the following.
+
+
+[[page 540]]
+540
+The Rising Sea: Foundations of Algebraic Geometry
+19.11.7. Corollary. — If E is a curve over an uncountable algebraically closed ﬁeld of
+characteristic not 2 (e.g., C), then E has a non-torsion point.
+Proof. For each n, there are only ﬁnitely many n-torsion points. Thus there are (at
+most) countably many torsion points. The curve E has uncountably many closed
+points. (One argument for this: take a double cover π: E →P1. Then P1 has
+uncountably many closed points, and π is surjective on closed points.)
+□
+19.11.8. Remark. This argument clearly breaks down over countable ﬁelds. In fact,
+over Fp, all points of an elliptic curve E are torsion. (Any point x is deﬁned over
+some ﬁnite ﬁeld Fpr. The points deﬁned over Fpr form a subgroup of E, using
+the explicit geometric construction of the group law, and there are ﬁnite number
+of points over Fpr — certainly no more than the number of Fpr-points of P2.) But
+over Q, there are elliptic curves with non-torsion points. Even better, there are
+examples over Q: [2, 1, 8] is a Q-point of the elliptic curve y2z = x3 +4xz2 −z3 that
+is not torsion. The proof would carry us too far aﬁeld, but one method is to use
+the Nagell-Lutz Theorem (see for example [Si1, Cor. 7.2]).
+We now use the existence of a non-torsion point to create some interesting
+pathologies.
+19.11.9. A map of projective varieties not arising from a map of graded rings,
+even after regrading.
+19.11.B. EXERCISE.
+Suppose E "→P2
+C is a smooth complex plane cubic (hence
+genus 1), yielding a graded ring S•. Let t: E →E be translation by a non-torsion
+point. Show that t does not correspond to a map of graded rings S• →S•, even
+after regrading (cf. Remark 16.4.7). (If you wish, you can show the following. If
+u: E →E is a translation, show that u corresponds to some map of regraded rings
+Sn• →Sn• if and only if u is translation by a torsion point.)
+19.11.10. An afﬁne open subset of an afﬁne scheme that is not a distinguished
+open set.
+We can use this to construct an example of an afﬁne scheme X and an afﬁne
+open subset Y that is not distinguished in X. Let X = E −p, which is afﬁne (see
+Exercise 19.2.B, or better, note that the linear series O(3p) sends E to P2 in such a
+way that the “line at inﬁnity” meets E only at p; then E−p has a closed embedding
+into the afﬁne scheme A2).
+Let q be another point on E so that q −p is non-torsion. Then E −p −q is
+afﬁne (Exercise 19.2.B). Assume that it is distinguished. Then there is a function f
+on E−p that vanishes on q (to some positive order d). Thus f is a rational function
+on E that vanishes at q to order d, and (as the total number of zeros minus poles
+of f is 0) has a pole at p of order d. But then d(p −q) = 0 in Pic0 E, contradicting
+our assumption that p −q is non-torsion.
+In particular, E −p is an afﬁne scheme, and q is locally cut out by one equa-
+tion, but it is not globally cut out even set-theoretically by one equation. This was
+promised in Exercise 7.3.F and §8.4.1.
+19.11.11. A proper (nonprojective) surface with no nontrivial line bundles.
+
+
+[[page 541]]
+November 18, 2017 draft
+541
+We next use a non-torsion point p on an elliptic curve E to construct a proper
+nonprojective surface with no nontrivial line bundles. Let X1 be P2, and Z1 a
+smooth cubic in X1, identiﬁed with E. Let Z2 ⊂X2 be exactly the same. Glue X1
+to X2 along the isomorphism Z1 ∼= Z2 given, not by the identity, but by translation
+by p. (This gluing construction was described in §16.4.11.) Call the result X. By
+Exercise 16.4.O (and the sentence thereafter), X is proper.
+19.11.C. EXERCISE.
+Show that every line bundle on X is trivial. Hint: Suppose
+L is an invertible sheaf on X. Then L |Xi is O(di) for some di (for i = 1, 2). The
+restriction of L |X1 to Z1 must agree with the restriction of L |X2 to Z2. Use this
+to show that d1 = d2 = 0. Explain why gluing two trivial bundles (on X1 and X2
+respectively) together in this way yields a trivial bundle on X.
+19.11.D. EXERCISE. Show that X is not projective.
+See Exercise 20.2.G for a somewhat simpler example of a proper nonprojective
+surface.
+19.11.12. A Picard group that has no chance of being a scheme.
+We informally observed that the Picard group of an elliptic curve “wants to
+be” a scheme (see §19.10.5). This is true of projective (and even proper) varieties
+in general (see [FGIKNV, Ch. 9]). On the other hand, if we work over C, the afﬁne
+scheme E −p −q (in the language of §19.11.10 above) has a Picard group that can
+be interpreted as C modulo a lattice modulo a non-torsion point (e.g., C/⟨1, i, π⟩).
+This has no reasonable interpretation as a manifold, let alone a variety. So the fact
+that the Picard group of proper varieties turns out to be a scheme should be seen
+as quite remarkable.
+19.11.13. A variety whose ring of functions is not ﬁnitely-generated.
+We next show an example of a complex variety whose ring of global sections
+is not ﬁnitely generated. (An example over Q can be constructed in the same way
+using the curve of Remark 19.11.8.) This is related to Hilbert’s fourteenth problem
+(see [Mu5, §3]).
+19.11.E. PRELIMINARY EXERCISE. Suppose X is a scheme, and L is the total space
+of a line bundle corresponding to invertible sheaf L , so L = Spec ⊕n≥0(L ∨)⊗n.
+(This construction ﬁrst appeared in Deﬁnition 17.1.4.) Show that if X is quasicom-
+pact, then H0(L, OL) = ⊕H0(X, (L ∨)⊗n). (Possible hint: choose a trivializing
+cover for L . Rhetorical question: can you ﬁgure out the more general statement if
+L is a rank r locally free sheaf?)
+Let E be an elliptic curve over some ground ﬁeld k, N a degree 0 non-torsion
+invertible sheaf on E, and P a positive-degree invertible sheaf on E. Then H0(E, N m⊗
+Pn) is nonzero if and only if either (i) n > 0, or (ii) m = n = 0 (in which case the
+sections are elements of k).
+19.11.F. EASY EXERCISE. Show that the ring R = ⊕m,n≥0H0(E, N m ⊗Pn) is not
+ﬁnitely generated.
+
+
+[[page 542]]
+542
+The Rising Sea: Foundations of Algebraic Geometry
+19.11.G. EXERCISE.
+Let X be the total space of the vector bundle associated to
+(N ⊕P)∨over E. Show that the ring of global sections of X is R, and hence is not
+ﬁnitely generated. (Hint: interpret X as a line bundle over a line bundle over E.)
+19.11.H. EXERCISE.
+Show that X (as in the above exercise) is a variety (and in
+particular, Noetherian) whose ring of global sections is not Noetherian.

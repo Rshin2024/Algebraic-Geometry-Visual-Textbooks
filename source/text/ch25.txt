@@ -1,0 +1,612 @@
+# Smooth and etale morphisms, and flatness  (pages 673-684)
+
+[[page 673]]
+CHAPTER 25
+Smooth and ´etale morphisms, and ﬂatness
+We have deﬁned smooth and ´etale morphisms earlier (Deﬁnition 12.6.2), but
+we are now in a position to understand them much better. We will see that the
+notion of unramiﬁed morphism (§21.6) is a natural companion to them.
+Our three algebro-geometric deﬁnitions won’t be so obviously a natural triplet,
+but we will discuss the deﬁnitions given in [Gr-EGA] (§25.2.6), and in this context
+the three types of morphisms look very similar. (We brieﬂy mention other ap-
+proaches and deﬁnitions in §25.2.7.)
+25.1 Some motivation
+The three classes of morphisms we will discuss in this chapter are the analogs
+of the following types of maps of manifolds, in differential geometry.
+• Submersions are maps inducing surjections of tangent spaces everywhere.
+They are useful in the notion of a ﬁbration. (Perhaps a more relevant
+notion from differential geometry, allowing singularities, is: “locally on
+the source a smooth ﬁbration”.)
+• Isomorphisms locally on the source (or local isomorphisms) are maps inducing
+isomorphisms of tangent spaces.
+• Immersions are maps inducing injections of tangent spaces.
+(Recall our warning from §8.1.2: “immersion” is often used in algebraic geometry
+with a different meaning.)
+[picture to be made later]
+FIGURE 25.1. Sketches of notions from differential geometry: (a)
+maps “locally on the source a smooth ﬁbration”, (b) local isomor-
+phisms, and (c) immersions. (In algebraic geometry: (a) smooth
+morphisms, (b) ´etale morphisms, and (c) unramiﬁed morphisms.)
+In order to better understand smooth and ´etale morphisms, we temporarily
+forget our earlier deﬁnitions, and consider some examples of things we want to
+be analogs of “local isomorphism” (or “locally on the source an isomorphism”)
+and “locally on the source a smooth ﬁbration”, and see if they help us make good
+deﬁnitions.
+25.1.1. “Local isomorphisms” (´etale morphisms). Consider the parabola x = y2
+projecting to the x-axis, over the complex numbers. (This example has come up
+673
+
+
+[[page 674]]
+674
+The Rising Sea: Foundations of Algebraic Geometry
+repeatedly, in one form or another, including in Exercise 12.6.F.) We might reason-
+ably want this to be a local isomorphism (on the source) away from the origin.
+We might also want the notion of local isomorphism space to be an open condi-
+tion: the locus where a morphism is a local isomorphism should be open on the
+source. This is true for the differential geometric deﬁnition. But then this mor-
+phism should be a local isomorphism over the generic point, and here we get a
+non-trivial residue ﬁeld extension (C(y)/C(y2)), not an isomorphism. Thus we
+are forced to consider (the Spec’s of) certain ﬁnite extensions of ﬁelds to be “iso-
+morphisms locally on the source” — in this case, even “covering spaces”. (We will
+see in Exercise 25.2.C that we want precisely the ﬁnite separable extensions; you
+could have shown this earlier.)
+Note also in this example there are no (nonempty) Zariski-open subsets U ⊂
+Spec C[x] \ {0} and V ⊂Spec C[x, y]/(x −y2) \ {(0, 0)} where the map sends U into
+V isomorphically (Exercise 12.6.F), so this is not a local isomorphism in a way you
+may have seen before. This leads to the notion of the ´etale topology, which is not
+even a topology in the usual sense, but a “Grothendieck topology” (§13.3.4). The
+´etale topology is beyond the scope of this book.
+25.1.2. Submersions (smooth morphisms).
+25.1.3. Fibers are smooth varieties. As a ﬁrst approximation of the algebro-geometric
+version of submersion, we will want the ﬁbers to be smooth varieties (over the
+residue ﬁeld). So the very ﬁrst thing we need is to generalize the notion of “vari-
+ety” over a base. It is reasonable to do this by having a locally ﬁnite type hypoth-
+esis. For somewhat subtle reasons, we will require the stronger condition that the
+morphism be locally of ﬁnite presentation. (If you really care, you can see where
+it comes up in our discussion. But of course there is no difference for Noetherian
+readers.)
+The ﬁbers are not just varieties; they should be smooth varieties (of dimension
+n, say). From the case of smoothness over a ﬁeld, or from our intuition of what
+smooth varieties should look like, we expect the sheaf of differentials on the ﬁbers
+to be locally free of rank n, or even better, that the sheaf of relative differentials be
+locally free of rank n.
+25.1.4. Flatness.
+At this point, our ﬁrst approximation of “smooth morphism” is
+some version of “locally ﬁnitely presented, and ﬁbers are smooth varieties”. But
+that isn’t quite enough. For example, a horrible map from a scheme X to a curve
+Y that maps a different regular variety to each point of Y (X is the inﬁnite disjoint
+union of these) should not be considered a smooth ﬁbration in any reasonable
+sense. Also, we might not want to consider Spec k →Spec k[ϵ]/(ϵ2) to be a sub-
+mersion; for example, this isn’t surjective on tangent spaces, and more generally
+the picture “doesn’t look like a ﬁbration”.
+Both problems are failures of π: X →Y to be a nice, “’continuous” family.
+Whenever we are looking for some vague notion of “niceness” we know that “ﬂat-
+ness” will be in the deﬁnition.
+For comparison, note that “unramiﬁed” has no ﬂatness hypothesis, and in-
+deed we didn’t expect it, as we would want the inclusion (closed embedding) of
+the origin into A1 to be unramiﬁed. But then weird things may be unramiﬁed.
+
+
+[[page 675]]
+November 18, 2017 draft
+675
+FIGURE 25.2. We don’t want this to be a “smooth morphism”
+For example, if X = #
+z∈C Spec C, then the morphism X →A1
+C sending the point
+corresponding to z to the point z ∈A1
+C is unramiﬁed. Such is life.
+25.1.5. Desired Alternate Deﬁnitions. We might hope that a morphism π: X →Y is
+smooth of relative dimension n if and only if
+(i) π is locally of ﬁnite presentation,
+(ii) π is ﬂat of relative dimension n, and
+(iii) ΩX/Y is locally free of rank n.
+We might similarly hope that a morphism π: X →Y is ´etale if and only if
+(i) π is locally of ﬁnite presentation,
+(ii) π is ﬂat, and
+(iii) ΩX/Y = 0.
+We will shortly show (in Theorem 25.2.2 and Exercise 25.2.B respectively) that
+these desired deﬁnitions are equivalent to Deﬁnition 12.6.2.
+25.2 Different characterizations of smooth and ´etale morphisms
+The main result in this section is a description of equivalent characterizations
+of smooth morphisms, Theorem 25.2.2. We will state the theorem, and then give
+consequences, and then ﬁnally give a proof.
+25.2.1. But ﬁrst, we discuss a preliminary fact. It requires something from §26.2.7:
+if k is a ﬁeld, and f1, . . . , fi ∈k[x1, . . . , xN] cut out a dimension N −i subscheme
+X of AN
+k , and fi+1 ∈k[x1, . . . , xN] does not vanish on any irreducible component
+of X, then fi+1 is not a zerodivisor on X. For now, take this fact for granted; you
+shouldn’t read all of Chapter 26 in order to do this exercise. There are other ways
+around this issue, but it is not worth the effort.
+25.2.A. EXERCISE. Suppose π: X →Y is smooth of relative dimension n. Either (i)
+assume Y (and hence X) is locally Noetherian, or (ii) accept Remark 24.6.7 (the slic-
+ing criterion for ﬂatness in the source without Noetherian hypotheses, which had a
+
+
+[[page 676]]
+676
+The Rising Sea: Foundations of Algebraic Geometry
+reference rather than a proof). Show that π is ﬂat. Hint: suppose π is the morphism
+Spec B[x1, . . . xn+r]/(f1, . . . , fr) →Spec B. Consider B[x1, . . . , xn+r]/(f1, . . . , fi) as
+i runs from 0 to r, and use induction on i and the slicing criterion for ﬂatness in
+the source ((i) Exercise 24.6.F or (ii) Remark 24.6.7).
+We now come to the central result of this section.
+25.2.2. Theorem. — Suppose π: X →Y is a morphism of schemes. Then the following
+are equivalent.
+(i) The morphism π is smooth of relative dimension n (Deﬁnition 12.6.2).
+(ii) The morphism π is locally ﬁnitely presented and ﬂat of relative dimension n; and
+Ωπ is locally free of rank n (Desired Alternate Deﬁnition 25.1.5).
+(iii) The morphism π is locally ﬁnitely presented and ﬂat, and the ﬁbers are smooth
+k-schemes of pure dimension n.
+(iv) The morphism π is locally ﬁnitely presented and ﬂat, and the geometric ﬁbers are
+smooth k-schemes of pure dimension n.
+Before proving Theorem 25.2.2, we motivate it, by giving a number of exercises
+and results assuming it.
+25.2.B. EXERCISE. Show that a morphism π is ´etale (Deﬁnition 12.6.2) if and only
+if π is locally of ﬁnite presentation, ﬂat, and Ωπ = 0 (Desired Alternate Deﬁni-
+tion 25.1.5).
+25.2.C. EASY EXERCISE. Suppose π: X →Y is a morphism. Show that the follow-
+ing are equivalent.
+(a) π is ´etale.
+(b) π is smooth and unramiﬁed.
+(c) π is locally ﬁnitely presented, ﬂat, and unramiﬁed.
+(d) π is locally ﬁnitely presented, ﬂat, and for each q ∈Y, π−1(q) is the dis-
+joint union of schemes of the form Spec K, where K is a ﬁnite separable
+extension of κ(q).
+(e) π is locally ﬁnitely presented, ﬂat, and for each geometric point q of Y,
+π−1(q) is the (scheme-theoretic) disjoint union of copies of q.
+25.2.D. EXERCISE. If π: X →Y is ´etale, show that any preimage p ∈X of any regu-
+lar point q ∈Y whose local ring has dimension n is also a regular point whose local
+ring has dimension n. Hint: Prove the result by induction on dim OY,q. “Slice” by
+an element of mY,q \m2
+Y,q. Use the slicing criterion for regularity (Exercise 12.2.C).
+25.2.3. Proof of the Smoothness-Regularity Comparison Theorem 12.2.10(b) (every smooth
+k-scheme is regular). By Exercise 12.6.E, any dimension n smooth k-scheme X can
+locally be expressed as an ´etale cover of An
+k, which is regular by Exercise 12.3.O.
+Then by Exercise 25.2.D, X is regular.
+□
+25.2.E. EXERCISE.
+Suppose π: X →Y is a morphism of equidimensional k-
+varieties, and Y is smooth. Use the conormal exact sequence (Theorem 21.2.12) to
+show the following.
+(a) Suppose that dim X = dim Y = n, and π is unramiﬁed. Show that X is smooth.
+
+
+[[page 677]]
+November 18, 2017 draft
+677
+⋆(b) Suppose dim X = m > dim Y = n, and the (scheme-theoretic) ﬁbers of π over
+closed points are smooth of dimension m −n. Show that X is smooth.
+25.2.F. EXERCISE.
+Suppose π: X →Y is a morphism (over k) of smooth equidi-
+mensional k-varieties, where dim X = m and dim Y = n. (These two parts are
+clearly essentially the same geometric situation.)
+(a) Show that if the ﬁbers of π are all smooth of dimension m−n, then π is smooth
+of relative dimension m −n.
+(b) Show that if π∗ΩY →ΩX is injective (“Tπ is surjective”, or “the relative cotan-
+gent sequence is exact on the left”), then π is smooth of relative dimension m −n.
+Hint: for each point q ∈Y, OY,q is a regular local ring. Work by induction on
+dim OY,q, and “slice” by an element of mY,q \ m2
+Y,q.
+25.2.G. EXERCISE.
+Suppose π: X →Y is locally ﬁnitely presented, ρ: Y →Z is
+´etale, and τ = ρ ◦π. Show that π is smooth of dimension n (e.g., ´etale, taking
+n = 0) if and only if τ is. (We showed earlier that π is unramiﬁed if and only if τ
+is. Do you see why and where?) Hint: use the Cancellation Theorem 10.1.19 for
+ﬂat morphisms and Exercise 21.6.F. For the Ωpart of the problem, use the relative
+cotangent sequence, Theorem 21.2.25. (If you only solved Exercise 21.6.F(a), then
+you will still be able to use it to prove this in the Noetherian case.)
+25.2.4. ⋆⋆Proof of Theorem 25.2.2.
+(i) implies (ii). As noted in §12.6.2, local ﬁnite presentation is clear. Flatness
+follows from Exercise 25.2.A. Finally, the sheaf of relative differentials is locally
+free of rank n by Exercise 21.2.Q.
+(ii) implies (iii). Suppose π satisﬁes (ii). We wish to show that the ﬁbers are
+smooth. The hypotheses of (ii) are preserved by base change, so we may assume
+that Y = Spec k. Then X is indeed smooth (see the equivalent Deﬁnition 21.3.1).
+(iii) implies (iv) by Exercise 12.2.G.
+We now come to the main part of the argument: (iv) implies (i).
+(Part of this
+argument will be reminiscent of the proof of Theorem 12.6.4, in which we also had
+to prove smoothness.)
+Fix a point p ∈X. Let q = π(p) ∈Y, say q = Spec k. We will show that there is
+an open neighborhood Ui of p and Vi of q of the form stated in Deﬁnition 12.6.2.
+It sufﬁces to deal with the case that p is a closed point in π−1(q), because closed
+points are dense in ﬁnite type schemes (Exercise 5.3.F). (We cannot and do not
+assume that q is a closed point of Y.)
+Because π is ﬁnitely presented, there are afﬁne open neighborhoods U of p and
+V of q, with π(U) ⊂V, such that the morphism π|U : U →V can be written as
+Spec B[x1, . . . , xN]/I →Spec B,
+where I is ﬁnitely generated.
+Fix a geometric point q = Spec k of Y mapping to q. Fix a point p of the
+geometric ﬁber over q, which maps to p ∈X. (Why is there such a p?) We then
+
+
+[[page 678]]
+678
+The Rising Sea: Foundations of Algebraic Geometry
+have a diagram
+Uk
+% Uk! "
+% U
+Spec k[x1, . . . , xN]/Ik
+"
+% Spec k[x1, . . . , xN]/Ik
+"
+! "
+% Spec B[x1, . . . , xN]/I
+π|U
+"
+Spec k
+% Spec k! "
+% Spec B
+q
+% q! "
+% V
+where Uk (resp. Uk) are the ﬁbers of U over q (resp. q), and Ik (resp. Ik) is the ideal
+cutting out Uk (resp. Uk) in AN
+k (resp. AN
+k ).
+We make an important observation, using §24.3.2 (for a ﬂat closed subscheme,
+the pullback of the deﬁning ideal as a quasicoherent sheaf is the same as the ideal
+of the pulled back closed subscheme). Because B[x1, . . . , xN]/I is ﬂat over B, we
+have that Ik = I ⊗B k and Ik = I ⊗B k.
+By our hypothesis (iv), the geometric ﬁber Uk ⊂AN
+k is smooth, and hence
+regular at its closed points by Exercise 12.2.D. (Here we use the fact that k is alge-
+braically closed.)
+Let r = N −n be the codimension of Uk in AN
+k (and the codimension of Uk in
+AN
+k ). By the Jacobian criterion for smoothness over a ﬁeld (§21.3.2), the cotangent
+space for Uk at p is cut out in ΩAN
+k |p by r linear equations (over k). By the conormal
+exact sequence for Uk ⊂AN
+k (Theorem 21.2.25(b)), these equations are spanned by
+the elements of Ik, which in turn are spanned by elements of I (as Ik = I ⊗B k, so
+elements of Ik are ﬁnite sums of pure tensors i ⊗a with i ∈I and a ∈k). Thus
+we can choose f1, ..., fr in I so that the images of f1, ..., fr in k[x1, . . . , xN] cut out
+the Zariski tangent space of Uk at p (as the Zariski tangent space at a closed point
+of a variety over an algebraically closed ﬁeld is computed by the Jacobian matrix,
+Exercise 12.2.D).
+25.2.H. EXERCISE. Show that f1, .. ., fr generate the ideal (Ik)p. Hint: look at your
+argument for Exercise 12.2.L(a).
+Rearrange the xi’s so that the Jacobian matrix of the fi with respect to the ﬁrst r
+of the xi is invertible at p, and hence at p, and hence in an open neighborhood of p.
+Then (an open neighborhood of p in) Spec B[x1, . . . , xN]/(f1, . . . , fr) is of the form
+we are looking for. We will show that U is the same as Spec B[x1, . . . , xN]/(f1, . . . , fr)
+(i.e., I = (f1, . . . , fr)) near p, thereby completing the proof.
+For notational compactness (at the cost of having subscripts later on with con-
+fusingly different meanings), deﬁne
+A
+:=
+B[x1, . . . , xN]/(f1, . . . , fr),
+Ak
+:=
+A ⊗B k = k[x1, . . . , xN]/(f1, . . . , fr),
+Ak
+:=
+A ⊗B k = k[x1, . . . , xN]/(f1, . . . , fr).
+
+
+[[page 679]]
+November 18, 2017 draft
+679
+We have the diagram
+A/J
+A
+(
+B
+g❆❆❆❆❆❆❆❆
+JP
+P
+P
+P
+P
+P
+P
+P
+where J denotes the image of I in A. We wish to show that “J is 0 near p”.
+Let m be the maximal ideal of A corresponding to p, and let m be the maximal
+ideal of Ak corresponding to p.
+Let Jk be the image of Ik in Ak. We use §24.3.2 a second time in this proof.
+Because A/J = B[x1, . . . , xN]/I is ﬂat over B, Jk can be interpreted both as the
+pullback of J as a quasicoherent sheaf, or as the ideal sheaf of the “pulled back
+closed subscheme corresponding to J”. More precisely,
+(25.2.4.1)
+J ⊗B k = JAk.
+Similarly,
+(25.2.4.2)
+J ⊗B k = JAk.
+Now Exercise 25.2.H means that
+J ·
+)
+Ak
+*
+m = (0),
+so taking the quotient by the maximal ideal m of (Ak)m yields
+)
+J · Ak
+*
+⊗Ak
+)
+Ak/m
+*
+= (0),
+which by (25.2.4.1) can be rewritten as
+)
+J ⊗B k
+*
+⊗A⊗Bk
+)
+Ak/m
+*
+= (0),
+which in turn can be readily rewritten as
+(J ⊗B k) ⊗A⊗Bk
+)
+Ak/m
+*
+= (0)
+and then as
+((J ⊗B k) ⊗A⊗Bk (Ak/m)) ⊗Ak/m
+)
+Ak/m
+*
+= (0)
+But Ak/m = k is a ﬁeld extension of Ak/m = k, and a k-vector space V is 0 if (and
+only if) V ⊗k k = 0, so we have shown that
+((J ⊗B k) ⊗A⊗Bk (Ak/m)) = (0).
+Using (25.2.4.2) (essentially reversing our steps, with k replaced by k), we have
+(J · Ak) ⊗Ak (Ak/m) = 0,
+which means that J ⊗A (A/m) = 0.
+25.2.I. EXERCISE.
+Show that Jm = 0, and from this conclude that there is an
+element f ∈A \ m such that fJ = 0. (Hint: Nakayama, and ﬁnite generation of J.)
+Then J = 0 in the open neighborhood D(f) ⊂Spec A of p, implying that (i)
+holds.
+□
+This proof can be made notably easier by working in characteristic 0, where
+we can take (iii) rather than (iv) as our starting point to prove (i), using the fact
+that smooth schemes over perfect ﬁelds k are regular at closed points (see Exer-
+cise 21.3.D).
+
+
+[[page 680]]
+680
+The Rising Sea: Foundations of Algebraic Geometry
+25.2.5. ⋆⋆Formally unramiﬁed, smooth, and ´etale.
+[Gr-EGA] takes a different starting point for the deﬁnition of unramiﬁed, smooth,
+and ´etale. The deﬁnitions there make clear that these three deﬁnitions form a fam-
+ily.
+The cost of these deﬁnitions are that they are perhaps less immediately moti-
+vated by geometry, and it is harder to show some basic properties. The beneﬁt is
+that it is possible to show more (for example, left-exactness of the relative cotan-
+gent and conormal exact sequences, and good interpretations in terms of comple-
+tions of local rings). But we simply introduce these ideas here, and do not explore
+them. See [BLR, §2.2] for an excellent discussion. (You should largely ignore what
+follows, unless you ﬁnd later in life that you really care.)
+25.2.6. Deﬁnition.
+We say that π: X →Y is formally smooth (resp. formally
+´etale, formally unramiﬁed) if for all afﬁne schemes Z, and every closed subscheme
+Z0 ⊂Z deﬁned by a nilpotent ideal, and every morphism Z →Y, the canonical
+map HomY(Z, X) →HomY(Z0, X) is surjective (resp. bijective, injective). This
+is summarized in the following diagram, which is reminiscent of the valuative
+criteria for separatedness and properness.
+Z0
+%
+" #
+nilpotent ideal
+"
+X
+π
+"
+Z
+%
+?
+A
+Y
+(You can check that this is the same as the deﬁnition we would get by replacing
+“nilpotent” by “square-zero”. This is sometimes an easier formulation to work
+with.)
+Then [Gr-EGA] deﬁnes smooth as morphisms that are formally smooth and
+locally of ﬁnite presentation, and similarly for unramiﬁed and ´etale.
+One can show that [Gr-EGA]’s deﬁnitions of formally unramiﬁed, and smooth
+agree with the deﬁnitions we give. For “formally unramiﬁed” (where our deﬁni-
+tion given in §21.6 is not obviously the same as the deﬁnition of [Gr-EGA] given
+here), see [Gr-EGA, IV4.17.2.1] or [Stacks, tag 00UO]. For “smooth”, see [Gr-EGA,
+IV4.17.5.1] or [Stacks, tag 00TN]. (Our characterization of ´etale as smooth of rel-
+ative dimension 0 then agrees with [Gr-EGA]. Our deﬁnition of unramiﬁed as
+formally unramiﬁed plus locally of ﬁnite type disagrees with [Gr-EGA], as men-
+tioned in §21.6.)
+25.2.7. Other starting points.
+Unlike many other deﬁnitions in algebraic geom-
+etry, there are a number of quite different ways of deﬁning smooth, ´etale, and
+unramiﬁed morphisms, and it is nontrivial to relate them. We have just described
+the approach of [Gr-EGA]. Another common approach is the characterization of
+smooth morphisms as locally ﬁnitely presented, ﬂat, and with regular geomet-
+ric ﬁbers (see Theorem 25.2.2). Yet another deﬁnition is via a naive version of
+the cotangent complex; this is the approach taken by [Stacks, tag 00T2], and is
+less frightening than it sounds. Finally, the different characterizations of Exer-
+cise 25.2.C give a number of alternate initial deﬁnitions of ´etaleness.
+
+
+[[page 681]]
+November 18, 2017 draft
+681
+25.3 Generic smoothness and the Kleiman-Bertini Theorem
+We will now discuss a number of important results that fall under the rubric
+of “generic smoothness”, an idea we ﬁrst met in §21.3.4. All will require working
+over a ﬁeld of characteristic 0 in an essential way.
+25.3.1. Theorem (generic smoothness on the source). — Let k be a ﬁeld of character-
+istic 0, and let π: X →Y be a dominant morphism of integral k-varieties. Then there is a
+nonempty (=dense) open set U ⊂X such that π|U is smooth of dimension dim X−dim Y.
+The key idea already appeared in Theorem 21.3.5, when we showed that every
+variety has an open subset that is regular.
+Proof. Deﬁne n = dim X −dim Y (the “relative dimension”). Now K(X)/K(Y) is a
+ﬁnitely generated ﬁeld extension of transcendence degree n (from transcendence
+theory, see for example Exercise 11.2.A), so ΩX/Y has rank n at the generic point,
+by Exercise 21.2.M(b). (Here we use the hypothesis char k = 0, as we are using
+the fact that K(X)/K(Y) is separably generated by any transcendence basis.) By
+upper semicontinuity of ﬁber rank of a coherent sheaf (Exercise 13.7.J), it is rank n
+for every point in a dense open set. On a reduced scheme, constant rank implies
+locally free of that rank (Exercise 13.7.K), so ΩX/Y is locally free of rank n on that
+set. Also, by generic ﬂatness (Exercise 24.5.M), it is ﬂat on a dense open set. Let U
+be the intersection of these two open sets.
+□
+25.3.2. Example. An examination of the proof yields an example showing that this
+result fails in positive characteristic: consider the purely inseparable extension
+Fp(t)/Fp(tp). The same problem can arise even over an algebraically closed ﬁeld of
+characteristic p: consider A1
+k = Spec k[t] →Spec k[u] = A1
+k, given by u (→tp.
+If furthermore X is smooth, the situation is even better.
+25.3.3. Theorem (generic smoothness on the target). — Suppose π: X →Y is a
+morphism of k-varieties, where char k = 0, and X is smooth (over k). Then there is a
+dense open subset U of Y such that π|π−1(U) is a smooth morphism.
+Note that π−1(U) may be empty! Indeed, if π is not dominant, we will have to
+take such a U.
+To prove Theorem 25.3.3, we use a neat trick. Suppose π: X →Y is a morphism
+of schemes that are ﬁnite type over k, where char k = 0. Deﬁne
+Xr =
+6
+p ∈X : rank
+)
+π∗ΩY/k →ΩX/k
+*DD
+p ≤r
+7
+.
+25.3.A. EXERCISE. Show that Xr is a closed subset of X. Hint: If X and Y are both
+smooth, show that the rank condition implies that Xr is cut out by “determinantal
+equations”, or use an appropriate form of uppersemicontinuity.
+By Chevalley’s Theorem 7.4.2, π(Xr) is constructible, so we can make sense of
+dim π(Xr).
+
+
+[[page 682]]
+682
+The Rising Sea: Foundations of Algebraic Geometry
+25.3.4. Lemma. — If π: X →Y is a morphism of schemes that are ﬁnite type over k,
+where char k = 0, then dim π(Xr) ≤r.
+Proof. In this proof, we make repeated use of the identiﬁcation of Zariski cotangent
+spaces at closed points with the ﬁbers of cotangent sheaves, using Corollary 21.3.9.
+We can replace X by an irreducible component of Xr, and Y by the closure of that
+component’s image in Y (with reduced subscheme structure, see §8.3.9). The result-
+ing map will have all of X contained in Xr, so we may as well assume X = Xr. This
+boils down to the following linear algebra observation: if a linear map ρ: V1 →V2
+has rank at most r, and V ′
+i is a subspace of Vi, with ρ sending V ′
+1 to V ′
+2, then
+the restriction of ρ to V ′
+1 has rank at most that of ρ itself.) Thus we have a dom-
+inant morphism π: X →Y, and we wish to show that dim Y ≤r. Using generic
+smoothness on the source (Theorem 25.3.1) for Y →Spec k, we can shrink Y fur-
+ther so as to assume that it is smooth. By generic smoothness on the source for
+π: X →Y, there is a nonempty open subset U ⊂X such that π: U →Y is smooth.
+But then for any point p ∈U, the cotangent map ΩY|π(p) →ΩX|p is injective
+(Exercise 21.2.S), and has rank at most r. Taking p to be a closed point, we have
+dim Y = dimπ(p) Y ≤dim ΩY|π(p) ≤r.
+□
+There is not much left to do to prove the theorem.
+25.3.5. Proof of Theorem 25.3.3. Reduce to the case Y smooth over k (by restricting to
+a smaller open set, using generic smoothness of Y, Theorem 25.3.1). Say n = dim Y.
+Now dim π(Xn−1) ≤n −1 by Lemma 25.3.4 , so remove π(Xn−1) from Y as well.
+Then the rank of Ωπ is at least n for each closed point of X. But as Y is regular of
+dimension n, we have that Ωπ = (π∗ΩY/k →ΩX/k) is injective for every closed
+point of X, and hence π∗ΩY/k →ΩX/k is an injective map of sheaves (do you see
+why?). Thus π is smooth by Exercise 25.2.F(b).
+□
+25.3.6. ⋆⋆The Kleiman-Bertini Theorem.
+The same idea of bounding the di-
+mension of some “bad locus” can be used to prove the Kleiman-Bertini Theo-
+rem 25.3.7 (due to Kleiman), which is useful in (for example) enumerative geome-
+try. Throughout this discussion k = k, although the deﬁnitions and results can be
+generalized. Suppose G is a group variety (over k = k), and we have a G-action on
+a variety X. We say that the action is transitive if it is transitive on closed points.
+A better deﬁnition (that you can show is equivalent) is that the action morphism
+G × X →X restricted to a ﬁber above any closed point of X is surjective. A variety
+X with a transitive G-action is said to be a homogeneous space for G. For example,
+G acts on itself by left-translation, and via this action G is a homogeneous space
+for itself.
+25.3.B. EASY EXERCISE. Suppose G is a group variety over an algebraically closed
+ﬁeld k of characteristic 0. Show that every homogeneous space X for G is smooth.
+(In particular, taking X = G, we see that G is smooth.) Hint: X has a dense open set
+U that is smooth by Theorem 25.3.1, and G acts transitively on the closed points of
+X, so we can cover X with translates of U.
+25.3.7. The Kleiman-Bertini Theorem, [Kl2, Thm. 2]. — Suppose X is homogeneous
+space for a group variety G (over a ﬁeld k = k of characteristic 0). Suppose α: Y →X and
+β: Z →X are morphisms from smooth k-varieties Y and Z.
+
+
+[[page 683]]
+November 18, 2017 draft
+683
+(a) Then there is a nonempty open subset V ⊂G such that for every σ ∈V(k), Y ×X Z
+deﬁned by
+Y ×X Z
+"
+% Z
+β
+"
+Y
+σ◦α
+% X
+(Y is “translated by σ”) is smooth of dimension dim Y + dim Z −dim X.
+(b) Furthermore, there is a nonempty open subset V ⊂G such that
+(25.3.7.1)
+(G ×k Y) ×X Z →G
+is a smooth morphism of relative dimension dim Y + dim Z −dim X over V.
+The ﬁrst time you hear this, you should think of the special case where Y →X
+and Z →X are locally closed embeddings (Y and Z are smooth subvarieties of X).
+In this case, the Kleiman-Bertini theorem says that the second subvariety will meet
+a “general translate” of the ﬁrst “transversely”.
+Proof. It is more pleasant to describe this proof “backwards”, by considering how
+we would prove it ourselves. We will use generic smoothness twice.
+Clearly (b) implies (a), so we prove (b).
+In order to show that the morphism (25.3.7.1) is smooth over a nonempty
+open set V ⊂G, it would sufﬁce to apply generic smoothness on the target (Theo-
+rem 25.3.3) to (25.3.7.1). Hence it sufﬁces to show that (G ×k Y) ×X Z is a smooth
+k-variety. Now Z is smooth over k, so it sufﬁces to show that (G ×k Y) ×X Z →Z
+is a smooth morphism (as the composition of two smooth morphisms is smooth,
+Exercise 12.6.D). But this is obtained by base change from G×kY →X, so it sufﬁces
+to show that this latter morphism is smooth (as smoothness is preserved by base
+change).
+Now G×kY →X is a G-equivariant morphism. (By “G-equivariant”, we mean
+that the G-action on both sides respects the morphism.) By generic smoothness of
+the target (Theorem 25.3.3), this is smooth over a dense open subset X. But then
+by transitivity of the G-action on X, this morphism is smooth everywhere.
+□
+25.3.C. EXERCISE (POOR MAN’S KLEIMAN-BERTINI).
+Prove Theorem 25.3.7(a)
+without the hypotheses on k (on algebraic closure or characteristic), and without
+the smoothness in the conclusion. Hint: This is a question about dimensions of
+ﬁbers of morphisms, so you could have solved this after reading §11.4.
+25.3.D. EXERCISE (IMPROVED CHARACTERISTIC 0 BERTINI).
+Suppose Z is a
+smooth k-variety, where char k = 0 and k = k. Let V be a ﬁnite-dimensional
+base-point-free linear series on Z, i.e., a ﬁnite vector space of sections of some in-
+vertible sheaf L on Z. Show that a general element of V, considered as a closed
+subscheme of Z, is regular. (More explicitly: each element s ∈V gives a closed sub-
+scheme of Z. Then for a general s, considered as a point of PV, the corresponding
+closed subscheme is smooth over k.) Hint: ﬁgure out what this has to do with the
+Kleiman-Bertini Theorem 25.3.7. Let n = dim V, G = GL(V), X = P|V∨|, take Z in
+Kleiman-Bertini to be the Z of the problem, and let Y be the “universal hyperplane”
+over P|V∨| (the incidence variety I ⊂PV × PV∨of Deﬁnition 12.4.1).
+
+
+[[page 684]]
+684
+The Rising Sea: Foundations of Algebraic Geometry
+25.3.E. EASY EXERCISE.
+Interpret Bertini’s Theorem 12.4.2 over a characteristic 0
+ﬁeld as a corollary of Exercise 25.3.D.
+In characteristic 0, Exercise 25.3.D is a good improvement on Bertini’s Theo-
+rem. For example, we don’t need L to be very ample, or X to be projective. But
+unlike Bertini’s Theorem, Exercise 25.3.D fails in positive characteristic, as shown
+by the one-dimensional linear series {pQ
+:
+Q ∈P1}. This is essentially Exam-
+ple 25.3.2. (Do you see why this does not contradict Bertini’s Theorem 12.4.2?)

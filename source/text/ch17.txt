@@ -1,0 +1,1082 @@
+# Relative versions of Spec and Proj, and projective morphisms  (pages 447-464)
+
+[[page 447]]
+CHAPTER 17
+Relative versions of Spec and Proj, and projective
+morphisms
+In this chapter, we will use universal properties to deﬁne two useful construc-
+tions, Spec of a sheaf of algebras A , and Proj of a sheaf of graded algebras A• on
+a scheme X. These will both generalize (globalize) our constructions of Spec of
+A-algebras and Proj of graded A-algebras. We will see that afﬁne morphisms are
+precisely those of the form Spec A →X, and so we will deﬁne projective morphisms
+to be those of the form Proj A• →X.
+In both cases, our plan is to make a notion we know well over a ring work
+more generally over a scheme. The main issue is how to glue the constructions
+over each afﬁne open subset together. The slick way we will proceed is to give
+a universal property, then show that the afﬁne construction satisﬁes this univer-
+sal property, then that the universal property behaves well with respect to open
+subsets, then to use the idea that let us glue together the ﬁbered product (or nor-
+malization) together to do all the hard gluing work. The most annoying part of
+this plan is ﬁnding the right universal property, especially in the Proj case.
+17.1 Relative Spec of a (quasicoherent) sheaf of algebras
+Given an A-algebra, B, we can take its Spec to get an afﬁne scheme over Spec A:
+Spec B →Spec A. We will now see a universal property description of a globaliza-
+tion of that notation. Consider an arbitrary scheme X, and a quasicoherent sheaf of
+algebras B on it. We will deﬁne how to take Spec of this sheaf of algebras, and we
+will get a scheme Spec B →X that is “afﬁne over X”, i.e., the structure morphism
+is an afﬁne morphism. You can think of this in two ways.
+17.1.1. First, and most concretely, for any afﬁne open set Spec A ⊂X, Γ(Spec A, B)
+is some A-algebra; call it B. Then above Spec A, Spec B will be Spec B.
+17.1.2. Second, it will satisfy a universal property. We could deﬁne the A-scheme
+Spec B by the fact that morphisms to Spec B (from an A-scheme W, over Spec A)
+correspond to maps of A-algebras B →Γ(W, OW) (this is our old friend Exer-
+cise 6.3.F). The universal property for β: Spec B →X generalizes this. Given a
+447
+
+
+[[page 448]]
+448
+The Rising Sea: Foundations of Algebraic Geometry
+morphism µ: W →X, the X-morphisms W →Spec B are in functorial (in W) bijec-
+tion with morphisms α of sheaves of algebras making
+(17.1.2.1)
+OX
+a⑥⑥⑥⑥⑥⑥⑥⑥
+$❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+B
+α
+% µ∗OW
+commute. Here the map OX →µ∗OW is that coming from the map of ringed
+spaces, and the map OX →B comes from the OX-algebra structure on B. (For
+experts: it needn’t be true that µ∗OW is quasicoherent, but that doesn’t matter.
+Non-experts should completely ignore this parenthetical comment.)
+By universal property nonsense, these data determine β: Spec B →X up to
+unique isomorphism, assuming that it exists.
+Fancy translation: in the category of X-schemes, β: Spec B →X represents the
+functor
+(µ: W →X) ✤
+% {(α: B →µ∗OW)}.
+17.1.A. EXERCISE.
+Show that if X is afﬁne, say Spec A, and B = 3B, where B
+is an A-algebra, then Spec B →Spec A satisﬁes this universal property. (Hint:
+Exercise 6.3.F.)
+17.1.3. Proposition. — Suppose β: Spec B →X satisﬁes the universal property for
+(X, B), and U "→X is an open subset. Then β|U : Spec B ×X U = (Spec B)|U →U
+satisﬁes the universal property for (U, B|U).
+Proof. For convenience, let V = Spec B ×X U. A U-morphism W →V is the same
+as an X-morphism W →Spec B (where by assumption µ: W →X factors through
+U). By the universal property of Spec B, this is the same information as a map
+B →µ∗OW, which by the universal property deﬁnition of pullback (§16.3.4) is
+the same as µ∗B →OW, which is the same information as (µ|U)∗B →OW. By
+adjointness again this is the same as B|U →(µ|U)∗OW.
+□
+Combining the above Exercise and Proposition, we have shown the existence
+of Spec B in the case that X is an open subscheme of an afﬁne scheme.
+17.1.B. EXERCISE. Show the existence of Spec B in general, following the philoso-
+phy of our construction of the ﬁbered product, normalization, and so forth.
+We make some quick observations. First, Spec B can be “computed afﬁne-
+locally on X”. We also have an isomorphism φ: B →β∗OSpec B.
+17.1.C. EXERCISE. Given an X-morphism γ:
+W
+µ
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+γ
+% Spec B
+β
+C②②②②②②②②
+X
+show that the morphism α (in (17.1.2.1)) is the composition
+B
+φ
+% β∗OSpec B
+% β∗γ∗OW = µ∗OW.
+
+
+[[page 449]]
+November 18, 2017 draft
+449
+The Spec construction gives an important way to understand afﬁne morphisms.
+Note that Spec B →X is an afﬁne morphism. The “converse” is also true:
+17.1.D. EXERCISE.
+Show that if µ: Z →X is an afﬁne morphism, then we have a
+natural isomorphism Z ∼= Spec µ∗OZ of X-schemes.
+Hence we can recover any afﬁne morphism using the Spec construction. More
+precisely, a morphism is afﬁne if and only if it is of the form µ: Spec B →X con-
+structed above.
+17.1.E. EXERCISE.
+Suppose µ: Spec B →X is such a morphism. Show that the
+category of quasicoherent sheaves on Spec B is equivalent to the category of quasi-
+coherent sheaves on X with the structure of B-modules (quasicoherent B-modules
+on X).
+This is useful if X is quite simple but Spec B is complicated. We will use this
+before long when X ∼= P1, and Spec B is a more complicated curve.
+17.1.F. EXERCISE (Spec BEHAVES WELL WITH RESPECT TO BASE CHANGE).
+Sup-
+pose µ: Z →X is any morphism, and B is a quasicoherent sheaf of algebras on
+X. Show that there is a natural isomorphism Z ×X Spec B ∼= Spec µ∗B. (If you
+think about, you will see that this generalizes the statement and possibly proof of
+Proposition 17.1.3.)
+17.1.4. Deﬁnition. An important example of the Spec construction is the total space
+of a ﬁnite rank locally free sheaf F, which we deﬁne to be Spec(Sym• F ∨).
+17.1.G. EXERCISE. Suppose F is a locally free sheaf of rank n. Show that the total
+space of F is a rank n vector bundle, i.e., that given any point p ∈X, there is an
+open neighborhood p ∈U ⊂X such that
+Spec
+)
+Sym• F ∨|U
+* ∼= An
+U.
+Show that F is isomorphic to the sheaf of sections of the total space Spec(Sym• F ∨).
+(Possible hint: use transition functions.) For this reason, the total space is also
+called the vector bundle associated to a locally free sheaf F. (Caution: some
+authors, e.g., [Stacks, tag 01M2], call Spec(Sym• F), the dual of this vector bundle,
+the vector bundle associated to F.)
+In particular, if F = O⊕n
+X , then Spec(Sym• F ∨) is called An
+X, generalizing our
+earlier notions of An
+A. As the notion of free sheaf behaves well with respect to base
+change, so does the notion of An
+X, i.e., given X →Y, An
+Y ×Y X ∼= An
+X. (Aside: you
+may notice that the construction Spec Sym• can be applied to any coherent sheaf
+F (without dualizing, i.e., Spec(Sym• F)). This is sometimes called the abelian
+cone associated to F. This concept can be useful, but we won’t need it.)
+17.1.H. EXERCISE (THE TAUTOLOGICAL BUNDLE ON Pn IS O(−1)). Suppose k is a
+ﬁeld. Deﬁne the subset X ⊂An+1
+k
+× Pn
+k corresponding to “points of An+1
+k
+on the
+corresponding line of Pn
+k”, so that the ﬁber of the map π: X →Pn corresponding
+to a point l = [x0, · · · , xn] is the line in An+1
+k
+corresponding to l, i.e., the scalar
+multiples of (x0, . . . , xn). Show that π: X →Pn
+k is (the line bundle corresponding
+to) the invertible sheaf O(−1). (Possible hint: work ﬁrst over the usual afﬁne open
+
+
+[[page 450]]
+450
+The Rising Sea: Foundations of Algebraic Geometry
+sets of Pn
+k, and ﬁgure out transition functions.) For this reason, O(−1) is often
+called the tautological bundle of Pn
+k (even over an arbitrary base, not just a ﬁeld).
+(Side Remark: The projection X →An+1
+k
+is the blow-up of An+1
+k
+at the “origin”,
+see Exercise 9.3.F.)
+17.2 Relative Proj of a sheaf of graded algebras
+In parallel with the relative version Spec of Spec, we deﬁne a relative version
+of Proj, denoted Proj (called “relative Proj” or “sheaf Proj”), of a quasicoherent
+graded sheaf of algebras (satisfying some hypotheses) on a scheme X. We have
+already done the case where the base X is afﬁne, in §4.5.7, using the regular Proj
+construction over a ring A. The elegant way to proceed would be to state the right
+universal property, and then use this cleverly to glue together the constructions
+over each afﬁne, just as we did in the constructions of ﬁbered product, normaliza-
+tion, and Spec. But because graded rings and graded modules make everything
+confusing, we do not do this. Instead we guiltily take a more pedestrian approach.
+(But the universal property can be made to work, see [Stacks, tag 01O0].)
+17.2.A. EXERCISE (Proj COMMUTES WITH AFFINE BASE CHANGE). Suppose A →B
+is map of rings, and S• is a Z≥0-graded ring over A.
+(a) Give a canonical isomorphism
+(17.2.0.1)
+α: ProjB(S• ⊗A B)
+∼
+% (ProjA S•) ×Spec A Spec B
+(b) (easy) Suppose X is a projective A-scheme (§4.5.9). Show that X ×Spec A Spec B
+is a projective B-scheme.
+(c) Suppose S• is generated in degree 1, so OProjA S•(1) is an invertible sheaf (§15.2).
+Clearly S• ⊗A B is generated in degree 1 as a B-algebra. Describe an isomorphism
+OProjB(S•⊗AB)(1) ∼= α∗γ∗OProjA S•(1),
+where γ is the top morphism in the pullback diagram
+(ProjA S•) ×Spec A Spec B
+γ
+%
+"
+ProjA S•
+"
+Spec B
+% Spec A
+Possible hint: transition functions.
+We now give a general means of constructing schemes over X (from [Stacks,
+tag 01LH]), if we know what they should be over any afﬁne open set, and how
+these behave under open embeddings of one afﬁne open set into another.
+17.2.B. EXERCISE. Suppose we are given a scheme X, and the following data:
+(i) For each afﬁne open subset U ⊂X, we are given some morphism πU : ZU →
+U (a “scheme over U”).
+(ii) For each (open) inclusion of afﬁne open subsets V ⊂U ⊂X, we are given
+an open embedding ρU
+V : ZV "→ZU.
+
+
+[[page 451]]
+November 18, 2017 draft
+451
+Assume this data satisﬁes:
+(a) for each V ⊂U ⊂X, ρU
+V induces an isomorphism ZV →π−1
+U (V) of
+schemes over V, and
+(b) whenever W ⊂V ⊂U ⊂X are three nested afﬁne open subsets, ρU
+W =
+ρU
+V ◦ρV
+W.
+Show that there exists an X-scheme π: Z →X, and isomorphisms iU : π−1(U) →
+ZU for each afﬁne open set U, such that for nested afﬁne open sets V ⊂U, ρU
+V
+agrees with the composition
+ZV
+i−1
+V
+% π−1(V)! "
+% π−1(U)
+iU % ZU
+Hint (cf. Exercise 4.4.A): construct Z ﬁrst as a set, then as a topological space, then
+as a scheme. (Your construction will be independent of choices. Your solution
+will work in more general situations, for example when the category of schemes is
+replaced by ringed spaces, and when the afﬁne open subsets are replaced by any
+base of the topology.)
+17.2.C. IMPORTANT EXERCISE AND DEFINITION (relative Proj).
+Suppose S• =
+⊕n≥0Sn is a quasicoherent sheaf of Z≥0-graded algebras on a scheme X. Over
+each afﬁne open subset Spec A ∼= U ⊂X, we have an U-scheme ProjA S•(U) →
+U. Show that these can be glued together to form an X-scheme, which we call
+Proj X S•; we have a “structure morphism” β: Proj X S• →X. (The structure mor-
+phism β is part of the deﬁnition.)
+By the construction of Exercise 17.2.B, the preimage over any afﬁne open set
+can be computed using the original Proj construction. (You may enjoy going back
+and giving constructions of Xred, the normalization of X, and Spec of a quasicoher-
+ent sheaf of O-algebras using this idea. But there is a moral price to be paid by
+giving up the universal property.)
+17.2.1. Ongoing (reasonable) hypotheses on S•: “ﬁnite generation in degree 1”.
+The Proj construction is most useful when applied to an A-algebra S• satisfying
+some reasonable hypotheses (§4.5.6), notably when S• is a ﬁnitely generated Z≥0-
+graded A-algebra, and ideally if it is generated in degree 1. For this reason, in the
+rest of the book, we will enforce these assumptions on S•, once we make sense
+of them for quasicoherent sheaves of algebras. (If you later need to relax these
+hypotheses — for example, to keep the ﬁnite generation hypothesis but remove
+the “generation in degree 1” hypothesis — it will not be too difﬁcult.) Precisely,
+we now always require that (i) S• is “generated in degree 1”, and (ii) S1 is
+ﬁnite type. The cleanest way to make condition (i) precise is to require the natural
+map
+Sym•
+OX S1 →S•
+to be surjective. Because the Sym• construction may be computed afﬁne-locally
+(§13.5.3), we can check generation in degree 1 on any afﬁne cover. The motivation
+for these hypotheses is the following construction.
+17.2.D. IMPORTANT EXERCISE: O(1) ON Proj S•.
+If S• is ﬁnitely generated in
+degree 1 (Hypotheses 17.2.1), construct an invertible sheaf OProj S•(1) on Proj S•
+that “restricts to OProjA S•(Spec A)(1) over each afﬁne open subset Spec A ⊂X”.
+
+
+[[page 452]]
+452
+The Rising Sea: Foundations of Algebraic Geometry
+17.2.E. EXERCISE (“Proj COMMUTES WITH BASE CHANGE”).
+Suppose S• is a
+quasicoherent sheaf of Z≥0-graded algebras on X. Let ρ: Z →X be any morphism.
+Give a natural isomorphism
+(Proj ρ∗S•, OProj ρ∗S•(1)) ∼= (Z ×X Proj S•, ψ∗OProj S•(1))
+where ψ is the “top” morphism in the base change diagram
+Z ×X Proj S•
+ψ
+%
+"
+Proj S•
+β
+"
+Z
+ρ
+% X.
+17.2.2. Deﬁnition: π-very ample. Suppose π: X →Y is proper. If L is an invertible
+sheaf on X, then we say that L is very ample (with respect to π), relatively very
+ample, or (awkwardly) π-very ample if we can write X = Proj Y S• with L ∼= O(1),
+where S• is a quasicoherent sheaf of algebras on Y satisfying Hypotheses 17.2.1
+(“ﬁnite generation in degree 1”). (The notion of very ampleness can be extended to
+more general situations, see for example [Stacks, tag 01VM]. But this is of interest
+only to people with esoteric tastes.)
+17.2.F. EXERCISE. Suppose S• is ﬁnitely generated in degree 1 (Hypotheses 17.2.1).
+Describe a map of graded quasicoherent sheaves φ: S• →⊕nβ∗O(n) (β is the
+structure morphism, see Exercise 17.2.C). Hint: Exercise 15.4.C.
+17.2.G. EXERCISE.
+Suppose L is an invertible sheaf on X, and S• is a quasico-
+herent sheaf of graded algebras on X generated in degree 1 (Hypotheses 17.2.1).
+Deﬁne S ′
+• = ⊕n=0 (Sn ⊗L ⊗n). Then S ′
+• has a natural algebra structure inher-
+ited from S•; describe it. Give a natural isomorphism of “X-schemes with line
+bundles”
+(Proj S ′
+• , OProj S ′
+• (1)) ∼= (Proj S•, OProj S•(1) ⊗β∗L ),
+where β: Proj S• →X is the structure morphism. In other words, informally
+speaking, the Proj is the same, but the O(1) is twisted by L .
+17.2.3. Deﬁnition. If F is a ﬁnite type quasicoherent sheaf on X, then Proj(Sym• F)
+is called its projectivization, and is denoted PF. You can check that this construc-
+tion behaves well with respect to base change. Deﬁne Pn
+X := P(O⊕(n+1)
+X
+). (Then
+Pn
+Spec A agrees with our earlier deﬁnition of Pn
+A, cf. Exercise 4.5.N, and Pn
+X agrees
+with our earlier usage, see for example the proof of Theorem 10.3.5.) More gener-
+ally, if F is locally free of rank n+1, then PF is a projective bundle or Pn-bundle
+over X. By Exercise 17.2.G, if F is a ﬁnite rank locally free sheaf on X, there is a
+canonical isomorphism PF ∼= P(L ⊗F).
+17.2.4. Example: ruled surfaces.
+If C is a regular curve and F is locally free of
+rank 2, then PF is called a ruled surface over C. If C is further isomorphic to
+P1, PF is called a Hirzebruch surface. All vector bundles on P1 split as a direct
+sum of line bundles (see §18.5.5 for a proof), so each Hirzebruch surface is of the
+form P(O(n1) ⊕O(n2)). By Exercise 17.2.G, this depends only on n2 −n1. The
+Hirzebruch surface P(O ⊕O(n)) (n ≥0) is often denoted Fn. We will discuss the
+
+
+[[page 453]]
+November 18, 2017 draft
+453
+Hirzebruch surfaces in greater length in §20.2.9. We will see that the Fn are all
+distinct in Exercise 20.2.Q.
+17.2.H. EXERCISE.
+If S• is ﬁnitely generated in degree 1 (Hypotheses 17.2.1),
+describe a canonical closed embedding
+Proj S•
+β
+M❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+❋
+! "
+i
+% PS1
+b⑤⑤⑤⑤⑤⑤⑤⑤
+X
+and an isomorphism OProj S•(1) ∼= i∗OPS1(1) arising from the surjection Sym• S1 →
+S•.
+17.2.I. EXERCISE.
+Suppose F is a locally free sheaf of rank n + 1 on X. Exhibit
+a bijection between the set of sections s: X →PF of PF →X and the set of
+surjective homomorphisms F →L →0 of F onto invertible sheaves on X.
+17.2.5. Remark (the relative version of the projective and afﬁne cone). There is a natural
+morphism from Spec S• minus the zero-section to Proj S• (cf. Exercise 8.2.P). Just
+as Proj S•[T] contains a closed subscheme identiﬁed with Proj S• whose comple-
+ment can be identiﬁed with Spec S• (Exercise 8.2.Q), Proj S•[T] contains a closed
+subscheme identiﬁed with Proj S• whose complement can be identiﬁed with Spec S•.
+You are welcome to think this through.
+17.2.6. Remark.
+If you wish, you can describe (with proof) a universal property
+of Proj S•. (You may want to describe a universal property of Proj ﬁrst.) I recom-
+mend against it — a universal property should make your life easier, not harder.
+One possible universal property is given in [Stacks, tag 01NS].
+17.3 Projective morphisms
+In §17.1, we reinterpreted afﬁne morphisms: X →Y is an afﬁne morphism if
+there is an isomorphism X ∼= Spec B of Y-schemes for some quasicoherent sheaf of
+algebras B on Y. We will deﬁne the notion of a projective morphism similarly.
+You might think that because projectivity is such a classical notion, there should
+be some obvious deﬁnition, that is reasonably behaved. But this is not the case,
+and there are many possible variant deﬁnitions of projective (see [Stacks, tag
+01W8]). All are imperfect, including the accepted deﬁnition we give here. Al-
+though projective morphisms are preserved by base change, we will manage to
+show that they are preserved by composition only when the target is quasicom-
+pact (Exercise 17.3.B), and we will only show that the notion is local on the base
+when we add the data of a line bundle, and even then only under locally Noether-
+ian hypotheses (§17.3.4).
+
+
+[[page 454]]
+454
+The Rising Sea: Foundations of Algebraic Geometry
+17.3.1. Deﬁnition. A morphism π: X →Y is projective if there is an isomorphism
+X
+∼
+%
+π
+F❂❂❂❂❂❂❂❂
+Proj S•
+C①①①①①①①①①
+Y
+for a quasicoherent sheaf of algebras S• on Y (satisfying “ﬁnite generation in de-
+gree 1”, Hypotheses 17.2.1). We say X is a projective Y-scheme, or X is projective
+over Y. Using Exercise 6.4.D, this generalizes the notion of a projective A-scheme.
+17.3.2. Warnings. First, notice that O(1), an important part of the concept of Proj,
+is not mentioned in the deﬁnition. (I would prefer that it be part of the deﬁnition,
+but this isn’t accepted practice.) As a result, the notion of afﬁne morphism is afﬁne-
+local on the target, but the notion of projectivity of a morphism is not clearly afﬁne-
+local on the target. (In Noetherian circumstances, with the additional data of the
+invertible sheaf O(1), it is, as we will see in §17.3.4. We will also later see an
+example showing that the property of being projective is not local, §24.7.7.)
+Second, [Ha1, p. 103] gives a different deﬁnition of projective morphism; we
+follow the more general deﬁnition of Grothendieck. These deﬁnitions turn out to
+be the same in nice circumstances. (But ﬁnite morphisms are not always projective
+in the sense of [Ha1], while they are projective in our sense.)
+17.3.A. EXERCISE.
+(a) (a useful characterization of projective morphisms) Suppose π: X →Y is a mor-
+phism. Show that π is projective if and only if there exist a ﬁnite type quasicoher-
+ent sheaf S1 on Y, and a closed embedding i: X "→PS1 (over Y, i.e., commuting
+with the maps to Y). Hint: Exercise 17.2.H.
+(b) (a useful characterization of projective morphisms, with line bundle) Suppose L is
+an invertible sheaf on X, and π: X →Y is a morphism. Show that π is projective,
+with O(1) ∼= L , if and only if there exist a ﬁnite type quasicoherent sheaf S1 on
+Y, a closed embedding i: X "→PS1 (over Y, i.e., commuting with the maps to Y),
+and an isomorphism i∗OPS1(1) ∼= L .
+(c) If furthermore Y admits an ample line bundle M , show that π is projective if
+and only if there exists a closed embedding i: X "→Pn
+Y (over Y) for some n. (If you
+wish, assume Y is proper over Spec A, so you can avoid the starred section §16.6.5.)
+Hint: the harder direction is the forward implication. Use the ﬁnite type quasico-
+herent sheaf S1 from (a). Tensor S1 with a high enough power of M so that
+it is ﬁnitely globally generated (Theorem 16.6.6, or Theorem 16.6.2 in the proper
+setting), to obtain a surjection
+O⊕(n+1)
+Y
+% % S1 ⊗M ⊗N .
+Then use Exercise 17.2.G.
+17.3.3.
+Deﬁnition: Quasiprojective morphisms.
+In analogy with projective and
+quasiprojective A-schemes (§4.5.9), one may deﬁne quasiprojective morphisms. If
+Y is quasicompact, we say that π: X →Y is quasiprojective if π can be expressed
+as a quasicompact open embedding into a scheme projective over Y. This is not a
+great notion, and we will not use it. (The general deﬁnition of quasiprojective is
+slightly delicate — see [Gr-EGA, II.5.3] — but we won’t need it.)
+
+
+[[page 455]]
+November 18, 2017 draft
+455
+17.3.4. Properties of projective morphisms.
+We start to establish a number of properties of projective morphisms. First,
+the property of a morphism being projective is clearly preserved by base change,
+as the Proj construction behaves well with respect to base change (Exercise 17.2.E).
+Also, projective morphisms are proper: properness is local on the target (Theo-
+rem 10.3.4(b)), and we saw earlier that projective A-schemes are proper over A
+(Theorem 10.3.5). In particular (by deﬁnition of properness), projective morphisms
+are separated, ﬁnite type, and universally closed.
+Exercise 17.3.G (in a future optional section) implies that if π: X →Y is a
+proper morphism of locally Noetherian schemes, and L is an invertible sheaf on
+X, the question of whether π is a projective morphism with L as O(1) is local on
+Y.
+17.3.B. IMPORTANT CHALLENGING EXERCISE (THE COMPOSITION OF PROJECTIVE
+MORPHISMS IS PROJECTIVE, IF THE FINAL TARGET IS QUASICOMPACT).
+Suppose
+π: X →Y and ρ: Y →Z are projective morphisms, and Z is quasicompact. Show
+that π◦ρ is projective. Hint: the criterion for projectivity given in Exercise 17.3.A(b)
+will be useful. (i) Deal ﬁrst with the case where Z is afﬁne. Build the following
+commutative diagram, thereby ﬁnding a closed embedding X "→PF ⊕n over Z.
+In this diagram, all inclusions are closed embeddings, and all script fonts refer to
+ﬁnite type quasicoherent sheaves.
+X
+π
+0❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘! "
+% PE
+#❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏
+❏! "
+(†) % Pn−1
+Z
+×Z Y
+"
+! "
+% Pn−1
+Z
+×Z PF
+"
+! "
+Segre
+cf. Ex. 9.6.C, 9.6.D
+% P (F ⊕n)
+/
+Y
+ρ
+"
+! "
+% PF
+c♠♠♠♠♠♠♠♠♠♠♠♠♠♠♠
+Z
+Construct the closed embedding (†) as follows. Suppose M is the very ample line
+bundle on Y over Z. Then M is ample, and so by Theorem 16.6.2, for m ≫0, E ⊗
+M ⊗m is generated by a ﬁnite number of global sections. Suppose O⊕n
+Y
+% % E ⊗M ⊗m
+is the corresponding surjection. This induces a closed embedding P(E ⊗M ⊗m) "→
+Pn−1
+Y
+. But P(E ⊗M ⊗m) ∼= PE (Exercise 17.2.G), and Pn−1
+Y
+= Pn−1
+Z
+×Z Y. (ii) Un-
+wind this diagram to show that (for Z afﬁne) if L is π-very ample and M is ρ-very
+ample, then for m ≫0, L ⊗π∗M ⊗m is (ρ ◦π)-very ample. Then deal with the
+general case by covering Z with a ﬁnite number of afﬁnes.
+17.3.5. Finite morphisms are projective.
+17.3.C. IMPORTANT EXERCISE: FINITE MORPHISMS ARE PROJECTIVE (CF. EXER-
+CISE 7.3.J). Show that ﬁnite morphisms are projective as follows. Suppose Z →X
+is ﬁnite, so that Z ∼= Spec B where B is a ﬁnite type quasicoherent sheaf on X.
+Describe a sheaf of graded algebras S• where S0 ∼= OX and Sn ∼= B for n > 0.
+Describe an X-isomorphism Z ∼= Proj S•.
+
+
+[[page 456]]
+456
+The Rising Sea: Foundations of Algebraic Geometry
+In particular, closed embeddings are projective. We have the sequence of im-
+plications for morphisms
+closed embedding =⇒ﬁnite =⇒projective =⇒proper.
+We know that ﬁnite morphisms are projective (Exercise 17.3.C), and have ﬁnite
+ﬁbers (Exercise 7.3.K). We will show the converse in Theorem 18.1.8, and state the
+extension to proper morphisms immediately after.
+17.3.6.
+Caution: Consequences of projectivity not being “reasonable” in the sense of
+§7.1.1.
+Because the property of being projective is preserved by base change
+(§17.3.4), and composition to quasicompact targets (Exercise 17.3.B), the property of
+being projective is “usually” preserved by products (Exercise 9.4.F): if π: X →Y
+and π′ : X′ →Y ′ are projective, then so is π × π′ : X × X′ →Y × Y ′, so long as
+Y × Y ′ is quasicompact. Also, if you follow through the proof of the Cancellation
+Theorem 10.1.19 for properties of morphisms, you will see that if π: X →Y is a
+morphism, ρ: Y →Z is a separated morphism (so the diagonal δρ is a closed em-
+bedding and hence projective), and ρ ◦π is projective, and Y is quasicompact, then π
+is projective.
+17.3.D. EXERCISE.
+Show that a morphism (over Spec k) from a projective k-
+scheme to a quasicompact separated k-scheme is always projective. (Hint: the
+Cancellation Theorem 10.1.19 for projective morphisms; see also Caution 17.3.6.)
+17.3.7. ⋆⋆Global generation and (very) ampleness in the relative setting.
+We extend the discussion of §15.3 to the relative setting, in order to give our-
+selves the language of relatively base-point-freeness. We won’t use this discussion,
+so on a ﬁrst reading you should jump directly to §17.4. But these ideas come up
+repeatedly in the research literature.
+Suppose π: X →Y is a quasicompact quasiseparated morphism.
+If F is
+a quasicoherent sheaf on X, we say that F is relatively globally generated or
+globally generated with respect to π if the natural map of quasicoherent sheaves
+π∗π∗F →F is surjective. (Quasicompactness and quasiseparatedness are needed
+ensure that π∗F is a quasicoherent sheaf, Exercise 13.3.F.) But these hypotheses
+are not very restrictive. Global generation is most useful only in the quasicom-
+pact setting, and most people won’t be bothered by quasiseparated hypotheses.
+Unimportant aside: these hypotheses can be relaxed considerably. If π: X →Y
+is a morphism of locally ringed spaces — not necessarily schemes — with no other
+hypotheses, and F is a quasicoherent sheaf on X, then we say that F is relatively
+globally generated or globally generated with respect to π if the natural map
+π∗π∗F →F of OX-modules is surjective.)
+Thanks to our hypotheses, as the natural map π∗π∗F →F is a morphism
+of quasicoherent sheaves, the condition of being relatively globally generated is
+afﬁne-local on Y.
+Suppose now that L is a locally free sheaf on X, and π: X →Y is a morphism.
+We say that L is relatively base-point-free or base-point-free with respect to π if
+it is relatively globally generated.
+17.3.E. EXERCISE.
+Suppose L is a ﬁnite rank locally free sheaf on X, π: X →Y
+is a quasicompact separated morphism, and π∗L is ﬁnite type on Y. (We will
+later show in Grothendieck’s Coherence Theorem 18.9.1 that this latter statement
+
+
+[[page 457]]
+November 18, 2017 draft
+457
+is true if π is proper and Y is Noetherian. This is much easier if π is projective,
+see Theorem 18.8.1. We could work hard and prove it now, but it isn’t worth
+the trouble.) Describe a canonical morphism ψ: X →Pπ∗L . (Possible hint: this
+generalizes the fact that base-point-free line bundles give maps to projective space,
+so generalize that argument, see §15.3.5.)
+We say that L is relatively ample or π-ample or relatively ample with re-
+spect to π if for every afﬁne open subset Spec B of Y, L |π−1(Spec B) is ample on
+π−1(Spec B) over B, or equivalently (by §16.6.5), L |π−1(Spec B) is (absolutely) am-
+ple on π−1(Spec B). By the discussion in §16.6.5, if L is ample then π is necessarily
+quasicompact, and (by Theorem 16.6.6) separated; if π is afﬁne, then all invertible
+sheaves are ample; and if π is projective, then the corresponding O(1) is ample.
+By Exercise 16.6.J, L is π-ample if and only if L ⊗n is π-ample, and if Z "→X is a
+closed embedding, then L |Z is ample over Y.
+From Theorem 16.6.6(d), we have a natural open embedding X →Proj Y ⊕π∗L ⊗d.
+(Do you see what this map is? Also, be careful: ⊕π∗L ⊗d need not be a ﬁnitely gen-
+erated graded sheaf of algebras, so we are using the Proj construction where one
+of the usual hypotheses doesn’t hold.)
+The notions of relative global generation and relative ampleness are most use-
+ful in the proper setting, because of Theorem 16.6.2.
+17.3.8. Many statements of §15.3 carry over without change. For example, we have
+the following. Suppose π: X →Y is proper, F and G are quasicoherent sheaves
+on X, and L and M are invertible sheaves on X. If π is afﬁne, then F is rela-
+tively globally generated (from Easy Exercise 15.3.A). If F and G are relatively
+globally generated, so is F ⊗G (Easy Exercise 15.3.B). If L is π-very ample (Def-
+inition 17.2.2), then it is π-base-point-free (Easy Exercise 16.6.B). If L is π-very
+ample, and M is π-base-point-free (if for example it is π-very ample), then L ⊗M
+is π-very ample (Exercise 16.6.C). Exercise 16.6.G extends immediately to show
+that if
+X
+π
+%
+τ
+8❃❃❃❃❃❃❃❃
+Y
+ρ
+5PPPPPPPP
+S
+is a ﬁnite morphism of S-schemes, and if L is a ρ-ample invertible sheaf on Y, then
+π∗L is τ-ample.
+By the nature of the statements, some of the statements of §15.3 require quasi-
+compactness hypotheses on Y, or other patches. For example:
+17.3.9. Theorem. — Suppose π: X →Y is proper, L is an invertible sheaf on X, and Y
+is quasicompact. The following are equivalent.
+(a) For some N > 0, L ⊗N is π-very ample.
+(a’) For all n ≫0, L ⊗n is π-very ample.
+(b) For all ﬁnite type quasicoherent sheaves F, there is an n0 such that for n ≥n0,
+F ⊗L ⊗n is relatively globally generated.
+(c) The invertible sheaf L is π-ample.
+
+
+[[page 458]]
+458
+The Rising Sea: Foundations of Algebraic Geometry
+17.3.F. EXERCISE.
+Prove Theorem 17.3.9 using Theorem 16.6.2. (Unimportant
+remark: The proof given of Theorem 16.6.2 used Noetherian hypotheses, but as
+stated there, they can be removed.)
+After doing the above Exercise, it will be clear how to adjust the statement of
+Theorem 17.3.9 if you need to remove the quasicompactness assumption on Y.
+17.3.G. EXERCISE (A USEFUL EQUIVALENT DEFINITION OF VERY AMPLENESS UN-
+DER NOETHERIAN HYPOTHESES).
+Suppose π: X →Y is a proper morphism, Y
+is locally Noetherian (hence X is too, as π is ﬁnite type), and L is an invertible
+sheaf on X. Suppose that you know that in this situation π∗L is ﬁnite type. (We
+will later show this, as described in Exercise 17.3.E.) Show that L is very ample
+if and only if (i) L is relatively base-point-free, and (ii) the canonical Y-morphism
+i: X →P(π∗L ) of Exercise 17.3.E is a closed embedding. Conclude that the no-
+tion of relative very ampleness is afﬁne-local on Y (it may be checked on any afﬁne
+cover Y), if Y is locally Noetherian and π is proper.
+As a consequence, Theorem 17.3.9 implies the notion of relative ampleness is
+afﬁne-local on Y (if π is proper and Y is locally Noetherian).
+17.3.10. ⋆⋆Ample vector bundles.
+The notion of an ample vector bundle is useful
+in some parts of the literature, so we deﬁne it, although we won’t use the notion.
+A locally free sheaf E on a proper A-scheme X is ample if OPE /X(1) is an ample in-
+vertible sheaf. In particular, using Exercise 17.2.G, you can verify that an invertible
+sheaf is ample as a locally free sheaf (this deﬁnition) if and only if it is ample as an
+invertible sheaf (Deﬁnition 16.6.1), preventing a notational crisis. (The proper hy-
+potheses can be relaxed; it is included only because Deﬁnition 16.6.1 of ampleness
+is only for proper schemes.)
+17.3.11. ⋆⋆Quasiafﬁne morphisms.
+Because we have introduced quasiprojective morphisms (Deﬁnition 17.3.3),
+we brieﬂy introduce quasiafﬁne morphisms (and quasiafﬁne schemes), as some
+readers may have cause to use them. Many of these ideas could have been intro-
+duced long before, but because we will never use them, we deal with them all at
+once.
+A scheme X is quasiafﬁne if it admits a quasicompact open embedding into an
+afﬁne scheme. This implies that X is quasicompact and separated. Note that if X
+is Noetherian (the most relevant case for most people), then any open embedding
+is of course automatically quasicompact.
+17.3.H. EXERCISE.
+Show that X is quasiafﬁne if and only if the canonical map
+X →Spec Γ(X, OX) (deﬁned in Exercise 6.3.F and the paragraph following it) is a
+quasicompact open embedding. Thus a quasiafﬁne scheme comes with a canonical
+quasicompact open embedding into an afﬁne scheme. Hint: Let A = Γ(X, OX) for
+convenience. Suppose X "→Spec R is a quasicompact open embedding. We wish
+to show that X "→Spec A is a quasicompact open embedding. Factor X "→Spec R
+through X →Spec A →Spec R. Show that X →Spec A is an open embedding in an
+open neighborhood of any chosen point p ∈X, as follows. Choose r ∈R such that
+p ∈D(r) ⊂X. Notice that if Xr = {q ∈X : r(q) ̸= 0}, then Γ(Xr, OX) = Γ(X, OX)r
+by Exercise 13.3.H, using the fact that X is quasicompact and quasiseparated. Use
+this to show that the map Xr →Spec Ar is an isomorphism.
+
+
+[[page 459]]
+November 18, 2017 draft
+459
+It is not hard to show that X is quasiafﬁne if and only if OX is ample, but we
+won’t use this fact.
+A morphism π: X →Y is quasiafﬁne if the inverse image of every afﬁne open
+subset of Y is a quasiafﬁne scheme. By Exercise 17.3.H, this is equivalent to π
+being quasicompact and separated, and the natural map X →Spec π∗OX being a
+quasicompact open embedding. This implies that the notion of quasiafﬁneness is
+local on the target (may be checked on an open cover), and also afﬁne-local on
+a target (one may choose an afﬁne cover, and check that the preimages of these
+open sets are quasiafﬁne). Quasiafﬁne morphisms are preserved by base change:
+if a morphism X "→Z over Y is a quasicompact open embedding into an afﬁne
+Y-scheme, then for any W →Y, X ×Y W "→Z ×Y W is a quasicompact open
+embedding into an afﬁne W-scheme. (Interestingly, Exercise 17.3.H is not the right
+tool to use to show this base change property.)
+One may readily check that quasiafﬁne morphisms are preserved by composi-
+tion, [Stacks, tag 01SN]. Thus quasicompact locally closed embeddings are quasi-
+afﬁne. If X is afﬁne, then X →Y is quasiafﬁne if and only if it is quasicompact (as
+the preimage of any afﬁne open subset of Y is an open subset of an afﬁne scheme,
+namely X). In particular, from the Cancellation Theorem 10.1.19 for quasicompact
+morphisms, any morphism from an afﬁne scheme to a quasiseparated scheme is
+quasiafﬁne.
+17.4 Applications to curves
+We now apply what we have learned to curves.
+17.4.1. Theorem (every integral curve has a birational model that is regular and
+projective). — If C is an integral curve of ﬁnite type over a ﬁeld k, then there exists a
+regular projective k-curve C′ birational to C.
+C′
+P1
+FIGURE 17.1. Constructing a projective regular model of a curve
+C over k via a ﬁnite cover of P1
+Proof. We can assume C is afﬁne. By the Noether Normalization Lemma 11.2.4 (or
+using transcendence theory, see Exercise 11.2.A), we can ﬁnd some x ∈K(C) \ k
+with K(C)/k(x) a ﬁnite extension of ﬁelds. By identifying a standard open of P1
+k
+with Spec k[x], and taking the normalization of P1 in the function ﬁeld K(C) (Deﬁ-
+nition 9.7.I), we obtain a ﬁnite morphism C′ →P1, where C′ is a curve (ﬁniteness
+
+
+[[page 460]]
+460
+The Rising Sea: Foundations of Algebraic Geometry
+by Exercise 9.7.M, dim C′ = dim P1 by Exercise 11.1.F), and regular (it is reduced
+hence regular at the generic point, and regular at the closed points by the main
+theorem on discrete valuation rings in §12.5). Also, C′ is birational to C as they
+have isomorphic function ﬁelds (Exercise 6.5.D).
+Finally, C′ →P1
+k is ﬁnite hence projective (Exercise 17.3.C), and P1
+k →Spec k
+is projective, so as composition of projective morphisms (to a quasicompact target)
+are projective (Exercise 17.3.B), C′ →Spec k is projective.
+□
+17.4.2. Theorem. — If C is an irreducible separated regular curve, ﬁnite type over a ﬁeld
+k, then there is an open embedding C "→C′ into some projective regular curve C′ (over
+k).
+Proof. We ﬁrst prove the result in the case where C is afﬁne. Then we have a
+closed embedding C "→An, and we consider An as a standard open subset of
+Pn. Taking the scheme-theoretic closure of C in Pn, we obtain a projective integral
+curve C, containing C as an open subset. The normalization 3C of C is a ﬁnite
+morphism (ﬁniteness of integral closure, Theorem 9.7.3(b)), so 3C is Noetherian,
+and regular (as normal Noetherian dimension 1 local rings are discrete valuation
+rings, §12.5). Moreover, by the universal property of normalization, normalization
+of C doesn’t affect the normal open set C, so we have an open embedding C "→3C.
+Finally, 3C →C is ﬁnite hence projective, and C →Spec k is projective, so (by
+Exercise 17.3.B) 3C is projective.
+We next consider the case of general C. Let C1 by any nonempty afﬁne open
+subset of C. By the discussion in the previous paragraph, we have a regular pro-
+jective compactiﬁcation 3C1. The Curve-to-Projective Extension Theorem 16.5.1 (ap-
+plied successively to the ﬁnite number of points C\C1) implies that the morphism
+C1 "→3C1 extends to a birational morphism C →3C1. Because points of a regular
+curve are determined by their valuation (Exercise 12.7.B), this is an inclusion of
+sets. Because the topology on curves is stupid (coﬁnite), it expresses C as an open
+subset of 3C1. But why is it an open embedding of schemes?
+We show it is an open embedding near a point p ∈C as follows. Let C2 be an
+afﬁne open neighborhood of p in C. We repeat the construction we used on C1, to
+obtain the following diagram, with open embeddings marked.
+C1#"
+"
+. /
+1❆
+❆
+❆
+❆
+❆
+❆
+❆
+❆
+C2
+01
+a⑥⑥⑥⑥⑥⑥⑥⑥
+" #
+"
+C
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+5⑧⑧⑧⑧⑧⑧⑧⑧
+3C1
+3C2
+By the Curve-to-Projective Extension Theorem 16.5.1, the map C1 →3C2 extends
+to π12 : 3C1 →3C2, and we similarly have a morphism π21 : 3C2 →3C1, extending
+C2 →3C1. The composition π21 ◦π12 is the identity morphism (as it is the identity
+
+
+[[page 461]]
+November 18, 2017 draft
+461
+rational map, see Theorem 10.2.2). The same is true for π12 ◦π21, so π12 and π21
+are isomorphisms. The enhanced diagram
+C1#"
+"
+. /
+1❆
+❆
+❆
+❆
+❆
+❆
+❆
+❆
+C2
+01
+a⑥⑥⑥⑥⑥⑥⑥⑥
+" #
+"
+C
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+5⑧⑧⑧⑧⑧⑧⑧⑧
+3C1 (
+% 3C2
+commutes (by Theorem 10.2.2 again, implying that morphisms of reduced sepa-
+rated schemes are determined by their behavior on dense open sets). But C2 →3C1
+is an open embedding (in particular, at p), so C →3C1 is an open embedding there
+as well.
+□
+17.4.A. EXERCISE. Show that all regular proper curves over k are projective.
+17.4.3. Theorem (various categories of curves are the same). — The following
+categories are equivalent.
+(i) irreducible regular projective curves over k, and surjective k-morphisms.
+(ii) irreducible regular projective curves over k, and dominant k-morphisms.
+(iii) irreducible regular projective curves over k, and dominant rational maps over k.
+(iv) integral curves of ﬁnite type over k, and dominant rational maps over k.
+(v) the opposite category of ﬁnitely generated ﬁelds of transcendence degree 1 over
+k, and k-homomorphisms.
+All morphisms and maps in the following discussion are assumed to be de-
+ﬁned over k.
+(Aside: The interested reader can tweak the proof below to show the following
+variation of the theorem: in (i)–(iv), consider only geometrically irreducible curves,
+and in (v), consider only ﬁelds K such that K ∩ks = k in K. This variation allows
+us to exclude “weird” curves we may not want to consider. For example, if k = R,
+then we are allowing curves such as P1
+C which are not geometrically irreducible,
+as P1
+C ×R Spec C ∼= P1
+C
+# P1
+C.)
+Proof. Every surjective morphism is a dominant morphism, and every dominant
+morphism is a dominant rational map, and each integral regular projective curve is
+a quasiprojective curve, so we have shown (informally speaking) how to get from
+(i) to (ii) to (iii) to (iv). To get from (iv) to (i), suppose we have a dominant rational
+map C1 ""# C2 of integral curves. Replace C1 by a dense open set so the rational
+map is a morphism C1 →C2. This induces a map of normalizations 3C1 →3C2
+of regular irreducible curves. Let 3Ci be a regular projective compactiﬁcation of
+3Ci (for i = 1, 2), as in Theorem 17.4.2. Then the morphism 3C1 →3C2 extends to
+a morphism 3C1 →3C2 by the Curve-to-Projective Extension Theorem 16.5.1. This
+morphism is surjective (do you see why?), so we have produced a morphism in
+category (i).
+
+
+[[page 462]]
+462
+The Rising Sea: Foundations of Algebraic Geometry
+17.4.B. EXERCISE. Put the above pieces together to describe equivalences of cate-
+gories (i) through (iv).
+It remains to connect (v). This is essentially the content of Exercise 6.5.D; de-
+tails are left to the reader.
+□
+Theorem 17.4.3 has a number of implications. For example, each quasiprojec-
+tive reduced curve is birational to precisely one projective regular curve. Here is
+another interesting consequence, promised in Side Remark 3.1.3.
+17.4.4. Degree of a projective morphism from a curve to a regular curve.
+You might already have a reasonable sense that a map of compact Riemann
+surfaces has a well-behaved degree, that the number of preimages of a point of
+C′ is constant, so long as the preimages are counted with appropriate multiplicity.
+For example, if f locally looks like z (→zm = y, then near y = 0 and z = 0 (but
+not at z = 0), each point has precisely m preimages, but as y goes to 0, the m
+preimages coalesce. Enlightening Example 9.3.3 showed this phenomenon in a
+more complicated context.
+We now show the algebraic version of this fact. Suppose π: C →C′ is a sur-
+jective (or equivalently, dominant) map of regular projective curves. We will show
+that π has a well-behaved degree, in a sense that we will now make precise.
+First we show that π is ﬁnite. Theorem 18.1.8 (ﬁnite = projective + ﬁnite ﬁbers)
+implies this, but we haven’t proved it yet. So instead we show the ﬁniteness of
+π as follows. Let C′′ be the normalization of C′ in the function ﬁeld of C. Then
+we have an isomorphism K(C) ∼= K(C′′) (really, equality) which leads to birational
+maps C (
+%❴
+❴
+❴
+C′′ which extend to morphisms as both C and C′′ are regular and
+projective (by the Curve-to-Projective Extension Theorem 16.5.1). Thus this yields
+an isomorphism of C and C′′. But C′′ →C′ is a ﬁnite morphism by the ﬁniteness
+of integral closure (Theorem 9.7.3).
+17.4.5. Proposition. — Suppose that π: C →C′ is a ﬁnite morphism, where C is a (pure
+dimension 1) curve with no embedded points (the most important case: C is reduced), and
+C′ is a regular curve. Then π∗OC is locally free of ﬁnite rank.
+The “no embedded points” hypothesis is the same as requiring that every as-
+sociated point of C maps to a generic point of (some component of) C′. Notice that
+if C is reduced, then there are no restrictions on how bad the singularities of C can
+be!
+We will prove Proposition 17.4.5 in §17.4.10, after showing how useful it is.
+The regularity hypothesis on C′ is necessary: the normalization of a nodal curve
+(Figure 7.4) is an example where most points have one preimage, and one point
+(the “node”) has two. (We will later see, in Remark 24.4.8 and §24.4.12, that what
+matters in the hypotheses of Proposition 17.4.5 is that the morphism is ﬁnite and
+ﬂat.)
+17.4.6. Deﬁnition.
+If C′ is irreducible, the rank of this locally free sheaf is the
+degree of π.
+
+
+[[page 463]]
+November 18, 2017 draft
+463
+17.4.C. EXERCISE.
+Recall that the degree of a rational map from one integral
+curve to another is deﬁned as the degree of the function ﬁeld extension (Deﬁni-
+tion 11.2.2). Show that (with the notation of Proposition 17.4.5) if C and C′ are
+integral, the degree of π as a rational map is the same as the rank of π∗OC.
+17.4.7. Remark for those with complex-analytic background (algebraic degree = analytic
+degree).
+If C →C′ is a ﬁnite map of regular complex algebraic curves, Proposi-
+tion 17.4.5 establishes that algebraic degree as deﬁned above is the same as analytic
+degree (counting preimages, with multiplicity).
+17.4.D. EXERCISE. We continue the notation and hypotheses of Proposition 17.4.5.
+Suppose p is a closed point of C′. The scheme-theoretic preimage π∗(p) of p is a
+dimension 0 scheme over k.
+(a) Suppose C′ is ﬁnite type over a ﬁeld k, and n is the dimension of the k-vector
+space of global sections of the structure sheaf of π∗(p). Show that n = (deg π)(deg p).
+(The degree of a point was deﬁned in §5.3.8.)
+(b) Suppose that C is regular, and π−1(p) = {p1, . . . , pm}. Suppose t is a uni-
+formizer of the discrete valuation ring OC ′,p. Show that
+deg π =
+m
+.
+i=1
+(valpi π∗t) deg(κ(pi)/κ(p)),
+where deg(κ(pi)/κ(p)) denotes the degree of the ﬁeld extension of the residue
+ﬁelds. (Can you extend (a) to remove the hypotheses of working over a ﬁeld? If
+you are a number theorist, can you recognize (b) in terms of splitting prime ideals
+in extensions of rings of integers in number ﬁelds?)
+17.4.E. EXERCISE.
+Suppose that C is an irreducible regular projective curve over
+k, and s is a nonzero rational function on C. Show that the number of zeros of s
+(counted with appropriate multiplicity) equals the number of poles. Hint: recog-
+nize this as the degree of a morphism s: C →P1
+k. (In the complex category, this is
+an important consequence of the Residue Theorem.)
+17.4.8. Remark. In Exercise 18.4.D, we will see that the number of zeros (and poles)
+in the previous exercise is the degree of the line bundle giving the map to P1 (via
+Important Theorem 16.4.1).
+17.4.F. EXERCISE.
+Suppose s1 and s2 are two sections of a degree d line bundle
+L on an irreducible regular curve C, with no common zeros. Then s1 and s2
+determine a morphism π: C →P1
+k. Show that the degree of π is d. (Translation:
+a two-dimensional base-point-free degree d linear system on C deﬁnes a degree d
+cover of P1.)
+17.4.9. Revisiting Example 9.3.3.
+Proposition 17.4.5 and Exercise 17.4.D make
+precise what general behavior we observed in Example 9.3.3. Suppose C′ is ir-
+reducible, and that d is the rank of this allegedly locally free sheaf. Then the ﬁber
+over any point of C with residue ﬁeld K is the Spec of an algebra of dimension d
+over K. This means that the number of points in the ﬁber, counted with appropri-
+ate multiplicity, is always d.
+
+
+[[page 464]]
+464
+The Rising Sea: Foundations of Algebraic Geometry
+As a motivating example, we revisit Example 9.3.3, the map Q[y] →Q[x] given
+by x (→y2, the projection of the parabola x = y2 to the x-axis. We observed the
+following.
+(i) The ﬁber over x = 1 is Q[y]/(y2 −1), so we get 2 points.
+(ii) The ﬁber over x = 0 is Q[y]/(y2) — we get one point, with multiplicity 2,
+arising because of the nonreducedness.
+(iii) The ﬁber over x = −1 is Q[y]/(y2 + 1) ∼= Q(i) — we get one point, with
+multiplicity 2, arising because of the ﬁeld extension.
+(iv) Finally, the ﬁber over the generic point Spec Q(x) is Spec Q(y), which is
+one point, with multiplicity 2, arising again because of the ﬁeld extension
+(as Q(y)/Q(x) is a degree 2 extension).
+We thus see three sorts of behaviors ((iii) and (iv) are really the same). Note that
+even if you only work with algebraically closed ﬁelds, you will still be forced to
+deal with this third type of behavior, because residue ﬁelds at generic points are
+usually not algebraically closed (witness case (iv) above).
+17.4.10. Proof of Proposition 17.4.5. The key idea, useful in other circumstances, is
+to reduce to a fact about discrete valuation rings.
+The question is local on the target, so we may assume that C′ is afﬁne. By
+Exercise 5.4.B, we may also assume C′ is integral.
+By Important Exercise 13.7.K, if the rank of the ﬁnite type quasicoherent sheaf
+π∗OC is constant, then (as C′ is reduced) π∗OC is locally free. We will show this by
+showing the rank at any closed point p of C′ is the same as the rank at the generic
+point.
+Suppose C′ = Spec A′, where A′ is an integral domain, and p = [m]. As π is
+an afﬁne morphism, C is an afﬁne scheme as well; say C = Spec A.
+We wish to show that (i) dimA ′/m(A/m) (the rank of π∗OC at p) equals (ii)
+dimK(A ′)(A′×)−1A (the rank of π∗OC at the generic point). In other words, we
+take A (considered as an A′-module), and (i) quotient by m, and (ii) invert all
+nonzero elements of A′, and in each case compute the result’s dimension over the
+appropriate ﬁeld.
+Both (i) and (ii) factor through localizing at m, so it sufﬁces to show that Am is
+a ﬁnite rank free A′
+m-module, of rank d, say, as the answers to both (i) and (ii) will
+then be d.
+Now A′
+m is a discrete valuation ring; let t be its uniformizer. We can assume
+that t ∈A′ (as otherwise, we replace A′ by a suitable localization, at the “de-
+nominators” of t). Then Am is a ﬁnitely generated A′
+m-module, and hence by Re-
+mark 12.5.14 is a ﬁnite sum of principal modules, of the form A′
+m or A′
+m/(tn) (for
+various n). We wish to show that there are no summands of the latter type. But
+if there were, then t (interpreted as an element of Am) would be a zerodivisor of
+Am, and thus (interpreted as an element of A) a zerodivisor of A. But then by §5.5
+(C), there is an associated point of C in π−1(p), contradicting the hypotheses that
+C has no embedded points.
+□

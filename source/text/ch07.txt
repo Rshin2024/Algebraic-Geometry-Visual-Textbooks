@@ -1,0 +1,1225 @@
+# Useful classes of morphisms of schemes  (pages 201-224)
+
+[[page 201]]
+CHAPTER 7
+Useful classes of morphisms of schemes
+We now deﬁne an excessive number of types of morphisms.
+Some (often
+ﬁniteness properties) are useful because every “reasonable” morphism has such
+properties, and they will be used in proofs in obvious ways. Others correspond to
+geometric behavior, and you should have a picture of what each means.
+7.0.1. Reasonably behaved classes of morphisms.
+One of Grothendieck’s lessons is
+that things that we often think of as properties of objects are better understood as
+properties of morphisms. One way of turning properties of objects into properties
+of morphisms is as follows. If P is a property of schemes, we often (but not always)
+say that a morphism π: X →Y has P if for every afﬁne open subset U ⊂Y, π−1(U)
+has P. We will see this for P = quasicompact, quasiseparated, afﬁne, and more.
+(As you might hope, in good circumstances, P will satisfy the hypotheses of the
+Afﬁne Communication Lemma 5.3.2, so we don’t have to check every afﬁne open
+subset.) Informally, you can think of such a morphism as one where all the ﬁbers
+have P. (You can quickly deﬁne the ﬁber of a morphism as a topological space,
+but once we deﬁne ﬁbered product, we will deﬁne the scheme-theoretic ﬁber, and
+then this discussion will make sense.) But it means more than that: it means that
+“being P” is really not just ﬁber-by-ﬁber, but behaves well as the ﬁber varies. (For
+comparison, a smooth morphism of manifolds means more than that the ﬁbers are
+smooth.)
+7.1 An example of a reasonable class of morphisms: Open
+embeddings
+7.1.1. What to expect of any “reasonable” type of morphism.
+You will notice
+that essentially all classes of morphisms have three properties.
+(i) They are local on the target. In other words, (a) if π: X →Y is in the class,
+then for any open subset V of Y, the restricted morphism π−1(V) →V is
+in the class; and (b) for a morphism π: X →Y, if there is an open cover
+{Vi} of Y for which each restricted morphism π−1(Vi) →Vi is in the class,
+then π is in the class. In particular, as schemes are built out of afﬁne
+schemes, it should be possible to check on an afﬁne cover, as described in
+§7.0.1.
+(ii) They are closed under composition: if π: X →Y and ρ: Y →Z are both
+in this class, then so is ρ ◦π.
+(iii) They are closed under “base change” or “pullback” or “ﬁbered product”.
+We will discuss ﬁbered products of schemes in Chapter 9.1.
+201
+
+
+[[page 202]]
+202
+The Rising Sea: Foundations of Algebraic Geometry
+When anyone tells you a new class of morphism, you should immediately ask
+yourself (or them) whether these three properties hold. And it is essentially true
+that a class of morphism is “reasonable” if and only if it satisﬁes these three prop-
+erties. Here is a ﬁrst example.
+An open embedding (or open immersion) of schemes is deﬁned to be an open
+embedding as ringed spaces (§6.2.1). In other words, a morphism π: (X, OX) →
+(Y, OY) of schemes is an open embedding if π factors as
+(X, OX)
+ρ
+∼% (U, OY|U)! "
+τ
+% (Y, OY)
+where ρ is an isomorphism, and τ: U "→Y is an inclusion of an open set. It is
+immediate that isomorphisms are open embeddings. The symbol "→is often used
+to indicate that a morphism is an open embedding (or more generally, a locally
+closed embedding, see §8.1.2).
+If X is actually a subset of Y (and π is the inclusion, i.e., ρ is the identity),
+then we say (X, OX) is an open subscheme of (Y, OY). This is a bit confusing, and
+not too important: at the level of sets, open subschemes are subsets, while open
+embeddings are bijections onto subsets.
+“Open subschemes” are scheme-theoretic analogs of open subsets. “Closed
+subschemes” are scheme-theoretic analogs of closed subsets, but they have a sur-
+prisingly different ﬂavor, as we will see in §8.1.
+7.1.A. EXERCISE (PROPERTIES (I) AND (II)).
+Verify that the class of open embed-
+dings satisﬁes properties (i) and (ii) of §7.1.1.
+7.1.B. IMPORTANT BUT EASY EXERCISE (PROPERTY (III)).
+Verify that the class
+of open embeddings satisﬁes property (iii) of §7.1.1. More speciﬁcally: suppose
+i: U →Z is an open embedding, and ρ: Y →Z is any morphism. Show that
+U ×Z Y exists and U ×Z Y →Y is an open embedding. (Hint: I’ll even tell you
+what U ×Z Y is: (ρ−1(U), OY|ρ−1(U)).) In particular, if U "→Z and V "→Z are open
+embeddings, U ×Z V ∼= U ∩V.
+7.1.C. EASY EXERCISE.
+Suppose π: X →Y is an open embedding. Show that if
+Y is locally Noetherian, then X is too. Show that if Y is Noetherian, then X is too.
+However, show that if Y is quasicompact, X need not be. (Hint: let Y be afﬁne but
+not Noetherian, see Exercise 3.6.G(b).)
+7.1.2. Deﬁnition.
+In analogy with “local on the target” (§7.1.1), we deﬁne what
+it means for a property P of morphisms to be local on the source: to check if a
+morphism π: X →Y has P, it sufﬁces to check on any open cover {Ui} of X. We then
+deﬁne afﬁne-local on the source (and afﬁne-local on the target) in the obvious
+way: it sufﬁces to check on any afﬁne cover of the source (resp. target). The use
+of “afﬁne-local” rather than “local” is to emphasize that the criterion on afﬁne
+schemes is simple to describe. (Clearly the Afﬁne Communication Lemma 5.3.2
+will be very handy.)
+7.1.D. EXERCISE (PRACTICE WITH THE CONCEPT). Show that the notion of “open
+embedding” is not local on the source.
+
+
+[[page 203]]
+November 18, 2017 draft
+203
+7.2 Algebraic interlude: Lying Over and Nakayama
+Algebra is the offer made by the devil to the mathematician. The devil says: I will give
+you this powerful machine, it will answer any question you like. All you need to do is give
+me your soul: give up geometry and you will have this marvelous machine.
+— M. Atiyah, [At2, p. 659]; but see the Atiyah quote at the start of §0.3
+To set up our discussion in the next section on integral morphisms, we de-
+velop some algebraic preliminaries. A clever trick we use can also be used to
+show Nakayama’s Lemma, so we discuss this as well.
+Suppose φ: B →A is a ring morphism. We say a ∈A is integral over B if a
+satisﬁes some monic polynomial
+an + ?an−1 + · · · + ? = 0
+where the coefﬁcients lie in φ(B). A ring homomorphism φ: B →A is integral if ev-
+ery element of A is integral over φ(B). An integral ring morphism φ is an integral
+extension if φ is an inclusion of rings. You should think of integral homomorphisms
+and integral extensions as ring-theoretic generalizations of the notion of algebraic
+extensions of ﬁelds.
+7.2.A. EXERCISE.
+Show that if φ: B →A is a ring morphism, (b1, . . . , bn) = 1
+in B, and Bbi →Aφ(bi) is integral for all i, then φ is integral. Hint: replace B by
+φ(B) to reduce to the case where B is a subring of A. Suppose a ∈A. Show that
+there is some t and m such that bt
+iam ∈B + Ba + Ba2 + · · · + Bam−1 for some
+t and m independent of i. Use a “partition of unity” argument as in the proof of
+Theorem 4.1.2 to show that am ∈B + Ba + Ba2 + · · · + Bam−1.
+7.2.B. EXERCISE.
+(a) Show that the property of a homomorphism φ: B →A being integral is always
+preserved by localization and quotient of B, and quotient of A, but not localiza-
+tion of A. More precisely: suppose φ is integral. Show that the induced maps
+T −1B →φ(T)−1A, B/J →A/φ(J)A, and B →A/I are integral (where T is a multi-
+plicative subset of B, J is an ideal of B, and I is an ideal of A), but B →S−1A need
+not be integral (where S is a multiplicative subset of A). (Hint for the latter: show
+that k[t] →k[t] is an integral homomorphism, but k[t] →k[t](t) is not.)
+(b) Show that the property of φ being an integral extension is preserved by localiza-
+tion of B, but not localization or quotient of A. (Hint for the latter: k[t] →k[t] is an
+integral extension, but k[t] →k[t]/(t) is not.)
+(c) In fact the property of φ being an integral extension (as opposed to integral ho-
+momorphism) is not preserved by taking quotients of B either. (Let B = k[x, y]/(y2)
+and A = k[x, y, z]/(z2, xz −y). Then B injects into A, but B/(x) doesn’t inject into
+A/(x).) But it is in some cases. Suppose φ: B →A is an integral extension, and
+J ⊂B is the restriction of an ideal I ⊂A. (Side Remark: you can show that this
+holds if J is prime.) Show that the induced map B/J →A/JA is an integral ex-
+tension. (Hint: show that the composition B/J →A/JA →A/I is an injection.)
+The following lemma uses a useful but sneaky trick.
+
+
+[[page 204]]
+204
+The Rising Sea: Foundations of Algebraic Geometry
+7.2.1. Lemma. — Suppose φ: B →A is a ring homomorphism. Then a ∈A is
+integral over B if and only if it is contained in a subalgebra of A that is a ﬁnitely generated
+B-module.
+Proof. If a satisﬁes a monic polynomial equation of degree n, then the B-submodule
+of A generated by 1, a, ..., an−1 is closed under multiplication, and hence a sub-
+algebra of A.
+Assume conversely that a is contained in a subalgebra A′ of A that is a ﬁnitely
+generated B-module. Choose a ﬁnite generating set m1, ..., mn of A′ (as a B-
+module). Then ami = , bijmj, for some bij ∈B. Thus
+(7.2.1.1)
+(aIdn×n −[bij]ij)
+⎛
+⎜
+⎝
+m1
+...
+mn
+⎞
+⎟
+⎠=
+⎛
+⎜
+⎝
+0
+...
+0
+⎞
+⎟
+⎠,
+where Idn is the n × n identity matrix in A. We can’t invert the matrix (aIdn×n −
+[bij]ij), but we almost can. Recall that an n × n matrix M has an adjugate matrix
+adj(M) such that adj(M)M = det(M)Idn. (The (i, j)th entry of adj(M) is the de-
+terminant of the matrix obtained from M by deleting the ith column and jth row,
+times (−1)i+j. You have likely seen this in the form of a formula for M−1 when
+there is an inverse; see for example [DF, p. 440].) The coefﬁcients of adj(M) are
+polynomials in the coefﬁcients of M. Multiplying (7.2.1.1) by adj(aIdn×n −[bij]ij),
+we get
+det(aIdn×n −[bij]ij)
+⎛
+⎜
+⎝
+m1
+...
+mn
+⎞
+⎟
+⎠=
+⎛
+⎜
+⎝
+0
+...
+0
+⎞
+⎟
+⎠.
+So det(aI−[bij]) annihilates the generating elements mi, and hence every element
+of A′, i.e., det(aI −[bij]) = 0. But expanding the determinant yields an integral
+equation for a with coefﬁcients in B.
+□
+7.2.2. Corollary (ﬁnite implies integral). — If A is a ﬁnite B-algebra (a ﬁnitely
+generated B-module), then φ is an integral homomorphism.
+The converse is false: integral does not imply ﬁnite, as Q "→Q is an integral
+homomorphism, but Q is not a ﬁnite Q-module. (A ﬁeld extension is integral if it
+is algebraic.)
+7.2.C. EXERCISE.
+Show that if C →B and B →A are both integral homomor-
+phisms, then so is their composition.
+7.2.D. EXERCISE. Suppose φ: B →A is a ring morphism. Show that the elements
+of A integral over B form a subalgebra of A.
+7.2.3. Remark: Transcendence theory.
+These ideas lead to the main facts about
+transcendence theory we will need for a discussion of dimension of varieties, see
+Exercise/Deﬁnition 11.2.A.
+7.2.4. The Lying Over and Going-Up Theorems.
+The Lying Over Theorem is a
+useful property of integral extensions.
+
+
+[[page 205]]
+November 18, 2017 draft
+205
+7.2.5. The Lying Over Theorem. — Suppose φ: B →A is an integral extension.
+Then for any prime ideal q ⊂B, there is a prime ideal p ⊂A such that p ∩B = q.
+To be clear on how weak the hypotheses are: B need not be Noetherian, and
+A need not be ﬁnitely generated over B.
+7.2.6. Geometric translation: Spec A →Spec B is surjective. (A map of schemes is
+surjective if the underlying map of sets is surjective.)
+Although this is a theorem in algebra, the name can be interpreted geometri-
+cally: the theorem asserts that the corresponding morphism of schemes is surjec-
+tive, and that “above” every prime q “downstairs”, there is a prime p “upstairs”,
+see Figure 7.1. (For this reason, it is often said that p “lies over” q if p ∩B = q.) The
+following exercise sets up the proof.
+FIGURE 7.1. A picture of the Lying Over Theorem 7.2.5: if φ: B →
+A is an integral extension, then Spec A →Spec B is surjective
+7.2.E. ⋆EXERCISE.
+Show that the special case where A is a ﬁeld translates to: if
+B ⊂A is a subring with A integral over B, then B is a ﬁeld. Prove this. (Hint: you
+must show that all nonzero elements in B have inverses in B. Here is the start: If
+b ∈B, then 1/b ∈A, and this satisﬁes some integral equation over B.)
+⋆Proof of the Lying Over Theorem 7.2.5. We ﬁrst make a reduction: by localizing at
+q (preserving integrality by Exercise 7.2.B(b)), we can assume that (B, q) is a local
+ring. Then let p be any maximal ideal of A. Consider the following diagram.
+A
+% % A/p
+ﬁeld
+B$!
+7
+% % B/(p ∩B)
+$!
+7
+The right vertical arrow is an integral extension by Exercise 7.2.B(c). By Exer-
+cise 7.2.E, B/(p ∩B) is a ﬁeld too, so p ∩B is a maximal ideal, hence it is q.
+□
+7.2.F. IMPORTANT EXERCISE (THE Going-Up Theorem).
+(a) Suppose φ: B →A is an integral homomorphism (not necessarily an integral
+
+
+[[page 206]]
+206
+The Rising Sea: Foundations of Algebraic Geometry
+extension). Show that if q1 ⊂q2 ⊂· · · ⊂qn is a chain of prime ideals of B, and
+p1 ⊂· · · ⊂pm is a chain of prime ideals of A such that pi “lies over” qi (and
+1 ≤m < n), then the second chain can be extended to p1 ⊂· · · ⊂pn so that this
+remains true. (Hint: reduce to the case m = 1, n = 2; reduce to the case where
+q1 = (0) and p1 = (0); use the Lying Over Theorem 7.2.5.)
+(b) Draw a picture of this theorem (akin to Figure 7.1).
+There are analogous “Going-Down” results (requiring quite different hypothe-
+ses); see for example Theorem 11.2.12 and Exercise 24.5.E.
+7.2.7. Nakayama’s Lemma.
+The trick in the proof of Lemma 7.2.1 can be used to quickly prove Nakayama’s
+Lemma, which we will use repeatedly in the future. This name is used for several
+different but related results, which we discuss here. (A geometric interpretation
+will be given in Exercise 13.7.E.) We may as well prove it while the trick is fresh in
+our minds.
+7.2.8. Nakayama’s Lemma version 1. — Suppose A is a ring, I is an ideal of A, and
+M is a ﬁnitely generated A-module, such that M = IM. Then there exists an a ∈A with
+a ≡1 (mod I) with aM = 0. (Equivalently, there is some i ∈I for which multiplication
+by i induces the identity on M: im = m for all m ∈M.)
+Proof. Say M is generated by m1, ..., mn. Then as M = IM, we have mi =
+,
+j aijmj for some aij ∈I. Thus
+(7.2.8.1)
+(Idn −Z)
+⎛
+⎜
+⎝
+m1
+...
+mn
+⎞
+⎟
+⎠= 0
+where Z = (aij). Multiplying both sides of (7.2.8.1) on the left by adj(Idn −Z), we
+obtain
+det(Idn −Z)
+⎛
+⎜
+⎝
+m1
+...
+mn
+⎞
+⎟
+⎠= 0.
+But when you expand out det(Idn −Z), as Z has entries in I, you get something
+that is 1 (mod I).
+□
+Here is why you care. Suppose I is contained in all maximal ideals of A. (The
+intersection of all the maximal ideals is called the Jacobson radical, but we won’t
+use this phrase. For comparison, recall that the nilradical was the intersection of
+the prime ideals of A.) Then any a ≡1 (mod I) is invertible. (We are not using
+Nakayama yet!) Reason: otherwise (a) ̸= A, so the ideal (a) is contained in some
+maximal ideal m — but a ≡1 (mod m), contradiction. As a is invertible, we have
+the following.
+7.2.9. Nakayama’s Lemma version 2. — Suppose A is a ring, I is an ideal of A
+contained in all maximal ideals, and M is a ﬁnitely generated A-module. (The most inter-
+esting case is when A is a local ring, and I is the maximal ideal.) Suppose M = IM. Then
+M = 0.
+
+
+[[page 207]]
+November 18, 2017 draft
+207
+7.2.G. EXERCISE (NAKAYAMA’S LEMMA VERSION 3).
+Suppose A is a ring, and I
+is an ideal of A contained in all maximal ideals. Suppose M is a ﬁnitely generated
+A-module, and N ⊂M is a submodule. If N/IN →M/IM is surjective, then
+M = N.
+7.2.H. IMPORTANT EXERCISE (NAKAYAMA’S LEMMA VERSION 4: GENERATORS OF
+M/mM LIFT TO GENERATORS OF M). Suppose (A, m) is a local ring. Suppose M is
+a ﬁnitely generated A-module, and f1, . . . , fn ∈M, with (the images of) f1, . . . , fn
+generating M/mM. Then f1, . . . , fn generate M. (In particular, taking M = m, if
+we have generators of m/m2, they also generate m.)
+7.2.I. IMPORTANT EXERCISE GENERALIZING LEMMA 7.2.1. Recall that a B-module
+N is said to be faithful if the only element of B acting on N by the identity is 1 (or
+equivalently, if the only element of B acting as the 0-map on N is 0). Suppose S is
+a subring of a ring A, and r ∈A. Suppose there is a faithful S[r]-module M that is
+ﬁnitely generated as an S-module. Show that r is integral over S. (Hint: change a
+few words in the proof of version 1 of Nakayama, Lemma 7.2.8.)
+7.2.J. EXERCISE.
+Suppose A is an integral domain, and 3A is the integral closure
+of A in K(A), i.e., those elements of K(A) integral over A, which form a subalgebra
+by Exercise 7.2.D. Show that 3A is integrally closed in K(3A) = K(A).
+7.3 A gazillion ﬁniteness conditions on morphisms
+By the end of this section, you will have seen the following types of mor-
+phisms: quasicompact, quasiseparated, afﬁne, ﬁnite, integral, closed, (locally) of
+ﬁnite type, quasiﬁnite — and possibly, (locally) of ﬁnite presentation.
+7.3.1. Quasicompact and quasiseparated morphisms.
+A morphism π: X →Y of schemes is quasicompact if for every open afﬁne
+subset U of Y, π−1(U) is quasicompact. (Equivalently, the preimage of any quasi-
+compact open subset is quasicompact. This is the right deﬁnition in other parts of
+geometry.)
+We will like this notion because (i) ﬁnite sets have advantages over inﬁnite
+sets (e.g., a ﬁnite set of integers has a maximum; also, things can be proved induc-
+tively), and (ii) most reasonable schemes will be quasicompact.
+Along with quasicompactness comes the weird notion of quasiseparatedness.
+A morphism π: X →Y is quasiseparated if for every afﬁne open subset U of Y,
+π−1(U) is a quasiseparated scheme (§5.1.1).
+This will be a useful hypothesis in
+theorems, usually in conjunction with quasicompactness. (For this reason, “quasi-
+compact and quasiseparated” are often abbreviated as qcqs, as we do in the name
+of the Qcqs Lemma 7.3.5.) Various interesting kinds of morphisms (locally Noe-
+therian source, afﬁne, separated, see Exercises 7.3.B(b), 7.3.D, and 10.1.H resp.)
+are quasiseparated, and having the word “quasiseparated” will allow us to state
+theorems more succinctly.
+7.3.A. EASY EXERCISE.
+Show that the composition of two quasicompact mor-
+phisms is quasicompact. (It is also true — but not easy — that the composition of
+
+
+[[page 208]]
+208
+The Rising Sea: Foundations of Algebraic Geometry
+two quasiseparated morphisms is quasiseparated. This is not impossible to show
+directly, but will in any case follow easily once we understand it in a more sophis-
+ticated way, see Proposition 10.1.13(b).)
+7.3.B. EASY EXERCISE.
+(a) Show that any morphism from a Noetherian scheme is quasicompact.
+(b) Show that any morphism from a quasiseparated scheme is quasiseparated.
+Thus by Exercise 5.3.A, any morphism from a locally Noetherian scheme is qua-
+siseparated. Thus readers working only with locally Noetherian schemes may
+take quasiseparatedness as a standing hypothesis.
+7.3.2. Caution.
+The two parts of the Exercise 7.3.B may lead you to suspect that
+any morphism π: X →Y with quasicompact source and target is necessarily qua-
+sicompact. This is false, and you may verify that the following is a counterexam-
+ple. Let Z be the nonquasiseparated scheme constructed in Exercise 5.1.J, and let
+X = Spec k[x1, x2, . . . ] as in Exercise 5.1.J. The obvious open embedding π: X →Z
+(identifying X with one of the two pieces glued together to get Z) is not quasicom-
+pact. (But once you see the Cancellation Theorem 10.1.19, you will quickly see that
+any morphism from a quasicompact source to a quasiseparated target is necessarily
+quasicompact.)
+7.3.C. EXERCISE. (Obvious hint for both parts: the Afﬁne Communication Lemma 5.3.2.)
+(a) (quasicompactness is afﬁne-local on the target) Show that a morphism π: X →Y is
+quasicompact if there is a cover of Y by afﬁne open sets Ui such that π−1(Ui) is
+quasicompact.
+(b) (quasiseparatedness is afﬁne-local on the target) Show that a morphism π: X →Y
+is quasiseparated if there is a cover of Y by afﬁne open sets Ui such that π−1(Ui)
+is quasiseparated.
+Following Grothendieck’s philosophy of thinking that the important notions
+are properties of morphisms, not of objects (§7.0.1), we can restate the deﬁnition
+of quasicompact (resp. quasiseparated) scheme as a scheme that is quasicompact
+(resp. quasiseparated) over the ﬁnal object Spec Z in the category of schemes (Ex-
+ercise 6.3.I).
+7.3.3. Afﬁne morphisms.
+A morphism π: X →Y is afﬁne if for every afﬁne open set U of Y, π−1(U)
+(interpreted as an open subscheme of X) is an afﬁne scheme. Trivially, the compo-
+sition of two afﬁne morphisms is afﬁne.
+7.3.D. FAST EXERCISE.
+Show that afﬁne morphisms are quasicompact and qua-
+siseparated. (Hint for the second: Exercise 5.1.G.)
+7.3.4. Proposition (the property of “afﬁneness” of a morphism is afﬁne-local on
+the target). — A morphism π: X →Y is afﬁne if there is a cover of Y by afﬁne open sets
+U such that π−1(U) is afﬁne.
+This proof is the hardest part of this section. For part of the proof (which will
+start in §7.3.7), it will be handy to have a lemma.
+
+
+[[page 209]]
+November 18, 2017 draft
+209
+7.3.5. Qcqs Lemma. — If X is a quasicompact quasiseparated scheme and s ∈Γ(X, OX),
+then the natural map Γ(X, OX)s →Γ(Xs, OX) is an isomorphism.
+Here Xs means the locus on X where s doesn’t vanish. (By Exercise 4.3.G(a),
+Xs is open.) We avoid the notation D(s) to avoid any suggestion that X is afﬁne.
+(If X is afﬁne, then Xs is D(s), and we already know the theorem is true — do you
+see why?)
+7.3.E. EXERCISE (REALITY CHECK). What is the natural map Γ(X, OX)s →Γ(Xs, OX)
+of the Qcqs Lemma 7.3.5?
+(Hint: the universal property of localization, Exer-
+cise 1.3.D.)
+To repeat the earlier reassuring comment on the “quasicompact quasisepa-
+rated” hypothesis: this just means that X can be covered by a ﬁnite number of
+afﬁne open subsets, any two of which have intersection also covered by a ﬁnite
+number of afﬁne open subsets (Exercise 5.1.H). The hypothesis applies in lots of
+interesting situations, such as if X is afﬁne (Exercise 5.1.G) or Noetherian (Exer-
+cise 5.3.A). And conversely, whenever you see quasicompact quasiseparated hy-
+potheses (e.g., Exercises 13.3.E, 13.3.H), they are most likely there because of this
+lemma. To remind ourselves of this fact, we call it the Qcqs Lemma.
+7.3.6. Proof of the Qcqs Lemma 7.3.5.
+Cover X with ﬁnitely many afﬁne open sets
+Ui = Spec Ai. Let Uij = Ui ∩Uj. Then
+0 →Γ(X, OX) →
+&
+i
+Ai →
+&
+{i,j}
+Γ(Uij, OX)
+is exact. (See the discussion after (4.1.3.1) for the signs arising in the last map.)
+By the quasiseparated hypotheses, we can cover each Uij with a ﬁnite number of
+afﬁne open sets Uijk = Spec Aijk, so we have that
+0 →Γ(X, OX) →
+&
+i
+Ai →
+&
+{i,j},k
+Aijk
+is exact. Localizing at s (an exact functor, Exercise 1.6.F(a)) gives
+0 →Γ(X, OX)s →
+4&
+i
+Ai
+5
+s
+→
+⎛
+⎝&
+{i,j},k
+Aijk
+⎞
+⎠
+s
+As localization commutes with ﬁnite products (Exercise 1.3.F(a)),
+(7.3.6.1)
+0 →Γ(X, OX)s →
+&
+i
+(Ai)si →
+&
+{i,j},k
+(Aijk)sijk
+is exact, where the global function s induces functions si ∈Ai and sijk ∈Aijk.
+But similarly, the scheme Xs can be covered by afﬁne opens Spec(Ai)si, and
+Spec(Ai)si∩Spec(Aj)sj are covered by a ﬁnite number of afﬁne opens Spec(Aijk)sijk,
+so we have
+(7.3.6.2)
+0 →Γ(Xs, OX) →
+&
+i
+(Ai)si →
+&
+{i,j},k
+(Aijk)sijk .
+Notice that the maps "
+i (Ai)si →"
+{i,j},k (Aijk)sijk in (7.3.6.1) and (7.3.6.2) are
+the same, and we have described the kernel of the map in two ways, so Γ(X, OX)s →
+
+
+[[page 210]]
+210
+The Rising Sea: Foundations of Algebraic Geometry
+Γ(Xs, OX) is indeed an isomorphism. (Notice how the quasicompact and quasisep-
+arated hypotheses were used in an easy way: to obtain ﬁnite products, which
+would commute with localization.)
+□
+7.3.7. Proof of Proposition 7.3.4.
+As usual, we use the Afﬁne Communication
+Lemma 5.3.2. (We apply it to the condition “π is afﬁne over”.) We check our two
+criteria. First, suppose π: X →Y is afﬁne over Spec B, i.e., π−1(Spec B) = Spec A.
+Then for any s ∈B, π−1(Spec Bs) = Spec Aπ♯s.
+Second, suppose we are given π: X →Spec B and (s1, . . . , sn) = B with Xπ♯si
+afﬁne (Spec Ai, say). (As in the statement of the Qcqs Lemma 7.3.5, Xπ♯si is the
+subset of X where π♯si doesn’t vanish.) We wish to show that X is afﬁne too. Let
+A = Γ(X, OX). Then X →Spec B factors through the tautological map α: X →
+Spec A (arising from the (iso)morphism A →Γ(X, OX), Exercise 6.3.F).
+∪iXπ♯si = X
+α
+%
+π
+2◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+Spec A
+β
+D♥♥♥♥♥♥♥♥♥♥♥
+∪iD(si) = Spec B
+Then β−1(D(si)) = D(β♯si) ∼= Spec Aβ♯si (the preimage of a distinguished open
+set is a distinguished open set), and π−1(D(si)) = Spec Ai. Now X is quasicom-
+pact and quasiseparated by the afﬁne-locality of these notions (Exercise 7.3.C), so
+the hypotheses of the Qcqs Lemma 7.3.5 are satisﬁed. Hence we have an induced
+isomorphism of Aβ♯si = Γ(X, OX)β♯si ∼= Γ(Xβ♯si, OX) = Ai. Thus α induces
+an isomorphism Spec Ai →Spec Aβ♯si (an isomorphism of rings induces an iso-
+morphism of afﬁne schemes, Exercise 4.3.A). Thus α is an isomorphism over each
+Spec Aβ♯si, which cover Spec A, and thus α is an isomorphism. Hence X ∼= Spec A,
+so is afﬁne as desired.
+□
+The afﬁne-locality of afﬁne morphisms (Proposition 7.3.4) has some nonobvi-
+ous consequences, as shown in the next exercise.
+7.3.F. USEFUL EXERCISE. Suppose Z is a closed subset of an afﬁne scheme Spec A
+locally cut out by one equation. (In other words, Spec A can be covered by smaller
+open sets, and on each such set Z is cut out by one equation.) Show that the
+complement Y of Z is afﬁne. (This is clear if Z is globally cut out by one equation
+f, even set-theoretically; then Y = Spec Af. However, Z is not always of this form,
+see §19.11.10.)
+7.3.8. Finite and integral morphisms.
+Before deﬁning ﬁnite and integral morphisms, we give an example to keep in
+mind. If L/K is a ﬁeld extension, then Spec L →Spec K (i) is always afﬁne; (ii) is
+integral if L/K is algebraic; and (iii) is ﬁnite if L/K is ﬁnite.
+A morphism π: X →Y is ﬁnite if for every afﬁne open set Spec B of Y, π−1(Spec B)
+is the spectrum of a B-algebra that is a ﬁnitely generated B-module. By deﬁnition,
+ﬁnite morphisms are afﬁne. Warning about terminology (ﬁnite vs. ﬁnitely gener-
+ated): Recall that if we have a ring morphism B →A such that A is a ﬁnitely
+generated B-module then we say that A is a ﬁnite B-algebra. This is stronger than
+being a ﬁnitely generated B-algebra.
+
+
+[[page 211]]
+November 18, 2017 draft
+211
+7.3.G. EXERCISE (THE PROPERTY OF FINITENESS IS AFFINE-LOCAL ON THE TAR-
+GET).
+Show that a morphism π: X →Y is ﬁnite if there is a cover of Y by afﬁne
+open sets Spec A such that π−1(Spec A) is the spectrum of a ﬁnite A-algebra.
+The following four examples will give you some feeling for ﬁnite morphisms.
+In each example, you will notice two things. In each case, the maps are always
+ﬁnite-to-one (as maps of sets). We will verify this in general in Exercise 7.3.K. You
+will also notice that the morphisms are closed as maps of topological spaces, i.e.,
+the images of closed sets are closed. We will show that ﬁnite morphisms are always
+closed in Exercise 7.3.M (and give a second proof in §8.2.5). Intuitively, you should
+think of ﬁnite as being closed plus ﬁnite ﬁbers, although this isn’t quite true. We
+will make this precise in Theorem 29.6.2.
+Example 1: Branched covers. Consider the morphism Spec k[t] →Spec k[u]
+given by u (→p(t), where p(t) ∈k[t] is a degree n polynomial (see Figure 7.2).
+This is ﬁnite: k[t] is generated as a k[u]-module by 1, t, t2, ..., tn−1.
+FIGURE 7.2. The “branched cover” A1
+k →A1
+k of the “u-line” by
+the “t-line” given by u (→p(t) is ﬁnite
+Example 2: Closed embeddings (to be deﬁned soon, in §8.1.1). If I is an ideal of
+a ring A, consider the morphism Spec A/I →Spec A given by the obvious map
+A →A/I (see Figure 7.3 for an example, with A = k[t], I = (t)). This is a ﬁnite
+morphism (A/I is generated as a A-module by the element 1 ∈A/I).
+0
+FIGURE 7.3. The “closed embedding” Spec k →Spec k[t] given
+by t (→0 is ﬁnite
+Example 3: Normalization (to be deﬁned in §9.7). Consider the morphism Spec k[t] →
+Spec k[x, y]/(y2 −x2 −x3) corresponding to k[x, y]/(y2 −x2 −x3) →k[t] given by
+
+
+[[page 212]]
+212
+The Rising Sea: Foundations of Algebraic Geometry
+x (→t2 −1, y (→t3 −t (check that this is a well-deﬁned ring map!), see Figure 7.4.
+This is a ﬁnite morphism, as k[t] is generated as a (k[x, y]/(y2 −x2 −x3))-module
+by 1 and t. (The ﬁgure suggests that this is an isomorphism away from the “node”
+of the target. You can verify this, by checking that it induces an isomorphism be-
+tween D(t2 −1) in the source and D(x) in the target. We will meet this example
+again!)
+FIGURE 7.4. The “normalization” Spec k[t] →Spec k[x, y]/(y2 −
+x2 −x3) given by (x, y) (→(t2 −1, t3 −t) is ﬁnite
+7.3.H. IMPORTANT EXERCISE (EXAMPLE 4, FINITE MORPHISMS TO Spec k). Show
+that if X →Spec k is a ﬁnite morphism, then X is a ﬁnite union of points with
+the discrete topology, each point with residue ﬁeld a ﬁnite extension of k, see
+Figure 7.5. (An example is Spec(F8×F4[x, y]/(x2, y4)×F4[t]/(t9)×F2) →Spec F2.)
+Do not just quote some fancy theorem! Possible approach: By Exercise 3.2.G, any
+integral domain which is a ﬁnite k-algebra must be a ﬁeld. If X = Spec A, show
+that every prime p of A is maximal. Show that the irreducible components of
+Spec A are closed points. Show Spec A is discrete and hence ﬁnite. Show that the
+residue ﬁelds K(A/p) of A are ﬁnite extensions of k. (See Exercise 7.4.D for an
+extension to quasiﬁnite morphisms.)
+FIGURE 7.5. A picture of a ﬁnite morphism to Spec k.
+Bigger
+ﬁelds are depicted as bigger points.
+
+
+[[page 213]]
+November 18, 2017 draft
+213
+7.3.I. EASY EXERCISE (CF. EXERCISE 7.2.C). Show that the composition of two
+ﬁnite morphisms is also ﬁnite.
+7.3.J. EXERCISE (“FINITE MORPHISMS TO Spec A ARE PROJECTIVE”).
+If R is an
+A-algebra, deﬁne a graded ring S• by S0 = A, and Sn = R for n > 0. (What is the
+multiplicative structure? Hint: you know how to multiply elements of R together,
+and how to multiply elements of A with elements of R.) Describe an isomorphism
+Proj S• ∼= Spec R. Show that if R is a ﬁnite A-algebra (ﬁnitely generated as an A-
+module) then S• is a ﬁnitely generated graded ring over A, and hence that Spec R
+is a projective A-scheme (§4.5.9).
+7.3.K. IMPORTANT EXERCISE. Show that ﬁnite morphisms have ﬁnite ﬁbers. (This
+is a useful exercise, because you will have to ﬁgure out how to get at points in a
+ﬁber of a morphism: given π: X →Y, and q ∈Y, what are the points of π−1(q)?
+This will be easier to do once we discuss ﬁbers in greater detail, see Remark 9.3.4,
+but it will be enlightening to do it now.) Hint: if X = Spec A and Y = Spec B
+are both afﬁne, and q = [q], then we can throw out everything in B outside q
+by modding out by q; show that the preimage is Spec(A/π♯qA). Then you have
+reduced to the case where Y is the Spec of an integral domain B, and [q] = [(0)]
+is the generic point. We can throw out the rest of the points of B by localizing at
+(0). Show that the preimage is Spec of A localized at π♯(B \ {0}). Show that the
+condition of ﬁniteness is preserved by the constructions you have done, and thus
+reduce the problem to Exercise 7.3.H.
+There is more to ﬁniteness than ﬁnite ﬁbers, as is shown by the following two
+examples.
+7.3.9. Example. The open embedding A2
+k −{(0, 0)} →A2
+k has ﬁnite ﬁbers, but is not
+afﬁne (as A2
+k −{(0, 0)} isn’t afﬁne, §4.4.1) and hence not ﬁnite.
+7.3.L. EASY EXERCISE.
+Show that the open embedding A1
+C −{0} →A1
+C has ﬁnite
+ﬁbers and is afﬁne, but is not ﬁnite.
+7.3.10. Deﬁnition.
+A morphism π: X →Y of schemes is integral if π is afﬁne,
+and for every afﬁne open subset Spec B ⊂Y, with π−1(Spec B) = Spec A, the in-
+duced map B →A is an integral ring morphism. This is an afﬁne-local condition
+by Exercises 7.2.A and 7.2.B, and the Afﬁne Communication Lemma 5.3.2. It is
+closed under composition by Exercise 7.2.C. Integral morphisms are mostly useful
+because ﬁnite morphisms are integral by Corollary 7.2.2. Note that the converse
+implication doesn’t hold (witness Spec Q →Spec Q, as discussed after the state-
+ment of Corollary 7.2.2).
+7.3.M. EXERCISE.
+Prove that integral morphisms are closed, i.e., that the image
+of closed subsets are closed. (Hence ﬁnite morphisms are closed. A second proof
+will be given in §8.2.5.) Hint: Reduce to the afﬁne case. If π♯: B →A is a ring map,
+inducing the integral morphism π: Spec A →Spec B, then suppose I ⊂A cuts out
+a closed set of Spec A, and J = (π♯)−1(I), then note that B/J ⊂A/I, and apply the
+Lying Over Theorem 7.2.5 here.
+7.3.N. UNIMPORTANT EXERCISE.
+Suppose B →A is integral. Show that for any
+ring homomorphism B →C, the induced map C →A ⊗B C is integral. (Hint: We
+
+
+[[page 214]]
+214
+The Rising Sea: Foundations of Algebraic Geometry
+wish to show that any ,n
+i=1 ai ⊗ci ∈A ⊗B C is integral over C. Use the fact that
+each of the ﬁnitely many ai are integral over B, and then Exercise 7.2.D.) Once we
+know what “base change” is, this will imply that the property of integrality of a
+morphism is preserved by base change, Exercise 9.4.B(e).
+7.3.11. Fibers of integral morphisms.
+Unlike ﬁnite morphisms (Exercise 7.3.K), in-
+tegral morphisms don’t always have ﬁnite ﬁbers. (Can you think of an example?)
+However, once we make sense of ﬁbers as topological spaces (or even schemes)
+in §9.3.2, you can check (Exercise 11.1.D) that the ﬁbers have the property that no
+point is in the closure of any other point.
+7.3.12. Morphisms (locally) of ﬁnite type.
+A morphism π: X →Y is locally of ﬁnite type if for every afﬁne open set
+Spec B of Y, and every afﬁne open subset Spec A of π−1(Spec B), the induced
+morphism B →A expresses A as a ﬁnitely generated B-algebra. By the afﬁne-
+locality of ﬁnite-typeness of B-schemes (Proposition 5.3.3(b)), this is equivalent to:
+π−1(Spec B) can be covered by afﬁne open subsets Spec Ai so that each Ai is a
+ﬁnitely generated B-algebra.
+A morphism π is of ﬁnite type if it is locally of ﬁnite type and quasicompact.
+Translation: for every afﬁne open set Spec B of Y, π−1(Spec B) can be covered with
+a ﬁnite number of open sets Spec Ai so that the induced morphism B →Ai expresses
+Ai as a ﬁnitely generated B-algebra.
+7.3.13. Linguistic side remark. It is a common practice to name properties as follows:
+P equals locally P plus quasicompact. Two exceptions are “ringed space” (§6.3)
+and “ﬁnite presentation” (§7.3.17).
+7.3.O. EXERCISE (THE NOTIONS “LOCALLY FINITE TYPE” AND “FINITE TYPE” ARE
+AFFINE-LOCAL ON THE TARGET).
+Show that a morphism π: X →Y is locally of
+ﬁnite type if there is a cover of Y by afﬁne open sets Spec Bi such that π−1(Spec Bi)
+is locally ﬁnite type over Bi.
+Example: the “structure morphism” Pn
+A →Spec A is of ﬁnite type, as Pn
+A is
+covered by n + 1 open sets of the form Spec A[x1, . . . , xn].
+Our earlier deﬁnition of schemes of “ﬁnite type over k” (or “ﬁnite type k-
+schemes”) from §5.3.6 is now a special case of this more general notion: the phrase
+“a scheme X is of ﬁnite type over k” means that we are given a morphism X →
+Spec k (the “structure morphism”) that is of ﬁnite type.
+Here are some properties enjoyed by morphisms of ﬁnite type.
+7.3.P. EXERCISE (FINITE = INTEGRAL + FINITE TYPE).
+(a) (easier) Show that ﬁnite morphisms are of ﬁnite type.
+(b) Show that a morphism is ﬁnite if and only if it is integral and of ﬁnite type.
+7.3.Q. EXERCISES (NOT HARD, BUT IMPORTANT).
+(a) Show that every open embedding is locally of ﬁnite type, and hence that every
+quasicompact open embedding is of ﬁnite type. Show that every open embedding
+into a locally Noetherian scheme is of ﬁnite type.
+(b) Show that the composition of two morphisms locally of ﬁnite type is locally of
+
+
+[[page 215]]
+November 18, 2017 draft
+215
+ﬁnite type. (Hence as the composition of two quasicompact morphisms is quasi-
+compact, Easy Exercise 7.3.A, the composition of two morphisms of ﬁnite type is
+of ﬁnite type.)
+(c) Suppose π : X →Y is locally of ﬁnite type, and Y is locally Noetherian. Show
+that X is also locally Noetherian. If π : X →Y is a morphism of ﬁnite type, and Y is
+Noetherian, show that X is Noetherian.
+7.3.14. Deﬁnition.
+A morphism π is quasiﬁnite if it is of ﬁnite type, and for
+all q ∈Y, π−1(q) is a ﬁnite set.
+The main point of this deﬁnition is the “ﬁnite
+ﬁber” part; the “ﬁnite type” hypothesis will ensure that this notion is “preserved
+by ﬁbered product,” Exercise 9.4.C.
+Combining Exercise 7.3.K with Exercise 7.3.P(a), we see that ﬁnite morphisms
+are quasiﬁnite.
+There are quasiﬁnite morphisms which are not ﬁnite, such as
+A2
+k −{(0, 0)} →A2
+k (Example 7.3.9). However, we will soon see that quasiﬁnite
+morphisms to Spec k are ﬁnite (Exercise 7.4.D). A key example of a morphism
+with ﬁnite ﬁbers that is not quasiﬁnite is Spec C(t) →Spec C. Another is Spec Q →
+Spec Q. (For interesting behavior caused by the fact that Spec Q →Spec Q is not of
+ﬁnite type, see Warning 9.1.4.)
+7.3.15. How to picture quasiﬁnite morphisms.
+If π: X →Y is a ﬁnite morphism of
+locally Noetherian schemes, then for any quasicompact open subset U ⊂X, the
+induced morphism π|U : U →Y is quasiﬁnite. In fact every reasonable quasiﬁnite
+morphism arises in this way. (This simple-sounding statement is in fact a deep and
+important result — a form of Zariski’s Main Theorem, see Exercise 29.6.E.) Thus
+the right way to visualize quasiﬁniteness is as a ﬁnite map with some (closed locus
+of) points removed.
+7.3.16. Frobenius.
+7.3.R. EXERCISE. Suppose p is prime and r ∈Z+. Let q = pr, and k = Fq. Deﬁne
+φ: k[x1, . . . , xn] →k[x1, . . . , xn] by φ(xi) = xp
+i for each i, and let F: An
+k →An
+k be
+the map of schemes corresponding to φ.
+(a) Show that Fr is the identity on the level of sets, but is not the identity morphism.
+(b) Show that F is a bijection, but is not an isomorphism of schemes.
+(c) If K = Fp, show that the morphism F: An
+K →An
+K of K-schemes corresponding
+to xi (→xp
+i is a bijection, but no power of F is the identity on the level of sets.
+7.3.S. EXERCISE. Suppose X is a scheme over Fp. Explain how to deﬁne (without
+choice) an endomorphism F: X →X such that for each afﬁne open subset Spec A ⊂
+X, F corresponds to the map A →A given by f (→fp for all f ∈A. (The morphism
+F is called the absolute Frobenius morphism.)
+7.3.17. ⋆Morphisms (locally) of ﬁnite presentation.
+There is a variant often useful to non-Noetherian people. A ring A is a ﬁnitely
+presented B-algebra (or B →A is ﬁnitely presented) if
+A ∼= B[x1, . . . , xn]/(r1(x1, . . . , xn), . . . , rj(x1, . . . , xn))
+(“A has a ﬁnite number of generators and a ﬁnite number of relations over B”).
+If B is Noetherian, then ﬁnitely presented is the same as ﬁnite type, as the “ﬁnite
+number of relations” comes for free, so most of you will not care. A morphism
+
+
+[[page 216]]
+216
+The Rising Sea: Foundations of Algebraic Geometry
+π: X →Y is locally of ﬁnite presentation (or locally ﬁnitely presented) if for
+each afﬁne open set Spec B of Y, π−1(Spec B) = ∪i Spec Ai with B →Ai ﬁnitely
+presented. A morphism is of ﬁnite presentation (or ﬁnitely presented) if it is
+locally of ﬁnite presentation and quasicompact and quasiseparated. If Y is locally
+Noetherian, then locally of ﬁnite presentation is the same as locally of ﬁnite type,
+and ﬁnite presentation is the same as ﬁnite type. So if you are a Noetherian person,
+you don’t need to worry about this notion.
+This deﬁnition is a violation of the general principle that erasing “locally” is
+the same as adding “quasicompact and” (Remark 7.3.13). But it is well motivated:
+ﬁnite presentation means “ﬁnite in all possible ways” (the algebra corresponding
+to each afﬁne open set has a ﬁnite number of generators, and a ﬁnite number of
+relations, and a ﬁnite number of such afﬁne open sets cover, and their intersections
+are also covered by a ﬁnite number afﬁne open sets) — it is all you would hope
+for in a scheme without it actually being Noetherian.
+Exercise 9.3.H makes this
+precise, and explains how this notion often arises in practice.
+7.3.T. EXERCISE. Show that the notion of “locally of ﬁnite presentation” is afﬁne-
+local on the target.
+7.3.U. ⋆⋆HARD EXERCISE (BUT REASSURING TO KNOW). Show that if π: X →Y is
+locally of ﬁnite presentation, then for any afﬁne open subscheme Spec B of Y and
+any afﬁne open subscheme Spec A of X with π(Spec A) ⊂Spec B, A is a ﬁnitely
+presented B-algebra. In particular, the notion of “locally of ﬁnite presentation” is
+afﬁne-local on the source.
+7.3.V. EXERCISE. Show that open embeddings are locally ﬁnitely presented.
+7.3.W. EXERCISE.
+Show that the composition of two locally ﬁnitely presented
+morphisms is locally ﬁnitely presented. (Then once we show that the composi-
+tion of two quasiseparated morphisms is quasiseparated in Proposition 10.1.13(b),
+we will know that the composition of two ﬁnitely presented morphisms is ﬁnitely
+presented — recall that the composition of two quasicompact morphisms is quasi-
+compact, by Easy Exercise 7.3.A.)
+7.3.18. ⋆⋆Remark.
+A morphism π: X →Y is locally of ﬁnite presentation if and
+only if for every projective system of Y-schemes {Sλ}λ∈I with each Sλ an afﬁne
+scheme, the natural map
+lim
+−→
+λ
+HomY(Sλ, X) →HomY(lim
+←−
+λ
+Sλ, X)
+is a bijection (see [Gr-EGA, IV3.8.14.2]). This characterization of locally ﬁnitely
+presented morphisms as “limit-preserving” can be useful.
+7.4 Images of morphisms: Chevalley’s Theorem and elimination
+theory
+In this section, we will answer a question that you may have wondered about
+long before hearing the phrase “algebraic geometry”. If you have a number of
+polynomial equations in a number of variables with indeterminate coefﬁcients,
+
+
+[[page 217]]
+November 18, 2017 draft
+217
+you would reasonably ask what conditions there are on the coefﬁcients for a (com-
+mon) solution to exist. Given the algebraic nature of the problem, you might hope
+that the answer should be purely algebraic in nature — it shouldn’t be “random”,
+or involve bizarre functions like exponentials or cosines. You should expect the an-
+swer to be given by “algebraic conditions”. This is indeed the case, and it can be
+proﬁtably interpreted as a question about images of maps of varieties or schemes,
+in which guise it is answered by Chevalley’s Theorem 7.4.2 (see 7.4.5 for a more
+precise proof). Chevalley’s Theorem will give an immediate proof of the Nullstel-
+lensatz 3.2.5 (§7.4.3).
+In special cases, the image is nicer still. For example, we have seen that ﬁ-
+nite morphisms are closed (the image of closed subsets under ﬁnite morphisms
+are closed, Exercise 7.3.M). We will prove a classical result, the Fundamental The-
+orem of Elimination Theory 7.4.7, which essentially generalizes this (as explained
+in §8.2.5) to maps from projective space. We will use it repeatedly. In a different di-
+rection, in the distant future we will see that in certain good circumstances (“ﬂat”
+plus a bit more, see Exercise 24.5.G), morphisms are open (the image of open sub-
+sets is open); one example (which you can try to show directly) is An
+B →Spec B.
+7.4.1. Chevalley’s Theorem.
+If π: X →Y is a morphism of schemes, the notion of the image of π as sets is
+clear: we just take the points in Y that are the image of points in X. We know that
+the image can be open (open embeddings), and we have seen examples where it is
+closed, and more generally, locally closed. But it can be weirder still: consider the
+morphism A2
+k →A2
+k given by (x, y) (→(x, xy). The image is the plane, with the
+y-axis removed, but the origin put back in (see Figure 7.6). This isn’t so horrible.
+We make a deﬁnition to capture this phenomenon. A constructible subset of a
+Noetherian topological space is a subset which belongs to the smallest family of
+subsets such that (i) every open set is in the family, (ii) a ﬁnite intersection of family
+members is in the family, and (iii) the complement of a family member is also in
+the family. For example the image of (x, y) (→(x, xy) is constructible.
+FIGURE 7.6. The image of (x, y) (→(x, xy) = (u, v).
+7.4.A. EXERCISE: CONSTRUCTIBLE SUBSETS ARE FINITE DISJOINT UNIONS OF LO-
+CALLY CLOSED SUBSETS.
+Recall that a subset of a topological space X is locally
+
+
+[[page 218]]
+218
+The Rising Sea: Foundations of Algebraic Geometry
+closed if it is the intersection of an open subset and a closed subset. (Equivalently,
+it is an open subset of a closed subset, or a closed subset of an open subset. We
+will later have trouble extending this to open and closed and locally closed sub-
+schemes, see Exercise 8.1.M.) Show that a subset of a Noetherian topological space
+X is constructible if and only if it is the ﬁnite disjoint union of locally closed subsets.
+As a consequence, if X →Y is a continuous map of Noetherian topological spaces,
+then the preimage of a constructible set is a constructible set. (Important remark:
+the only reason for the hypothesis of the topological space in question being Noe-
+therian is because this is the only setting in which we have deﬁned constructible
+sets. An extension of the notion of constructibility to more general topological
+spaces is mentioned in Exercise 9.3.I.)
+7.4.B. EXERCISE (USED IN PROOF 7.4.3 OF THE NULLSTELLENSATZ 3.2.5). Show
+that the generic point of A1
+k does not form a constructible subset of A1
+k (where k is
+a ﬁeld).
+7.4.C. EXERCISE (USED IN EXERCISE 24.5.G).
+(a) Show that a constructible subset of a Noetherian scheme is closed if and only if
+it is “stable under specialization”. More precisely, if Z is a constructible subset of a
+Noetherian scheme X, then Z is closed if and only if for every pair of points y1 and
+y2 with y1 ∈y2, if y2 ∈Z, then y1 ∈Z. Hint for the “if” implication: show that Z
+can be written as #n
+i=1 Ui ∩Zi where Ui ⊂X is open and Zi ⊂X is closed. Show
+that Z can be written as #n
+i=1 Ui ∩Zi (with possibly different n, Ui, Zi) where
+each Zi is irreducible and meets Ui. Now use “stability under specialization” and
+the generic point of Zi to show that Zi ⊂Z for all i, so Z = ∪Zi.
+(b) Show that a constructible subset of a Noetherian scheme is open if and only if
+it is “stable under generization”. (Hint: this follows in one line from (a).)
+The image of a morphism of schemes can be stranger than a constructible set.
+Indeed if S is any subset of a scheme Y, it can be the image of a morphism: let X
+be the disjoint union of spectra of the residue ﬁelds of all the points of S, and let
+π: X →Y be the natural map. This is quite pathological, but in any reasonable
+situation, the image is essentially no worse than arose in the previous example of
+(x, y) (→(x, xy). This is made precise by Chevalley’s Theorem.
+7.4.2. Chevalley’s Theorem. — If π: X →Y is a ﬁnite type morphism of Noetherian
+schemes, the image of any constructible set is constructible. In particular, the image of π
+is constructible.
+(For the minority who might care: see §9.3.7 for an extension to locally ﬁnitely
+presented morphisms.) We discuss the proof after giving some important con-
+sequences that may seem surprising, in that they are algebraic corollaries of a
+seemingly quite geometric and topological theorem. The ﬁrst is a proof of the
+Nullstellensatz.
+7.4.3. Proof of the Nullstellensatz 3.2.5. We wish to show that if K is a ﬁeld extension
+of k that is ﬁnitely generated as a k-algebra, say by x1, ..., xn, then it is a ﬁnite
+extension of ﬁelds. It sufﬁces to show that each xi is algebraic over k. But if xi is not
+algebraic over k, then we have an inclusion of rings k[xi] →K, corresponding to
+a dominant morphism π: Spec K →A1
+k of ﬁnite type k-schemes. Of course Spec K
+
+
+[[page 219]]
+November 18, 2017 draft
+219
+is a single point, so the image of π is one point. By Chevalley’s Theorem 7.4.2 and
+Exercise 7.4.B, the image of π is not the generic point of A1
+k, so im(π) is a closed
+point of A1
+k, and thus π is not dominant.
+□
+A similar idea can be used in the following exercise.
+7.4.D. EXERCISE (QUASIFINITE MORPHISMS TO A FIELD ARE FINITE).
+Suppose
+π: X →Spec k is a quasiﬁnite morphism. Show that π is ﬁnite. (Hint: deal ﬁrst
+with the afﬁne case, X = Spec A, where A is ﬁnitely generated over k. Suppose
+A contains an element x that is not algebraic over k, i.e., we have an inclusion
+k[x] "→A. Exercise 7.3.H may help.)
+7.4.E. EXERCISE (“FOR MAPS OF VARIETIES, SURJECTIVITY CAN BE CHECKED ON
+CLOSED POINTS”).
+Assume Chevalley’s Theorem 7.4.2. Show that a morphism
+of afﬁne k-varieties π: X →Y is surjective if and only if it is surjective on closed
+points (i.e., if every closed point of Y is the image of a closed point of X). (Once we
+deﬁne varieties in general, in Deﬁnition 10.1.7, you will see that your argument
+works without change with the adjective “afﬁne” removed.)
+In order to prove Chevalley’s Theorem 7.4.2 (in Exercise 7.4.O), we introduce
+a useful idea of Grothendieck’s. For the purposes of this discussion only, we say a
+B-algebra A satisﬁes (†) if for each ﬁnitely generated A-module M, there exists a nonzero
+f ∈B such that Mf is a free Bf-module.
+7.4.4. Grothendieck’s Generic Freeness Lemma. — Suppose B is a Noetherian
+integral domain. Then every ﬁnitely generated B-algebra satisﬁes (†).
+Proof. We prove the Generic Freeness Lemma 7.4.4 in a series of exercises. We
+assume that B is a Noetherian integral domain until Lemma 7.4.4 is proved, at the
+end of Exercise 7.4.K.
+7.4.F. EXERCISE. Show that B itself satisﬁes (†).
+7.4.G. EXERCISE. Reduce the proof of Lemma 7.4.4 to the following statement: if
+A is a ﬁnitely-generated B-algebra satisfying (†), then A[T] does too. (Hint: induct
+on the number of generators of A as a B-algebra.)
+We now prove this statement. Suppose A satisﬁes (†), and let M be a ﬁnitely
+generated A[T]-module, generated by the ﬁnite set S. Let M0 = 0, and let M1 be
+the sub-A-module of M generated by S. For n > 0, inductively deﬁne
+Mn+1 = Mn + TMn,
+a sub-A-module of M. Note that M is the increasing union of the A-modules Mn.
+7.4.H. EXERCISE. Show that multiplication by T induces a surjection
+ψn : Mn/Mn−1 →Mn+1/Mn.
+7.4.I. EXERCISE.
+Show that for n ≫0, ψn is an isomorphism. Hint: use the
+ascending chain condition on M1.
+
+
+[[page 220]]
+220
+The Rising Sea: Foundations of Algebraic Geometry
+7.4.J. EXERCISE. Show that there is a nonzero f ∈B such that (Mi+1/Mi)f is free
+as a Bf-module, for all i. Hint: as i varies, Mi+1/Mi passes through only ﬁnitely
+many isomorphism classes.
+The following result concludes the proof of the Generic Freeness Lemma 7.4.4.
+7.4.K. EXERCISE (NOT REQUIRING NOETHERIAN HYPOTHESES).
+Suppose M is
+a B-module that is an increasing union of submodules Mi, with M0 = 0, and
+that every Mi+1/Mi is free. Show that M is free. Hint: ﬁrst construct compatible
+isomorphisms φn : ⊕n−1
+i=0 Mi+1/Mi →Mn by induction on n. Then show that
+the colimit φ := lim
+−→φn : ⊕∞
+i=0 Mi+1/Mi →M is an isomorphism. Side Remark:
+More generally, your argument will show that if the Mi+1/Mi are all projective
+modules (to be deﬁned in §23.2.1), then M is (non-naturally) isomorphic to their
+direct sum.
+□
+We now set up the proof of Chevalley’s Theorem 7.4.2.
+7.4.L. EXERCISE.
+Suppose π: X →Y is a ﬁnite type morphism of Noetherian
+schemes, and Y is irreducible. Show that there is a dense open subset U of Y
+such that the image of π either contains U or else does not meet U. (Hint: sup-
+pose π: Spec A →Spec B is such a morphism. Then by the Generic Freeness
+Lemma 7.4.4, there is a nonzero f ∈B such that Af is a free Bf-module. It must
+have zero rank or positive rank. In the ﬁrst case, show that the image of π does not
+meet D(f) ⊂Spec B. In the second case, show that the image of π contains D(f).)
+There are more direct ways of showing the content of the above hint. For
+example, another proof in the case of varieties will turn up in the proof of Theo-
+rem 11.4.1. We only use the Generic Freeness Lemma because we will use it again
+in the future (§24.5.9).
+7.4.M. EXERCISE.
+Show that to prove Chevalley’s Theorem, it sufﬁces to prove
+that if π: X →Y is a ﬁnite type morphism of Noetherian schemes, the image of π
+is constructible.
+7.4.N. EXERCISE.
+Reduce further to the case where Y is afﬁne, say Y = Spec B.
+Reduce further to the case where X is afﬁne.
+We now give the rest of the proof by waving our hands, and leave it to you
+to make it precise. The idea is to use Noetherian induction, and to reduce the
+problem to Exercise 7.4.L.
+We can deal with each of the components of Y separately, so we may assume
+that Y is irreducible. We can then take B to be an integral domain. By Exercise 7.4.L,
+there is a dense open subset U of Y where either the image of π includes it, or is
+disjoint from it. If U = Y, we are done. Otherwise, it sufﬁces to deal with the
+complement of U. Renaming this complement Y, we return to the start of the
+paragraph.
+7.4.O. EXERCISE.
+Complete the proof of Chevalley’s Theorem 7.4.2, by making
+the above argument precise.
+
+
+[[page 221]]
+November 18, 2017 draft
+221
+7.4.5. ⋆Elimination of quantiﬁers.
+A basic sort of question that arises in any
+number of contexts is when a system of equations has a solution. Suppose for
+example you have some polynomials in variables x1, ..., xn over an algebraically
+closed ﬁeld k, some of which you set to be zero, and some of which you set to
+be nonzero. (This question is of fundamental interest even before you know any
+scheme theory!) Then there is an algebraic condition on the coefﬁcients which will
+tell you if there is a solution. Deﬁne the Zariski topology on k
+n in the obvious way:
+closed subsets are cut out by equations. (A mild generalization of this appears in
+Exercise 11.2.I.)
+7.4.P. EXERCISE (ELIMINATION OF QUANTIFIERS, OVER AN ALGEBRAICALLY CLOSED
+FIELD). Fix an algebraically closed ﬁeld k. Suppose
+f1, . . . , fp, g1, . . . , gq ∈k[W1, . . . , Wm, X1, . . . Xn]
+are given. Show that there is a (Zariski-)constructible subset Y of k
+m such that
+(7.4.5.1)
+f1(w1, . . . , wm, X1, . . . , Xn) = · · · = fp(w1, . . . , wm, X1, . . . , Xn) = 0
+and
+(7.4.5.2) g1(w1, . . . , wm, X1, . . . , Xn) ̸= 0
+· · ·
+gq(w1, . . . , wm, X1, . . . , Xn) ̸= 0
+has a solution (X1, . . . , Xn) = (x1, . . . , xn) ∈k
+n if and only if (w1, . . . , wm) ∈Y.
+Hints: if Z is a ﬁnite type scheme over k, and the closed points are denoted Zcl (“cl”
+is for either “closed” or “classical”), then under the inclusion of topological spaces
+Zcl "→Z, the Zariski topology on Z induces the Zariski topology on Zcl. Note that
+we can identify (Ap
+k)cl with k
+p by the Nullstellensatz (Exercise 5.3.F). If X is the
+locally closed subset of Am+n cut out by the equalities and inequalities (7.4.5.1)
+and (7.4.5.2), we have the diagram
+Xcl
+πcl
+"
+! "
+% X
+π
+"
+! " loc. cl. % Am+n
+!✇✇✇✇✇✇✇✇✇
+k
+m! "
+% Am
+where Y = im πcl. By Chevalley’s Theorem 7.4.2, im π is constructible, and hence
+so is (im π) ∩k
+m. It remains to show that (im π) ∩k
+m = Y (= im πcl). You might
+use the Nullstellensatz.
+This is called “elimination of quantiﬁers” because it gets rid of the quantiﬁer
+“there exists a solution”. The analogous statement for real numbers, where inequal-
+ities are also allowed, is a special case of Tarski’s celebrated theorem of elimination
+of quantiﬁers for real closed ﬁelds (see, for example, [Ta]).
+7.4.6. The Fundamental Theorem of Elimination Theory.
+In the case of projective space (and later, projective morphisms), one can do
+better than Chevalley (at least in describing images of closed subsets).
+7.4.7. Theorem (Fundamental Theorem of Elimination Theory). — The morphism
+π: Pn
+A →Spec A is closed (sends closed sets to closed sets).
+Note that no Noetherian hypotheses are needed.
+
+
+[[page 222]]
+222
+The Rising Sea: Foundations of Algebraic Geometry
+A great deal of classical algebra and geometry is contained in this theorem as
+special cases. Here are some examples.
+First, let A = k[a, b, c, . . . , i], and consider the closed subset of P2
+A (taken with
+coordinates x, y, z) corresponding to ax + by + cz = 0, dx + ey + fz = 0, gx + hy +
+iz = 0. Then we are looking for the locus in Spec A where these equations have a
+nontrivial solution. This indeed corresponds to a Zariski-closed set — where
+det
+⎛
+⎝
+a
+b
+c
+d
+e
+f
+g
+h
+i
+⎞
+⎠= 0.
+Thus the idea of the determinant is embedded in elimination theory.
+As a second example, let A = k[a0, a1, . . . , am, b0, b1, . . . , bn]. Now consider
+the closed subset of P1
+A (taken with coordinates x and y) corresponding to a0xm +
+a1xm−1y + · · · + amym = 0 and b0xn + b1xn−1y + · · · + bnyn = 0. Then there is a
+polynomial in the coefﬁcients a0, ..., bn (an element of A) which vanishes if and
+only if these two polynomials have a common nonzero root — this polynomial is
+called the resultant.
+More generally, given a number of homogeneous equations in n + 1 variables
+with indeterminate coefﬁcients, Theorem 7.4.7 implies that one can write down
+equations in the coefﬁcients that precisely determine when the equations have a
+nontrivial solution.
+7.4.8. Proof of the Fundamental Theorem of Elimination Theory 7.4.7. Suppose Z "→Pn
+A
+is a closed subset. We wish to show that π(Z) is closed.
+By the deﬁnition of the Zariski topology on Proj A[x0, . . . , xn] (§4.5.7), Z is cut
+out (set-theoretically) by some homogeneous elements f1, f2, · · · ∈A[x0, . . . , xn].
+We wish to show that the points p ∈Spec A that are in π(Z) form a closed subset.
+Equivalently, we want to show that those p for which f1, f2, . . . have a common
+zero in Proj κ(p)[x0, . . . , xn] form a closed subset of Spec A.
+To motivate our argument, we consider a related question. Suppose that S• :=
+k[x0, . . . , xn], and that g1, g2, · · · ∈k[x0, . . . , xn] are homogeneous polynomials.
+How can we tell if g1, g2, . . . have a common zero in Proj S• = Pn
+k?
+They would have a common zero if and only if in
+An+1
+k
+= Spec S•,
+they cut out (set-theoretically) more than the origin, i.e., if set-theoretically
+V(g1, g2, . . . ) ̸⊂V(x0, . . . , xn).
+By the inclusion-reversing bijection between closed subsets and radical ideals (The-
+orem 3.7.1), this is true if and only if
+&
+(g1, g2, . . . ) ̸⊃
+&
+(x0, . . . , xn).
+But (x0, . . . , xn) is radical, so this is true if and only if
+&
+(g1, g2, . . . ) ̸⊃(x0, . . . , xn).
+This is true if and only if not all of the generators x0, ..., xn of the ideal (x0, . . . , xn)
+are in
+&
+(g1, g2, . . . ), which is true if only if there is some i such that no power of
+xi is in (g1, g2, . . . ). This is true if and only if
+(x0, . . . , xn)N ̸⊂(g1, g2, . . . )
+for all N.
+
+
+[[page 223]]
+November 18, 2017 draft
+223
+(Do you see why this implication goes both ways?) This is equivalent to
+SN ̸⊂(g1, g2, . . . )
+for all N,
+which may be rewritten as
+(7.4.8.1)
+SN ̸⊂g1SN−deg g1 ⊕g2SN−deg g2 ⊕· · ·
+for all N. In other words, this is equivalent to the statement that the k-linear map
+SN−deg g1 ⊕SN−deg g2 ⊕· · · →SN
+is not surjective. This map is given by a matrix with dim SN rows. (It may have an
+inﬁnite number of columns, but this will not bother us.) To check that this linear
+map is not surjective, we need only check that all the “maximal” (dim SN×dim SN)
+determinants are zero. (Of course, we need to check this for all N.) Thus the
+condition that g1, g2, . . . have no common zeros in Pn
+k is the same as checking
+some (admittedly inﬁnite) number of equations. In other words, it is a Zariski-
+closed condition on the coefﬁcients of the polynomials g1, g2, . . . .
+7.4.Q. EXERCISE. Complete the proof of the Fundamental Theorem of Elimination
+Theory 7.4.7. (Hint: follow precisely the same argument, with k replaced by A, and
+the gi replaced by the fi. How and why does this prove the theorem?)
+□
+Notice that projectivity was crucial to the proof: we used graded rings in an
+essential way. Notice also that the proof is essentially just linear algebra.
+
+
+[[page 224]]

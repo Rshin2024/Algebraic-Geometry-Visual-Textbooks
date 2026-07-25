@@ -1,0 +1,1145 @@
+# Proof of Serre duality  (pages 749-768)
+
+[[page 749]]
+CHAPTER 30
+⋆Proof of Serre duality
+R´eﬂ´echissant un peu `a ton th´eor`eme de dualit´e, je m’aper¸cois que sa formulation
+g´en´erale est `a peu pr`es ´evidente, et d’ailleurs je viens de v´eriﬁer qu’elle se trouve implicite-
+ment (dans le cas de l’espace projectif) dans ton th´eor`eme donnant les T q(M) par des Ext.
+(J’ai bien l’impression, salaud, que tes §3 et 4 du Chap. 3 peuvent se faire aussi sans aucun
+calcul).
+Thinking a bit about your duality theorem, I notice that its general form is almost
+obvious, and in fact I just checked that (for a projective space) it is implicitly contained in
+your theorem giving the T q(M) in terms of Exts. (I have the impression, you bastard, that
+§3 and 4 in your Chap. 3 could be done without any computation).
+— A. Grothendieck, letter to J.-P. Serre, December 15, 1955 [GrS, p. 19]
+30.1 Introduction
+We ﬁrst met Serre duality in §18.4 (Theorem 18.5.1), and we have repeatedly
+seen how useful it is. We will prove Theorem 18.5.1 (Corollary 30.3.10, combined
+with Exercise 30.4.I, see Remark 30.4.9), as well as stronger versions, and we will
+be left with a desire to prove even more. We give three statements (Serre duality
+for vector bundles; Serre duality for Hom; and Serre duality for Ext), in two versions
+(functorial and trace). (These names are idiosyncratic and nonstandard.) We give
+several variants for a number of reasons. First, the easier statements will be easier
+to prove, and the hardest statements we won’t be able to prove here. Second, they
+may help give you experience in knowing how to know what to hope for, and
+what to try to prove.
+Throughout this chapter, X will be a projective k-scheme of pure dimension
+n. We will want a coherent sheaf ω (or with more precision, ωX , or even better,
+ωX/k) on X, the dualizing sheaf, which will play a role in the statements of duality.
+For the best statements, we will want a trace morphism
+(30.1.0.1)
+t: Hn(X, ωX) →k.
+30.1.1. Desideratum: the determinant of the cotangent bundle is dualizing for
+smooth varieties.
+If X is smooth, we will want ωX = KX in this case (recall
+KX = det ΩX) — the miracle that the canonical bundle is Serre-dualizing (§18.5.2).
+In particular, ωX is an invertible sheaf. This will be disturbingly harder to prove
+749
+
+
+[[page 750]]
+750
+The Rising Sea: Foundations of Algebraic Geometry
+than the basic duality statements we show; we will only get to it later (Exer-
+cise 30.4.I). But we will prove more, for example that ωX is an invertible sheaf
+if X is a regular embedding in a smooth variety (Exercise 30.4.H).
+30.1.2. Desideratum: Serre duality for vector bundles. The ﬁrst version of dual-
+ity, which (along with Desideratum 30.1.1) gives Theorem 18.5.1, is the following:
+if F is locally free of ﬁnite rank, then we have a functorial isomorphism
+(30.1.2.1)
+Hi(X, F) ∼= Hn−i(X, F ∨⊗ωX)∨.
+More precisely, we want to construct a particular isomorphism (30.1.2.1), or equiv-
+alently, a particular perfect pairing Hi(X, F) × Hn−i(X, F ∨⊗ωX) →k. This iso-
+morphism will be functorial in F, i.e., it gives a natural isomorphism of covariant
+functors
+(30.1.2.2)
+Hi(X, ·)
+∼
+% Hn−i(X, ·∨⊗ωX)∨.
+We call this functorial Serre duality for vector bundles.
+Better still, there should be a cup product in cohomology, which can be used
+to construct a map Hi(X, F) × Hn−i(X, F ∨⊗ωX) →Hn(X, ωX). This should
+be functorial in F (in the sense that we get a natural transformation of func-
+tors Hi(X, ·) →Hn−i(X, ·∨⊗ωX)∨⊗Hn(X, ωX)). Combined with the trace map
+(30.1.0.1), we get a map Hi(X, F) × Hn−i(X, F ∨⊗ωX) →k, which should yield
+(30.1.2.2). We call this the trace version of Serre duality for vector bundles. (This
+was hinted at after the statement of Theorem 18.5.1.)
+In fact, the trace version of Serre duality for vector bundles (and hence the
+functorial version) is true when X is Cohen-Macaulay, and in particular when X is
+smooth. We will prove the functorial version (see Corollary 30.3.10). We will give
+an indication of how the trace version can be proved in Remark 30.3.15.
+30.1.3. Desideratum: duality for more general X and F.
+A weaker sort of
+duality will hold with weaker hypotheses. We will show that (without Cohen-
+Macaulay hypotheses) for any coherent sheaf F on a pure n-dimensional projec-
+tive k-scheme X, there is a functorial isomorphism
+(30.1.3.1)
+Hom(F, ωX)
+∼
+% Hn(X, F)∨.
+We call this functorial Serre duality for Hom.
+In parallel with Serre duality for vector bundles, we have a natural candidate
+for the perfect pairing:
+(30.1.3.2)
+Hom(F, ωX) × Hn(X, F)
+% Hn(X, ωX)
+t
+% k,
+where the trace map t is some linear functional on Hn(X, ωX). If this composition
+is a perfect pairing, we say that X (with the additional data of (ωX, t)) satisﬁes the
+trace version of Serre duality for Hom. Unlike the trace version of Serre duality
+for vector bundles, we already know what the “cup product” map Hom(F, ωX)×
+Hn(X, F) →Hn(X, ωX) is: an element [σ: F →ωX] of Hom(F, ωX) induces
+— by covariance of Hn(X, ·), see §18.1 — a map Hn(X, F) →Hn(X, ωX). The
+resulting pairing is clearly functorial in F, so the trace version of Serre duality
+for Hom implies the functorial version. Unlike the case of Serre duality for vector
+bundles, the functorial version of Serre duality for Hom also implies the trace
+version:
+
+
+[[page 751]]
+November 18, 2017 draft
+751
+30.1.A. EXERCISE.
+Show that the functorial version of Serre duality for Hom im-
+plies the trace version. In other words, the trace map is already implicit in the
+functorial isomorphism Hom(F, ωX) →Hn(X, F)∨. Hint: consider the commut-
+ing diagram (coming from functoriality)
+Hom(F, ωX)
+% Hn(X, F)∨
+Hom(ωX, ωX)
+%
+7
+Hn(X, ωX)∨.
+7
+30.1.4. Deﬁnition.
+Suppose X is a projective k-scheme of pure dimension n. A
+coherent sheaf ω = ωX = ωX/k along with a map t: Hn(X, ωX) →k is called
+dualizing if the natural map (cf. (30.1.3.1))
+(30.1.4.1)
+Hom(F, ωX) × Hn(X, F)
+% Hn(X, ωX)
+t
+% k
+is a perfect pairing for all coherent sheaves F on X. We call ωX the dualizing sheaf
+and t the trace map. (The earlier discussion of ωX and t was aspirational. This
+now is a deﬁnition.) If X has such (ωX, t), we say that X satisﬁes Serre duality (for
+Hom). The following proposition justiﬁes the use of the word “the” (as opposed
+to “a”) in the phrase “the dualizing sheaf”.
+30.1.5. Proposition. — If a dualizing sheaf and trace (ωX, t) exists for X, this data is
+unique up to unique isomorphism.
+Proof. Suppose we have two such (ωX, t) and (ω′
+X, t′). From the two morphisms
+(30.1.5.1)
+Hom(F, ωX) × Hn(X, F)
+% Hn(X, ωX)
+t
+% k
+Hom(F, ω′
+X) × Hn(X, F)
+% Hn(X, ω′
+X)
+t ′
+% k,
+we get a natural bijection Hom(F, ωX) ∼= Hom(F, ω′
+X), which is functorial in
+F. By the typical universal property argument (Exercise 1.3.Z), this induces a
+(unique) isomorphism ωX ∼= ω′
+X. From (30.1.5.1), under this isomorphism, the
+two trace maps t and t′ must be the same too.
+□
+We will prove the functorial and trace versions of Serre duality for Hom in
+Corollary 30.3.12. The special case of projective space will be a key ingredient; we
+prove this case now.
+30.1.6. Serre duality (for Hom) for projective space.
+Deﬁne ωPn
+k (or just ω for con-
+venience) as OPn
+k (−n −1). Let t be any isomorphism Hn(Pn
+k, ωPn
+k ) →k (The-
+orem 18.1.3). As the notation suggests, (ωPn
+k , t) will be dualizing for projective
+space Pn
+k.
+30.1.B. EXERCISE.
+Suppose F = OPn
+k (m). Show that the natural map (30.1.4.1)
+is a perfect perfect pairing. (Hint: do this by hand. See the discussion after Theo-
+rem 18.1.3.) Hence show that if F is a direct sum of line bundles on Pn
+k, the natural
+map (30.1.4.1) is a perfect pairing.
+
+
+[[page 752]]
+752
+The Rising Sea: Foundations of Algebraic Geometry
+30.1.7. Proposition. — The functorial version (and hence the trace version by Exer-
+cise 30.1.A) of Serre duality for Hom holds for Pn
+k.
+Proof. We wish to show that the (functorial) natural map
+Hom(F, ωPn
+k )
+∼
+% Hn(Pn
+k, F)∨,
+coming from the cup pairing and the choice of isomorphism t, is an isomorphism
+(cf. (30.1.3.1)). Fix a coherent sheaf F on Pn
+k. By Theorem 15.3.1, we can present
+F as
+(30.1.7.1)
+0
+% G
+% E
+% F
+% 0
+where E is a ﬁnite direct sum of line bundles, and G is coherent. Applying the
+left-exact functor Hom(·, ωPn
+k ) to (30.1.7.1), we have the exact sequence
+(30.1.7.2)
+0
+% Hom(F, ωPn
+k )
+% Hom(E , ωPn
+k )
+% Hom(G , ωPn
+k ).
+Taking the long exact sequence in cohomology for (30.1.7.1) and dualizing, we
+have the exact sequence
+(30.1.7.3)
+0
+% Hn(Pn
+k, F)∨
+% Hn(Pn
+k, E )∨
+% Hn(Pn
+k, G )∨
+The (functorial) pairing (30.1.3.2) gives a map from (30.1.7.2) to (30.1.7.3):
+(30.1.7.4)
+0
+% 0
+% Hn(Pn
+k, F)∨
+% Hn(Pn
+k, E )∨
+% Hn(Pn
+k, G )∨
+0
+α
+7
+% 0
+β
+7
+% Hom(F, ωPn
+k )
+γ
+7
+% Hom(E , ωPn
+k )
+δ
+7
+% Hom(G , ωPn
+k )
+ϵ
+7
+Maps α and β are obviously isomorphisms, and Exercise 30.1.B shows that δ is an
+isomorphism. Thus by the subtle version of the Five Lemma (Exercise 1.7.D, as β
+and δ are injective and α is surjective), γ is injective. This shows that the natural
+map Hom(F ′, ωPn
+k ) →Hn(Pn
+k, F ′)∨is injective for all coherent sheaves F ′, and
+in particular for F ′ = G . Thus ϵ is injective. Then by the dual of the subtle version
+of the Five Lemma (as β and δ are surjective, and ϵ is injective), γ is surjective.
+□
+30.1.8.
+Mathematical puzzle.
+Here is a puzzle to force you to confront a po-
+tentially confusing point. We will see that Desideratum 30.1.1 holds for P1, so
+ωP1 ∼= ΩP1. What then is the trace map t: H1(P1, ΩP1) →k? The ˇCech complex
+for H1(P1, ΩP1) (with the usual cover of P1) is given by
+(30.1.8.1)
+0
+% ΩP1(U0) × ΩP1(U1)
+α
+% ΩP1(U0 ∩U1)
+% 0.
+If U0 = Spec k[x], and U0 ∩U1 = Spec k[x, 1/x], then the differentials on U0 ∩U1
+are those of the form f(x) dx where f(x) is a Laurent polynomial (for example:
+(x−3 + x−1 + 3 + 17x4) dx). To compute H1(P1, ΩP1), we need to ﬁnd which such
+differentials on U0 ∩U1 are in the image of α in (30.1.8.1). Clearly any term of the
+form xi dx (for i ≥0) extends to a differential on U0, and thus is in the image of
+α. A short calculation shows that any term of the form xi dx (i < −1) extends to a
+differential on U1. Thus the cokernel of α can be described as the one-dimensional
+k-vector space generated by x−1 dx. We have an obvious isomorphism to k: take
+
+
+[[page 753]]
+November 18, 2017 draft
+753
+the coefﬁcient of x−1 dx, which can be interpreted as “take the residue at 0”. But
+there is another choice, which is equally good: take the residue at ∞— certainly
+there is no reason to privilege 0 over ∞(or U0 over U1)! But these two residues
+are not the same — they add to 0 (as you can quickly calculate — you may also
+believe it because of the Residue Theorem in the theory of Riemann surfaces). So:
+which one is the trace?
+30.1.9. Desideratum: a stronger version of duality, involving Ext.
+Ta formule:
+Hn−p(X, F)′ = Extp
+O(X, F, Ωn)
+m’excite beaucoup, car je suis bien convaincu que c’est la bonne fa¸con d’´enoncer le th´eor`eme
+de dualit´e `a la fois dans le cas analytique et dans le cas alg´ebrique (le plus important —
+pour moi!).
+I ﬁnd your formula
+Hn−p(X, F)′ = Extp
+O(X, F, Ωn)
+very exciting, as I am quite convinced that it is the right way to state the duality theorem
+in both the analytic case and the algebraic case (the more important one — for me!).
+— J.-P. Serre, letter to A. Grothendieck, December 22, 1955 [GrS, p. 21]
+The vector bundle and Hom versions of Serre duality have a common exten-
+sion. If we have an isomorphism of functors
+(30.1.9.1)
+Exti(·, ωX)
+∼
+% Hn−i(X, ·)∨,
+we say that X satisﬁes functorial Serre duality for Ext. (The case i = 0 is functorial
+Serre duality for Hom, or by Exercise 30.1.A, the trace version.) Here Exti is the
+derived functor of Hom; see the start of §30.2 below.
+In Exercise 30.2.I, we will ﬁnd that the functorial version of Serre duality for
+Ext (resp. the trace version) implies the functorial version of Serre duality or vector
+bundles (resp. the trace version). Thus to prove Theorem 18.5.1, it sufﬁces to prove
+functorial Serre duality for Ext, and Desideratum 30.1.1 (see Remark 30.4.9). We
+will prove the for functorial version of Serre duality for Ext when X is Cohen-
+Macaulay in Corollary 30.3.14.
+30.1.10. Functorial Serre duality for Ext holds for projective space.
+We now prove that functorial Serre duality for Ext holds for projective space.
+We will use the machinery of universal δ-functors (§23.2.6), so you may wish to
+either quickly skim that section, or else ignore this discussion.
+30.1.C. EXERCISE.
+Show that (Exti
+Pn
+k (·, ωPn
+k )) is a (contravariant) universal δ-
+functor. Hint: Ext is not a derived functor in its ﬁrst argument, so you can’t use
+the “projective” version of Corollary 23.2.10. Instead, use Theorem 23.2.8, and the
+existence of a surjection O(m)⊕N →F for each F, for some m < 0.
+30.1.D. EXERCISE.
+Show that (Hn−i(Pn
+k, ·)∨) is a universal δ-functor. (What are
+the δ-maps?) Hint: try the same idea as in the previous exercise.
+
+
+[[page 754]]
+754
+The Rising Sea: Foundations of Algebraic Geometry
+Proposition 30.1.7 gives an isomorphism of functors Ext0
+Pn
+k (·, ωPn
+k ) ∼= Hn(Pn
+k, ·)∨,
+so by the Deﬁnition 23.2.7 of universal δ-functor, we have an isomorphism of δ-
+functors (Exti
+Pn
+k (·, ωPn
+k )) ∼= (Hn−i(Pn
+k, ·)∨), thereby proving functorial Serre dual-
+ity for Ext for Pn
+k.
+30.1.11. Trace version of Serre duality for Ext.
+As with the previous versions, the
+functoriality of functorial Serre duality for Ext should come from somewhere. We
+should expect a natural cup product Exti(F, ωX) × Hn−i(X, F) →Hn(X, ωX),
+which coupled with the trace map (30.1.0.1) should yield the isomorphism (30.1.9.1).
+We call this the trace version of Serre duality for Ext. We will not be able to prove
+the trace version, as we will not deﬁne this cup product. But we will give some
+indication of how it works in §30.2.3.
+30.1.12. Necessity of Cohen-Macaulay hypotheses.
+We remark that the Cohen-
+Macaulay hypotheses are necessary everywhere they are stated. The following
+example applies in all cases. Let X be the union of two 2-planes in P4
+k, meeting at
+a point p. If there were a coherent dualizing sheaf ωX on X, then for d ≫0, we
+would have h1(X, OX(−d)) = h1(X, ωX(d)) by Serre duality, which must be 0 by
+Serre vanishing (Theorem 18.1.4(ii)). We show that this is not the case.
+30.1.E. EXERCISE.
+Let H be a hyperplane in P4 not passing through p; say H is
+hyperplane x0 = 0. Let Z be the intersection of dH (the divisor xd
+0 = 0) with X.
+Show (cheaply) that for d ≥0, h0(Z, OZ) > 1. Show that h1(X, OX) = 0 (perhaps
+using an easy ˇCech cover, or perhaps by comparing the cohomology of X to that
+of its normalization, as we did in with curves in (29.3.4.1)). Use the exact sequence
+0 →OX(−Z) →OX →OZ →0
+to show that h1(X, OX(−d)) > 0.
+30.2 Ext groups and Ext sheaves for O-modules
+Recall that for any ringed space X, the category ModOX has enough injectives
+(Theorem 23.4.1). Thus for any OX-module F on X, we may deﬁne
+Exti
+X(F, ·): ModOX →ModΓ(X,OX)
+as the ith right derived functor of HomX(F, ·), and we have a corresponding long
+exact sequence for Exti
+X(F, ·). We similarly deﬁne a sheaf version of this
+Ext i
+X(F, ·): ModOX →ModOX
+as the ith right derived functor of HomX(F, ·). In both cases, the subscript X is
+often omitted when it is clear from the context, although this can be dangerous
+when more than one space is relevant to the discussion. (We saw Ext functors for
+A-modules in §23.2.4.)
+Warning: it is not clear (and in fact not true, see §23.4.7) that ModOX has
+enough projectives, so we cannot deﬁne Exti as a derived functor in its left ar-
+gument. Nonetheless, we will see that it behaves as though it is a derived functor
+— it is “computable by acyclics”, and has a long exact sequence (Remark 30.2.1).
+
+
+[[page 755]]
+November 18, 2017 draft
+755
+Another warning: with this deﬁnition, it is not clear that if F and G are quasi-
+coherent sheaves on a scheme, then the Ext i(F, G ) are quasicoherent, and indeed
+the aside in Exercise 13.7.A(a) points out this need not be true even for i = 0. But
+Exercise 30.2.F will reassure you.
+Exercise 23.5.A (an injective OX-module, when restricted to an open subset
+U ⊂X, is injective on U) has a number of useful consequences.
+30.2.A. EXERCISE. Suppose I is an injective OX-module. Show that HomOX(·, I )
+is an exact contravariant functor. (A related fact: HomOX(·, I ) is exact, by the
+deﬁnition of injectivity, Exercise 23.2.C(a).)
+30.2.B. EXERCISE. Suppose X is a ringed space, F and G are OX-modules, and U is
+an open subset. Describe a canonical isomorphism Ext i
+X(F, G )|U ∼= Ext i
+U(F|U, G |U).
+Hint: take an injective resolution of G on X, and restrict it to U. Use Exercise 30.2.A
+to show that the result is an injective resolution of G |U.
+30.2.C. EXERCISE. Suppose X is a ringed space, and G is an OX-module.
+(a) Show that
+Ext i(OX, G ) =
+%
+G
+if i = 0, and
+0
+otherwise.
+(b) Describe a canonical isomorphism Exti(OX, G ) ∼= Hi(X, G ).
+30.2.D. EXERCISE.
+Use Exercise 30.2.C(a) to show that if E is a locally free sheaf
+on X, then Ext i(E , G ) = 0 for i > 0.
+In the category of modules over a ring, we like projectives more than injectives,
+because free modules are easy to work with. It would be wonderful if locally free
+sheaves on schemes were always projective, but sadly this is not true. For if OX
+were projective, then Exti(OX, ·) would be zero (as a functor) for i > 0, but by
+Exercise 30.2.C(b), it is the functor Hi(X, ·), which is often nonzero. Nonetheless,
+we can still compute Ext using a locally free resolution, as shown by the following
+exercise.
+30.2.E. IMPORTANT EXERCISE. Suppose X is a ringed space, and
+(30.2.0.1)
+· · ·
+% E1
+% E0
+% F
+% 0
+is a resolution of an OX-module F by locally free sheaves. (Of course we are most
+interested in the case where X is a scheme, and F is quasicoherent, or even coher-
+ent.) Let E• denote the truncation of (30.2.0.1), where F is removed. Describe an
+isomorphism Ext i(F, G ) ∼= Hi(Hom(E•, G )). In other words, Ext •(F, G )) can be
+computed by taking a locally free resolution of F, truncating, applying Hom(·, G ),
+and taking homology. Hint: choose an injective resolution
+0
+% G
+% I0
+% I1
+% · · ·
+
+
+[[page 756]]
+756
+The Rising Sea: Foundations of Algebraic Geometry
+and consider the spectral sequence whose E0 term is
+...
+...
+Hom(E0, I1)
+7
+% Hom(E1, I1)
+7
+% · · ·
+Hom(E0, I0)
+7
+% Hom(E1, I0)
+7
+% · · · .
+This result is important: to compute Ext, we can compute it using ﬁnite rank
+locally free resolutions. You can work afﬁne by afﬁne (by Exercise 30.2.B), and on
+each afﬁne you can use a free resolution of the left argument. As another conse-
+quence of Exercise 30.2.E:
+30.2.F. EXERCISE.
+Suppose F and G are coherent sheaves on a quasiprojective
+k-scheme X. Show that Ext i
+X(F, G ) is a coherent sheaf as well. (Your argument
+will work on any scheme for which there always exist resolutions by ﬁnite rank
+locally free sheaves.)
+30.2.1. Remark.
+The statement “Exti(F, G ) behaves like a derived functor in the ﬁrst
+argument” is true in a number of ways. We can compute it using a resolution of F
+by locally frees, which are acyclic for Exti(·, G ). And we even have a correspond-
+ing long exact sequence, as shown in the next exercise.
+30.2.G. EXERCISE.
+Suppose 0 →F ′′ →F →F ′ →0 is an exact sequence of
+OX-modules on a ringed space X. For any OX-module G , describe a long exact
+sequence
+0
+% Hom(F ′′, G )
+% Hom(F, G )
+% Hom(F ′, G )
+% Ext1(F ′′, G )
+% Ext1(F, G )
+% Ext1(F ′, G )
+% · · · .
+Hint: take an injective resolution 0 →G →I 0 →· · · . Use the fact that if I is
+injective, then Hom(·, I ) is exact (the deﬁnition of injectivity, Exercise 23.2.C(a)).
+Hence get a short exact sequence of complexes
+0 →Hom(F ′′, I •) →Hom(F, I •) →Hom(F ′, I •) →0
+and take the long exact sequence in cohomology.
+Here are two useful exercises.
+30.2.H. EXERCISE. Suppose X is a ringed space, F and G are OX-modules, and E
+is a locally free sheaf on X. Describe isomorphisms
+Ext i(F ⊗E ∨, G ) ∼= Ext i(F, G ⊗E ) ∼= Ext i(F, G ) ⊗E
+and
+Exti(F ⊗E ∨, G ) ∼= Exti(F, G ⊗E ).
+Hint: show that if I is injective then I ⊗E is injective.
+
+
+[[page 757]]
+November 18, 2017 draft
+757
+30.2.I. EXERCISE. If F is a locally free sheaf on a scheme X, and ωX is any coherent
+sheaf on X, describe an isomorphism Exti(F, ωX) ∼= Hi(X, F ∨⊗ωX) (functorial
+in F). Show that functorial Serre duality for Ext implies functorial Serre dual-
+ity for vector bundles. (You may wish to ponder the trace versions as well.) As
+a consequence, by §30.1.10, functorial Serre duality for vector bundles holds for
+projective space. Hint: Exercises 30.2.H and 30.2.C(b).
+30.2.2. The local-to-global spectral sequence for Ext.
+“Sheaf” Ext and “global” Ext are related by a spectral sequence. This is a
+straightforward application of the Grothendieck composition-of-functors spectral
+sequence, once we show that Hom(F, I ) is acyclic for the functor Γ.
+30.2.J. EXERCISE.
+Suppose I is an injective OX-module. Show that Hom(F, I )
+is ﬂasque (and thus Γ-acyclic by Exercise 23.4.G). Hint: suppose j: U "→V is an in-
+clusion of open subsets. We wish to show that Hom(F, I )(V) →Hom(F, I )(U)
+is surjective. Note that I |V is injective on V (Exercise 23.5.A). Apply the exact
+functor HomV(·, I |V) to the inclusion j!(F|U) "→F|V of sheaves on V (Exer-
+cise 2.7.G).
+30.2.K. EXERCISE (THE LOCAL-TO-GLOBAL SPECTRAL SEQUENCE FOR Ext).
+Sup-
+pose X is a ringed space, and F and G are OX-modules. Describe a spectral se-
+quence with E2-term Hj(X, Ext i(F, G )) abutting to Exti+j(F, G ). (Hint: use the
+Grothendieck composition-of-functors spectral sequence, Theorem 23.3.5. Recall
+that Hom(F, ·) = Γ(Hom(F, ·)), Exercise 2.3.C.)
+30.2.3. ⋆⋆Composing Ext’s (and Hi’s): the Yoneda cup product.
+It is useful and reassuring to know that Ext’s can be composed, in a reasonable
+sense. We won’t need this, and so just outline the ideas, so you can recognize them
+in the future should you need them. For more detail, see [Gr3, §2] or [Cart].
+If C is an abelian category, and A• and B• are complexes in C , then deﬁne
+Hom•(A•, B•) as the integer-graded group of graded homomorphisms: the elements
+of Homn(A•, B•) are the maps from the complex A• to B• shifted “to the right by
+n”. Deﬁne δ: Hom•(A•, B•) by
+δ(u) = du + (−1)n+1ud
+for each u ∈Homn(A•, B•) (where d sloppily denotes the differential in both A•
+and B•). Then δ2 = 0, turning Hom•(A•, B•) into a complex. Let H•(A•, B•) be the
+cohomology of this complex. If C• is another complex in C , then composition of
+maps of complexes yields a map Hom•(A•, B•) × Hom•(B•, C•) →Hom•(A•, C•)
+which induces a map on cohomology:
+(30.2.3.1)
+H•(A•, B•) × H•(B•, C•) →H•(A•, C•)
+which can be readily checked to be associative. In particular, H•(A•, A•) has the
+structure of a graded associative non-commutative ring (with unit), and H•(A•, B•)
+(resp. H•(B•, A•)) has a natural graded left-module (resp. right-module) structure
+over this ring. The cohomology groups H•(A•, B•) are functorial in both A• and
+B•. A short exact sequence of complexes 0 →A′
+• →A• →A′′
+• →0 induces long
+exact sequences
+· · ·
+% Hi(A′
+•, B•)
+% Hi(A•, B•)
+% Hi(A′′
+• , B•)
+% Hi+1(A′
+•, B•)
+% · · ·
+
+
+[[page 758]]
+758
+The Rising Sea: Foundations of Algebraic Geometry
+and
+· · ·
+% H•(B•, A′′
+• )
+% H•(B•, A•)
+% H•(B•, A′
+•)
+% · · · .
+Suppose now that C has enough injectives. Suppose A, B ∈C , and let IA
+• be
+any injective resolution of A (more precisely: take an injective resolution of A, and
+remove the “leading” A), and similarly for IB
+• . Then it is a reasonable exercise to
+describe canonical isomorphisms
+H•(IA
+• , IB
+• ) ∼= H•(A, IB
+• ) ∼= Ext•(A, B)
+where in the middle term, the “A” is interpreted as a complex that is zero, except
+the 0th piece is A.
+Then the map (30.2.3.1) induces a (graded) map
+(30.2.3.2)
+Ext•(A, B) × Ext•(B, C) →Ext•(A, C)
+extending the natural map Hom(A, B)×Hom(B, C) →Hom(A, C). (Of course, one
+must show that the map (30.2.3.2) is independent of choice of injective resolutions
+of B and C.)
+In particular, in the category of O-modules on a ringed space X, we have (using
+Exercise 30.2.C(b)) a natural map
+Hi(X, F) × Extj(F, G ) →Hi+j(X, G ).
+This is the source of the natural map in the trace version of Serre duality for Ext,
+discussed at the end of §30.1.
+30.3 Serre duality for projective k-schemes
+We now prove various versions of Serre duality for projective k-schemes, by
+leveraging what we know about Serre duality for projective space.
+30.3.1. The weird functor π!
+sh.
+The key construction is a right adjoint π!
+sh to the pushforward π∗, when π is
+an afﬁne morphism. (Caution: the notation π!
+sh is nonstandard, and is introduced
+only for the purposes of the arguments we will give.) This is surprising, as we
+usually think of π∗as a right-adjoint (to the pullback π∗), not a left adjoint. This
+can be seen as very roughly analogous to the surprising occasional left-adjoint to
+the pullback: extension by zero (Exercise 2.7.G).
+30.3.2. We begin with the ring-theoretic version. Suppose B →A is a ring mor-
+phism, M is an A-module, and N is a B-module. Note that HomB(A, N) naturally
+has the structure of an A-module. Also, M naturally carries the structure of a B-
+module; when we wish to emphasize its structure as a B-module, we sometimes
+call it MB (see Exercise 1.5.E).
+Consider the map
+(30.3.2.1)
+HomA(M, HomB(A, N)) →HomB(MB, N)
+deﬁned as follows. Given m ∈M, and an element φ of HomA(M, HomB(A, N)),
+send m to φm(1).
+
+
+[[page 759]]
+November 18, 2017 draft
+759
+30.3.A. EXERCISE.
+(a) Show that (30.3.2.1) is a homomorphism of B-modules.
+(b) Show that (30.3.2.1) is a bijection. Thus (M (→MB, N (→HomB(A, N)) is an
+adjoint pair ModA ↔ModB.
+(c) Show that this bijection (30.3.2.1) behaves well with respect to localization at an
+element of B.
+Exercise 30.3.A(c) implies that this naturally “sheaﬁﬁes” to a construction for
+an afﬁne morphism π: X →Y.
+30.3.B. EXERCISE. Suppose π: X →Y is an afﬁne morphism.
+(a) Explain how the map
+π!
+sh : QCohY
+% QCohX
+G ✤
+% π−1HomY(π∗OX, G )
+(where HomY(π∗OX, G ) is interpreted as a quasicoherent sheaf on X via Exercise 17.1.E,
+and in this guise is denoted π−1HomY(π∗OX, G )) globalizes the construction of Ex-
+ercise 30.3.A, yielding a covariant functor QCohY →QCohX.
+(b) Describe a natural isomorphism of quasicoherent sheaves on Y
+π∗π!
+shG ∼= HomY(π∗OX, G ).
+(c) Show that (π∗, π!
+sh) is an adjoint pair between QCohX and QCohY.
+Caution: we have deﬁned π!
+sh only for categories of quasicoherent sheaves.
+If π is a ﬁnite morphism, and Y (and hence X) is locally Noetherian (the case that
+will be relevant for us), then π!
+sh is a covariant functor from the category of coherent
+sheaves on Y to coherent sheaves on X. We may show this afﬁne-locally, using the
+notation of §30.3.2. As A and N are both coherent B-modules, HomB(A, N) is a
+coherent B-module (cf. Exercise 13.7.A(b)), hence a ﬁnitely generated B-module,
+and hence a ﬁnitely generated A-module, hence a coherent A-module.
+Thus if π is a ﬁnite morphism of locally Noetherian schemes, (π∗, π!
+sh) is an
+adjoint pair between CohX and CohY.
+30.3.3. If F ∈QCohX and G ∈QCohY, then there is a natural isomorphism
+(30.3.3.1)
+π∗HomX(F, π!
+shG ) →HomY(π∗F, G ),
+which afﬁne-locally is the isomorphism (30.3.2.1) described in Exercise 30.3.A.
+If G is an OX-module (not necessarily quasicoherent), it is in general not clear
+how to make sense of this construction to deﬁne an OY-module π!
+shG . (Try it and
+see!) However, in the special case where π is a closed embedding, we can make
+sense of π!
+shG , as discussed in the next exercise.
+30.3.C. EXERCISE (USED IN §30.4).
+Suppose π: X →Y is a closed embedding of
+schemes and G is an OY-module.
+(a) Explain why π!
+sh(G ) := HomY(π∗OX, G ) naturally has the structure of an OX-
+module. Hint: if I is the ideal sheaf of X, explain how π!
+sh(G ) (over some open
+subset U ⊂Y) is annihilated by “functions vanishing on X” (elements of I (U)).
+
+
+[[page 760]]
+760
+The Rising Sea: Foundations of Algebraic Geometry
+Hence we have deﬁned a map π!
+sh : ModOY →ModOX extending the map of Exer-
+cise 30.3.B(a).
+(b) Show that (π∗, π!
+sh) is an adjoint pair between ModOX and ModOY.
+(c) Show that π!
+sh sends injective OY-modules to injective OX-modules. (Hint: π∗is
+exact; use Exercise 23.5.B.)
+30.3.4. Remark.
+If π is ﬁnite and ﬂat, which is the case most of interest to us, π!
+sh
+agrees (in the only possible sense of the word) with π!, one of Grothendieck’s “six
+operations”, and indeed this motivates our notation (“a variant of π! for sheaves”).
+But π! naturally lives in the world of derived categories, so we will not discuss it
+here. (For more on π!, see [KS1, Ch. III].)
+We now apply the machinery of π!
+sh to Serre duality.
+30.3.5. Projective n-dimensional schemes are covers of Pn.
+30.3.6. Proposition. — Suppose X is a projective k-scheme of pure dimension n.
+(a) There exists a ﬁnite morphism π: X →Pn.
+(b) If furthermore X is Cohen-Macaulay, then π is ﬂat.
+Proof. Part (b) follows from part (a) by the Miracle Flatness Theorem 26.2.11, so we
+will prove part (a).
+Choose a closed embedding j: X "→PN. For simplicity of exposition, ﬁrst
+assume that k is an inﬁnite ﬁeld. By Exercise 11.3.C(d), there is a linear space
+L of codimension n + 1 (one less than complementary dimension) disjoint from
+X. Projection from L yields a morphism π: X →Pn. The morphism π is afﬁne
+(PN \ L →Pn is afﬁne, and the closed embedding X "→PN \ L is, like all closed
+embeddings, afﬁne) and projective (by the Cancellation Theorem 10.1.19 for projec-
+tive morphisms), so π is ﬁnite (projective afﬁne morphisms of locally Noetherian
+schemes are ﬁnite, Corollary 18.1.7).
+30.3.D. EXERCISE.
+Prove Proposition 30.3.6(a), without the assumption that k is
+inﬁnite. Hint: using Exercise 11.3.C(c), show that there is some d such that there is
+an intersection of n + 1 degree d hypersurfaces missing X. Then apply the above
+argument to the dth Veronese embedding of PN (§8.2.6).
+□
+30.3.7. Remark.
+More generally, the above argument shows that any projective
+k-scheme of dimension n (not necessarily equidimensional) can be expressed as a
+ﬁnite cover of Pn. This might be seen as a projective version of Noether normal-
+ization.
+30.3.8. Serre duality on X via π!
+sh.
+Suppose π: X →Y is a ﬁnite morphism of projective k-schemes of pure dimen-
+sion n, and we have a coherent sheaf ωY on Y. (We will soon apply this in the case
+where Y = Pn
+k, but we may as well avoid distraction and needless speciﬁcity.)
+30.3.9. Proposition. — Suppose π is ﬂat. If functorial Serre duality for Ext holds for Y,
+with dualizing sheaf ωY, then functorial Serre duality for vector bundles holds for X, with
+dualizing sheaf π!
+sh(ωY).
+
+
+[[page 761]]
+November 18, 2017 draft
+761
+Note the mismatch of the hypotheses and the conclusion: we use functorial
+Serre duality for Ext in the hypothesis, and get functorial Serre duality only for
+vector bundles in the conclusion.
+Proof. For each i, and each ﬁnite rank locally free sheaf F on X, we have isomor-
+phisms (functorial in F):
+Hn−i(X, F ∨⊗π!
+shωY)
+∼=
+Hn−i(Y, π∗(F ∨⊗π!
+shωY))
+(afﬁneness of π, §18.1 (v))
+∼=
+Hn−i(Y, π∗(HomX(F, π!
+shωY)))
+(Exercise 13.7.B)
+∼=
+Hn−i(Y, HomY(π∗F, ωY))
+(equ. (30.3.3.1))
+∼=
+Hn−i(Y, (π∗F)∨⊗ωY)
+(Exercises 24.4.E and 13.7.B)
+∼=
+Hi(Y, π∗F)∨
+(functorial Serre duality for Ext on Y)
+∼=
+Hi(X, F)∨
+(afﬁneness of π, §18.1 (v))
+(The hypothesis of ﬂatness is used to show that π∗F is locally free.)
+□
+30.3.10. Corollary. — Functorial Serre duality for vector bundles holds for every Cohen-
+Macaulay equidimensional projective k-scheme.
+Proof. Combine Proposition 30.3.9 with Proposition 30.3.6(b) and §30.1.10.
+□
+30.3.11. Proposition. — Suppose π: X →Y is a ﬁnite morphism of projective k-schemes.
+If the trace version of Serre duality for Hom holds for Y with dualizing sheaf (ωY, tY),
+then functorial Serre duality for Hom holds for X with dualizing sheaf π!
+shωY.
+Recall from Exercise 30.1.A that for Serre duality for Hom, the trace version is
+equivalent to the functorial version. We state the Proposition in this awkward way
+because we use tY, and conclude functoriality for Serre duality for Hom for X. But
+the trace map for X will come cheaply as the diagonal arrow in (30.3.11.1).
+Note that we have no ﬂatness hypotheses on π (unlike the corresponding
+propositions for Serre duality for vector bundles and, soon, for Ext).
+Proof. The following diagram commutes, and is functorial in F.
+(30.3.11.1)
+HomX(F, π!
+shωY) × Hn(X, F)
+"
+% Hn(X, π!
+shωY)
+"
+tX
+9❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+❉
+Hn(Y, π∗π!
+shωY)
+"
+HomY(π∗F, ωY) × Hn(Y, π∗F)
+% Hn(Y, ωY)
+tY
+% k
+(The left vertical arrow is an isomorphism; it is an isomorphism on each factor.)
+The commutativity of the diagram relies on the adjointness of (π∗, π!
+sh), and the
+afﬁneness of π.
+□
+30.3.12. Corollary. — The functorial and trace versions of Serre duality for Hom hold
+for all equidimensional projective k-schemes (with no Cohen-Macaulay hypotheses).
+
+
+[[page 762]]
+762
+The Rising Sea: Foundations of Algebraic Geometry
+Proof. Combine Proposition 30.3.11 with Proposition 30.3.6(a) and Proposition 30.1.7.
+□
+30.3.13. Proposition. — If X is a Cohen-Macaulay projective k-scheme of pure di-
+mension n, and π: X →Pn is a ﬁnite ﬂat morphism (as in Proposition 30.3.6(b)), then
+functorial Serre duality for Ext holds for X with dualizing sheaf ωX := π!
+sh(ωPn).
+Unlike Proposition 30.3.9 and 30.3.11, we did not state this for general π: X →
+Y; we will use the fact that the target is Pn.
+Proof. The argument will parallel that of §30.1.10: we will show an isomorphism
+of δ-functors
+(30.3.13.1)
+Exti
+X(F, π!
+sh(ωPn)) →Hn−i(X, F)∨.
+We already have an isomorphism for i = 0 (Corollary 30.3.12), so it sufﬁces to show
+that both sides of (30.3.13.1) are universal δ-functors. We do this by verifying the
+criterion of Theorem 23.2.8. For any coherent sheaf F on X we can ﬁnd a surjection
+O(−m)⊕N →F for m ≫0 (and some N), so it sufﬁces to show that for m ≫0,
+Exti
+X(O(−m), π!
+sh(ωPn)) = 0
+and
+Hn−i(X, O(−m))∨= 0
+for i > 0 and m ≫0. For the ﬁrst, we have (for i > 0 and m ≫0)
+Exti
+X(O(−m), π!
+sh(ωPn))
+∼=
+Hi(X, π!
+sh(ωPn)(m))
+(Exercise 30.2.H)
+=
+0
+(Serre vanishing, Thm. 18.1.4(ii))
+For the second, we have
+Hn−i(X, OX(−m))
+=
+Hn−i(X, OX ⊗π∗O(−m))
+∼=
+Hn−i(Pn, (π∗OX) ⊗O(−m))
+by the projection formula (Exercise 18.8.E(b)). Now π∗OX is locally free by Exer-
+cise 24.4.E, so by functorial Serre duality for vector bundles on Pn, we have (for
+m ≫0)
+Hn−i(Pn, (π∗OX) ⊗O(−m))
+∼=
+Hi(Pn, (π∗OX)∨⊗O(m) ⊗ωPn)
+∼=
+Hi(Pn, ((π∗OX)∨⊗ωPn) ⊗O(m))
+=
+0
+(Serre vanishing, Thm. 18.1.4(ii))
+□
+30.3.14. Corollary. — Functorial Serre duality for Ext holds for all equidimensional
+Cohen-Macaulay projective k-schemes.
+Proof. Combine Proposition 30.3.13 with Proposition 30.3.6(b) and the projective
+space case of §30.1.10.
+□
+30.3.15. Remark: the trace version of Serre duality for vector bundles. Here is an outline
+of how the above proof can be extended to prove the trace version of Serre duality
+for vector bundles on all equidimensional Cohen-Macaulay projective k-schemes.
+Continuing the notation of Proposition 30.3.13, the Yoneda cup product of §30.2.3
+
+
+[[page 763]]
+November 18, 2017 draft
+763
+followed by the trace map gives a pairing
+Exti
+X(F, ωX) × Hn−i(X, F)
+∪
+% Hn(X, ωX)
+t
+% k ,
+which is functorial in F. This induces a functorial map (30.3.13.1). One shows
+that this particular map is a map of δ-functors. Then by the above argument, this
+particular map is an isomorphism.
+30.4 The adjunction formula for the dualizing sheaf, and ωX = KX
+The dualizing sheaf behaves well with respect to slicing by effective Cartier
+divisors, and this will be useful to obtaining Desideratum 30.1.1, i.e., the miracle
+that the canonical bundle is Serre-dualizing (§18.5.2). In order to show this, we
+give a description for the dualizing sheaf for a subvariety of a variety satisfying
+Serre duality for Ext.
+30.4.1. Preliminary Observation.
+Suppose π: X →Y is a closed embedding. Then
+for any OY-module F, Ext i
+Y(π∗OX, F) naturally has the structure of an OX-module.
+(Reason: we compute this by taking an injective resolution of F by OY-modules,
+then truncating, then applying HomY(π∗OX, ·). But for any OY-module G , HomY(π∗OX, G )
+has the structure of an OX-module.) To emphasize its structure as an OX-module,
+we write it as π−1Ext i
+Y(π∗OX, F).
+30.4.A. EXERCISE.
+Show that if Y (and hence X) is locally Noetherian, and G is
+a coherent sheaf on Y, then π−1Ext i
+Y(π∗OX, G ) is a coherent sheaf on X. (Hint:
+Ext i
+Y(π∗OX, G ) is a coherent sheaf on Y, Exercise 30.2.F.)
+30.4.2. The dualizing sheaf for a subvariety in terms of the dualizing sheaf of
+the ambient variety.
+For the rest of this section, π: X →Y will be a closed embedding of equidimen-
+sional projective k-schemes of dimension n and N respectively, where Y satisﬁes
+functorial Serre duality for Ext. Let r = N −n (the codimension of X in Y). By
+Corollary 30.3.12, X satisﬁes functorial Serre duality for Hom. We now identify
+ωX in terms of ωY.
+30.4.3. Theorem. — We have ωX = π−1Ext r
+Y(π∗OX, ωY).
+Before we prove Theorem 30.4.3, we explain what happened to the “earlier”
+Ext i
+Y(π∗OX, ωY)’s.
+30.4.4. Proposition. — Suppose that π: X "→Y is a closed embedding of equidimen-
+sional projective k-schemes of dimension n and N respectively, and Y satisﬁes functorial
+Serre duality for Ext. Then for all i < r := N −n, Ext i
+Y(π∗OX, ωY) = 0.
+Proof. As Ext i
+Y(π∗OX, ωY) is coherent (Exercise 30.2.F), it sufﬁces to show that
+Ext i
+Y(π∗OX, ωY) ⊗O(m) has no nonzero global sections for m ≫0 (as for any
+coherent sheaf G on Y, G (m) is generated by global sections for m ≫0 by Serre’s
+
+
+[[page 764]]
+764
+The Rising Sea: Foundations of Algebraic Geometry
+Theorem A, Theorem 15.3.8). By Exercise 30.2.H,
+Hj(Y, Ext i
+Y(π∗OX, ωY)(m)) = Hj(Y, Ext i
+Y(π∗OX, ωY(m))).
+If j > 0, then for m ≫0, by Serre vanishing, Hj(Y, Ext i
+Y(π∗OX, ωY)(m)) = 0. Thus
+by the local-to-global spectral sequence for Ext (Exercise 30.2.K),
+H0(Y, Ext i
+Y(π∗OX, ωY(m))) = Exti
+Y(π∗OX, ωY(m))).
+By Exercise 30.2.H again, then functorial Serre duality for Ext on Y,
+Exti
+Y(π∗OX, ωY(m))) = Exti
+Y(π∗OX(−m), ωY) = HN−i(Y, π∗OX(−m))
+which is 0 if N −i > n, as the cohomology of a quasicoherent sheaf on a projec-
+tive scheme vanishes in degree higher than the dimension of the sheaf’s support
+(dimensional cohomology vanishing, Theorem 18.2.6).
+□
+The most difﬁcult step in the proof of Theorem 30.4.3 is the following.
+30.4.5. Lemma. —
+Suppose that π: X →Y is a closed embedding of codimension r of
+equidimensional projective k-schemes, and Y satisﬁes functorial Serre duality for Ext. We
+have an isomorphism, functorial in F ∈CohX:
+(30.4.5.1)
+HomX(F, π−1Ext r
+Y(π∗OX, ωY)) ∼= Extr
+Y(π∗F, ωY).
+Proof. Choose an injective resolution
+0 →ωY →I 0 →I 1 →I 2 →· · ·
+of ωY. To compute the right side of (30.4.5.1), we drop the ωY from this resolution,
+and apply HomY(π∗F, ·), to obtain
+0 →HomY(π∗F, I 0) →HomY(π∗F, I 1) →HomY(π∗F, I 2) →· · · ,
+or (by adjointness of π∗and π!
+sh for O-modules when π is a closed embedding,
+Exercise 30.3.C(b)):
+0 →HomX(F, π!
+shI 0) →HomX(F, π!
+shI 1) →HomX(F, π!
+shI 2) →· · · .
+Motivated by this, consider the complex
+(30.4.5.2)
+0 →π!
+shI 0 →π!
+shI 1 →π!
+shI 2 →· · · .
+Note ﬁrst that (30.4.5.2) is indeed a complex, and second that π!
+shI i are injective
+OX-modules (Exercise 30.3.C(c)).
+30.4.B. EXERCISE.
+Show that the cohomology of (30.4.5.2) at the ith step is
+Ext i
+Y(π∗OX, ωY).
+Thus by Proposition 30.4.4, the complex (30.4.5.2) is exact before the rth step.
+30.4.C. EXERCISE.
+Show that there exists a direct sum decomposition π!
+shI r =
+J ⊕K , so that
+0 →π!
+shI 0 →π!
+shI 1 →· · · →π!
+shI r−1 →J →0
+is exact. Hint: work out the case r = 1 ﬁrst. Another hint: Notice that if
+0
+% I 0
+α
+% F
+
+
+[[page 765]]
+November 18, 2017 draft
+765
+is exact and I 0 is injective, then there is a map β: F →I 0 “splitting” α, allowing
+us to write F as a direct sum I 0 ⊕J 1. If F is furthermore injective, then J 1 is
+injective too. This is the beginning of an induction.
+30.4.D. EXERCISE.
+(We continue the notation of the previous exercise.) Identify
+ker(K →π!
+shI r+1) with π−1Ext r
+Y(π∗OX, ωY).
+30.4.E. EXERCISE. Put together the pieces above to complete the proof of Lemma 30.4.5.
+□
+We are now ready to prove Theorem 30.4.3.
+30.4.6. Proof of Theorem 30.4.3.
+Suppose F is a coherent sheaf on X. We wish to
+ﬁnd an isomorphism
+HomX(F, π−1Ext r
+Y(π∗OX, ωY)) ∼= Hn(X, F)∨,
+functorial in F. By Lemma 30.4.5, we have a functorial isomorphism
+HomX(F, π−1Ext r
+Y(π∗OX, ωY)) ∼= Extr
+Y(π∗F, ωY).
+By functorial Serre duality for Ext on Y, we have a functorial isomorphism
+Extr
+Y(π∗F, ωY) ∼= HN−r(Y, π∗F)∨.
+As F is a coherent sheaf on X, and N −r = n, the right side is is precisely
+Hn(X, F)∨.
+□
+30.4.7. Applying Theorem 30.4.3.
+We ﬁrst apply Theorem 30.4.3 in the special
+case where X is an effective Cartier divisor on Y. We can compute the dualizing
+sheaf π−1Ext 1
+Y(π∗OX, ωY) by computing Ext 1
+Y(π∗OX, ωY) using any locally free
+resolution (on Y) of π∗OX (Exercise 30.2.E). But π∗OX has a particularly simple
+resolution, the closed subscheme exact sequence (13.5.4.1) for X:
+(30.4.7.1)
+0 →OY(−X) →OY →π∗OX →0.
+We compute Ext •(π∗OX, ωY) by truncating (removing the π∗OX), and applying
+Hom(·, ωY): Ext •(π∗OX, ωY) is the cohomology of
+0 →HomY(OY, ωY) →Hom(OY(−X), ωY) →0,
+i.e.,
+0 →ωY →ωY ⊗OY(X) →0.
+We immediately see that Ext i(π∗OX, ωY) = 0 if i ̸= 0, 1. Furthermore, Ext 0(π∗OX, ωY) =
+0 by Proposition 30.4.4. (Unimportant aside: you can use this to show that ωY has
+no embedded points.)
+We now consider ωX = coker(ωY →ωY ⊗OY(X)). Tensoring (30.4.7.1) with
+the invertible sheaf OY(X), and then tensoring with ωY, yields
+ωY →ωY ⊗OY(X) →ωY ⊗OY(X)|X →0
+The right term is often (somewhat informally) written as ωY(X)|X. Thus
+ωX = coker(ωY →ωY ⊗OY(X)) = ωY(X)|X,
+and this identiﬁcation is canonical.
+We have shown the following.
+
+
+[[page 766]]
+766
+The Rising Sea: Foundations of Algebraic Geometry
+30.4.8. Proposition (the adjunction formula). — Suppose that Y is a Cohen-Macaulay
+projective scheme of pure dimension n (which satisﬁes functorial Serre duality for Ext by
+Corollary 30.3.14), and X is an effective Cartier divisor on Y. (Hence X is Cohen-Macaulay
+by §26.2.4, and thus satisﬁes functorial Serre duality for Ext by Corollary 30.3.14.) Then
+ωX = ωY(X)|X. In particular, if ωY is an invertible sheaf on Y, then ωX is an invertible
+sheaf on X.
+As an immediate application, we have the following.
+30.4.F. EXERCISE.
+Suppose X is a complete intersection in Pn, of hypersurfaces
+of degrees d1, ..., dr. (Note that X is Cohen-Macaulay by Proposition 26.2.6, and
+thus satisﬁes functorial Serre duality for Ext, by Corollary 30.3.14.) Show that
+ωX ∼= OX(−n −1 + , di). If furthermore X is smooth, show that ωX ∼= det ΩX.
+(Hint for the last sentence: use the adjunction formula for K , Exercise 21.5.B).
+But we can say more.
+30.4.G. EXERCISE. Suppose Y is a smooth equidimensional variety, and π: X "→Y
+is a codimension r regular embedding with normal sheaf NX/Y (which is locally
+free, by Proposition 21.2.16(b)). Suppose L is an invertible sheaf on Y.
+(a) Show that Ext i
+Y(π∗OX, L ) = 0 if i ̸= r.
+(b) Describe a canonical isomorphism π−1Ext r
+Y(π∗OX, L ) ∼= (det NX/Y) ⊗OX L |X.
+(Note that because Exercise 30.4.G has nothing explicitly to do with duality,
+we have no projectivity assumptions on Y; it is a completely local question.) From
+Exercise 30.4.G we deduce the following.
+30.4.H. IMPORTANT EXERCISE. Suppose X is a codimension r regular embedding
+in Pn
+k. (Then X is Cohen-Macaulay by Proposition 26.2.6, and thus satisﬁes functo-
+rial Serre duality for Ext by Corollary 30.3.14.) Show that
+ωX = π−1Ext r
+Pn(π∗OX, ωPn) ∼= (det NX/Y) ⊗ωPn|X.
+In particular, ωX is an invertible sheaf.
+30.4.I. IMPORTANT EXERCISE.
+Suppose X is a smooth pure codimension r sub-
+variety of Pn
+k (and hence a regular embedding, by Exercise 12.2.L(b)). Show that
+ωX ∼= KX. Hint: both sides satisfy adjunction (see Exercise 21.5.B for adjunction
+for Ω): they are isomorphic to (det NX/Y) ⊗ωPn|X ∼= (det NX/Y) ⊗(KPn)|X.
+30.4.9. Remark.
+As long promised, the version of Serre duality given in Theo-
+rem 18.5.1 now follows by combining Corollary 30.3.10 with Exercise 30.4.I.
+Aux yeux de ces amateurs d’inqui´etude et de perfection, un ouvrage n’est jamais
+achev´e, mot qui pour eux n’a aucun sens, mais abandonn´e; et cet abandon, qui le livre
+aux ﬂammes ou au public (et qu’il soit l’effet de la lassitude ou de l’obligation de livrer),
+leur est une sorte d’accident, comparable `a la rupture d’une r´eﬂexion ...
+In the eyes of those lovers of anxiety and perfection, a work is never ﬁnished — a
+word that for them has no meaning — but abandoned; and this abandonment, whether to
+the ﬂames or to the public (and which is the result of weariness or an obligation to deliver)
+is a kind of accident to them, like the breaking off of a reﬂection ...
+
+
+[[page 767]]
+November 18, 2017 draft
+767
+— P. Val´ery, [Val, p. 1497]
+
+
+[[page 768]]

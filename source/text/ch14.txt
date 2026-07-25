@@ -1,0 +1,757 @@
+# Line bundles: Invertible sheaves and divisors  (pages 397-410)
+
+[[page 397]]
+CHAPTER 14
+Line bundles: Invertible sheaves and divisors
+We next describe convenient and powerful ways of working with and classify-
+ing line bundles (invertible sheaves). We begin with a fundamental example, the
+line bundles O(n) on projective space, §14.1. We then introduce Weil divisors (for-
+mal sums of codimension 1 subsets), and use them to determine Pic X in a number
+of circumstances, §14.2. We ﬁnally discuss sheaves of ideals that happen to be in-
+vertible (effective Cartier divisors), §14.3. A central theme is that line bundles are
+closely related to “codimension 1 information”.
+14.1 Some line bundles on projective space
+We now describe an important family of invertible sheaves on projective space
+over a ﬁeld k.
+As a warm-up, we begin with the invertible sheaf OP1
+k(1) on P1
+k = Proj k[x0, x1].
+The subscript P1
+k refers to the space on which the sheaf lives, and is often omitted
+when it is clear from the context. We describe the invertible sheaf O(1) using transi-
+tion functions. It is trivial on the usual afﬁne open sets U0 = D(x0) = Spec k[x1/0]
+and U1 = D(x1) = Spec k[x0/1]. (We continue to use the convention xi/j for de-
+scribing coordinates on patches of projective space, see §4.4.9.) Thus the data of
+a section over U0 is a polynomial in x1/0. The transition function from U0 to U1
+is multiplication by x0/1 = x−1
+1/0. The transition function from U1 to U0 is hence
+multiplication by x1/0 = x−1
+0/1.
+This information is summarized below:
+open cover
+U0 = Spec k[x1/0]
+U1 = Spec k[x0/1]
+trivialization and transition functions
+k[x1/0]
+×x0/1=x−1
+1/0
+Y k[x0/1]
+×x1/0=x−1
+0/1
+Z
+To test our understanding, let’s compute the global sections of O(1). This will
+generalize our hands-on calculation that Γ(P1
+k, OP1
+k) ∼= k (Example 4.4.6). A global
+section is a polynomial f(x1/0) ∈k[x1/0] and a polynomial g(x0/1) ∈k[x0/1] such
+that f(1/x0/1)x0/1 = g(x0/1). A little thought will show that f must be linear:
+f(x1/0) = ax1/0 + b, and hence g(x0/1) = a + bx0/1. Thus
+dim Γ(P1
+k, O(1)) = 2 ̸= 1 = dim Γ(P1
+k, O).
+397
+
+
+[[page 398]]
+398
+The Rising Sea: Foundations of Algebraic Geometry
+Thus O(1) is not isomorphic to O, and we have constructed our ﬁrst (proved) ex-
+ample of a nontrivial line bundle!
+We next deﬁne more generally OP1
+k(n) on P1
+k. It is deﬁned in the same way,
+except that the transition functions are the nth powers of those for O(1).
+open cover
+U0 = Spec k[x1/0]
+U1 = Spec k[x0/1]
+trivialization and transition functions
+k[x1/0]
+×xn
+0/1=x−n
+1/0
+Y k[x0/1]
+×xn
+1/0=x−n
+0/1
+Z
+In particular, thanks to the explicit transition functions, we see that O(n) = O(1)⊗n
+(with the obvious meaning if n is negative: (O(1)⊗(−n))∨). Clearly also O(m) ⊗
+O(n) = O(m + n).
+14.1.A. IMPORTANT EXERCISE. Show that dim Γ(P1, O(n)) = n + 1 if n ≥0, and 0
+otherwise.
+14.1.1. Example.
+Long ago (in Exercise 2.6.J(a)), we warned that sheaﬁﬁcation
+was necessary when tensoring OX-modules: if F and G are two OX-modules on a
+ringed space, then it is not necessarily true that F(X) ⊗OX(X) G (X) ∼= (F ⊗G )(X).
+We now have an example: let X = P1
+k, F = O(1), G = O(−1), and use the fact that
+O(−1) has no nonzero global sections.
+14.1.B. EXERCISE.
+Show that if m ̸= n, then O(m) ̸∼= O(n). Hence conclude that
+we have an injection of groups Z "→Pic P1
+k given by n (→O(n).
+It is useful to identify the global sections of O(n) with the homogeneous poly-
+nomials of degree n in x0 and x1, i.e., with the degree n part of k[x0, x1] (cf.
+§14.1.2 for the generalization to Pm). Can you see this from your solution to Ex-
+ercise 14.1.A? We will see that this identiﬁcation is natural in many ways. For
+example, you can show that the deﬁnition of O(n) doesn’t depend on a choice of
+afﬁne cover, and this polynomial description is also independent of cover. (For
+this, see Example 4.5.12; you can later compare this to Exercise 28.1.M.) As an im-
+mediate check of the usefulness of this point of view, ask yourself: where does the
+section x3
+0 −x0x2
+1 of O(3) vanish? The section x0 + x1 of O(1) can be multiplied by
+the section x2
+0 of O(2) to get a section of O(3). Which one? Where does the rational
+section x4
+0(x1 + x0)/x7
+1 of O(−2) have zeros and poles, and to what order? (We
+saw the notion of zeros and poles in Deﬁnition 12.5.7, and will meet them again in
+§14.2, but you should intuitively answer these questions already.)
+We now deﬁne the invertible sheaf OPm
+k (n) on the projective space Pm
+k . On the
+usual afﬁne open set Ui = Spec k[x0/i, . . . , xm/i]/(xi/i −1) = Spec Ai, it is trivial,
+so sections (as an Ai-module) are isomorphic to Ai. The transition function from
+
+
+[[page 399]]
+November 18, 2017 draft
+399
+Ui to Uj is multiplication by xn
+i/j = x−n
+j/i .
+Ui = Spec k[x0/i, . . . , xm/i]/(xi/i −1)
+Uj = Spec k[x0/j, . . . , xm/j]/(xj/j −1)
+k[x0/i, . . . , xm/i]/(xi/i −1)
+×xn
+i/j=x−n
+j/i
+[ k[x0/j, . . . , xm/j]/(xj/j −1)
+×xn
+j/i=x−n
+i/j
+\
+Note that these transition functions clearly satisfy the cocycle condition.
+14.1.C. ESSENTIAL EXERCISE (CF. EXERCISE 8.2.K). Show that dimk Γ(Pm
+k , OPm
+k (n)) =
+)m+n
+m
+*
+.
+14.1.2. As in the case of P1, sections of O(n) on Pm
+k are naturally identiﬁed with
+homogeneous degree n polynomials in our m + 1 variables. (Important question:
+Do you see why? Can you work out this dictionary?) Thus x + y + 2z is a section
+of O(1) on P2. It isn’t a function, but we know where this section vanishes —
+precisely where x + y + 2z = 0.
+Also, notice that for ﬁxed m,
+)m+n
+m
+*
+is a polynomial in n of degree m for
+n ≥0 (or better: for n ≥−m). This should be telling you that this function
+“wants to be a polynomial,” but won’t succeed without assistance. We will later
+deﬁne h0(Pm
+k , O(n)) := dimk Γ(Pm
+k , O(n)), and later still we will deﬁne higher
+cohomology groups, and we will deﬁne the Euler characteristic χ(Pm
+k , O(n)) :=
+,∞
+i=0(−1)ihi(Pm
+k , O(n)) (cohomology will vanish in degree higher than m). We
+will discover the moral that the Euler characteristic is better-behaved than h0, and
+so we should now suspect (and later prove, see Theorem 18.1.3, Remark r:preproof,
+and Exercise 18.3.B) that this polynomial is in fact the Euler characteristic, and the
+reason that it agrees with h0 for n ≥0 is because all the other cohomology groups
+should vanish.
+We ﬁnally note that we can deﬁne O(n) on Pm
+A for any ring A: the above
+deﬁnition applies without change.
+14.1.3. These are the only line bundles on Pm
+k .
+Suppose that k is a ﬁeld. We will see in §14.2.9 that these O(n) are the only
+invertible sheaves on Pm
+k . The next Exercise shows this when m = 1, although this
+approach will soon be trumped.
+14.1.D. EXERCISE. Show that every invertible sheaf on P1
+k is of the form O(n) for
+some n. Hint: use the classiﬁcation of ﬁnitely generated modules over a principal
+ideal domain (Remark 12.5.14) to show that all invertible sheaves on A1
+k are triv-
+ial (a special case of Exercise 13.2.C). Reduce to determining possible transition
+functions between the two open subsets in the standard cover of P1
+k.
+Caution: there can exist invertible sheaves on P1
+A not of the form O(n). You
+may later be able to think of examples. (Hints to ﬁnd an example for when you
+know more: what if Spec A is disconnected? Or if that leads to too silly an example,
+what if Spec A has nontrivial invertible sheaves?)
+
+
+[[page 400]]
+400
+The Rising Sea: Foundations of Algebraic Geometry
+14.2 Line bundles and Weil divisors
+The notion of Weil divisors gives a great way of understanding and classifying
+line bundles, at least on Noetherian normal schemes. Some of what we discuss will
+apply in more general circumstances, and the expert is invited to consider gener-
+alizations by judiciously weakening hypotheses in various statements. Before we
+get started, you should be warned: this is one of those topics in algebraic geome-
+try that is hard to digest — learning it changes the way in which you think about
+line bundles. But once you become comfortable with the imperfect dictionary to
+divisors, it becomes second nature.
+For the rest of this section, we consider only Noetherian schemes. We do this be-
+cause we will use ﬁnite decomposition into irreducible components (Exercise 5.3.B),
+and Algebraic Hartogs’s Lemma 11.3.11.
+Deﬁne a Weil divisor as a formal Z-linear combination of codimension 1 ir-
+reducible closed subsets of X. In other words, a Weil divisor is deﬁned to be an
+object of the form
+.
+Y ⊂X codimension 1
+nY[Y]
+where the nY are integers, all but a ﬁnite number of which are zero. Weil divisors
+obviously form an abelian group, denoted Weil X. For example, if X is a curve, the
+Weil divisors are linear combinations of closed points.
+We say that [Y] is an irreducible (Weil) divisor. A Weil divisor D = , nY[Y]
+is said to be effective if nY ≥0 for all Y. In this case we say D ≥0, and by
+D1 ≥D2 we mean D1 −D2 ≥0. The support of a Weil divisor D, denoted
+Supp D, is the subset ∪nY̸=0Y. If U ⊂X is an open set, we deﬁne the restriction
+map Weil X →Weil U by , nY[Y] (→,
+Y∩U̸=∅nY[Y ∩U].
+Suppose now that X is regular in codimension 1. We add this hypothesis because
+we will use properties of discrete valuation rings. Assume also that X is reduced.
+(This is only so we can talk about rational functions without worrying about them
+being deﬁned at embedded points. Feel free to relax this hypothesis.) Suppose
+that L is an invertible sheaf, and s a rational section not vanishing everywhere on
+any irreducible component of X. (Rational sections are given by a section over a
+dense open subset of X, with the obvious equivalence, §13.1.7.) Then s determines
+a Weil divisor
+div(s) :=
+.
+Y
+valY(s)[Y]
+where the summation runs over all irreducible divisors Y of X. We call div(s)
+the divisor of zeros and poles of the rational section s (cf. Deﬁnition 12.5.7). To
+determine the valuation valY(s) of s along Y, take any open set U containing the
+generic point of Y where L is trivializable, along with any trivialization over U;
+under this trivialization, s is a nonzero rational function on U, which thus has a
+valuation. Any two such trivializations differ by an invertible function (transition
+functions are invertible), so this valuation is well-deﬁned. Note that valY(s) = 0
+for all but ﬁnitely many Y, by Exercise 12.5.G.
+Now consider the set {(L , s)} of pairs of line bundles L with nonzero rational
+sections s of L , up to isomorphism. This set (after taking quotient by isomorphism)
+forms an abelian group under tensor product ⊗, with identity (OX, 1). (Tricky
+question: what is the inverse of (L , s) in this group?) It is important to notice that
+
+
+[[page 401]]
+November 18, 2017 draft
+401
+if t is an invertible function on X, then multiplication by t gives an isomorphism
+(L , s) ∼= (L , st). Similarly, (L , s)/(L , u) = (O, s/u). The map div yields a group
+homomorphism
+(14.2.0.1)
+div: {(L , s)}/isomorphism →Weil X.
+14.2.A. EASIER EXERCISE.
+(a) (divisors of rational functions) Verify that on A1
+k, div(x3/(x+1)) = 3[(x)]−[(x+1)]
+(“= 3[0] −[−1]”).
+(b) (divisor of rational sections of a nontrivial invertible sheaf) On P1
+k, there is a rational
+section of O(1) “corresponding to” x2/(x + y). Figure out what this means, and
+calculate div(x2/(x + y)).
+The homomorphism (14.2.0.1) will be the key to determining all the line bun-
+dles on many X. (Note that any invertible sheaf will have such a rational section.
+For each irreducible component, take a nonempty open set not meeting any other
+irreducible component; then shrink it so that L is trivial; choose a trivialization;
+then take the union of all these open sets, and choose the section on this union cor-
+responding to 1 under the trivialization.) We will see that in reasonable situations,
+this map div will be injective, and often an isomorphism. Thus by forgetting the
+rational section (i.e., taking an appropriate quotient), we will have described the
+Picard group of all line bundles. Let’s put this strategy into action.
+14.2.1. Proposition. — If X is normal and Noetherian then the map div is injective.
+Proof. Suppose div(L , s) = 0. Then s has no poles. By Exercise 13.1.K, s is a regular
+section. We now show that the morphism ×s: OX →L is in fact an isomorphism;
+this will prove the Proposition, as it will give an isomorphism (OX, 1) ∼= (L , s).
+It sufﬁces to show that ×s is an isomorphism on an open subset U of X where
+L is trivial, as X is covered by trivializing open neighborhoods of L (as L is
+locally trivial). Choose an isomorphism i: L |U →OU. Composing ×s with i
+yields a map ×s′ : OU →OU that is multiplication by a rational function s′ = i(s)
+that has no zeros and no poles. The rational function s′ is regular because it has
+no poles (Exercise 12.5.H), and 1/s′ is regular for the same reason. Thus s′ is an
+invertible function on U, so ×s′ is an isomorphism. Hence ×s is an isomorphism
+over U.
+□
+Motivated by this, we try to ﬁnd an inverse to div, or at least to determine the
+image of div.
+14.2.2. Important Deﬁnition. Assume now that X is irreducible (purely to avoid
+making (14.2.2.1) look uglier — but feel free to relax this, see Exercise 14.2.B). As-
+sume also that X is normal — this will be a standing assumption for the rest of
+this section. Suppose D is a Weil divisor. Deﬁne the sheaf OX(D) by
+(14.2.2.1)
+Γ(U, OX(D)) := {t ∈K(X)× : div |Ut + D|U ≥0} ∪{0}.
+Here div |Ut means take the divisor of t considered as a rational function on U, i.e.,
+consider just the irreducible divisors of U. (The subscript X in OX(D) is omitted
+when it is clear from context.) The sections of OX(D) over U are the rational func-
+tions on U that have poles and zeros “constrained by D”: a positive coefﬁcient
+
+
+[[page 402]]
+402
+The Rising Sea: Foundations of Algebraic Geometry
+in D allows a pole of that order; a negative coefﬁcient demands a zero of that or-
+der. Away from the support of D, this is (isomorphic to) the structure sheaf (by
+Algebraic Hartogs’s Lemma 11.3.11).
+14.2.3. Remark. It will be helpful to note that OX(D) comes along with a canonical
+“rational section” corresponding to 1 ∈K(X)×. (It is a rational section in the sense
+that it is a section over a dense open set, namely the complement of Supp D.)
+14.2.B. LESS IMPORTANT EXERCISE. Generalize the deﬁnition of OX(D) to the case
+when X is not necessarily irreducible. (This is just a question of language. Once
+you have done this, feel free to drop this hypothesis in the rest of this section.)
+14.2.C. EASY EXERCISE.
+Verify that OX(D) is a quasicoherent sheaf. (Hint: the
+distinguished afﬁne criterion for quasicoherence of Exercise 13.3.D.)
+In good situations, OX(D) is an invertible sheaf. For example, let X = A1
+k.
+Consider
+OX (−2[(x)] + [(x −1)] + [(x −2)]) ,
+often written O(−2[0] + [1] + [2]) for convenience. Then 3x3/(x −1) is a global
+section; it has the required two zeros at x = 0 (and even one to spare), and takes
+advantage of the allowed pole at x = 1, and doesn’t have a pole at x = 2, even
+though one is allowed. (Unimportant aside: the statement remains true in charac-
+teristic 2, although the explanation requires editing.)
+14.2.D. EASY EXERCISE.
+(This is a consequence of later discussion as well, but
+you should be able to do this by hand.)
+(a) Show that any global section of OA1
+k(−2[(x)] + [(x −1)] + [(x −2)]) is a k[x]-
+multiple of x2/(x −1)(x −2).
+(b) Extend the argument of (a) to give an isomorphism
+OA1
+k (−2[(x)] + [(x −1)] + [(x −2)]) ∼= OA1
+k.
+In the next several exercises, we show that in good circumstances, OX(D) is an
+invertible sheaf. (In fact the OX(D) construction can be useful even if OX(D) is not
+an invertible sheaf, but this won’t concern us here. An example of an OX(D) that
+is not an invertible sheaf is given in Exercise 14.2.H.)
+14.2.E. HARD BUT IMPORTANT EXERCISE. Suppose L is an invertible sheaf, and
+s is a nonzero rational section of L .
+(a) Describe an isomorphism O(div s) ∼= L . (You will use the normality hypoth-
+esis!) Hint: show that those open subsets U for which O(div s)|U ∼= OU form a
+base for the Zariski topology. For each such U, deﬁne φU : O(div s)(U) →L (U)
+sending a rational function t (with zeros and poles “constrained by div s”) to st.
+Show that φU is an isomorphism (with the obvious inverse map, division by s).
+Argue that this map induces an isomorphism of sheaves φ: O(div s) →L .
+(b) Let σ be the map from K(X) to the rational sections of L , where σ(t) is the ra-
+tional section of OX(D) ∼= L deﬁned via (14.2.2.1) (as described in Remark 14.2.3).
+Show that the isomorphism of (a) can be chosen such that σ(1) = s. (Hint: the map
+in part (a) sends 1 to s.)
+
+
+[[page 403]]
+November 18, 2017 draft
+403
+14.2.F. EXERCISE (THE EXAMPLE OF §14.1).
+Suppose X = Pn
+k, L = O(1), s is
+the section of O(1) corresponding to x0, and D = div s. Verify that O(mD) ∼=
+O(m), and the canonical rational section of O(mD) is precisely sm. (Watch out for
+possible confusion: 1 has no pole along x0 = 0, but σ(1) = sm does have a zero if
+m > 0.) For this reason, O(1) is sometimes called the hyperplane class in Pic X.
+(Of course, x0 can be replaced by any linear form.)
+14.2.4. Deﬁnition. If D is a Weil divisor on (Noetherian normal irreducible) X such
+that D = div f for some rational function f, we say that D is principal. Principal
+divisors clearly form a subgroup of Weil X; denote this group of principal divisors
+Prin X. Note that div induces a group homomorphism K(X)× →Prin X. If X can be
+covered with open sets Ui such that on Ui, D is principal, we say that D is locally
+principal. Locally principal divisors form a subgroup of Weil X, which we denote
+LocPrin X. (This notation is not standard.)
+14.2.5.
+Important observation.
+As a consequence of Exercise 14.2.E(a) (taking
+L = O), if D is principal (and X is normal, a standing hypothesis), then O(D) ∼= O.
+(Diagram (14.2.7.1) will imply that the converse holds: if O(D) ∼= O, then D is prin-
+cipal.) Thus if D is locally principal, OX(D) is locally isomorphic to OX — OX(D) is
+an invertible sheaf.
+14.2.G. IMPORTANT EXERCISE. Suppose OX(D) is an invertible sheaf.
+(a) Show that div(σ(1)) = D, where σ was deﬁned in Exercise 14.2.E(b).
+(b) Show the converse to Observation 14.2.5: show that D is locally principal.
+14.2.6. Remark.
+In deﬁnition (14.2.2.1), it may seem cleaner to consider those s
+such that div s ≥D|U. The reason for the convention comes from our desire that
+div σ(1) = D. (Taking the “opposite” convention would yield the dual bundle, in
+the case where D is locally principal.)
+14.2.H. LESS IMPORTANT EXERCISE: A WEIL DIVISOR THAT IS NOT LOCALLY PRIN-
+CIPAL.
+Let X = Spec k[x, y, z]/(xy −z2), a cone, and let D be the line z = x = 0
+(see Figure 12.1).
+(a) Show that D is not locally principal. (Hint: consider the stalk at the origin. Use
+the Zariski tangent space, see Problem 12.1.3.) In particular OX(D) is not an invert-
+ible sheaf.
+(b) Show that div(x) = 2D. This corresponds to the fact that the plane x = 0 is
+tangent to the cone X along D.
+14.2.I. IMPORTANT EXERCISE.
+If X is Noetherian and factorial, show that for
+any Weil divisor D, O(D) is an invertible sheaf. (Hint: It sufﬁces to deal with
+the case where D is irreducible, say D = [Y], and to cover X by open sets so that
+on each open set U there is a function whose divisor is [Y ∩U]. One open set
+will be X −Y. Next, we ﬁnd an open set U containing an arbitrary p ∈Y, and a
+function on U. As OX,p is a unique factorization domain, the prime corresponding
+to Y is codimension 1 and hence principal by Lemma 11.1.6. Let f be a generator
+of this prime ideal, interpreted as an element of K(X). It is regular at p, it has a
+ﬁnite number of zeros and poles, and through p, [Y] is the “only zero” (the only
+component of the divisor of zeros). Let U be X minus all the other zeros and
+poles.)
+
+
+[[page 404]]
+404
+The Rising Sea: Foundations of Algebraic Geometry
+14.2.7. The class group.
+We can now get a handle on the Picard group of a
+normal Noetherian scheme. Deﬁne the class group of X, Cl X, by Weil X/ Prin X.
+By taking the quotient of the inclusion (14.2.0.1) by Prin X, we have the inclusion
+Pic X "→Cl X. This is summarized in the convenient and enlightening diagram.
+(14.2.7.1)
+{(L , s)}/iso.
+"
+∼
+div
+% LocPrin X
+(O(D),σ(1))←!D
+]
+/ Prin X
+"
+! "
+% Weil X
+/ Prin X
+"
+Pic X
+{L }/iso.
+∼
+% LocPrin X/ Prin X! "
+%
+O(D)←!D
+^
+Cl X
+This diagram is very important, and although it is short to state, it takes time to
+digest.
+In particular, if A is a unique factorization domain, then all Weil divisors on
+Spec A are principal by Lemma 11.1.6, so Cl Spec A = 0, and hence Pic Spec A = 0.
+14.2.8. As k[x1, . . . , xn] has unique factorization, Cl(An
+k) = 0, so Pic(An
+k) = 0 .
+Geometers might ﬁnd this believable — “Cn is a contractible manifold, and hence
+should have no nontrivial line bundles” — even if some caution is in order, as
+the kinds of line bundles being considered are entirely different: holomorphic vs.
+topological or C∞. (Aside: for this reason, you might expect that An
+k also has no
+nontrivial vector bundles. This is the Quillen-Suslin Theorem, formerly known as
+Serre’s Conjecture, part of Quillen’s work leading to his 1978 Fields Medal. The
+case n = 1 was Exercise 13.2.C. For a short proof by Vaserstein, see [Lan, p. 850].)
+Removing a closed subset of X of codimension greater than 1 doesn’t change
+the class group, as it doesn’t change the Weil divisor group or the principal divi-
+sors. (Warning: it can affect the Picard group, see Exercise 14.2.Q.)
+Removing a subset of codimension 1 changes the Weil divisor group in a con-
+trollable way. Suppose Z is an irreducible codimension 1 subset of X. Then we
+clearly have an exact sequence:
+0
+% Z
+1*→[Z]% Weil X
+% Weil(X −Z)
+% 0.
+When we take the quotient by principal divisors, taking into account the fact that
+we may lose exactness on the left, we get an excision exact sequence for class
+groups:
+(14.2.8.1)
+Z
+1*→[Z]% Cl X
+% Cl(X −Z)
+% 0.
+(Do you see why?)
+For example, if U is an open subscheme of X = An, Pic U = {0}.
+As another application, let X = Pn
+k, and Z be the hyperplane x0 = 0. We have
+Z
+% Cl Pn
+k
+% Cl An
+k
+% 0
+from which Cl Pn
+k is generated by the class [Z], and Pic Pn
+k is a subgroup of this.
+14.2.9. By Exercise 14.2.F, [Z] (→O(1), and as O(n) is nontrivial for n ̸= 0 (Exer-
+cise 14.1.B), [Z] is not torsion in Cl Pn
+k. Hence Pic(Pn
+k) "→Cl(Pn
+k) is an isomorphism,
+
+
+[[page 405]]
+November 18, 2017 draft
+405
+and Pic(Pn
+k) ∼= Z , with generator O(1). The degree of an invertible sheaf on Pn is
+deﬁned using this: deﬁne deg O(d) to be d.
+We have gotten good mileage from the fact that the Picard group of the spec-
+trum of a unique factorization domain is trivial. More generally, Exercise 14.2.I
+gives us:
+14.2.10. Proposition. — If X is Noetherian and factorial, then for any Weil divisor D,
+O(D) is invertible, and hence the map Pic X →Cl X is an isomorphism.
+This can be used to make the connection to the class group in number theory
+precise, see Exercise 13.1.M; see also §14.2.13.
+14.2.11. Mild but important generalization: twisting line bundles by divisors.
+The
+above constructions can be extended, with OX replaced by an arbitrary invertible
+sheaf, as follows. Let L be an invertible sheaf on a normal Noetherian scheme X.
+Then deﬁne L (D) by OX(D) ⊗L .
+14.2.J. EASY EXERCISE.
+(a) Assume for convenience that X is irreducible. Show that sections of L (D) can
+be interpreted as rational sections of L with zeros and poles constrained by D,
+just as in (14.2.2.1):
+Γ(U, L (D)) := {t nonzero rational section of L
+: div |Ut + D|U ≥0} ∪{0}.
+(b) Suppose D1 and D2 are locally principal. Show that
+(O(D1))(D2) ∼= O(D1 + D2).
+14.2.12. Fun examples.
+We can now actually calculate some Picard and class groups. First, a useful ob-
+servation: notice that you can restrict invertible sheaves on Y to any subscheme X,
+and this can be a handy way of checking that an invertible sheaf is not trivial. Effec-
+tive Cartier divisors (§8.4.1) sometimes restrict too: if you have an effective Cartier
+divisor on Y, then it restricts to a closed subscheme on X, locally cut out scheme-
+theoretically by one equation. If you are fortunate and this equation doesn’t vanish
+on any associated point of X (§13.6.5), then you get an effective Cartier divisor on
+X. You can check that the restriction of effective Cartier divisors corresponds to
+restriction of invertible sheaves (in the sense of Exercise 13.1.H).
+14.2.K. EXERCISE: A TORSION PICARD GROUP. Suppose that Y is a hypersurface in
+Pn
+k corresponding to an irreducible degree d polynomial. Show that Pic(Pn
+k −Y) ∼=
+Z/(d). (For differential geometers: this is related to the fact that π1(Pn
+k −Y) ∼=
+Z/(d).) Hint: (14.2.8.1).
+The next two exercises explore consequences of Exercise 14.2.K, and provide
+us with some examples promised in Exercise 5.4.N.
+14.2.L. EXERCISE (GENERALIZING EXERCISE 5.4.N). Keeping the same notation,
+assume d > 1 (so Pic(Pn −Y) ̸= 0), and let H0, ..., Hn be the n + 1 coordinate
+hyperplanes on Pn. Show that Pn −Y is afﬁne, and Pn −Y −Hi is a distinguished
+open subset of it. Show that the Pn −Y −Hi form an open cover of Pn −Y. Show
+that Pic(Pn −Y −Hi) = 0. Then by Exercise 14.2.T, each Pn −Y −Hi is the Spec
+
+
+[[page 406]]
+406
+The Rising Sea: Foundations of Algebraic Geometry
+of a unique factorization domain, but Pn −Y is not. Thus the property of being a
+unique factorization domain is not an afﬁne-local property — it satisﬁes only one
+of the two hypotheses of the Afﬁne Communication Lemma 5.3.2.
+14.2.M. EXERCISE. Keeping the same notation as the previous exercise, show that
+on Pn −Y, Hi (restricted to this open set) is an effective Cartier divisor that is not
+cut out by a single equation. (Hint: Otherwise it would give a trivial element of
+the class group.)
+14.2.N. EXERCISE. Show that A := R[x, y]/(x2+y2−1) is not a unique factorization
+domain, but A ⊗R C is. Hint: Exercise 14.2.L.
+14.2.O. EXERCISE: PICARD GROUP OF P1 × P1. Consider
+X = P1
+k ×k P1
+k ∼= Proj k[w, x, y, z]/(wz −xy),
+a smooth quadric surface (see Figure 8.2, and Example 9.6.2). Show that Pic X ∼=
+Z ⊕Z as follows: Show that if L = {∞} ×k P1 ⊂X and M = P1 ×k {∞} ⊂X, then
+X −L −M ∼= A2. This will give you a surjection Z ⊕Z ↠Cl X. Show that O(L)
+restricts to O on L and O(1) on M. Show that O(M) restricts to O on M and O(1)
+on L. (This exercise takes some time, but is enlightening.)
+14.2.P. EXERCISE.
+Show that irreducible smooth projective surfaces (over k) can
+be birational but not isomorphic. Hint: show P2 is not isomorphic to P1 ×P1 using
+the Picard group. (Aside: we will see in Exercise 20.2.D that the Picard group of
+the “blown up plane” is Z2, but in Exercise 20.2.E we will see that the blown up
+plane is not isomorphic to P1 × P1, using a little more information in the Picard
+group.)
+This is unlike the case for curves: birational irreducible smooth projective
+curves (over k) must be isomorphic, as we will see in Theorem 17.4.3. Nonetheless,
+any two surfaces are related in a simple way: if X and X′ are projective, regular,
+and birational, then X can be sequentially blown up at judiciously chosen points,
+and X′ can too, such that the two results are isomorphic (see [Ha1, Thm. V.5.5];
+blowing up will be discussed in Chapter 22).
+14.2.Q. EXERCISE: PICARD GROUP OF THE CONE. Let X = Spec k[x, y, z]/(xy−z2),
+a cone, where char k ̸= 2. (The characteristic hypothesis is not necessary for the
+result, but is included so you can use Exercise 5.4.H to show normality of X.) Show
+that Pic X = 0, and Cl X ∼= Z/2. Hint: show that the class of Z = {x = z = 0} (the
+“afﬁne cone over a line”) generates Cl X by showing that its complement D(x) is
+isomorphic to an open subset of A2
+k. Show that 2[Z] = div(x) and hence principal,
+and that Z is not principal, Exercise 14.2.H. (Remark: You know enough to show
+that X−{(0, 0, 0)} is factorial. So although the class group is insensitive to removing
+loci of codimension greater than 1, §14.2.8, this is not true of the Picard group.)
+A Weil divisor (on a normal scheme) with a nonzero multiple corresponding
+to a line bundle is called Q-Cartier. (We won’t use this terminology beyond the
+next exercise.) Exercise 14.2.Q gives an example of a Weil divisor that does not
+correspond to a line bundle, but is nonetheless Q-Cartier. We now give an example
+of a Weil divisor that is not Q-Cartier.
+
+
+[[page 407]]
+November 18, 2017 draft
+407
+14.2.R. EXERCISE (A NON-Q-CARTIER DIVISOR).
+On the cone over the smooth
+quadric surface X = Spec k[w, x, y, z]/(wz −xy), let Z be the Weil divisor cut out
+by w = x = 0. Exercise 12.1.D showed that Z is not cut out scheme-theoretically
+by a single equation. Show more: that if n ̸= 0, then n[Z] is not locally principal.
+Hint: show that the complement of an effective Cartier divisor on an afﬁne scheme
+is also afﬁne, using Proposition 7.3.4. Then if some multiple of Z were locally
+principal, then the closed subscheme of the complement of Z cut out by y = z = 0
+would be afﬁne — any closed subscheme of an afﬁne scheme is afﬁne. But this is
+the scheme y = z = 0 (also known as the wx-plane) minus the point w = x = 0,
+which we have seen is non-afﬁne, §4.4.1.
+14.2.S. ⋆EXERCISE (FOR THOSE WITH SUFFICIENT ARITHMETIC BACKGROUND).
+Identify the (ideal) class group of the ring of integers OK in a number ﬁeld K, as de-
+ﬁned in Exercise 13.1.M, with the class group of Spec OK, as deﬁned in this section.
+In particular, you will recover the common description of the class group as for-
+mal sums of prime ideals, modulo an equivalence relation coming from principal
+fractional ideals.
+14.2.13. More on class groups and unique factorization.
+As mentioned in §5.4.6, there are few commonly used means of checking that
+a ring is a unique factorization domain. The next exercise is one of them, and
+it is useful. For example, it implies the classical fact that for rings of integers in
+number ﬁelds, the class group is the obstruction to unique factorization (see Exer-
+cise 13.1.M and Proposition 14.2.10).
+14.2.T. EXERCISE. Suppose that A is a Noetherian integral domain. Show that A is
+a unique factorization domain if and only if A is integrally closed and Cl Spec A =
+0. (One direction is easy: we have already shown that unique factorization do-
+mains are integrally closed in their fraction ﬁelds. Also, Lemma 11.1.6 shows that
+all codimension 1 prime ideals of a unique factorization domain are principal, so
+that implies that Cl Spec A = 0. It remains to show that if A is integrally closed
+and Cl Spec A = 0, then all codimension 1 prime ideals are principal, as this char-
+acterizes unique factorization domains (Proposition 11.3.5). Algebraic Hartogs’s
+Lemma 11.3.11, may arise in your argument.) This is the third important charac-
+terization of unique factorization domains promised in §5.4.6.
+My ﬁnal favorite method of checking that a ring is a unique factorization do-
+main (§5.4.6) is Nagata’s Lemma. It is also the least useful.
+14.2.U. ⋆⋆EXERCISE (NAGATA’S LEMMA).
+Suppose A is a Noetherian domain,
+x ∈A an element such that (x) is prime and Ax = A[1/x] is a unique factorization
+domain. Then A is a unique factorization domain. (Hint: Exercise 14.2.T. Use the
+short exact sequence
+Z[(x)] →Cl Spec A →Cl Spec Ax →0
+(14.2.8.1) to show that Cl Spec A = 0. Prove that A[1/x] is integrally closed, then
+show that A is integrally closed as follows. Suppose T n +an−1T n−1 +· · ·+a0 = 0,
+where ai ∈A, and T ∈K(A). Then by integral closedness of Ax, we have that
+T = r/xm, where if m > 0, then r /∈(x). Then we quickly get a contradiction if
+m > 0.)
+
+
+[[page 408]]
+408
+The Rising Sea: Foundations of Algebraic Geometry
+This leads to a fun algebra fact promised in Remark 12.8.6. Suppose k is an
+algebraically closed ﬁeld of characteristic not 2. Let A = k[x1, . . . , xn]/(x2
+1 + · · · +
+x2
+m) where m ≤n. When m ≤2, we get some special behavior. (If m = 0, we get
+afﬁne space; if m = 1, we get a nonreduced scheme; if m = 2, we get a reducible
+scheme that is the union of two afﬁne spaces.)
+If m ≥3, we have veriﬁed that Spec A is normal, in Exercise 5.4.I(b). In fact,
+if m ≥3, then A is a unique factorization domain unless m = 3 or m = 4 (Exer-
+cise 5.4.L; see also Exercise 12.1.E). For the case m = 3:
+A = k[x, y, z, w1, . . . , wn−3]/(x2 + y2 −z2)
+is not a unique factorization domain, as it is has nonzero class group (by essentially
+the same argument as for Exercise 14.2.Q).
+The failure at 4 comes from the geometry of the quadric surface: we have
+checked that in Spec k[w, x, y, z]/(wz −xy), there is a codimension 1 irreducible
+subset — the cone over a line in a ruling — that is not principal.
+14.2.V. EXERCISE (THE CASE m ≥5).
+Suppose that k is algebraically closed of
+characteristic not 2. Show that if ℓ≥3, then
+A = k[a, b, x1, . . . , xn]/(ab −x2
+1 −· · · −x2
+ℓ)
+is a unique factorization domain, by using Nagata’s Lemma with x = a.
+14.3 ⋆Effective Cartier divisors “=” invertible ideal sheaves
+We now give a different means of describing invertible sheaves on a scheme.
+One advantage of this over Weil divisors is that it can give line bundles on every-
+where nonreduced schemes (such a scheme can’t be regular at any codimension 1
+prime). But we won’t use this, so it is less important.
+Suppose D "→X is a closed subscheme such that the corresponding ideal sheaf
+I is an invertible sheaf. Then I is locally trivial; suppose U is a trivializing afﬁne
+open set Spec A. Then the closed subscheme exact sequence (13.5.4.1)
+0 →I →OX →OD →0
+corresponds to
+0 →I →A →A/I →0
+with I ∼= A as A-modules. Thus I is generated by a single element, say a, and this
+exact sequence starts as
+0
+% A
+×a % A
+As multiplication by a is injective, a is not a zerodivisor. We conclude that D is lo-
+cally cut out by a single equation, that is not a zerodivisor. This was the deﬁnition
+of effective Cartier divisor given in §8.4.1. This argument is clearly reversible, so we
+have a quick new deﬁnition of effective Cartier divisor (an ideal sheaf I that is an
+invertible sheaf — or equivalently, the corresponding closed subscheme).
+14.3.A. EASY EXERCISE. Show that a is unique up to multiplication by an invert-
+ible function.
+
+
+[[page 409]]
+November 18, 2017 draft
+409
+In the case where X is locally Noetherian, we can use the language of associ-
+ated points (§13.6.5), so we can restate this deﬁnition as: D is locally cut out by a
+single equation, not vanishing at any associated point of X.
+We now deﬁne an invertible sheaf corresponding to D. The seemingly obvious
+deﬁnition would be to take ID, but instead we deﬁne the invertible sheaf O(D)
+corresponding to an effective Cartier divisor to be the dual: I ∨
+D . (The reason for
+the dual is Exercise 14.3.C.)
+14.3.B. EXERCISE.
+Check that this agrees with our earlier deﬁnition of O(D),
+Important Deﬁnition 14.2.2.
+The ideal sheaf ID is then O(−D). We have an exact sequence
+0 →O(−D) →O →OD →0.
+The invertible sheaf O(D) has a canonical section sD: Tensoring 0 →I →O
+with I ∨gives us O →I ∨. (Easy unimportant fact: instead of tensoring I →O
+with I ∨, we could have dualized I →O, and we would get the same section.)
+14.3.C. IMPORTANT AND SURPRISINGLY TRICKY EXERCISE. Recall that a section of
+a locally free sheaf on X cuts out a closed subscheme of X (Exercise 13.1.I). Show
+that this section sD cuts out D. (Compare this to Remark 14.2.6.)
+This construction is reversible:
+14.3.D. EXERCISE.
+Suppose L is an invertible sheaf, and s is a section that is lo-
+cally not a zerodivisor. (Make sense of this! In particular, if X is locally Noetherian,
+this means “s does not vanish at an associated point of X”, see §13.6.5.) Show that
+s = 0 cuts out an effective Cartier divisor D, and O(D) ∼= L .
+14.3.E. EXERCISE.
+Suppose I and J are invertible ideal sheaves (hence cor-
+responding to effective Cartier divisors, say D and D′ respectively). Show that
+I J is an invertible ideal sheaf. (We deﬁne the product of two quasicoherent
+ideal sheaves I J as you might expect: on each afﬁne, we take the product of
+the two corresponding ideals. To make sure this is well-deﬁned, we need only
+check that if A is a ring, and f ∈A, and I, J ⊂A are two ideals, then (IJ)f = IfJf
+in Af.) We deﬁne the corresponding Cartier divisor to be D + D′. Verify that
+O(D + D′) ∼= O(D) ⊗O(D′).
+We thus have an important correspondence between effective Cartier divisors
+(closed subschemes whose ideal sheaves are invertible, or equivalently locally cut
+out by one non-zerodivisor, or in the locally Noetherian case, locally cut out by
+one equation not vanishing at an associated point) and ordered pairs (L , s) where
+L is an invertible sheaf, and s is a section that is not locally a zerodivisor (or in the
+locally Noetherian case, not vanishing at an associated point). The effective Cartier
+divisors form an abelian semigroup. We have a map of semigroups, from effective
+Cartier divisors to invertible sheaves with sections not locally zerodivisors (and
+hence also to the Picard group of invertible sheaves).
+
+
+[[page 410]]
+410
+The Rising Sea: Foundations of Algebraic Geometry
+We get lots of invertible sheaves, by taking differences of two effective Cartier
+divisors. In fact we “usually get them all” — it is very hard to describe an invert-
+ible sheaf on a ﬁnite type k-scheme that is not describable in such a way. For ex-
+ample, there are none if the scheme is regular or even factorial (basically by Propo-
+sition 14.2.10 for factoriality; and regular schemes are factorial by the Auslander-
+Buchsbaum Theorem 12.8.5). Exercise 16.6.F will imply that there are none if the
+scheme is projective. It holds in all other reasonable circumstances, see [Gr-EGA,
+IV4.21.3.4]. However, it does not always hold; the ﬁrst and best example is due to
+Kleiman, see [Kl3].

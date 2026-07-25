@@ -1,0 +1,1231 @@
+# Blowing up  (pages 597-618)
+
+[[page 597]]
+CHAPTER 22
+⋆Blowing up
+We next discuss an important construction in algebraic geometry, the blow-up
+of a scheme along a closed subscheme (cut out by a ﬁnite type ideal sheaf). The
+theory could mostly be developed immediately after Chapter 17, but the interpre-
+tation in terms of the conormal cone/bundle/sheaf of many classical examples
+makes it natural to discuss blowing up after differentials.
+We won’t use blowing up much in later chapters, so feel free to skip this topic
+for now. But it is an important tool. For example, one can use it to resolve singular-
+ities, and more generally, indeterminacy of rational maps. In particular, blow-ups
+can be used to relate birational varieties to each other.
+We will start with a motivational example that will give you a picture of the
+construction in a particularly important (and the historically earliest) case, in §22.1.
+We will then see a formal deﬁnition, in terms of a universal property, §22.2. The
+deﬁnition won’t immediately have a clear connection to the motivational example.
+We will deduce some consequences of the deﬁnition (assuming that the blow-up
+actually exists). We then prove that the blow-up exists, by describing it quite ex-
+plicitly, in §22.3. As a consequence, we will ﬁnd that the blow-up morphism is
+projective, and we will deduce more consequences from this. In §22.4, we will do
+a number of explicit computations, to see various sorts of applications, and to see
+that many things can be computed by hand.
+22.1 Motivating example: blowing up the origin in the plane
+We will generalize the following notion, which will correspond to “blowing up”
+the origin of A2
+k (Exercise 9.3.F). Our discussion will be informal. Consider the
+subset of A2×P1 corresponding to the following. We interpret P1 as parametrizing
+the lines through the origin. Consider the subvariety
+Bl(0,0) A2 :=
+0
+(p ∈A2, [ℓ] ∈P1) : p ∈ℓ)
+1
+,
+which is the data of a point p in the plane, and a line ℓcontaining both p and
+the origin.
+Algebraically: let x and y be coordinates on A2, and X and Y be
+projective coordinates on P1 (“corresponding” to x and y); we will consider the
+subset Bl(0,0) A2 of A2 × P1 corresponding to xY −yX = 0. We have the useful
+diagram
+Bl(0,0) A2! "
+%
+β
+d▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+▲
+A2 × P1
+"
+% P1
+A2
+597
+
+
+[[page 598]]
+598
+The Rising Sea: Foundations of Algebraic Geometry
+You can verify that it is smooth over k (Deﬁnition 12.2.6 or 21.3.1) directly (you
+can now make the paragraph after Exercise 9.3.F precise), but here is an informal
+argument, using the projection Bl(0,0) A2 →P1. The projective line P1 is smooth,
+and for each point [ℓ] in P1, we have a smooth choice of points on the line ℓ. Thus
+we are verifying smoothness by way of a ﬁbration over P1.
+We next consider the projection to A2, β: Bl(0,0) A2 →A2. This is an iso-
+morphism away from the origin. Loosely speaking, if p is not the origin, there is
+precisely one line containing p and the origin. On the other hand, if p is the origin,
+then there is a full P1 of lines containing p and the origin. Thus the preimage of
+(0, 0) is a curve, and hence a divisor (an effective Cartier divisor, as the blown-up
+surface is regular). This is called the exceptional divisor of the blow-up.
+If we have some curve C ⊂A2 singular at the origin, it can be potentially
+partially desingularized, using the blow-up, by taking the closure of C \ {(0, 0)}
+in Bl(0,0) A2. (A desingularization or a resolution of singularities of a variety
+X is a proper birational morphism 3X →X from a regular scheme.) For example,
+consider the curve y2 = x3 + x2, which is regular except for a node at the origin.
+We can take the preimage of the curve minus the origin, and take the closure of
+this locus in the blow-up, and we will obtain a regular curve; the two branches of
+the node downstairs are separated upstairs. (You can check this in Exercise 22.4.B
+once we have deﬁned things properly. The result will be called the proper trans-
+form (or strict transform) of the curve.) We are interested in desingularizations for
+many reasons. Because we understand regular curves quite well, we could hope to
+understand other curves through their desingularizations. This philosophy holds
+true in higher dimension as well.
+More generally, we can blow up An at the origin (or more informally, “blow
+up the origin”), getting a subvariety of An × Pn−1. Algebraically, If x1, ..., xn
+are coordinates on An, and X1, . .. , Xn are projective coordinates on Pn−1, then
+the blow-up Bl⃗0 An is given by the equations xiXj −xjXi = 0. Once again, this is
+smooth: Pn−1 is smooth, and for each point [ℓ] ∈Pn−1, we have a smooth choice
+of p ∈ℓ.
+We can extend this further, by blowing up An+m along a coordinate m-plane
+Am by adding m more variables xn+1, ..., xn+m to the previous example; we get
+a subset of An+m × Pn−1.
+Because in complex geometry, submanifolds of manifolds locally “look like”
+coordinate m-planes in n-space, you might imagine that we could extend this to
+blowing up a regular subvariety of a regular variety. In the course of making this
+precise, we will accidentally generalize this notion greatly, deﬁning the blow-up of
+any ﬁnite type quasicoherent sheaf of ideals in a scheme. In general, blowing up
+may not have such an intuitive description as in the case of blowing up something
+regular inside something regular — it can do great violence to the scheme — but
+even then, it is very useful.
+Our description will depend only on the closed subscheme being blown up,
+and not on coordinates. That remedies a defect was already present in the ﬁrst
+example, of blowing up the plane at the origin. It is not obvious that if we picked
+different coordinates for the plane (preserving the origin as a closed subscheme)
+that we wouldn’t have two different resulting blow-ups.
+As is often the case, there are two ways of understanding the notion of blowing
+up, and each is useful in different circumstances. The ﬁrst is by universal property,
+
+
+[[page 599]]
+November 18, 2017 draft
+599
+which lets you show some things without any work. The second is an explicit
+construction, which lets you get your hands dirty and compute things (and implies
+for example that the blow-up morphism is projective).
+The motivating example here may seem like a very special case, but if you
+understand the blow-up of the origin in n-space well enough, you will understand
+blowing up in general.
+22.2 Blowing up, by universal property
+We now deﬁne the blow-up by a universal property. The disadvantage of starting
+here is that this deﬁnition won’t obviously be the same as (or even related to) the
+examples of §22.1.
+Suppose X "→Y is a closed subscheme corresponding to a ﬁnite type quasico-
+herent sheaf of ideals. (If Y is locally Noetherian, the “ﬁnite type” hypothesis is
+automatic, so Noetherian readers can ignore it.)
+The blow-up of X "→Y is a Cartesian diagram
+(22.2.0.1)
+EXY! "
+%
+"
+BlX Y
+β
+"
+X! "
+% Y
+such that EXY (the scheme-theoretic pullback of X by β) is an effective Cartier
+divisor (deﬁned in §8.4.1) on BlX Y, such that any other such Cartesian diagram
+(22.2.0.2)
+D! "
+%
+"
+W
+"
+X! "
+% Y,
+where D is an effective Cartier divisor on W, factors uniquely through it:
+D! "
+%
+"
+W
+"
+EXY! "
+%
+"
+BlX Y
+"
+X! "
+% Y.
+We call BlX Y the blow-up (of Y along X, or of Y with center X). (Other somewhat
+archaic terms for this are monoidal transformation, σ-process, and quadratic transfor-
+mation, and dilation.) We call EXY the exceptional divisor of the blow-up. (Bl and
+β stand for “blow-up”, and E stands for “exceptional”.)
+By a typical universal property argument, if the blow-up exists, it is unique up
+to unique isomorphism. (We can even recast this more explicitly in the language of
+Yoneda’s Lemma: consider the category of diagrams of the form (22.2.0.2), where
+
+
+[[page 600]]
+600
+The Rising Sea: Foundations of Algebraic Geometry
+morphisms are diagrams of the form
+D! "
+%
+2P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+P
+E✵✵✵✵✵✵✵✵✵✵✵✵✵✵
+W
+2◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+◗
+3✶✶✶✶✶✶✶✶✶✶✶✶✶✶✶
+D′! "
+%
+b⑤⑤⑤⑤⑤⑤⑤⑤
+W ′
+b④④④④④④④④
+X! "
+% Y.
+Then the blow-up is a ﬁnal object in this category, if one exists.)
+If Z "→Y is any closed subscheme of Y, then the (scheme-theoretic) pullback
+β−1Z is called the total transform of Z. We will soon see that β is an isomorphism
+away from X (Observation 22.2.2). β−1(Z −X) is called the proper transform or
+strict transform of Z. (We will use the ﬁrst terminology. We will also deﬁne it in a
+more general situation.) We will soon see (in the Blow-up Closure Lemma 22.2.6)
+that the proper transform is naturally isomorphic to BlZ∩X Z, where Z ∩X is the
+scheme-theoretic intersection.
+We will soon show that the blow-up always exists, and describe it explicitly.
+We ﬁrst make a series of observations, assuming that the blow up exists.
+22.2.1. Observation.
+If X is the empty set, then BlX Y = Y. More generally, if
+X is an effective Cartier divisor, then the blow-up is an isomorphism. (Reason:
+idY : Y →Y satisﬁes the universal property.)
+22.2.A. EXERCISE.
+If U is an open subset of Y, then BlU∩X U ∼= β−1(U), where
+β: BlX Y →Y is the blow-up.
+Thus “we can compute the blow-up locally.”
+22.2.B. EXERCISE.
+Show that if Yα is an open cover of Y (as α runs over some
+index set), and the blow-up of Yα along X ∩Yα exists, then the blow-up of Y along
+X exists.
+22.2.2. Observation.
+Combining Observation 22.2.1 and Exercise 22.2.A, we see
+that the blow-up is an isomorphism away from the locus you are blowing up:
+β|BlX Y−EXY : BlX Y −EXY →Y −X
+is an isomorphism.
+22.2.3. Observation.
+If X = Y, then the blow-up is the empty set: the only map
+W →Y such that the pullback of X is an effective Cartier divisor is ∅"→Y. In this
+case we have “blown Y out of existence”!
+22.2.C. EXERCISE (BLOW-UP PRESERVES IRREDUCIBILITY AND REDUCEDNESS). Show
+that if Y is irreducible, and X doesn’t contain the generic point of Y, then BlX Y is
+irreducible. Show that if Y is reduced, then BlX Y is reduced.
+22.2.4. Existence in a ﬁrst nontrivial case: blowing up a locally principal closed
+subscheme.
+We next see why BlX Y exists if X "→Y is locally cut out by one equation. As the
+question is local on Y (Exercise 22.2.B), we reduce to the afﬁne case Spec A/(t) "→
+
+
+[[page 601]]
+November 18, 2017 draft
+601
+Spec A. (A good example to think through is A = k[x, y]/(xy) and t = x.) Let
+I = ker(A →At) = {a ∈A : tna = 0 for some n > 0},
+and let φ: A →A/I be the projection.
+22.2.D. EXERCISE. Show that φ(t) is not a zerodivisor in A/I.
+22.2.E. EXERCISE.
+Show that β: Spec A/I →Spec A is the blow up of Spec A
+along Spec A/t. In other words, show that
+Spec A/(t, I)
+%
+"
+Spec A/I
+β
+"
+Spec A/t
+% Spec A
+is a “blow up diagram” (22.2.0.1). Hint: In checking the universal property reduce
+to the case where W (in (22.2.0.2)) is afﬁne. Then solve the resulting problem about
+rings. Depending on how you proceed, you might ﬁnd Exercise 10.2.G, about the
+uniqueness of extension of maps over effective Cartier divisors, helpful.
+22.2.F. EXERCISE.
+Show that Spec A/I is the scheme-theoretic closure of D(t) in
+Spec A.
+Thus you might geometrically interpret Spec A/I →Spec A as “shaving off
+any fuzz supported in V(t)”. In the Noetherian case, this can be interpreted as
+removing those associated points lying in V(t). This is intended to be vague, and
+you should think about how to make it precise only if you want to.
+22.2.5. The Blow-up Closure Lemma.
+Suppose we have a ﬁbered diagram
+W! "
+cl. emb.
+%
+"
+Z
+"
+X! "
+cl. emb.
+% Y
+where the bottom closed embedding corresponds to a ﬁnite type ideal sheaf (and
+hence the upper closed embedding does too). The ﬁrst time you read this, it may
+be helpful to consider only the special case where Z →Y is a closed embedding.
+Then take the ﬁbered product of this square by the blow-up β: BlX Y →Y, to
+obtain the Cartesian diagram
+W ×Y EXY! "
+%
+"
+Z ×Y BlX Y
+"
+EXY! "
+Cartier
+% BlX Y.
+(Why is the top row the base change of the bottom as claimed?) The bottom closed
+embedding is locally cut out by one equation, and thus the same is true of the top
+closed embedding as well. However, the local equation on Z×YBlX Y need not be a
+non-zerodivisor, and thus the top closed embedding is not necessarily an effective
+Cartier divisor.
+
+
+[[page 602]]
+602
+The Rising Sea: Foundations of Algebraic Geometry
+Let Z be the scheme-theoretic closure of
+(Z ×Y BlX Y) \ (W ×Y BlX Y)
+in Z×YBlX Y. (As W×YBlX Y is locally principal, we are in precisely the situation of
+§22.2.4, so the scheme-theoretic closure is not mysterious.) Note that in the special
+case where Z →Y is a closed embedding, Z is the proper transform, as deﬁned
+in §22.2. For this reason, it is reasonable to call Z the proper transform of Z even if
+Z isn’t a closed embedding. Similarly, it is reasonable to call Z ×Y BlX Y the total
+transform of Z even if Z isn’t a closed embedding.
+Deﬁne EZ "→Z as the pullback of EXY to Z, i.e., by the ﬁbered diagram
+EZ
+! "
+%
+" #
+cl. emb.
+"
+Z" #
+cl. emb.
+"
+proper transform
+W ×Y EXY! "loc. prin.%
+"
+Z ×Y BlX Y
+"
+total transform
+EXY! "
+Cartier
+% BlX Y.
+Note that EZ is an effective Cartier divisor on Z. (It is locally cut out by one equa-
+tion, pulled back from a local equation of EXY on BlX Y. Can you see why this is
+locally not a zerodivisor?) It can be helpful to note that the top square of the dia-
+gram above is a blow-up square, by Exercises 22.2.E and 22.2.F (and the fact that
+blow-ups can be computed afﬁne-locally).
+22.2.6. Blow-up Closure Lemma. — (BlW Z, EWZ) is canonically isomorphic to
+(Z, EZ). More precisely: if the blow-up BlX Y exists, then (Z, EZ) is the blow-up of Z
+along W.
+This will be very useful. We make a few initial comments. The ﬁrst three apply
+to the special case where Z →Y is a closed embedding, and the fourth comment
+basically tells us we shouldn’t have concentrated on this special case.
+(1) First, note that if Z →Y is a closed embedding, then the Blow-Up Closure
+Lemma states that the proper transform (as deﬁned in §22.2) is the blow-up of Z
+along the scheme-theoretic intersection W = X ∩Z.
+(2) In particular, the Blow-Up Closure Lemma lets you actually compute blow-
+ups, and we will do lots of examples soon. For example, suppose C is a plane
+curve, singular at a point p, and we want to blow up C at p. Then we could
+instead blow up the plane at p (which we have already described how to do, even
+if we haven’t yet proved that it satisﬁes the universal property of blowing up), and
+then take the scheme-theoretic closure of C \ {p} in the blow-up.
+(3) More generally, if W is some nasty subscheme of Z that we wanted to blow-
+up, and Z were a ﬁnite type k-scheme, then the same trick would work. We could
+work locally (Exercise 22.2.A), so we may assume that Z is afﬁne. If W is cut
+out by r equations f1, . . . , fr ∈Γ(Z, OZ), then complete the f’s to a generating set
+f1, . . . , fn of Γ(Z, OZ). This gives a closed embedding Y "→An such that W is the
+scheme-theoretic intersection of Y with a coordinate linear space An−r.
+22.2.7. (4) Most generally still, this reduces the existence of the blow-up to a spe-
+ciﬁc special case. (If you prefer to work over a ﬁxed ﬁeld k, feel free to replace Z by
+
+
+[[page 603]]
+November 18, 2017 draft
+603
+k in this discussion.) Suppose that for each n, Bl(x1,...,xn) Spec Z[x1, . . . , xn] exists.
+Then I claim that the blow-up always exists. Here’s why. We may assume that Y is
+afﬁne, say Spec B, and X = Spec B/(f1, . . . , fn). Then we have a morphism Y →An
+Z
+given by xi (→fi, such that X is the scheme-theoretic pullback of the origin. Hence
+by the blow-up closure lemma, BlX Y exists.
+22.2.G. ⋆TRICKY EXERCISE.
+Prove the Blow-up Closure Lemma 22.2.6. Hint:
+obviously, construct maps in both directions, using the universal property. Con-
+structing the following diagram may or may not help.
+EZ
+! "
+eff. Cartier
+%
+c♠♠♠♠♠♠♠♠♠♠♠♠♠♠♠♠
+2 3
+,✾✾✾✾✾✾✾✾✾✾✾✾✾✾✾✾✾
+Z2 3
+,✽✽✽✽✽✽✽✽✽✽✽✽✽✽✽✽✽
+]✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐
+EWZ
+&✷✷✷✷✷✷✷✷✷✷✷✷✷✷✷
+:❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲
+❲! "
+eff. Cartier
+% BlW Z
+e✿✿✿✿✿✿✿✿✿✿✿✿✿✿✿✿✿
+f❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+❳
+Z ×Y EXY
+]❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥❥
+,✾✾✾✾✾✾✾✾✾✾✾✾✾✾✾✾
+! "
+loc. prin.
+% Z ×Y BlX Y
+]✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐
+e❀❀❀❀❀❀❀❀❀❀❀❀❀❀❀❀❀
+W
+&✹✹✹✹✹✹✹✹✹✹✹✹✹✹✹✹! "
+% Z
+,✾✾✾✾✾✾✾✾✾✾✾✾✾✾✾✾✾
+EXY
+]✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐✐
+! "
+eff. Cartier
+% BlX Y
+]❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤
+X! "
+% Y
+Hooked arrows indicate closed embeddings; and when morphisms are further-
+more locally principal or even effective Cartier, they are so indicated. Exercise 10.2.G,
+on the uniqueness of extension of maps over effective Cartier divisors, may or may
+not help as well. Note that if Z →Y is actually a closed embedding, then so is
+Z ×Y BlX Y →BlX Y and hence also Z →BlX Y.
+22.3 The blow-up exists, and is projective
+22.3.1. It is now time to show that the blow-up always exists. We will see two
+arguments, which are enlightening in different ways. Both will imply that the
+blow-up morphism is projective, and hence quasicompact, proper, ﬁnite type, and
+separated. In particular, if Y →Z is quasicompact (resp. proper, ﬁnite type, sepa-
+rated), so is BlX Y →Z. (And if Y →Z is projective, and Z is quasicompact, then
+BlX Y →Z is projective. See the solution to Exercise 17.3.B for the reason for this an-
+noying extra hypothesis.) The blow-up of a k-variety is a k-variety (using the fact
+that reducedness is preserved, Exercise 22.2.C), and the blow-up of an irreducible
+k-variety is a irreducible k-variety (using the fact that irreducibility is preserved,
+also Exercise 22.2.C).
+
+
+[[page 604]]
+604
+The Rising Sea: Foundations of Algebraic Geometry
+Approach 1. As explained in §22.2.7, it sufﬁces to show that BlV(x1,...,xn) Spec Z[x1, . . . , xn]
+exists. But we know what it is supposed to be: the locus in Spec Z[x1, . . . , xn] ×
+Proj Z[X1, . . . , Xn] cut out by the equations xiXj −xjXi = 0. We will show this by
+the end of the section.
+Approach 2. We can describe the blow-up all at once as a Proj.
+22.3.2. Theorem (Proj description of the blow-up). — Suppose X "→Y is a closed
+subscheme cut out by a ﬁnite type quasicoherent sheaf of ideals I "→OY. Then
+Proj Y
+)
+OY ⊕I ⊕I 2 ⊕I 3 ⊕· · ·
+*
+→Y
+satisﬁes the universal property of blowing up.
+(We made sense of products of ideal sheaves, and hence I n, in Exercise 14.3.E.)
+We will prove Theorem 22.3.2 soon (§22.3.3), after seeing what it tells us. Be-
+cause I is ﬁnite type, the graded sheaf of algebras has degree 1 piece that is ﬁnite
+type. The graded sheaf of algebras is also clearly generated in degree 1. Thus the
+sheaf of algebras satisfy Hypotheses 17.2.1 (“ﬁnite generation in degree 1”).
+But ﬁrst, we should make sure that the preimage of X is indeed an effective
+Cartier divisor. We can work afﬁne-locally (Exercise 22.2.A), so we may assume
+that Y = Spec B, and X is cut out by the ﬁnitely generated ideal I. Then
+BlX Y = ProjB
+)
+B ⊕I ⊕I2 ⊕· · ·
+*
+.
+(You may recall that the ring B ⊕I ⊕· · · is called the Rees algebra of the ideal I in
+B, §12.9.1.) We are slightly abusing notation by using the notation BlX Y, as we
+haven’t yet shown that this satisﬁes the universal property.
+The preimage of X isn’t just any effective Cartier divisor; it corresponds to the
+invertible sheaf O(1) on this Proj. Indeed, O(1) corresponds to taking our graded
+ring, chopping off the bottom piece, and sliding all the graded pieces to the left by
+1 (§15.2); it is the invertible sheaf corresponding to the graded module
+I ⊕I2 ⊕I3 ⊕· · ·
+(where that ﬁrst summand I has grading 0). But this can be interpreted as the
+scheme-theoretic pullback of X, which corresponds to the ideal I of B:
+I
+)
+B ⊕I ⊕I2 ⊕· · ·
+*
+"→B ⊕I ⊕I2 ⊕· · · .
+Thus the scheme-theoretic pullback of X "→Y to Proj(OY ⊕I ⊕I 2 ⊕· · · ), the
+invertible sheaf corresponding to I ⊕I 2⊕I 3⊕· · · , is an effective Cartier divisor
+in class O(1). Once we have veriﬁed that this construction is indeed the blow-up,
+this divisor will be our exceptional divisor EXY.
+Moreover, we see that the exceptional divisor can be described beautifully as
+a Proj over X:
+(22.3.2.1)
+EXY = Proj X
+)
+OY/I ⊕I /I 2 ⊕I 2/I 3 ⊕· · ·
+*
+.
+We will later see that in good circumstances (if X is a regular embedding in Y), this
+is a projectivization of a vector bundle (the “projectivized normal bundle”), see
+Exercise 22.3.D(a).
+22.3.3. Proof of the universal property, Theorem 22.3.2. Let’s prove that this Proj
+construction satisﬁes the universal property. Then Approach 1 will also follow, as
+a special case of Approach 2.
+
+
+[[page 605]]
+November 18, 2017 draft
+605
+22.3.4. Aside: why Approach 1?.
+Before we begin, you may be wondering why
+we bothered with Approach 1. One reason is that you may ﬁnd it more comfort-
+able to work with this one nice ring, and the picture may be geometrically clearer
+to you (in the same way that thinking about the Blow-up Closure Lemma 22.2.6
+in the case where Z →Y is a closed embedding is more intuitive). Another rea-
+son is that, as you will ﬁnd in the exercises, you will see some facts more easily
+in this explicit example, and you can then pull them back to more general exam-
+ples. Perhaps most important, Approach 1 lets you actually compute blow-ups
+by working afﬁne-locally: if f1, . . . , fn are elements of a ring A, cutting a sub-
+scheme X = Spec A/(f1, . . . , fn) of Y = Spec A, then BlX Y can be interpreted as
+a closed subscheme of Pn−1
+A
+, by pulling back from BlV(x1,...,xn) Spec Z[x1, . . . , xn],
+and taking the closure of the locus “above X” as dictated by the Blow-up Closure
+Lemma 22.2.6.
+Proof. Reduce to the case of afﬁne target Spec R with ideal I ⊂R. Reduce to the
+case of afﬁne source, with principal effective Cartier divisor t. (A principal effec-
+tive Cartier divisor is locally cut out by a single non-zerodivisor.) Thus we have re-
+duced to the case Spec S →Spec R, corresponding to f: R →S. Say (x1, . . . , xn) =
+I, with (f(x1), . . . , f(xn)) = (t). We will describe one map Spec S →Proj R[I] that
+will extend the map on the open set Spec St →Spec R. It is then unique, by Ex-
+ercise 10.2.G. We map R[I] to S as follows: the degree one part is f: R →S, and
+f(Xi) (where Xi corresponds to xi, except it is in degree 1) goes to f(xi)/t. Hence
+an element X of degree d goes to X/(td). On the open set D+(X1), we get the map
+R[X2/X1, . . . , Xn/X1]/(x2−X2/X1x1, . . . , xiXj−xjXi, . . . ) →S (where there may be
+many relations) which agrees with f away from V(t). Thus this map does extend
+over V(I).
+□
+Here are some applications and observations arising from this construction of
+the blow-up. First, we can verify that our initial motivational examples are indeed
+blow-ups. For example, blowing up A2 (with coordinates x and y) at the origin
+yields: B = k[x, y], I = (x, y), and Proj(B ⊕I ⊕I2 ⊕· · · ) = Proj B[X, Y] where the
+elements of B have degree 0, and X and Y are degree 1 and “correspond to” x and
+y respectively.
+22.3.5. Normal bundles to exceptional divisors.
+The normal bundle to an effective
+Cartier divisor D is the (space associated to the) invertible sheaf O(D)|D, the in-
+vertible sheaf corresponding to the D on the total space, then restricted to D (Ex-
+ercise 21.2.H). Thus in the case of the blow-up of a point in the plane, the excep-
+tional divisor has normal bundle O(−1). (As an aside: Castelnuovo’s Criterion,
+Theorem 29.7.1, states that conversely given a smooth surface containing E ∼= P1
+with normal bundle O(−1), E can be blown-down to a point on another smooth
+surface.) In the case of the blow-up of a regular subvariety of a regular variety,
+the blow up turns out to be regular (see Theorem 22.3.10), the exceptional divisor
+is a projective bundle over X, and the normal bundle to the exceptional divisor
+restricts to O(−1) (Exercise 22.3.D).
+22.3.A. HARDER BUT ENLIGHTENING EXERCISE.
+If i: X "→Pn is a projective
+scheme, identify the exceptional divisor of the blow up of the afﬁne cone over X
+(§8.2.12) at the origin with X itself, and that its normal bundle (§22.3.5) is isomor-
+phic to OX(−1) := i∗OPn(−1). (In the case X = P1, we recover the blow-up of
+
+
+[[page 606]]
+606
+The Rising Sea: Foundations of Algebraic Geometry
+the plane at a point. In particular, we recover the important fact that the normal
+bundle to the exceptional divisor is O(−1).)
+22.3.6. The normal cone.
+Motivated by (22.3.2.1), as well as Exercise 22.3.D below,
+we make the following deﬁnition. If X is a closed subscheme of Y cut out by I ,
+then the normal cone NXY of X in Y is deﬁned as
+(22.3.6.1)
+NXY := SpecX
+)
+OY/I ⊕I /I 2 ⊕I 2/I 3 ⊕· · ·
+*
+.
+This can proﬁtably be thought of as an algebro-geometric version of a “tubular
+neighborhood”. But some cautions are in order. If Y is smooth, NXY may not
+be smooth. (You can work out the example of Y = A2
+k and X = V(xy).) And
+even if X and Y are smooth, then although NXY is smooth (as we will see shortly,
+Exercise 22.3.D), it doesn’t “embed” in any way in Y (see Remark 22.3.9).
+If X is a closed point p, then the normal cone is called the tangent cone to
+Y at p. The projectivized tangent cone is the exceptional divisor EXY (the Proj
+of the same graded sheaf of algebras). Following §8.2.13, the tangent cone and
+the projectivized tangent cone can be put together in the projective completion
+of the tangent cone, which contains the tangent cone as an open subset, and the
+projectivized tangent cone as a complementary effective Cartier divisor.
+In Exercise 22.3.D, we will see that at a regular point of Y, the tangent cone may
+be identiﬁed with the tangent space, and the normal cone may often be identiﬁed
+with the total space of the normal bundle.
+22.3.B. EXERCISE.
+Suppose Y = Spec k[x, y]/(y2 −x2 −x3) (the nodal cubic, see
+the bottom of Figure 7.4). Assume (to avoid distraction) that char k ̸= 2. Show that
+the tangent cone to Y at the origin is isomorphic to Spec k[x, y]/(y2 −x2). Thus, in-
+formally, the tangent cone “looks like” the original variety “inﬁnitely magniﬁed”.
+22.3.C. EXERCISE.
+Suppose S• is a ﬁnitely generated graded algebra over a ﬁeld
+k. Exercise 22.3.A gives an isomorphism of Proj S• with the exceptional divisor to
+the blow-up of Spec S• at the origin. Show that the tangent cone to Spec S• at the
+origin is isomorphic to Spec S• itself. (Your geometric intuition should lead you to
+ﬁnd these facts believable.)
+22.3.7. Blowing up regular embeddings.
+The case of blow-ups of regular embeddings X ⊂Y is particularly pleasant.
+For example, the exceptional divisor is a projective bundle over X. The central
+reason is the following result.
+22.3.8. Theorem. — If I ⊂A is generated by a regular sequence a1, ..., ad, then the
+natural map Symn
+A(I/I2) →In/In+1 is an isomorphism.
+Hence if a closed embedding i: X "→Y is a regular embedding with ideal sheaf
+I ⊂OY, then the natural map Symn(I /I 2) →I n/I n+1 is an isomorphism.
+Furthermore, in combination with Proposition 21.2.16, we see that I n/I n+1 is a
+locally free sheaf.
+Before starting the proof of Theorem 22.3.8 in §22.3.11, we show its utility.
+22.3.D. EXERCISE (ASSUMING THEOREM 22.3.8).
+(a) Suppose X →Y is a regular embedding with ideal sheaf I , identify the total
+space (§17.1.4) of the normal sheaf (the “normal bundle”) with the normal cone
+
+
+[[page 607]]
+November 18, 2017 draft
+607
+NXY (22.3.6.1), and show that the exceptional divisor EXY is a projective bundle
+(the “projectivized normal bundle”) over X.
+(b) Show that the normal bundle to EXY in BlXY is O(−1) (for the projective bundle
+over X).
+(c) Assume further that X is a reduced closed point p. Show that p is a regular
+point of Y. Identify the total space of the tangent space to p with the tangent cone
+to Y at p.
+22.3.9. Remark.
+We can now make sense of a comment made in §22.3.6, that
+even if X and Y are smooth, then although NXY is smooth, it needn’t admit an
+open embedding in Y. To do this, start with a smooth complex quartic surface Y
+containing a line X. (Most smooth quartic surfaces don’t contain a line, by Exer-
+cise 11.2.K, so you will have to construct one by hand.) Then NXY is a line bundle
+over X, and thus rational (i.e., birational to A2
+C, Deﬁnition 6.5.4). But NXY cannot
+admit an open embedding into Y, as otherwise Y would be rational, contradicting
+Exercise 21.5.D.
+22.3.10. Theorem. — Suppose X "→Y is a closed embedding of smooth varieties over k.
+Then BlX Y is also smooth.
+Proof. (We use the fact that smooth varieties are regular, the Smoothness-Regularity
+Comparison Theorem 12.2.10(b), whose proof we still have to complete.)
+We need only check smoothness of BlX Y at the points of EXY (by Observa-
+tion 22.2.2). By Exercise 12.2.L(b), X "→Y is a regular embedding. Then by Ex-
+ercise 22.3.D(a), EXY is a projective bundle over X, and thus smooth, and hence
+regular at its closed points. But EXY is an effective Cartier divisor on BlX Y. By the
+slicing criterion for regularity (Exercise 12.2.C), it follows that BlX Y is regular at
+the closed points of EXY, hence smooth at all points of EXY.
+□
+22.3.11. ⋆Proving Theorem 22.3.8.
+The proof of Theorem 22.3.8 may reasonably be skipped on a ﬁrst reading. We
+prove Theorem 22.3.8 following [F, A.6.1], which in turn follows [Dav]. The proof
+will be completed in §22.3.13. To begin, let α be the map of graded rings
+α: (A/I)[X1, . . . , Xd] →⊕∞
+n=0In/In+1
+which takes Xi to the image of ai in I/I2. Clearly α is surjective.
+22.3.E. EXERCISE.
+Show that Theorem 22.3.8 would follow from the statement
+that α is an isomorphism.
+Because a1 is a non-zerodivisor, we can interpret A[a2/a1, . . . , ad/a1] as a sub-
+ring of the total fraction ring (deﬁned in §5.5.7). In particular, as A is a subring of
+its total fraction ring, the map A →A[a2/a1, . . . , ad/a1] is an injection. Deﬁne
+β: A[T2, . . . , Td] →A[a2/a1, . . . , ad/a1]
+by Ti (→ai/a1. Clearly, the map β is surjective, and Li := a1Ti −ai lies in ker(β).
+22.3.12. Lemma. — The kernel of β is (L2, . . . , Ld).
+Proof. We prove the result by induction on d. We consider ﬁrst the base case d = 2.
+Suppose F[T2] ∈ker β, so F(a2/a1) = 0. Then applying the algorithm for the
+
+
+[[page 608]]
+608
+The Rising Sea: Foundations of Algebraic Geometry
+Remainder Theorem, dividing adeg F
+1
+F(T2) by a1T2 −a2 = L2,
+(22.3.12.1)
+adeg F
+1
+F(T2) = G(T2)(a1T2 −a2) + R
+where G(T2) ∈A[T2], and R ∈A is the remainder. Substituting T2 = a2/a1 (and
+using the fact that A →A[a2/a1] is injective), we have that R = 0. Then (a1T2 −
+a2)G(T2) ≡0 (mod (adeg F
+1
+)). Using the fact that a2 is a non-zerodivisor modulo
+(adeg F
+1
+) (as adeg F
+1
+, a2 is a regular sequence by Exercise 8.4.E), a short induction
+shows that the coefﬁcients of G(T2) must all be divisible by adeg F
+1
+. Thus F(T2) is
+divisible by a1T2 −a2 = L2, so the case d = 2 is proved.
+We now consider the general case d > 2, assuming the result for all smaller d.
+Let A′ = A[a2/a1]. Then a1, a3, a4, . . . , ad is a regular sequence in A′. Reason: a1
+is a non-zerodivisor in A′. A′/(a1) = (A[T2]/(a1T2 −a2))/(a1) = A[T2]/(a1T2 −
+a2, a1) = A[T2]/(a1, a2). Then a3 is a non-zerodivisor in this ring because it is
+a nonzero divisor in A/(a1, a2), a4 is a non-zerodivisor in A[T2]/(a1, a2, a3) be-
+cause it is a non-zerodivisor in A/(a1, a2, a3), and so forth. Condition (ii) of the
+Deﬁnition 8.4.4 of regular sequence also holds, as
+A′/(a1, a3, a4, . . . , ad) = A[T2]/(a1, a2, . . . , ad) ̸= 0.
+Consider the composition
+A[T2, . . . , Td] →A′[T3, . . . , Td] →A′[a3/a1, . . . , ad/a1] = A[a2/a1, . . . , ad/a1].
+By the case d = 2, the kernel of the ﬁrst map is L2. By the inductive hypothesis,
+the kernel of the second map is (L3, . . . , Ld). The result follows.
+□
+22.3.13. Proof of Theorem 22.3.8.
+By Exercise 22.3.E, it sufﬁces to prove that the
+surjection α is an isomorphism. Suppose F ∈ker(α); we wish to show that F =
+0. We may assume that F is homogeneous, say of degree n. Consider the map
+α′ : A[X1, . . . , Xd] →⊕∞
+n=0In/In+1 lifting α. Lift F to A[X1, . . . , Xd], so F ∈ker(α′).
+We wish to show that F ∈IA[X1, . . . , Xd]. Suppose F(a1, . . . , ad) = x ∈In+1. Then
+we can write x as F′(a1, . . . , ad), where F′ is a homogeneous polynomial of the
+same degree as F, with coefﬁcients in I. Then by replacing F by F −F′, we are
+reduced to the following problem: suppose F ∈A[X1, . . . , Xd] is homgeneous of
+degree n, and F(a1, . . . , ad) = 0, we wish to show that F ∈IA[X1, . . . , Xn]. But
+if F(a1, . . . , ad) = 0, then F(1, a2/a1, . . . , ad/a1) = 0 in A[a2/a1, . . . , ad/a1]. But
+Lemma 22.3.12 identiﬁes the kernel of β, so
+F(1, T2, T3, . . . , Td) ∈(a1T2 −a2, a1T3 −a3, . . . , a1Td −ad).
+Thus the coefﬁcients of F are in (a1, . . . , ad) = I as desired.
+□
+22.4 Examples and computations
+In this section we will work through a number of explicit of examples, to get a
+sense of how blow-ups behave, how they are useful, and how one can work with
+them explicitly. Throughout we work over a ﬁeld k, and we assume through-
+out that char k = 0 to avoid distraction. The examples and exercises are loosely
+arranged by topic, but not in order of importance.
+
+
+[[page 609]]
+November 18, 2017 draft
+609
+22.4.1. Example: Blowing up the plane along the origin.
+Let’s ﬁrst blow up the plane A2 along the origin, and see that the result agrees
+with our discussion in §22.1. Let x and y be the coordinates on A2. The blow-up is
+Proj k[x, y, X, Y], where xY −yX = 0. (Here x and y have degree 0 and X and Y have
+degree 1.) This is naturally a closed subscheme of A2 × P1, cut out (in terms of the
+projective coordinates X and Y on P1) by xY −yX = 0. We consider the two usual
+patches on P1: [X, Y] = [s, 1] and [1, t]. The ﬁrst patch yields Spec k[x, y, s]/(sy−x),
+and the second gives Spec k[x, y, t]/(y −xt). Notice that both are smooth: the ﬁrst
+is Spec k[y, s] ∼= A2, and the second is Spec k[x, t] ∼= A2.
+We now describe the exceptional divisor. We ﬁrst consider the ﬁrst (s) patch.
+The ideal is generated by (x, y), which in our ys-coordinates is (ys, y) = (y), which
+is indeed principal. Thus on this patch the exceptional divisor is generated by y.
+Similarly, in the second patch, the exceptional divisor is cut out by x. (This can be
+a little confusing, but there is no contradiction!) This explicit description will be
+useful in working through some of the examples below.
+22.4.A. EXERCISE.
+Let p be a k-valued point of P2. Exhibit an isomorphism be-
+tween Blp P2 and the Hirzebruch surface F1 = PP1(OP1 ⊕OP1(1)) (Example 17.2.4).
+(The map Blp P2 →P1 informally corresponds to taking a point to the line connect-
+ing it to the origin. Do not be afraid: You can do this by explicitly working with
+coordinates.)
+22.4.2. Resolving singularities.
+22.4.3. The proper transform of a nodal curve (Figure 22.1).
+(You may wish to ﬂip to
+Figure 7.4 while thinking through this exercise.) Consider next the curve y2 = x3+
+x2 inside the plane A2 (the nodal cubic). Let’s blow up the origin, and compute the
+total and proper transform of the curve. (By the Blow-up Closure Lemma 22.2.6,
+the latter is the blow-up of the nodal curve at the origin.) In the ﬁrst patch, we
+get y2 −s2y2 −s3y3 = 0. This factors: we get the exceptional divisor y with
+multiplicity two, and the curve 1 −s2 −s3y = 0. You can easily check that the
+proper transform is regular. Also, notice that the proper transform 3C meets the
+exceptional divisor at two points, s = ±1. This corresponds to the two tangent
+directions at the origin (as s = x/y).
+22.4.B. EXERCISE (FIGURE 22.1). Describe both the total and proper transform of
+the curve C given by y = x2 −x in Bl(0,0) A2. Show that the proper transform of
+C is isomorphic to C. Interpret the intersection of the proper transform of C with
+the exceptional divisor E as the slope of C at the origin.
+22.4.C. EXERCISE: BLOWING UP A CUSPIDAL PLANE CURVE (CF. EXERCISE 9.7.F).
+Describe the proper transform of the cuspidal curve C given by y2 = x3 in the
+blown-up plane Bl(0,0) A2. Show that it is regular. Show that the proper transform
+of C meets the exceptional divisor E at one point, and is tangent to E there.
+The previous two exercises are the ﬁrst in an important sequence of singulari-
+ties, which we now discuss.
+
+
+[[page 610]]
+610
+The Rising Sea: Foundations of Algebraic Geometry
+22.4.C
+C
+E
+˜C
+Bl(0,0) A2
+A2
+C
+E
+˜C
+˜C
+E
+C
+22.4.3
+22.4.B
+FIGURE
+22.1. Resolving
+curve
+singularities
+(§22.4.3,
+Exer-
+cise 22.4.B, and Exercise 22.4.C)
+22.4.D. EXERCISE: RESOLVING An CURVE SINGULARITIES. Resolve the singularity
+y2 = xn+1 in A2, by ﬁrst blowing up its singular point, then considering its proper
+transform and deciding what to do next.
+22.4.4. Toward a deﬁnition of An curve singularities.
+You will notice that your solu-
+tion to Exercise 22.4.D depends only on the “power series expansion” of the singu-
+larity at the origin, and not on the precise equation. For example, if you compare
+your solution to Exercise 22.4.B with the n = 1 case of Exercise 22.4.D, you will see
+that they are “basically the same”. We will make this precise in Deﬁnition 29.3.C.
+22.4.E. EXERCISE (WARM-UP TO EXERCISE 22.4.F). Blow up the cone point z2 =
+x2 + y2 (Figure 3.4) at the origin. Show that the resulting surface is regular. Show
+that the exceptional divisor is isomorphic to P1. (Remark: You can check that the
+normal bundle to this P1 is not O(−1), as is the case when you blow up a point on
+a smooth surface, see §22.3.5; it is O(−2).)
+22.4.F. EXERCISE (RESOLVING An SURFACE SINGULARITIES).
+Resolve the singu-
+larity z2 = y2 + xn+1 in A3 by ﬁrst blowing up its singular point, then considering
+its proper transform, and deciding what to do next. (A k-surface singularity ana-
+lytically isomorphic to this is called an An surface singularity. For example, the
+cone shown in Figure 3.4 is an A1 surface singularity. We make this precise in
+Exercise 29.3.C.) This exercise is a bit time consuming, but is rewarding in that it
+shows that you can really resolve singularities by hand.
+22.4.5. Remark: ADE-surface singularities and Dynkin diagrams (see Figure 22.2).
+A
+k-singularity analytically isomorphic to z2 = x2y + yn−1 (resp. z2 = x3 + y4,
+z2 = x3 + xy3, z2 = x3 + y5) is a called a Dn surface singularity (resp. E6, E7,
+E8 surface singularity). We will make this precise in Exercise 29.3.C, and you will
+then be able to guess the deﬁnition of the corresponding curve singularity. If you
+
+
+[[page 611]]
+November 18, 2017 draft
+611
+(minimally) desingularize each of these surfaces by sequentially blowing up sin-
+gular points as in Exercise 22.4.F, and look at the arrangement of exceptional di-
+visors (the various exceptional divisors and how they meet), you will discover
+the corresponding Dynkin diagram. More precisely, if you create a graph, where
+the vertices correspond to exceptional divisors, and two vertices are joined by an
+edge if the two divisors meet, you will ﬁnd the underlying graph of the corre-
+sponding Dynkin diagram. This is the start of several very beautiful stories; see
+Remark 27.4.4 for a ﬁrst glimpse of one of them.
+· · ·
+An
+E8
+· · ·
+FIGURE 22.2. The exceptional divisors for resolutions of some
+ADE surface singularities, and their corresponding dual graphs
+(see Remark 22.4.5)
+22.4.6. Remark: Resolution of singularities.
+Hironaka’s Theorem on resolution of
+singularities implies that this idea of trying to resolve singularities by blowing
+up singular loci in general can succeed in characteristic 0. More precisely, if X is a
+variety over a ﬁeld of characteristic 0, then X can be resolved by a sequence of blow-
+ups, where the nth blow-up is along a regular subvariety that lies in the singular
+locus of the variety produced after the (n −1)st stage (see [Hir], and [Ko2]). (The
+case of dimension 1 will be shown in §29.5.4, and the case of dimension 2 will be
+discussed in §29.7.4.) It is not known if an analogous statement is true in positive
+characteristic (except in dimension at most 2, by Lipman, see [Ar3]), but de Jong’s
+Alteration Theorem [dJ] gives a result which is good enough for most applications.
+Rather than producing a birational proper map 3X →X from something regular, it
+produces a proper map from something regular that is generically ﬁnite (and the
+corresponding extension of function ﬁelds is separable).
+Here are some other exercises related to resolution of singularities.
+22.4.G. EXERCISE. Blowing up a nonreduced subscheme of a regular scheme can
+give you something singular, as shown in this example. Describe the blow up
+of the closed subscheme V(y, x2) in Spec k[x, y] = A2. Show that you get an A1
+surface singularity.
+22.4.H. EXERCISE.
+Desingularize the tacnode (see Exercise 9.7.G and Deﬁni-
+tion 29.3.3) y2 = x4, not in two steps (as in Exercise 22.4.D), but in a single step by
+blowing up (y, x2).
+22.4.I. EXERCISE (RESOLVING A SINGULARITY BY AN UNEXPECTED BLOW-UP). Sup-
+pose Y is the cone x2 +y2 = z2, and X is the line cut out by x = 0, y = z on Y. Show
+that BlX Y is regular. (In this case we are blowing up a codimension 1 locus that
+
+
+[[page 612]]
+612
+The Rising Sea: Foundations of Algebraic Geometry
+is not an effective Cartier divisor, see Problem 12.1.3. But it is an effective Cartier
+divisor away from the cone point, so you should expect your answer to be an
+isomorphism away from the cone point.)
+22.4.7. Multiplicity of a function at a regular point.
+In order to pose Exercise 22.4.J,
+we introduce a useful concept. If f is a function on a locally Noetherian scheme
+X, its multiplicity at a regular point p is the largest m such that f lies in the mth
+power of the maximal ideal in the local ring OX,p. For example, if f ̸= 0, V(f) is
+singular at p if and only if m > 1. (Do you see why?)
+22.4.J. EXERCISE. Show that the multiplicity of the exceptional divisor in the total
+transform of a subscheme Z of An when you blow up the origin is the smallest mul-
+tiplicity (at the origin) of a deﬁning equation of Z. (For example, in the case of the
+nodal and cuspidal curves above, Example 22.4.3 and Exercise 22.4.C respectively,
+the exceptional divisor appears with multiplicity 2.)
+22.4.8. Resolving rational maps.
+22.4.K. EXERCISE (UNDERSTANDING THE BIRATIONAL MAP P2 (
+%❴
+❴
+❴
+P1 × P1 VIA
+BLOW-UPS).
+Let p and q be two distinct k-points of P2, and let r be a k-point
+of P1 × P1. Describe an isomorphism Bl{p,q} P2 ↔Blr P1 × P1. (Possible hint:
+Consider lines ℓthrough p and m through q; the choice of such a pair corresponds
+to the parametrized by P1 × P1. A point s of P2 not on line pq yields a pair of
+lines (ps, qs) of P1 × P1. Conversely, a choice of lines (ℓ, m) such that neither ℓ
+and m is line pq yields a point s = ℓ∩m ∈P2. This describes a birational map
+P2 (
+%❴
+❴
+❴
+P1 × P1 . Exercise 22.4.A is related.)
+Exercise 22.4.K is an example of the general phenomenon explored in the next
+two exercises.
+22.4.L. HARDER BUT USEFUL EXERCISE (BLOW-UPS RESOLVE BASE LOCI OF RATIO-
+NAL MAPS TO PROJECTIVE SPACE).
+Suppose we have a scheme Y, an invertible
+sheaf L , and a number of sections s0, . .. , sn of L (a linear series, Deﬁnition 15.3.6).
+Then away from the closed subscheme X cut out by s0 = · · · = sn = 0 (the base
+locus of the linear series), these sections give a morphism to Pn. Show that this
+morphism extends uniquely to a morphism BlX Y →Pn, where this morphism
+corresponds to the invertible sheaf (β∗L )(−EXY), where β: BlX Y →Y is the
+blow-up morphism. In other words, “blowing up the base scheme resolves this
+rational map”. Hint: it sufﬁces to consider an afﬁne open subset of Y where L is
+trivial. Uniqueness might use Exercise 10.2.G.
+22.4.9. Remarks. (i) Exercise 22.4.L immediately implies that blow-ups can be used
+to resolve rational maps to projective schemes Y ""# Z "→Pn.
+(ii) The following interpretation is enlightening. The linear series on Y pulls
+back to a linear series on BlX Y, and the base locus of the linear series on Y pulls
+back to the base locus on BlX Y. The base locus on BlX Y is EXY, an effective Cartier
+divisor. Because EXY is not just locally principal, but also locally a non-zerodivisor,
+it can be “divided out” from the β∗si (yielding a section of (β∗L )(−EXY), thereby
+removing the base locus, and leaving a base-point-free linear series. (In a sense
+
+
+[[page 613]]
+November 18, 2017 draft
+613
+that can be made precise through the universal property, this is the smallest “mod-
+iﬁcation” of Y that can remove the base locus.) If X is already Cartier (as for exam-
+ple happens with any nontrivial linear system if Y is a regular pure-dimensional
+curve), then we can remove a base locus by just “dividing out X”.
+(iii) You may wish to revisit Exercise 19.7.B, and interpret it in terms of Exer-
+cise 22.4.L.
+22.4.10. Examples.
+(i) The rational map Pn ""# Pn−1 given by [x0, · · · , xn] ""#
+[x1, · · · , xn], deﬁned away from p = [1, 0, · · · , 0], is resolved by blowing up p.
+Then by the Blow-up Closure Lemma 22.2.6, if Y is any locally closed subscheme of
+Pn, we can project to Pn−1 once we blow up p in Y, and the invertible sheaf giving
+the map to Pn−1 is (somewhat informally speaking) β∗(OPn(1)) ⊗O(−EpY).
+(ii) Consider two general cubic equations C1 and C2 in three variables, yield-
+ing two cubic curves in P2. They are smooth (by Bertini’s Theorem 12.4.2, and
+meet in 9 points p1, ..., p9 (using our standing assumption that we work over an
+algebraically closed ﬁeld). Then [C1, C2] gives a rational map P2 ""# P1. To re-
+solve the rational map, we blow up p1, ..., p9. The result is (generically) an elliptic
+ﬁbration Bl{p1,...,p9} P2 →P1. (This is by no means a complete argument.)
+(iii) Fix six general points p1, .. ., p6 in P2. There is a four-dimensional vector
+space of cubics vanishing at these points, and they vanish scheme-theoretically
+precisely at these points. This yields a rational map P2 ""# P3, which is resolved
+by blowing up the six points. The resulting morphism turns out to be a closed
+embedding, and the image in P3 is a (smooth) cubic surface. This is the famous
+fact that the blow up of the plane at six general points may be represented as a
+(smooth) cubic in P3. (Again, this argument is not intended to be complete.) See
+27.4.2 for a more precise and more complete discussion.
+In reasonable circumstances, Exercise 22.4.L has an interpretation in terms of
+graphs of rational maps.
+22.4.M. EXERCISE.
+Suppose s0, ..., sn are sections of an invertible sheaf L
+on an integral scheme X, not all 0. By Remark 16.4.3, these data give a rational
+map φ: X ""# Pn. Give an isomorphism between the graph of φ (§10.2.4) and
+BlV(s0,...,sn) X. (Your argument will not require working over a ﬁeld k; it will
+work in general.)
+You may enjoy exploring the previous idea by working out how the Cremona
+transformation P2 ""# P2 (Exercise 6.5.I) can be interpreted in terms of the graph
+of the rational map [x, y, z] ""# [1/x, 1/y, 1/z].
+22.4.N. ⋆EXERCISE. Resolve the rational map
+Spec k[w, x, y, z]/(wz −xy)
+[w,x]
+%❴
+❴
+❴
+❴
+❴
+❴
+P1
+from the cone over the quadric surface to the projective line. Let X be the resulting
+variety, and π: X →Spec k[w, x, y, z]/(wz −xy) the projection to the cone over the
+quadric surface. Show that π is an isomorphism away from the cone point, and
+that the preimage of the cone point is isomorphic to P1 (and thus has codimension
+2, and therefore is different from the resolution obtained by simply blowing up the
+cone point). Possible hint: if Q is the quadric in P3 cut out by wz −xy = 0, then
+
+
+[[page 614]]
+614
+The Rising Sea: Foundations of Algebraic Geometry
+factor the rational map as Spec k[w, x, y, z]/(wz −xy) \ {0} →Q (cf. Exercise 8.2.P),
+followed by the isomorphism Q →P1×P1 (Example 9.6.2), followed by projection
+onto one of the factors.
+This is an example of a small resolution. (A small resolution X →Y is a
+resolution where the space of points of Y where the ﬁber has dimension r is of
+codimension greater than 2r. We will not use this notion again in any essential
+way.) Notice that this resolution of the morphism involves blowing up the base
+locus w = x = 0, which is a cone over one of the lines on the quadric surface wz =
+xy. We are blowing up an effective Weil divisor, which is necessarily not Cartier as
+the blow-up is not an isomorphism. In Exercise 12.1.E, we saw that (w, x) was not
+principal, while here we see that (w, x) is not even locally principal. Essentially by
+Exercise 14.2.R, V(w, x) cannot even be the support of a locally principal divisor.
+22.4.11. Remark: Non-isomorphic small resolutions. If you instead resolved the map
+[w, y], you would obtain a similar looking small resolution
+π′ : X′ →Spec k[w, x, y, z]/(wz −xy)
+(it is an isomorphism away from the origin, and the ﬁber over the origin is P1). But
+it is different! More precisely, there is no morphism X →X′ making the following
+the diagram commute.
+X
+π
+2❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+❘
+% X′
+π ′
+c❧❧❧❧❧❧❧❧❧❧❧❧❧❧❧
+Spec k[w, x, y, z]/(wz −xy)
+The birational map X ""# X′ is called the Atiyah ﬂop, [At1].
+22.4.12. Factorization of birational maps. We end our discussion of resolution of ra-
+tional maps by noting that just as Hironaka’s Theorem states that one may resolve
+all singularities of varieties in characteristic 0 by a sequence of blow-ups along
+smooth subvarieties, the Weak Factorization Theorem (ﬁrst proved by Włodarczyk)
+states that any two birational varieties X and Y in characteristic 0 may be related
+by blow-ups and blow-downs along smooth subvarieties. More precisely, there
+are varieties X0, ..., Xn, X01, . .. , X(n−1)n, with X0 = X and Xn = Y, with mor-
+phisms Xi(i+1) →Xi and Xi(i+1) →Xi+1 (0 ≤i < n) which are blow-ups of
+smooth subvarieties.
+22.4.13. Blow-ups and line bundles.
+22.4.O. EXERCISE (GENERALIZING EXERCISE 20.2.D). Suppose X is a regular pro-
+jective surface over k, and p is a k-valued point. Let β: Blp X →X be the blow-up
+morphism, and let E = EpX be the exceptional divisor. Consider the exact se-
+quence
+Z
+γ: 1*→[E]
+% Pic Blp X
+α
+% Pic(Blp X \ E)
+% 0
+(from (14.2.8.1)). Note that Blp X \ E = X \ p. Show that Pic(X \ p) = Pic X. Show
+that β∗: Pic X →Pic Blp X gives a section to α. Use §22.3.5 to show that OX(E)|E ∼=
+OE(−1) (so in the language of Chapter 20, E is a (−1)-curve, Deﬁnition 20.2.7), and
+
+
+[[page 615]]
+November 18, 2017 draft
+615
+from that show that γ is an injection. Conclude that Pic Blp X ∼= Pic X⊕Z. Describe
+how to ﬁnd the intersection matrix on N1
+Q(Blp X) from that of N1
+Q(X).
+22.4.P. EXERCISE.
+Suppose D is an effective Cartier divisor (a curve) on X. Let
+multp D be the multiplicity of D at p (Exercise 22.4.J), and let Dpr be the proper
+transform of D. Show that π∗D = Dpr + (multp D)E as effective Cartier divi-
+sors. More precisely, show that the product of the local equation for Dpr and the
+(multp D)th power of the local equation for E is the local equation for π∗D, and
+hence that (i) π∗D is an effective Cartier divisor, and (ii) π∗OX(D) ∼= OBlp X(Dpr) ⊗
+OBlp X(E)⊗(multp D). (A special case is the equation ℓ= e + m in Hint 20.2.6.)
+22.4.14. Change of the canonical line bundle under blow-ups.
+As motivation for how the canonical line bundle changes under blowing up,
+consider π: Bl(0,0) A2 →A2. Let X = Bl(0,0) A2 and Y = A2 for convenience. We
+use Exercise 21.7.A to relate π∗KY to KX.
+We pick a generator for KY near (0, 0): dx ∧dy. (This is in fact a generator for
+KY everywhere on A2, but for the sake of generalization, we point out that all that
+matters is that is a generator at (0, 0), and hence near (0, 0) by geometric Nakayama,
+Exercise 13.7.E.) When we pull it back to X, we can interpret it as a section of KX,
+which will generate KX away from the exceptional divisor E, but may contain E
+with some multiplicity µ. Recall that X can be interpreted as the data of a point in
+A2 as well as the choice of a line through the origin. We consider the open subset
+U where the line is not vertical, and thus can be written as y = mx. Here we
+have natural coordinates: U = Spec k[x, y, m]/(y −mx), which we can interpret as
+Spec k[x, m]. The exceptional divisor E meets U, at x = 0 (in the coordinates on U),
+so we can calculate µ on this open set. Pulling back dx ∧dy to U, we get
+dx ∧dy = dx ∧d(xm) = m(dx ∧dx) + x(dx ∧dm) = x(dx ∧dm)
+as dx ∧dx = 0. Thus π∗(dx ∧dy) vanishes to order 1 along E.
+22.4.Q. EXERCISE (CF. UNIMPORTANT EXERCISE 21.7.J). Explain how this deter-
+mines a canonical isomorphism KX ∼= (π∗KY)(E).
+22.4.R. EXERCISE.
+Repeat the above calculation in dimension n. Show that the
+exceptional divisor appears with multiplicity (n −1).
+22.4.S. ⋆EXERCISE. Suppose k is perfect.
+(a) Suppose Y is a surface over k, and p is a regular k-valued point, and let β: X →
+Y be the blow-up of Y at p. Show that KX ∼= (β∗KY)(E). Hint: to ﬁnd a generator
+of KX near p, choose generators x and y of m/m2 (where m is the maximal ideal of
+OY,p), and lift them to elements of OX,p. Why does dx ∧dy generate KX at p?
+(b) Repeat part (a) in arbitrary dimension (following Exercise 22.4.R).
+(c) Suppose Z is a smooth m-dimensional (closed) subvariety of a smooth n-dimensional
+variety Y, and let β: X →Y be the blow-up of Y along Z.
+Show that KX ∼=
+(β∗KY)((n −m −1)E). (Recall from Theorem 22.3.10 that X = BlZ Y is smooth.)
+22.4.15. ⋆Dimensional cohomology vanishing for quasiprojective schemes (promised
+in §18.2.7).
+Using the theory of blowing up, Theorem 18.2.6 (dimensional cohomology
+vanishing for quasicoherent sheaves on projective k-schemes) can be extended to
+
+
+[[page 616]]
+616
+The Rising Sea: Foundations of Algebraic Geometry
+quasiprojective k-schemes. Suppose X is a quasiprojective k-variety of dimension
+n. We show that X may be covered by n + 1 afﬁne open subsets. As X is quasipro-
+jective, there is some projective variety Y with an open embedding X "→Y. By
+replacing Y with the closure of X in Y, we may assume that dim Y = n. Put any
+subscheme structure Z on the complement of X in Y (for example the reduced sub-
+scheme structure, §8.3.9). Let Y ′ = BlZ Y. Then Y ′ is a projective variety (§22.3.1),
+which can be covered by n + 1 afﬁne open subsets. The complement of X in Y ′
+is an effective Cartier divisor (EZY), so the restriction to X of each of these afﬁne
+open subsets of Y is also afﬁne, by Exercise 7.3.F.
+22.4.16. Remarks.
+(i) You might then hope that any dimension n variety can be
+covered by n + 1 afﬁne open subsets. This is not true. For each integer m, there
+is a threefold that requires at least m afﬁne open sets to cover it, see [RV, Ex. 4.9].
+By the discussion above, this example is necessarily not quasiprojective. (ii) Here
+is a fact useful in invariant theory, which can be proved in the same way. Suppose
+p1, ..., ..., pn are closed points on a quasiprojective k-variety X. Then there is an
+afﬁne open subset of X containing all of them.
+22.4.T. EXERCISE (DIMENSIONAL COHOMOLOGY VANISHING FOR QUASIPROJEC-
+TIVE VARIETIES). Suppose X is a quasiprojective k-scheme of dimension d. Show
+that for any quasicoherent sheaf F on X, Hi(X, F) = 0 for i > d.
+22.4.17. ⋆⋆Deformation to the normal cone (Figure 22.3).
+The following construction is key to the modern understanding of intersection
+theory in algebraic geometry, as developed by Fulton and MacPherson, [F].
+22.4.U. EXERCISE: DEFORMATION TO THE NORMAL CONE.
+Suppose Y is a k-
+variety, and X "→Y is a closed subscheme.
+(a) Show that the exceptional divisor of β: BlX×0(Y × A1) →Y × A1 is isomorphic
+to the projective completion of the normal cone to X in Y.
+(b) Let π: BlX×0(Y × A1) →A1 be the composition of β with the projection to A1.
+Show that π∗(0) is the scheme-theoretic union of BlX Y with the projective comple-
+tion of the normal cone to X in Y, and the intersection of these two subschemes
+may be identiﬁed with EXY, which is a closed subscheme of BlX Y in the usual way
+(as the exceptional divisor of the blow-up BlX Y →Y), and a closed subscheme of
+the projective completion of the normal cone as described in Exercise 8.2.Q.
+The map
+BlX×0(Y × A1) \ BlX Y →A1
+is called the deformation to the normal cone (short for deformation of Y to the normal
+cone of X in Y). Notice that the ﬁber above every k-point away from 0 ∈A1 is
+canonically isomorphic to Y, and the ﬁber over 0 is the normal cone. Because this
+family is “nice” (more precisely, ﬂat, the topic of Chapter 24), we can prove things
+about general Y (near X) by way of this degeneration. (We will see in §24.4.10
+that the deformation to the normal cone is a ﬂat morphism, which is useful in
+intersection theory.)
+
+
+[[page 617]]
+November 18, 2017 draft
+617
+FIGURE 22.3. Deformation to the normal cone (§22.4.17)
+
+
+[[page 618]]

@@ -1,0 +1,1475 @@
+# Flatness  (pages 645-672)
+
+[[page 645]]
+CHAPTER 24
+Flatness
+The concept of ﬂatness is a riddle that comes out of algebra, but which technically is
+the answer to many prayers.
+— D. Mumford [Mu7, III.10]
+It is a riddle, wrapped in a mystery, inside an enigma; but perhaps there is a key.
+— W. Churchill
+24.1 Introduction
+We come next to the important concept of ﬂatness (ﬁrst introduced in §16.3.8).
+We could have discussed ﬂatness at length as soon as we had discussed quasico-
+herent sheaves and morphisms. But it is an unexpected idea, and the algebra and
+geometry are not obviously connected, so we have left it for relatively late. “Ex-
+act” seems more descriptive terminology than “ﬂat” (so we would have “exact
+modules” and “exact morphisms”), but this has not caught on.
+Serre has stated that he introduced ﬂatness purely for reasons of algebra in his
+landmark “GAGA” paper [Se3], and that it was Grothendieck who recognized its
+geometric signiﬁcance.
+A ﬂat morphism π: X →Y is the right notion of a “nice”, or “nicely varying”
+family over Y. For example, if π is a projective ﬂat family over a connected Noe-
+therian base (translation: π: X →Y is a projective ﬂat morphism, with Y connected
+and Noetherian), we will see that various numerical invariants of ﬁbers are con-
+stant, including the dimension (§24.5.5), and numbers interpretable in terms of an
+Euler characteristic (see §24.7):
+(a) the Hilbert polynomial (Corollary 24.7.2),
+(b) the degree (in projective space) (Exercise 24.7.B(a)),
+(b’) (as a special case of (b)) if π is ﬁnite, the degree of π (recovering and
+extending the fact that the degree of a projective map between regular
+curves is constant, §17.4.4, see Exercise 24.4.G and §24.4.12),
+(c) the arithmetic genus (Exercise 24.7.B(b)),
+(d) the degree of a line bundle if the ﬁber is a curve (Corollary 24.7.3), and
+(e) intersections of divisors and line bundles (Exercise 24.7.D).
+One might think that the right hypothesis might be smoothness, or more gener-
+ally some sort of equisingularity, but we only need something weaker. And this
+is a good thing: branched covers are not ﬁbrations in any traditional sense, yet
+they still behave well — the double cover A1 →A1 given by y (→x2 has constant
+degree 2 (§9.3.3, revisited in §17.4.9). Another key example is that of a family of
+smooth curves degenerating to a nodal curve (Figure 24.1) — the topology of the
+645
+
+
+[[page 646]]
+646
+The Rising Sea: Foundations of Algebraic Geometry
+(underlying analytic) curve changes, but the arithmetic genus remains constant.
+One can prove things about regular curves by ﬁrst proving them about a nodal
+degeneration, and then showing that the result behaves well in ﬂat families. De-
+generation techniques such as this are ubiquitous in algebraic geometry.
+FIGURE 24.1. A ﬂat family of smooth curves degenerating to a
+nodal curve: y2 = x3 + x2 + tx.
+Given the cohomological nature of the constancy of Euler characteristic result,
+you should not be surprised that the hypothesis needed (ﬂatness) is cohomological
+in nature — it can be characterized by vanishing of Tor (Exercise 23.1.D), which we
+use to great effect in §24.3.
+But ﬂatness is important for other reasons too. As a start: as this is the right
+notion of a “nice family”, it allows us to correctly deﬁne the notion of moduli space.
+For example, the Hilbert scheme of Pn “parametrizes closed subschemes of Pn”.
+Maps from a scheme B to the Hilbert scheme correspond to (ﬁnitely presented)
+closed subschemes of Pn
+B ﬂat over B. By universal property nonsense, this deﬁnes
+the Hilbert scheme up to unique isomorphism (although we of course must show
+that it exists, which takes some effort — see Theorem 28.3.1 for more). The moduli
+space of smooth projective curves is deﬁned by the universal property that maps to
+the moduli space correspond to projective ﬂat (ﬁnitely presented) families whose
+geometric ﬁbers are smooth curves. (Sadly, this moduli space does not exist...) On
+a related note, ﬂatness is central in deformation theory: it is key to understanding
+how schemes (and other geometric objects, such as vector bundles) can deform
+(cf. §21.5.12). Finally, the notion of Galois descent generalizes to (faithfully) “ﬂat
+descent”, which allows us to “glue” in more exotic Grothendieck topologies in the
+same way we do in the Zariski topology (or more classical topologies); but this is
+beyond the scope of our current discussion.
+Happy families are all alike; every unhappy family is unhappy in its own way. (See,
+for example, Figure 24.2, and Exercises 24.2.G(d), 24.2.K, and 24.4.H.)
+— L. Tolstoy, Anna Karenina, [To, l. 1]
+24.1.1. Structure of the chapter.
+Flatness has many aspects of different ﬂavors, and it is easy to lose sight of
+the forest for the trees. Because the algebra of ﬂatness seems so unrelated to the
+geometry, it can be nonintuitive. We will necessarily begin with algebraic founda-
+tions, but you should focus on the following points: methods of showing things
+are ﬂat (both general criteria and explicit examples), and classiﬁcation of ﬂat mod-
+ules over particular kinds of rings. You should try every exercise dealing with
+explicit examples such as these.
+
+
+[[page 647]]
+November 18, 2017 draft
+647
+Here is an outline of the chapter, to help focus your attention.
+• In §24.2, we discuss some of the easier facts, which are algebraic in nature.
+• §24.3, §24.4, and §24.6 give ideal-theoretic criteria for ﬂatness. §24.3 and
+§24.4 should be read together. The ﬁrst uses Tor to understand ﬂatness,
+and the second uses these insights to develop ideal-theoretic criteria for
+ﬂatness. §24.6, on local criteria for ﬂatness, is harder.
+• §24.5 is relatively free-standing, and could be read immediately after §24.2.
+It deals with topological aspects of ﬂatness, such as the fact that ﬂat mor-
+phisms are open in good situations.
+• In §24.7, we explain fact that “the Euler characteristic of quasicoherent
+sheaves is constant in ﬂat families” (with appropriate hypotheses), and
+its many happy consequences. This section is surprisingly easy given its
+utility.
+You should focus on what ﬂatness implies and how to “picture” it, but also on
+explicit criteria for ﬂatness in different situations, such as for integral domains
+(Observation 24.2.2), principal ideal domains (Exercise 24.4.B), discrete valuation
+rings (Exercise 24.4.C), the dual numbers (Exercise 24.4.D), and local rings (Theo-
+rem 24.4.5).
+24.2 Easier facts
+Many facts about ﬂatness are easy or immediate, although a number are tricky.
+As always, I will try to make clear which is which, to help you remember the easy
+facts and the key ideas of proofs of the harder facts. We will pick the low-hanging
+fruit ﬁrst.
+We recall the deﬁnition of a ﬂat A-module (§1.6.11). If M ∈ModA, M ⊗A · is
+always right-exact (Exercise 1.3.H). We say that M is a ﬂat A-module (or ﬂat over
+A or A-ﬂat) if M ⊗A · is an exact functor. We say that a ring morphism B →A is ﬂat
+if A is ﬂat as a B-module. (In particular, the algebra structure of A is irrelevant.)
+24.2.1. Two key examples.
+(i) Free A-modules (even of inﬁnite rank) are clearly ﬂat. More generally, pro-
+jective modules are ﬂat (Exercise 23.2.B).
+(ii) Localizations are ﬂat: Suppose S is a multiplicative subset of B. Then B →
+S−1B is a ﬂat ring morphism because localization is exact (Exercise 1.6.F(a)).
+24.2.A. EASY EXERCISE: FIRST EXAMPLES.
+(a) (trick question) Classify ﬂat modules over a ﬁeld k.
+(b) Show that A[x1, . . . , xn] is a ﬂat A-module.
+(c) Show that the ring morphism Q[x] →Q[y], with x (→y2, is ﬂat. (This will help
+us understand Example 9.3.3 better, see §24.4.12.)
+We make some quick but important observations.
+24.2.2. Important Observation.
+If x is a non-zerodivisor of A, and M is a ﬂat A-
+module, then
+M
+×x % M
+
+
+[[page 648]]
+648
+The Rising Sea: Foundations of Algebraic Geometry
+is injective. (Reason: apply the exact functor M⊗A to the exact sequence 0
+% A
+×x % A .)
+In particular, ﬂat modules are torsion-free. (Torsion-freeness was deﬁned in §13.5.5.)
+This observation gives an easy way of recognizing when a module is not ﬂat. We
+will use it many times.
+24.2.B. EXERCISE: ANOTHER EXAMPLE.
+Show that a ﬁnitely generated module
+over a discrete valuation ring is ﬂat if and only if it is torsion-free if and only if it is
+free. Hint: Remark 12.5.14 classiﬁes ﬁnitely generated modules over a discrete val-
+uation ring. (Exercise 24.4.B sheds more light on ﬂatness over a discrete valuation
+ring. Proposition 13.7.3 is also related.)
+24.2.C. EXERCISE (FLATNESS IS PRESERVED BY CHANGE OF BASE RING).
+Show
+that if M is a ﬂat B-module, B →A is a homomorphism, then M ⊗B A is a ﬂat
+A-module.
+24.2.D. EXERCISE (TRANSITIVITY OF FLATNESS). Show that if A is a ﬂat B-algebra,
+and M is A-ﬂat, then M is also B-ﬂat.
+24.2.3. Proposition (ﬂatness is a stalk/prime-local property). — An A-module M
+is ﬂat if and only if Mp is a ﬂat Ap-module for all prime ideals p.
+Proof. Suppose ﬁrst that M is a ﬂat A-module. Given any exact sequence of Ap-
+modules
+(24.2.3.1)
+0 →N′ →N →N′′ →0,
+0 →M ⊗A N′ →M ⊗A N →M ⊗A N′′ →0
+is exact too. But M⊗AN is canonically isomorphic to Mp⊗Ap N (do you see why?),
+so Mp is a ﬂat Ap-module.
+Suppose next that Mp is a ﬂat Ap-module for all p. Given any short exact
+sequence (24.2.3.1), tensoring with M yields
+(24.2.3.2)
+0
+% K
+% M ⊗A N′
+% M ⊗A N
+% M ⊗A N′′
+% 0
+(using right-exactness of ⊗, Exercise 1.3.H) where K is the kernel of M ⊗A N′ →
+M ⊗A N. We wish to show that K = 0. It sufﬁces to show that Kp = 0 for ev-
+ery prime p ⊂A (see the comment after Exercise 4.3.F). Given any p, localizing
+(24.2.3.1) at p and tensoring with the exact Ap-module Mp yields
+(24.2.3.3)
+0
+% Mp ⊗Ap N′
+p
+% Mp ⊗Ap Np
+% Mp ⊗Ap N′′
+p
+% 0.
+But localizing (24.2.3.2) at p and using the isomorphisms Mp⊗Ap Np ∼= (M⊗AN)p,
+we obtain the exact sequence
+0
+% Kp
+% Mp ⊗Ap N′
+p
+% Mp ⊗Ap Np
+% Mp ⊗Ap N′′
+p
+% 0,
+which is the same as the exact sequence (24.2.3.3) except for the Kp. Hence Kp = 0
+as desired.
+□
+24.2.4. Flatness for schemes.
+Motivated by Proposition 24.2.3, the extension of the notion of ﬂatness to
+schemes is straightforward.
+
+
+[[page 649]]
+November 18, 2017 draft
+649
+24.2.5. Deﬁnition: ﬂat quasicoherent sheaves.
+We say that a quasicoherent sheaf
+F on a scheme X is ﬂat at p ∈X if Fp is a ﬂat OX,p-module. We say that a
+quasicoherent sheaf F on a scheme X is ﬂat (over X) if it is ﬂat at all p ∈X. In light
+of Proposition 24.2.3, we can check this notion on an afﬁne open cover of X.
+24.2.6. Deﬁnition: ﬂat morphism.
+Similarly, we say that a morphism of schemes
+π: X →Y is ﬂat at p ∈X if OX,p is a ﬂat OY,π(p)-module. We say that a morphism
+of schemes π: X →Y is ﬂat if it is ﬂat at all p ∈X. We can check ﬂatness locally on
+the source and target.
+We can combine these two deﬁnitions into a single fancy deﬁnition.
+24.2.7. Deﬁnition: ﬂat quasicoherent sheaf over a base.
+Suppose π: X →Y is a mor-
+phism of schemes, and F is a quasicoherent sheaf on X. We say that F is ﬂat (over
+Y) at p ∈X if Fp is a ﬂat OY,π(p)-module. We say that F is ﬂat (over Y) if it is ﬂat
+at all p ∈X.
+Deﬁnitions 24.2.5 and 24.2.6 correspond to the cases X = Y and F = OX
+respectively. (Deﬁnition 24.2.7 applies without change to the category of ringed
+spaces, but we won’t use this.)
+24.2.E. EASY EXERCISE (REALITY CHECK). Show that open embeddings are ﬂat.
+Our results about ﬂatness over rings above carry over easily to schemes.
+24.2.F. EXERCISE.
+Show that a map of rings B →A is ﬂat if and only if the
+corresponding morphism of schemes Spec A →Spec B is ﬂat. More generally, if
+B →A is a map of rings, and M is an A-module, show that M is B-ﬂat if and
+only if (
+M is ﬂat over Spec B. (Be careful: this requires more than merely invoking
+Proposition 24.2.3.)
+Thus if π: X →Y is an afﬁne morphism, and F is a quasicoherent sheaf on X,
+then F is ﬂat over Y if and only if π∗F is ﬂat over Y.
+24.2.G. EASY EXERCISE (EXAMPLES AND REALITY CHECKS).
+(a) If X is a scheme, and p ∈X, show that the natural morphism Spec OX,p →X is
+ﬂat. (Hint: localization is ﬂat, §24.2.1.)
+(b) Show that An
+A →Spec A is ﬂat.
+(c) If F is a locally free sheaf on a scheme X, show that PF →X (Deﬁnition 17.2.3)
+is ﬂat.
+(d) Show that Spec k →Spec k[t]/(t2) is not ﬂat. (Draw a picture to try to see what
+is not “nice” about this morphism. Some more insight about ﬂatness of the dual
+numbers will be given in the criterion of Exercise 24.4.D.)
+24.2.H. EXERCISE (TRANSITIVITY OF FLATNESS).
+Suppose π: X →Y and F is
+a quasicoherent sheaf on X, ﬂat over Y. Suppose also that ψ: Y →Z is a ﬂat
+morphism. Show that F is ﬂat over Z.
+24.2.I. EXERCISE (FLATNESS IS PRESERVED BY BASE CHANGE). Suppose π: X →Y
+is a morphism, and F is a quasicoherent sheaf on X, ﬂat over Y. If ρ: Y ′ →Y is
+any morphism, and ρ′ : X ×Y Y ′ →X is the induced morphism, show that (ρ′)∗F
+
+
+[[page 650]]
+650
+The Rising Sea: Foundations of Algebraic Geometry
+is ﬂat over Y ′.
+(ρ′)∗F
+F
+X ×Y Y ′
+"
+ρ ′
+% X
+π
+"
+Y ′
+ρ
+% Y
+In particular, using Exercise 24.2.A(a), if X and Y ′ are k-schemes, and F is any
+quasicoherent sheaf on X, then (ρ′)∗F is ﬂat over Y ′. For example, X ×k Y ′ is
+always ﬂat over Y ′ — “products over a ﬁeld are ﬂat over their factors”. (Feel free to
+immediately generalize this further; for example, F can be a quasicoherent sheaf
+on a scheme Z over X, ﬂat over Y.)
+The following exercise is very useful for visualizing ﬂatness and non-ﬂatness
+(see for example Figure 24.2).
+24.2.J. EXERCISE (FLAT MAPS SEND ASSOCIATED POINTS TO ASSOCIATED POINTS).
+Suppose π: X →Y is a ﬂat morphism of locally Noetherian schemes. Show that
+any associated point of X must map to an associated point of Y. (Feel free to im-
+mediately generalize this to a coherent sheaf F on X, ﬂat over Y, without π itself
+needing to be ﬂat.) Hint: suppose π♯: (B, n) →(A, m) is a local morphism of Noe-
+therian local rings (i.e., π♯(n) ⊂m, §6.3.1). Suppose n is not an associated prime
+of B. Show that there is an element f ∈n not in any associated prime of B (per-
+haps using prime avoidance, Proposition 11.2.13), and hence is a non-zerodivisor.
+Show that π♯f ∈m is a non-zerodivisor of A using Observation 24.2.2, and thus
+show that m is not an associated prime of A.
+24.2.K. EXERCISE.
+Use Exercise 24.2.J to show that the following morphisms are
+not ﬂat (see Figure 24.2):
+(a) Spec k[x, y]/(xy) →Spec k[x],
+(b) Spec k[x, y]/(y2, xy) →Spec k[x],
+(c) Bl(0,0) A2
+k →A2
+k.
+Hint for (c): ﬁrst pull back to a line through the origin to obtain a something akin
+to (a). (This foreshadows the statement and proof of Proposition 24.5.6, which says
+that for ﬂat morphisms “there is no jumping of ﬁber dimension”.)
+24.2.L. EXERCISE.
+Show that π: X →Y is ﬂat if and only if π∗: QCohY →QCohX
+is an exact functor. (Translation: the earlier deﬁnition of ﬂat morphism in Re-
+mark 16.3.8 agrees with Deﬁnition 24.2.6. But Deﬁnition 24.2.6 is “better”!)
+24.2.8. Theorem (cohomology commutes with ﬂat base change). — Suppose
+X′
+ρ ′
+%
+π ′
+"
+X
+π
+"
+Y ′
+ρ
+% Y
+is a Cartesian diagram, and π (and thus π′) is quasicompact and separated (so higher
+pushforwards of quasicoherent sheaves by π and π′ exist, as described in §18.8). Suppose
+
+
+[[page 651]]
+November 18, 2017 draft
+651
+FIGURE 24.2. Morphisms that are not ﬂat (Exercise 24.2.K)
+also that ρ is ﬂat, and F is a quasicoherent sheaf on X. Then the natural morphisms
+(Exercise 18.8.B(a)) ρ∗(Riπ∗F) →Riπ′
+∗(ρ′∗F) are isomorphisms.
+24.2.M. EXERCISE.
+Prove Theorem 24.2.8. Hint: Exercise 18.8.B(b) is the special
+case where ρ is afﬁne.
+A useful special case is where Y ′ is the generic point of a reduced component
+of Y. In other words, in light of Exercise 24.2.G(a), the stalk of the higher pushfor-
+ward of F at the generic point is the cohomology of F on the ﬁber over the generic
+point. This is a ﬁrst example of something important: understanding cohomology
+of (quasicoherent sheaves on) ﬁbers in terms of higher pushforwards. (We would
+certainly hope that higher pushforwards would tell us something about higher co-
+homology of ﬁbers, but this is certainly not a priori clear!) In comparison to this
+result, which shows that cohomology of any quasicoherent sheaf commutes with
+ﬂat base change, §24.7 and Chapter 28 deal with when and how cohomology of a
+ﬂat quasicoherent sheaf commutes with any base change.
+24.2.9. Pulling back closed subschemes (and ideal sheaves) by ﬂat morphisms.
+Closed subschemes pull back particularly well under ﬂat morphisms, and this
+can be helpful to keep in mind. As pointed out in Remarks 16.3.8 and 16.3.9, in
+the case of ﬂat morphisms, pullback of ideal sheaves as quasicoherent sheaves agrees
+with pullback in terms of the pullback of the corresponding closed subschemes.
+In other words, closed subscheme exact sequences pull back (remain exact) un-
+der ﬂat pullbacks. This is in fact not just a necessary condition for ﬂatness; it is
+also sufﬁcient, which can be shown using the ideal-theoretic criterion for ﬂatness
+(Theorem 24.4.1). There is an analogous fact about pulling ideal sheaves of ﬂat
+subschemes by arbitrary pullbacks, see §24.3.2.
+24.2.N. EXERCISE.
+(a) Suppose D is an effective Cartier divisor on Y and π: X →Y is a ﬂat morphism.
+Show that the pullback of D to X (by π) is also an effective Cartier divisor.
+(b) Use part (a) to show that under a ﬂat morphism, regular embeddings pull back
+to regular embeddings.
+
+
+[[page 652]]
+652
+The Rising Sea: Foundations of Algebraic Geometry
+24.2.O. UNIMPORTANT EXERCISE.
+(a) Suppose π: X →Y is a morphism, and Z "→Y is a closed embedding cut out by
+an ideal sheaf I ⊂OY. Show that (π∗I )n = π∗(I n). (Products of quasicoherent
+ideal sheaves were deﬁned in Exercise 14.3.E.)
+(b) Suppose further that π is ﬂat, Y = An
+k, and Z is the origin. Let J = π∗I be the
+quasicoherent sheaf of algebras on X cutting out the pullback W of Z. Prove that
+the graded sheaf of algebras ⊕n≥0J n/J n+1 (do you understand the multiplica-
+tion?) is isomorphic to OW[x1, . . . , xn] (interpreted as a graded sheaf of algebras).
+(Hint: ﬁrst show that J n/J n+1 ∼= Symn(J /J 2).)
+24.2.P. UNIMPORTANT EXERCISE.
+(a) Show that blowing up commutes with ﬂat base change. More precisely, if
+π: X →Y is any ﬂat morphism, and Z "→Y is any closed embedding, give a
+canonical isomorphism (BlZ Y) ×Y X ∼= BlZ×YX X. (You can proceed by universal
+property, using Exercise 24.2.N(a), or by using the Proj construction of the blow
+up and Exercise 24.2.O.)
+(b) Give an example to show that blowing up does not commute with base change
+in general.
+24.3 Flatness through Tor
+We deﬁned the Tor (bi-)functor in §23.1: TorA
+i (M, N) is obtained by taking a
+free resolution of N, removing the N, tensoring it with M, and taking homology.
+Exercise 23.1.D characterized ﬂatness in terms of Tor: M is A-ﬂat if TorA
+1 (M, N) =
+0 for all N. In this section, we reap the easier beneﬁts of this characterization,
+recalling key properties of Tor when needed. In §24.4, we work harder to extract
+more from Tor.
+It is sometimes possible to compute Tor from its deﬁnition, as shown in the
+following exercise that we will use repeatedly.
+24.3.A. EXERCISE. Deﬁne (M : x) as {m ∈M : xm = 0} ⊂M — it consists of the
+elements of M annihilated by x. If x is not a zerodivisor, show that
+TorA
+i (M, A/(x)) =
+⎧
+⎪
+⎨
+⎪
+⎩
+M/xM
+if i = 0;
+(M : x)
+if i = 1;
+0
+if i > 1.
+Hint: use the resolution
+0
+% A
+×x % A
+% A/(x)
+% 0
+of A/(x).
+24.3.1. Remark.
+As a corollary of Exercise 24.3.A, we see again that ﬂat modules
+over an integral domain are torsion-free (and more generally, Observation 24.2.2).
+Also, Exercise 24.3.A gives the reason for the notation Tor — it is short for torsion.
+24.3.B. EXERCISE. If B is A-ﬂat, use the FHHF Theorem (Exercise 1.6.H(c)) to give
+an isomorphism B ⊗A TorA
+i (M, N) ∼= TorB
+i (B ⊗M, B ⊗N).
+
+
+[[page 653]]
+November 18, 2017 draft
+653
+Recall that the Tor functor is symmetric in its entries (there is an isomorphism
+TorA
+i (M, N) ↔TorA
+i (N, M), Exercise 23.3.A). This gives us a quick but very useful
+result.
+24.3.C. EASY EXERCISE.
+If 0 →N′ →N →N′′ →0 is an exact sequence of
+A-modules, and N′′ is ﬂat (e.g., free), show that 0 →M ⊗A N′ →M ⊗A N →
+M ⊗A N′′ →0 is exact for any A-module M.
+We would have cared about this result long before seeing Tor, so it gives some
+motivation for learning about Tor. (Unimportant side question: Can you prove
+this without Tor, using a diagram chase?)
+24.3.D. EXERCISE (IMPORTANT CONSEQUENCE OF EXERCISE 24.3.C).
+Suppose
+0 →F ′ →F →F ′′ →0 is a short exact sequence of quasicoherent sheaves on a
+scheme Y, and F ′′ is ﬂat (e.g., locally free). Show that if π: X →Y is any morphism
+of schemes, the pulled back sequence 0 →π∗F ′ →π∗F →π∗F ′′ →0 remains
+exact.
+24.3.E. EXERCISE (CF. EXERCISE 13.5.B FOR THE ANALOGOUS FACTS ABOUT VEC-
+TOR BUNDLES).
+Suppose 0 →M′ →M →M′′ →0 is an exact sequence of
+A-modules.
+(a) If M and M′′ are both ﬂat, show that M′ is too. (Hint: Recall the long ex-
+act sequence for Tor, Proposition 23.1.2. Also, use that N is ﬂat if and only if
+Tori(N, N′) = 0 for all i > 0 and all N′, Exercise 23.1.D.)
+(b) If M′ and M′′ are both ﬂat, show that M is too. (Same hint.)
+(c) If M′ and M are both ﬂat, show that M′′ need not be ﬂat.
+24.3.F. EXERCISE. If 0 →M0 →M1 →· · · →Mn →0 is an exact sequence of ﬂat
+A-modules, show that it remains exact upon tensoring with any other A-module.
+(Hint: as always, break the exact sequence into short exact sequences.)
+24.3.G. EASY EXERCISE. If 0 →M0 →M1 →· · · →Mn →0 is an exact sequence,
+and Mi is ﬂat for i > 0, show that M0 is ﬂat too. (Hint: as always, break the exact
+sequence into short exact sequences.)
+We will use the Exercises 24.3.F and 24.3.G later in this chapter.
+24.3.2. Pulling back quasicoherent ideal sheaves of ﬂat closed subschemes by
+arbitrary morphisms (promised in §24.2.9). Suppose
+W
+α
+%
+"
+X
+"
+Y
+β
+% Z
+is a ﬁbered product, and V "→X is a closed subscheme. Then Y×ZV is a closed sub-
+scheme of W (§9.2.2). There are two possible senses in which IV/X can be “pulled
+back” to W: as a quasicoherent sheaf α∗IV/X, and as the ideal of the “pulled back”
+closed subscheme IY×ZV/W. As pointed out in Remark 16.3.9, these are not neces-
+sarily the same, but they are the same if β is ﬂat. We now give another important
+case in which they are the same.
+
+
+[[page 654]]
+654
+The Rising Sea: Foundations of Algebraic Geometry
+24.3.H. EXERCISE.
+If V is ﬂat over Z (with no hypotheses on β), show that
+α∗IV/X ∼= IY×ZV/W. Hint: Easy Exercise 24.3.C.
+24.4 Ideal-theoretic criteria for ﬂatness
+The following theorem will allow us to classify ﬂat modules over a number of
+rings. It is a reﬁned version of Exercise 23.1.D, that M is a ﬂat A-module if and
+only if TorA
+1 (M, N) = 0 for all A-modules N.
+24.4.1. Theorem (ideal-theoretic criterion for ﬂatness). — The A-module M is ﬂat
+if and only if TorA
+1 (M, A/I) = 0 for every ideal I.
+24.4.2. Remarks. Before getting to the proof, we make some side remarks that may
+give some insight into how to think about ﬂatness. Theorem 24.4.1 is proﬁtably
+stated without the theory of Tor. It is equivalent to the statement that M is ﬂat if
+and only if for all ideals I ⊂A, I⊗AM →M is an injection, and you can reinterpret
+the proof in this guise. Perhaps better, M is ﬂat if and only if I ⊗A M →IM is an
+isomorphism for every ideal I.
+Flatness is often informally described as “continuously varying ﬁbers”, and
+this can be made more precise as follows. An A-module M is ﬂat if and only if
+it restricts nicely to closed subschemes of Spec A. More precisely, what we lose
+in this restriction, the submodule IM of elements which “vanish on Z”, is easy
+to understand: it consists of formal linear combinations of elements i ⊗m, with
+no surprise relations among them — i.e., the tensor product I ⊗A M. This is the
+content of the following exercise, in which you may use Theorem 24.4.1.
+24.4.A. ⋆EXERCISE (THE EQUATIONAL CRITERION FOR FLATNESS).
+Show that
+an A-module M is ﬂat if and only if for every relation , aimi = 0 with ai ∈A
+and mi ∈M, there exist m′
+j ∈M and aij ∈A such that ,
+j aijm′
+j = mi for all i
+and ,
+i aiaij = 0 in A for all j. (Translation: whenever elements of M satisfy an
+A-linear relation, this is “because” of linear equations holding in A.)
+24.4.3. Unimportant remark. In the statement of Theorem 24.4.1, it sufﬁces to check
+only ﬁnitely generated ideals. This is essentially the content of the following state-
+ment, which you can prove if you wish: Show that an A-module M is ﬂat if and
+only if for all ﬁnitely generated ideals I, the natural map I ⊗A M →M is an injection.
+Hint: if there is a counterexample for an ideal J that is not ﬁnitely generated, use
+it to ﬁnd another counterexample for an ideal I that is ﬁnitely generated.
+24.4.4. Proof of the ideal-theoretic criterion for ﬂatness, Theorem 24.4.1. By Exercise 23.1.D,
+we need only show that TorA
+1 (M, A/I) = 0 for all I implies TorA
+1 (M, N) = 0 for all
+A-modules N, and hence that M is ﬂat.
+We ﬁrst prove that TorA
+1 (M, N) = 0 for all ﬁnitely generated modules N, by
+induction on the number n of generators a1, ..., an of N. The base case (if n = 1,
+so N ∼= A/ Ann(a1)) is our assumption. If n > 1, then Aan ∼= A/ Ann(an) is a
+submodule of N, and the quotient Q is generated by the images of a1, ..., an−1,
+so the result follows by considering the Tor1 portion of the Tor long exact sequence
+
+
+[[page 655]]
+November 18, 2017 draft
+655
+for
+0 →A/ Ann(an) →N →Q →0.
+We deal with the case of general N by abstract nonsense. Notice that N is the
+union of its ﬁnitely generated submodules {Nα}. In fancy language, this union
+is a ﬁltered colimit — any two ﬁnitely generated submodules are contained in a
+ﬁnitely generated submodule (speciﬁcally, the submodule they generate). Filtered
+colimits of modules commute with cohomology (Exercise 1.6.L), so Tor1(M, N) is
+the colimit over α of Tor1(M, Nα) = 0, and is thus 0.
+□
+We now use Theorem 24.4.1 to get explicit characterizations of ﬂat modules
+over three (types of) rings: principal ideal domains, dual numbers, and some local
+rings.
+Recall Observation 24.2.2, that ﬂatness implies torsion-free. The converse is
+true for principal ideal domains:
+24.4.B. EXERCISE (FLAT = TORSION-FREE FOR A PID). Show that a module over a
+principal ideal domain is ﬂat if and only if it is torsion-free.
+24.4.C. EXERCISE (FLATNESS OVER A DVR). Suppose M is a module over a dis-
+crete valuation ring A with uniformizer t. Show that M is ﬂat if and only if t is not
+a zerodivisor on M, i.e., (using the notation deﬁned in Exercise 24.3.A) (M : t) = 0.
+(See Exercise 24.2.B for the case of ﬁnitely generated modules.) This yields a sim-
+ple and very important geometric interpretation of ﬂatness over a regular curve,
+which we discuss in §24.4.9.
+24.4.D. EXERCISE (FLATNESS OVER THE DUAL NUMBERS).
+Show that M is ﬂat
+over k[t]/(t2) if and only if the “multiplication by t” map M/tM →tM is an
+isomorphism. (This fact is important in deformation theory and elsewhere.) Hint:
+k[t]/(t2) has only three ideals.
+24.4.5. Important Theorem (ﬂat = free = projective for ﬁnitely presented mod-
+ules over local rings). — Suppose (A, m) is a local ring (not necessarily Noetherian),
+and M is a ﬁnitely presented A-module. Then M is ﬂat if and only if it is free if and only
+if it is projective.
+24.4.6. Remarks. Warning: modules over local rings can be ﬂat without being free:
+Q is a ﬂat Z(p)-algebra (Z(p) is the localization of Z at p, not the p-adics), as all
+localizations are ﬂat (§24.2.1), but it is not free (do you see why?).
+Also, non-Noetherian people may be pleased to know that with a little work,
+“ﬁnitely presented” can be weakened to “ﬁnitely generated”: use [Mat2, Thm. 7.10]
+in the proof below, where ﬁnite presentation comes up.
+Proof. For any ring, free modules are projective (§23.2.1), and projective modules
+are ﬂat (Exercise 23.2.B), so we need only show that ﬂat modules are free for a local
+ring.
+(At this point, you should see Nakayama coming from a mile away.) Now
+M/mM is a ﬁnite-dimensional vector space over the ﬁeld A/m. Choose a basis of
+M/mM, and lift it to elements m1, . .. , mn ∈M. Consider A⊕n →M given by
+ei (→mi. We will show this is an isomorphism. It is surjective by Nakayama’s
+Lemma (see Exercise 7.2.H): the image is all of M modulo the maximal ideal,
+
+
+[[page 656]]
+656
+The Rising Sea: Foundations of Algebraic Geometry
+hence is everything. As M is ﬁnitely presented, by Exercise 13.6.A (“ﬁnitely pre-
+sented implies always ﬁnitely presented”), the kernel K is ﬁnitely generated. Ten-
+sor 0 →K →A⊕n →M →0 with A/m. As M is ﬂat, the result is still exact
+(Exercise 24.3.C):
+0 →K/mK →(A/m)⊕n →M/mM →0.
+But (A/m)⊕n →M/mM is an isomorphism by construction, so K/mK = 0. As K is
+ﬁnitely generated, K = 0 by Nakayama’s Lemma 7.2.9.
+□
+Here is an immediate and useful corollary — really just a geometric interpre-
+tation.
+24.4.7. Corollary (ﬂat = locally free for ﬁnitely presented sheaves). — A ﬁnitely
+presented sheaf F on X is ﬂat (over X) if and only if it is locally free.
+Proof. Local freeness of a ﬁnitely presented sheaf can be checked at the stalks,
+Exercise 13.7.F.
+□
+24.4.E. EXERCISE. Suppose π: X →Y is a ﬁnite ﬂat morphism of locally Noether-
+ian schemes, and F is a ﬁnite rank locally free sheaf on X.
+(a) Show that π∗F is a ﬁnite rank locally free sheaf on Y.
+(b) If Y is irreducible with generic point η, the degree of π above η is n, and
+F is locally free of rank r, show that π∗F is locally free of rank nr. (This
+may be trickier than it looks.)
+24.4.8. Remark. In particular, taking F = OX, we see that in the locally Noetherian
+setting, ﬁnite ﬂat morphisms have locally constant degree.
+24.4.F. ⋆EXERCISE (INTERESTING VARIANT OF THEOREM 24.4.5, BUT UNIMPOR-
+TANT FOR US).
+Suppose A is a ring (not necessarily local), and M is a ﬁnitely
+presented A-module. Show that M is ﬂat if and only if it is projective. Hint: show
+that M is projective if and only if Mm is free for every maximal ideal m. The harder
+direction of this implication uses the fact that HomAm(Mm, Nm) = HomA(M, N)m,
+which follows from Exercise 1.6.G. (Remark: There exist ﬁnitely generated ﬂat mod-
+ules that are not projective. They are necessarily not ﬁnitely presented. Example
+without proof: let A = "∞
+i=1 F2, interpreted as functions Z≥0 →Z/2, and let M
+be the module of functions modulo those of proper support, i.e., those vanishing
+at almost all points of Z≥0.)
+24.4.G. EXERCISE.
+Prove the following useful criterion for ﬂatness: Suppose
+π: X →Y is a ﬁnite morphism, and Y is reduced and locally Noetherian. Then
+π is ﬂat if and only if π∗OX is locally free, if and only if the rank of π∗OX is locally
+constant (dimκ(q)(π∗OX)q ⊗κ(q) is a locally constant function of q ∈Y). Partial
+hint: Exercise 13.7.K.
+24.4.H. EXERCISE.
+Show that the normalization of the node (see Figure 7.4) is
+not ﬂat. Hint: use Exercise 24.4.G. (This exercise can be strengthened to show that
+nontrivial normalizations are never ﬂat.)
+
+
+[[page 657]]
+November 18, 2017 draft
+657
+24.4.I. EXERCISE.
+In A4
+k = Spec k[w, x, y, z], let X be the union of the wx-plane
+with the yz-plane:
+(24.4.8.1)
+X = Spec k[w, x, y, z]/(wy, wz, xy, xz).
+The projection A4
+k →A2
+k given by k[a, b] →k[w, x, y, z] with a (→w −y, b (→x −z
+restricts to a morphism X →A2
+k. Show that this morphism is not ﬂat.
+24.4.9. Flat families over regular curves. Exercise 24.4.C gives an elegant geomet-
+ric criterion for when morphisms to regular curves are ﬂat.
+24.4.J. EXERCISE (CRITERION FOR FLATNESS OVER A REGULAR CURVE). Suppose
+π: X →Y is a morphism from a locally Noetherian scheme to a regular (locally
+Noetherian) curve. (The local Noetherian hypothesis on X is so we can discuss its
+associated points.) Show that π is ﬂat if and only if all associated points of X map
+to a generic point of Y. (This is a partial converse to Exercise 24.2.J, that ﬂat maps
+always send associated points to associated points. As with Exercise 24.2.J, feel
+free to immediately generalize your argument to a coherent sheaf F on X.)
+24.4.10. For example, a nonconstant map from an integral (locally Noetherian)
+scheme to a regular curve must be ﬂat. (As another example, the deformation
+to the normal cone, discussed in the double-starred section §22.4.17 and depicted
+in Figure 22.3, is ﬂat.) Exercise 24.4.H (and the comment after it) shows that the
+regular condition is necessary. The example of two planes meeting at a point in
+Exercise 24.4.I shows that the dimension 1 condition is necessary.
+24.4.11. ⋆Unimportant remark: A valuative criterion for ﬂatness. Exercise 24.4.J shows
+that ﬂatness over a regular curves is geometrically intuitive (and is “visualizable”).
+It gives a criterion for ﬂatness in general: suppose π: X →Y is ﬁnitely presented
+morphism. If π is ﬂat, then for every morphism Y ′ →Y where Y ′ is the Spec of a
+discrete valuation ring, π′ : X ×Y Y ′ →Y ′ is ﬂat, so no associated points of X ×Y Y ′
+map to the closed point of Y ′. If Y is reduced and locally Noetherian, then this is
+a sufﬁcient condition; this can reasonably be called a valuative criterion for ﬂatness.
+(Reducedness is necessary: consider Exercise 24.2.G(d).) This gives an excellent
+way to visualize ﬂatness, which you should try to put into words (perhaps after
+learning about ﬂat limits below). See [Gr-EGA, IV3.3.11.8] for a proof (and an
+extension without Noetherian hypotheses).
+24.4.12. Revisiting the degree of a projective morphism from a curve to a regular curve.
+As hinted after the statement of Proposition 17.4.5, we can now better understand
+why nonconstant projective morphisms from a curve to a regular curve have a
+well-deﬁned degree, which can be determined by taking the preimage of any point
+(§17.4.4). (Example 9.3.3 was particularly enlightening.) This is because such maps
+are ﬂat by Exercise 24.4.J, and then the degree is constant by Remark 24.4.8 (see also
+Exercise 24.4.G). Also, Exercise 24.4.G yields a new proof of Proposition 17.4.5.
+24.4.13. Flat limits. Here is an important consequence of Exercise 24.4.J, which we
+can informally state as: we can take ﬂat limits over one-parameter families. More
+precisely: suppose A is a discrete valuation ring, and let 0 be the closed point of
+Spec A and η the generic point. Suppose X is a locally Noetherian scheme over A,
+and Y is a closed subscheme of X|η. Let Y ′ be the scheme-theoretic closure of Y in
+
+
+[[page 658]]
+658
+The Rising Sea: Foundations of Algebraic Geometry
+X. Then Y ′ is ﬂat over A. Similarly, suppose Z is a one-dimensional Noetherian
+scheme, 0 is a regular point of Z, and π: X →Z is a morphism from a locally
+Noetherian scheme to Z. If Y is a closed subscheme of π−1(Z −{0}), and Y ′ is
+the scheme-theoretic closure of Y in X, then Y ′ is ﬂat over Z. In both cases, the
+closure Y ′|0 is often called the ﬂat limit of Y. (Feel free to weaken the Noetherian
+hypotheses on X.)
+24.4.K. EXERCISE. Suppose (with the language of the previous paragraph) that A
+is a discrete valuation ring, X is a locally Noetherian A-scheme, and Y is a closed
+subscheme of the generic ﬁber X|η. Show that there is only one closed subscheme
+Y ′ of X such that Y ′|η = Y, and Y ′ is ﬂat over A.
+24.4.L. HARDER EXERCISE (AN EXPLICIT FLAT LIMIT). Let X = A3 ×A1 →Z = A1
+over a ﬁeld k, where the coordinates on A3 are x, y, and z, and the coordinates on
+A1 are t. Deﬁne Y away from t = 0 as the union of the two lines y = z = 0 (the
+x-axis) and x = z −t = 0 (the y-axis translated by t). Find the ﬂat limit at t = 0.
+(Hints: (i) it is not the union of the two axes, although it includes this union. The
+ﬂat limit is nonreduced at the node, and the “fuzz” points out of the plane they
+are contained in. (ii) (y, z)(x, z) ̸= (xy, z). (iii) Once you have a candidate ﬂat limit,
+be sure to check that it is the ﬂat limit. (iv) If you get stuck, read Example 24.4.14
+below.)
+Consider a projective version of the previous example, where two lines in P3
+degenerate to meet. The limit consists of two lines meeting at a node, with some
+nonreduced structure at the node. Before the two lines come together, their space
+of global sections is two-dimensional. When they come together, it is not immedi-
+ately obvious that their ﬂat limit also has two-dimensional space of global sections
+as well. The reduced version (the union of the two lines meeting at a point) has
+a one-dimensional space of global sections, but the effect of the nonreduced struc-
+ture on the space of global sections may not be immediately clear. However, we
+will see that “cohomology groups can only jump up in ﬂat limits”, as a conse-
+quence (indeed the main moral) of the Semicontinuity Theorem 28.1.1.
+24.4.14. ⋆⋆Example of variation of cohomology groups in ﬂat families. We can
+use a variant of Exercise 24.4.L to see an example of a cohomology group actually
+jumping. We work over an algebraically closed ﬁeld to avoid distractions. Before
+we get down to explicit algebra, here is the general idea. Consider a twisted cubic
+C in P3. A projection prp from a random point p ∈P3 will take C to a nodal
+plane cubic. Picture this projection “dynamically”, by choosing coordinates so p
+is at [1, 0, 0, 0], and considering the map φt : [w, x, y, z] (→[tw, x, y, z]; φ1 is the
+identity on P3, φt is an automorphism of P3 for t ̸= 0, and φ0 is the projection.
+The limit of φt(C) as t →0 will be a nodal cubic, with nonreduced structure at
+the node “analytically the same” as what we saw when two lines came together
+(Exercise 24.4.L). (The phrase “analytically the same” can be made precise once we
+deﬁne completions in §29.)
+Let’s now see this in practice. Rather than working directly with the twisted
+cubic, we use another example where we saw a similar picture. Consider the nodal
+(afﬁne) plane cubic y2 = x3 + x2. Its normalization (see Figure 7.4, Example (3) of
+§7.3.8, Exercise 9.7.E, ...) was obtained by adding an extra variable m correspond-
+ing to y/x (which can be interpreted as blowing up the origin, see §22.4.3). We use
+
+
+[[page 659]]
+November 18, 2017 draft
+659
+the variable m rather than t (used in §7.3.8) in order to reserve t for the parameter
+for the ﬂat family.
+We picture the nodal cubic C as lying in the xy-plane in A3 = Spec k[x, y, m],
+and the normalization 3C projecting to it, with m = y/x. What are the equations
+for 3C? Clearly, they include the equations y2 = x3 + x2 and y = mx, but these
+are not enough — the m-axis (i.e., x = y = 0) is also in V(y2 −x3 −x2, y −mx).
+A little thought (and the algebra we have seen earlier in this example) will make
+clear that we have a third equation m2 = (x+1), which along with y = mx implies
+y2 = x2+x3. Now we have enough equations: k[x, y, m]/(m2−(x+1), y−mx) is an
+integral domain, as it is clearly isomorphic to k[m]. Indeed, you should recognize
+this as the algebra appearing in Exercise 9.7.E.
+Next, we want to formalize our intuition of the dynamic projection to the xy-
+plane of 3C ⊂A3. We picture it as follows. Given a point (x, y, m) at time 1, at time
+t we want it to be at (x, y, mt). At time t = 1, we “start with” 3C, and at time t = 0
+we have (set-theoretically) C. Thus at time t ̸= 0, the curve 3C is sent to the curve
+cut out by equations
+k[x, y, m]/(m2 −t2(x + 1), ty −mx).
+The family over Spec k[t, t−1] is thus
+k[x, y, m, t, t−1]/(m2 −t2(x + 1), ty −mx).
+Notice that we have inverted t because we are so far dealing only with nonzero t.
+For t ̸= 0, this is certainly a “nice” family, and so surely ﬂat. Let’s make sure this
+is true.
+24.4.M. EXERCISE. Check this, as painlessly as possible! Hint: by a clever change
+of coordinates, show that the family is constant “over Spec k[t, t−1]”, and hence
+pulled back (in some way you must ﬁgure out) via Spec k[t, t−1] →Spec k from
+Spec k[X, Y, M]/(M2 −(X + 1), Y −MX) →Spec k,
+which is ﬂat by Trick Question 24.2.A(a).
+We now ﬁgure out the ﬂat limit of this family over t = 0, in Spec k[x, y, m, t] →
+A1 = Spec k[t]. We ﬁrst hope that our ﬂat family is given by the equations we have
+already written down:
+Spec k[x, y, m, t]/(m2 −t2(x + 1), ty −mx).
+But this is not ﬂat over A1 = Spec k[t], as the ﬁber dimension jumps (§24.5.5):
+substituting t = 0 into the equations (obtaining the ﬁber over 0 ∈A1), we ﬁnd
+Spec k[x, y, m]/(m2, mx). This is set-theoretically the xy-plane (m = 0), which of
+course has dimension 2. Notice for later reference that this “false limit” is scheme-
+theoretically the xy-plane, with some nonreduced structure along the y-axis. (This may
+remind you of Figure 4.4.)
+So we are missing at least one equation. One clue as to what equation is miss-
+ing: the equation y2 = x3 + x2 clearly holds for t ̸= 0, and does not hold for our
+naive attempt at a limit scheme m2 = mx = 0. So we put this equation back in,
+and have a second hope for describing the ﬂat family over A1:
+Spec k[x, y, m, t]/(m2 −t2(x + 1), ty −mx, y2 −x3 −x2) →Spec k[t].
+
+
+[[page 660]]
+660
+The Rising Sea: Foundations of Algebraic Geometry
+Let A = k[x, y, m, t]/(m2 −t2(x + 1), ty −mx, y2 −x3 −x2) for convenience.
+The morphism Spec A →A1 is ﬂat at t = 0. How can we show it? We could hope
+to show that A is an integral domain, and thus invoke Exercise 24.4.J. Instead we
+use Exercise 24.4.B, and show that t is not a zerodivisor on A. We do this by giving
+a “normal form” for elements of A.
+24.4.N. EXERCISE.
+Show that each element of A can be written uniquely as a
+polynomial in x, y, m, and t such that no monomial in it is divisible by m2, mx, or
+y2. Then show that t is not a zerodivisor on A, and conclude that Spec A →A1 is
+indeed ﬂat.
+Thus the ﬂat limit when t = 0 is given by
+Spec k[x, y, m]/(m2, mx, y2 −x2 −x3).
+24.4.O. EXERCISE.
+Show that the ﬂat limit is nonreduced, and the “nonreduced-
+ness has length 1 and supported at the origin”. More precisely, if X = Spec A/(t),
+show that IXred is a skyscraper sheaf, with value k, supported at the origin. Sketch
+this ﬂat limit X.
+24.4.15. Note that we have a nonzero global function on X, given by m, which is
+supported at the origin (i.e., 0 away from the origin).
+We now use this example to get a projective example with interesting behavior.
+We take the projective completion of this example, to get a family of cubic curves
+in P3 degenerating to a nodal cubic C with a nonreduced point.
+24.4.P. EXERCISE. Do this: describe this family (in P3 × A1) precisely.
+Take the long exact sequence corresponding to
+0
+% ICred
+% OC
+% OCred
+% 0,
+to get
+0
+% H0(C, ICred)
+α
+% H0(C, OC)
+% H0(C, OCred)
+% H1(C, ICred)
+% H1(C, OC)
+% H1(C, OCred)
+% H2(C, ICred)
+We have H1(C, ICred) = H2(C, ICred) = 0 as ICred is supported in dimension 0
+(by dimensional cohomology vanishing, Theorem 18.2.6). Also, Hi(Cred, OCred) =
+Hi(C, OCred) (property (v) of cohomology, see §18.1). The (reduced) nodal cubic
+Cred has h0(O) = 1 (§10.3.7) and h1(O) = 1 (cubic plane curves have genus 1,
+(18.6.6.1)). Also, h0(C, ICred) = 1 as observed above. Finally, α is not 0, as there
+exists a nonzero function on C vanishing on Cred (§24.4.15 — convince yourself
+that this function extends from the afﬁne patch Spec A to the projective comple-
+tion).
+Using the long exact sequence, we conclude h0(C, OC) = 2 and h1(C, OC) = 1.
+Thus in this example we see that (h0(O), h1(O)) = (1, 0) for the general member
+
+
+[[page 661]]
+November 18, 2017 draft
+661
+of the family (twisted cubics are isomorphic to P1), and the special member (the
+ﬂat limit) has (h0(O), h1(O)) = (2, 1). Notice that both cohomology groups have
+jumped, yet the Euler characteristic has remained the same. The ﬁrst behavior, as
+stated after Exercise 24.4.L, is an example of the Semicontinuity Theorem 28.1.1.
+The second, constancy of Euler characteristics in ﬂat families, is what we turn to
+next. (It is no coincidence that the example had a singular limit, see §28.1.3.)
+24.5 Topological aspects of ﬂatness
+We now discuss some topological aspects and consequences of ﬂatness, that
+boil down to the Going-Down Theorem for ﬂat morphisms (§24.5.2), which in turn
+comes from faithful ﬂatness. Because dimension in algebraic geometry is a topo-
+logical notion, we will show that dimensions of ﬁbers behave well in ﬂat families
+(§24.5.5).
+24.5.1. Faithful ﬂatness. The notion of faithful ﬂatness is handy for many reasons,
+and we describe only a few. A B-module M is faithfully ﬂat if for all complexes
+of B-modules
+(24.5.1.1)
+N′ →N →N′′,
+(24.5.1.1) is exact if and only if (24.5.1.1)⊗BM is exact. A B-algebra A is faithfully
+ﬂat if it is faithfully ﬂat as a B-module.
+24.5.A. EXERCISE. Show that a ﬂat B-module M is faithfully ﬂat if and only if for
+all B-modules N, M ⊗B N = 0 implies that N = 0.
+24.5.B. EXERCISE.
+Suppose M is a ﬂat B-module. Show that the following are
+equivalent.
+(a) M is faithfully ﬂat;
+(b) for all prime ideals p ⊂B, M ⊗B κ(p) is nonzero;
+(c) for all maximal ideals m ⊂B, M ⊗B κ(m) = M/mM is nonzero.
+Suppose π: X →Y is a morphism of schemes. We say that π is faithfully
+ﬂat if it is ﬂat and surjective. (Unlike ﬂatness, faithful ﬂatness is not that useful a
+notion for quasicoherent sheaves, so we do not deﬁne faithfully ﬂat quasicoherent
+sheaves over a base.)
+24.5.C. EXERCISE (CF. EXERCISE 24.5.B(B)). Suppose B →A is a ring morphism.
+Show that A is faithfully ﬂat over B if and only if Spec A →Spec B is faithfully ﬂat.
+Faithful ﬂatness is preserved by base change, as both surjectivity and ﬂatness
+are (Exercises 9.4.D and 24.2.I respectively). Similarly, faithful ﬂatness is preseved
+by composition, as both surjectivity and ﬂatness are .
+24.5.D. EXERCISE. Suppose π: Spec A →Spec B is ﬂat.
+(a) Show that π is faithfully ﬂat if and only if every closed point q ∈Spec B is in the
+image of π. (Hint: Exercise 24.5.B(c).)
+(b) Hence show that every ﬂat (local) morphism of local rings (Deﬁnition 6.3.1) is
+
+
+[[page 662]]
+662
+The Rising Sea: Foundations of Algebraic Geometry
+faithfully ﬂat. (Morphisms of local rings are assumed to be local, i.e., the maximal
+ideal pulls back to the maximal ideal.)
+24.5.2. Going-Down for ﬂat morphisms. A consequence of Exercise 24.5.D is the
+following useful result, whose statement makes no mention of faithful ﬂatness.
+(The statement is not coincidentally reminiscent of the Going-Down Theorem for
+ﬁnite extensions of integrally closed domains, Theorem 11.2.12.)
+24.5.E. EXERCISE (GOING-DOWN THEOREM FOR FLAT MORPHISMS).
+(a) Suppose that B →A is a ﬂat morphism of rings, corresponding to a map
+π: Spec A →Spec B. Suppose q ⊂q′ are prime ideals of B, and p′ is a prime
+ideal of A with π([p′]) = [q′]. Show that there exists a prime p ⊂p′ of A with
+π([p]) = [q]. Hint: show that Bq ′ →Ap ′ is a ﬂat local ring homomorphism, and
+hence faithfully ﬂat by the Exercise 24.5.D(b).
+(b) Part (a) gives a geometric consequence of ﬂatness. Draw a picture illustrating
+this.
+(c) Recall the Going-Up Theorem, described in §7.2.4. State the Going-Down The-
+orem for ﬂat morphisms in a way parallel to Exercise 7.2.F, and prove it.
+24.5.F. EXERCISE. Suppose π: X →Y is an integral (e.g., ﬁnite) ﬂat morphism, and
+Y has pure dimension n. Show that X has pure dimension n. (This generalizes
+Exercise 11.1.G(a).) Hint: π satisﬁes both Going-Up (see Exercise 7.2.F) and Going-
+Down.
+24.5.G. IMPORTANT EXERCISE: FLAT MORPHISMS ARE OPEN (IN REASONABLE SIT-
+UATIONS).
+Suppose π: X →Y is locally of ﬁnite type and ﬂat, and Y (and hence
+X) is locally Noetherian. Show that π is an open map (i.e., sends open sets to open
+sets). Hint: reduce to showing that π(X) is open for all such π. Reduce to the case
+where X andY are both afﬁne. Use Chevalley’s Theorem 7.4.2 to show that π(X) is
+constructible. Use the Going-Down Theorem for ﬂat morphisms, Exercise 24.5.E,
+to show that π(X) is closed under generization. Conclude using Exercise 7.4.C.
+24.5.3. Remark (proof of Proposition 9.5.4).
+Suppose A and B are ﬁnite type k-
+algebras. Then by Exercise 24.5.G, Spec A ×Spec k Spec B →Spec B is an open map.
+24.5.4. Follow-ups to Exercise 24.5.G.
+(i) Of course, not all open morphisms are ﬂat: witness Spec k[t]/(t) →Spec k[t]/(t2).
+(ii) Also, in quite reasonable circumstances, ﬂat morphisms are not open: witness
+Spec k(t) →Spec k[t] (ﬂat by Example 24.2.1(ii)).
+(iii) On the other hand, you can weaken the hypotheses of “locally of ﬁnite type”
+and “locally Noetherian” to just “locally ﬁnitely presented” [Gr-EGA, IV2.2.4.6]
+— as with the similar generalization in Exercise 9.3.I of Chevalley’s Theorem 7.4.2,
+use the fact that any such morphisms is “locally” pulled back from a Noetherian
+situation. We won’t use this, and hence omit the details.
+24.5.5. Dimensions of ﬁbers are well-behaved for ﬂat morphisms.
+
+
+[[page 663]]
+November 18, 2017 draft
+663
+24.5.6. Proposition. — Suppose π: X →Y is a ﬂat morphism of locally Noetherian
+schemes, with p ∈X and q ∈Y such that π(p) = q. Then
+codimX p = codimY q + codimπ−1(q) p
+(see Figure 11.3).
+Informal translation: the dimension of the ﬁbers is the difference of the dimen-
+sions of X and Y (at least locally). Compare this to Exercise 11.4.A, which stated
+that without the ﬂatness hypothesis, we would only have inequality (≤).
+24.5.H. EXERCISE.
+Prove Proposition 24.5.6 as follows. As just mentioned, Exer-
+cise 11.4.A gives one inequality, so show the other. Given a chain of irreducible
+closed subsets in Y containing q, and a chain of irreducible closed subsets in
+π−1(q) ⊂X containing p, construct a chain of irreducible closed subsets in X con-
+taining p, using the Going-Down Theorem for ﬂat morphisms (Exercise 24.5.E).
+As a consequence of Proposition 24.5.6, if π: X →Y is a ﬂat map of irreducible
+varieties, then the ﬁbers of π all have pure dimension dim X −dim Y. (Warning:
+Spec k[t]/(t) →Spec k[t]/(t2) does not exhibit dimensional jumping of ﬁbers, is
+open, and sends associated points to associated points, cf. Exercise 24.2.J, but is not
+ﬂat. If you prefer a reduced example, the normalization of the cuspidal plane cubic
+Spec k[t] →Spec k[x, y]/(y2 −x3), shown in Figure 9.4, also has these properties.)
+This leads us to the following useful deﬁnition.
+24.5.7. Deﬁnition. If π: X →Y is a ﬂat morphism that is locally of ﬁnite type, and
+all ﬁbers of π have pure dimension n, we say that π is ﬂat of relative dimension n.
+(In particular, when one says a morphism is ﬂat of relative dimension n, the locally
+ﬁnite type hypotheses are implied. Remark 24.5.8 motivates this hypothesis.)
+24.5.I. EXERCISE.
+Suppose π: X →Y is a ﬂat morphism of ﬁnite type k-schemes,
+and Y is equidimensional (so “codimension is the difference of dimensions”, cf.
+Theorem 11.2.9). Show that the following are equivalent.
+(i) The scheme X has pure dimension dim Y + n.
+(ii) The morphism π is ﬂat of relative dimension n.
+24.5.J. EXERCISE. Suppose π: X →Y and ρ: Y →Z are morphisms of locally Noe-
+therian schemes, ﬂat of relative dimension m and n respectively (hence locally of
+ﬁnite type). Show that ρ◦π is ﬂat of relative dimension m+n. Hint: Exercise 24.5.I.
+24.5.K. EXERCISE.
+Show that the notion of a morphism being “ﬂat of relative
+dimension n” is preserved by arbitrary base change. Hint to show that ﬁber di-
+mension is preserved: Exercise 11.2.J.
+24.5.L. EXERCISE (DIMENSION IS ADDITIVE FOR PRODUCTS OF VARIETIES).
+If X
+and Y are k-varieties of pure dimension m and n respectively, show that X ×k Y
+has pure dimension m + n. (We have waited egregiously long to prove this basic
+fact!)
+24.5.8. Remark.
+The reason for the “locally ﬁnite type” assumption in the deﬁni-
+tion of “ﬂat of relative dimension n” is that we want any class of morphism to be
+
+
+[[page 664]]
+664
+The Rising Sea: Foundations of Algebraic Geometry
+behave “reasonably” (in the sense of §7.1.1). In particular, we want our notion of
+“ﬂatness of relative dimension n” to be preserved by base change. Consider the
+ﬁbered diagram
+Spec k(x) ⊗k k(y)
+%
+π ′
+"
+Spec k(y)
+π
+"
+Spec k(x)
+% Spec k.
+Both π and π′ are trivially ﬂat, because they are morphisms to spectra of ﬁelds
+(Exercise 24.2.A(a)). But the dimension of the ﬁber of π is 0, while (as described in
+Remark 11.2.16) the dimension of the ﬁber of π′ is 1.
+24.5.9. Generic ﬂatness. (This would be better called “general ﬂatness”.)
+24.5.M. EASY EXERCISE (GENERIC FLATNESS). Suppose π: X →Y is a ﬁnite type
+morphism to a Noetherian integral scheme, and F is a coherent sheaf on X. Show
+that there is a dense open subset U ⊂Y over which F is ﬂat. Translation: F is
+ﬂat at all points of X mapping to U. (An important special case is if F = OX, in
+which case this shows there is a dense open subset U over which π is ﬂat.) Hint:
+Grothendieck’s Generic Freeness Lemma 7.4.4.
+24.5.10. Interpretation of the degree of a generically ﬁnite morphism.
+We use this to
+interpret the degree of a rational map of varieties in terms of counting preimages,
+fulﬁlling a promise made in §11.2.2. Suppose π: X ""# Y is a generically ﬁnite
+rational map of k-varieties of degree d. For simplicity we assume that X and Y are
+irreducible. (But feel free to relax this.) Replace X by an open subset on which π
+is a morphism. By Proposition 11.4.3 (“generically ﬁnite implies generally ﬁnite”),
+there is a dense open subset V of Y over which π is ﬁnite. By “generic ﬂatness”
+(Exercise 24.5.M, there is a dense open subset V ′ of V over which π is ﬁnite and
+ﬂat. Then by Remark 24.4.8 (“ﬁnite ﬂat morphisms have locally constant degree”),
+over this open subset V ′, π has “locally constant degree”, which is necessarily d .
+24.5.11. Exercise 24.5.M can be improved:
+24.5.12. Theorem (generic ﬂatness, improved version, [Stacks, tag 052B]). — If
+π: X →Y is a ﬁnite type morphism of schemes, Y is reduced, and F is a ﬁnite type quasi-
+coherent sheaf on X, then there is an open dense subscheme U ⊂Y such that F|π−1(U) is
+of ﬁnite presentation over π−1(U), and ﬂat over U.
+We won’t use this result, so we omit the proof.
+24.5.13. Flatness is an open condition. Generic ﬂatness can be used to show that in
+reasonable circumstances, the locus where a quasicoherent sheaf is ﬂat over a base
+is an open subset. More precisely:
+24.5.14. Theorem (ﬂatness is an open condition). — Suppose π: X →Y is a locally
+ﬁnite type morphism of locally Noetherian schemes, and F is a ﬁnite type quasicoherent
+sheaf on X.
+(a) The locus of points of X at which F is Y-ﬂat is an open subset of X.
+(b) If π is closed (e.g., proper), then the locus of points of Y over which F is ﬂat (i.e.
+those q ∈Y for which F is ﬂat at all p ∈π−1(q)) is an open subset of Y.
+
+
+[[page 665]]
+November 18, 2017 draft
+665
+Part (b) follows immediately from part (a). Part (a) reduces to a nontrivial
+statement in commutative algebra, see for example [Mat2, Thm. 24.3] or [Gr-EGA,
+IV3.11.1.1]. As is often the case, Noetherian hypotheses can be dropped in ex-
+change for local ﬁnite presentation hypotheses on the morphism π, see [Gr-EGA,
+IV3.11.3.1] or [Stacks, tag 00RC].
+24.6 Local criteria for ﬂatness
+(This is the hardest section on ideal-theoretic criteria for ﬂatness, and could
+proﬁtably be postponed to a second reading.)
+In the case of a Noetherian local ring, there is a greatly improved version of
+the ideal-theoretic criterion of Theorem 24.4.1: we need check only one ideal —
+the maximal ideal. The price we pay for the simplicity of this “local criterion for
+ﬂatness” is that it is harder to prove.
+24.6.1.
+Theorem (local criterion for ﬂatness).
+—
+Suppose (A, m) is a Noether-
+ian local ring, and M is a ﬁnitely generated A-module. Then M is ﬂat if and only if
+TorA
+1 (M, A/m) = 0.
+This is a miracle: ﬂatness over all of Spec A is determined by what happens
+over the closed point. (Caution: the ﬁnite generation hypothesis is necessary. Let
+A = k[x, y](x,y) and M = k(x), with y acting as 0. Then M is not ﬂat by Observa-
+tion 24.2.2, but it turns out that it satisﬁes the local criterion otherwise.)
+Theorem 24.6.1 is an immediate consequence of the following more general
+statement.
+24.6.2. Theorem (local criterion for ﬂatness, more general version). — Suppose
+(B, n) →(A, m) is a local morphism of Noetherian local rings (§6.3.1), and that M is a
+ﬁnitely generated A-module. Then M is B-ﬂat if and only if TorB
+1 (M, B/n) = 0.
+24.6.3. ⋆Proof of Theorem 24.6.2.
+A sign of the difﬁculty of this result is that the
+Artin-Rees Lemma 12.9.3 (or a consequence thereof) is used twice — once for the
+local ring (A, m) (in the guise of the Krull Intersection Theorem, Exercise 12.9.A),
+and once for the local ring (B, n).
+Recall from Exercise 18.4.R that a B-module N has ﬁnite length if there is a
+ﬁnite sequence 0 = N0 ⊂N1 ⊂· · · ⊂Nn = N with Nm/Nm−1 ∼= B/n for
+1 ≤m ≤n.
+24.6.A. EASY PRELIMINARY EXERCISE. With the same hypotheses as Theorem 24.6.2,
+suppose that TorB
+1 (M, B/n) = 0. Show that TorB
+1 (M, N) = 0 for all B-modules N of
+ﬁnite length, by induction on the length of N.
+By Exercise 23.1.D, if M is B-ﬂat, then TorB
+1 (M, B/n) = 0, so it remains to
+assume that TorB
+1 (M, B/n) = 0 and show that M is B-ﬂat.
+By the ideal theoretic criterion for ﬂatness (Theorem 24.4.1, see §24.4.2), we
+wish to show that φ: I ⊗B M →M is an injection for all ideals I of B, i.e., that
+ker φ = 0.
+Note that I ⊗B M inherits an A-module structure (as M is an A-module). It
+is furthermore a ﬁnitely generated A-module (do you see why?), so by the Krull
+
+
+[[page 666]]
+666
+The Rising Sea: Foundations of Algebraic Geometry
+Intersection Theorem (Exercise 12.9.A), ∩tmt(I ⊗B M) = 0. Thus it sufﬁces to
+show that ker φ ⊂mt(I ⊗B M) for all t.
+As n ⊂m (or more correctly, the image of n is contained in m), it sufﬁces to
+show that ker φ ⊂nt(I ⊗B M) for all t. Notice that nt(I ⊗B M) is (the image in
+I ⊗B M of) (ntI) ⊗B M.
+24.6.B. EXERCISE.
+Show that for each s, nt ∩I ⊂nsI for t ≫0, so it sufﬁces to
+show that ker φ ⊂(nt ∩I) ⊗B M for all t. Hint: Use the Artin-Rees Lemma 12.9.3,
+taking A there to be B here, Mt = nt, I = n, and L = I.
+Consider the short exact sequence
+0 →nt ∩I →I →I/(nt ∩I) →0.
+Applying (·) ⊗B M, and using the fact that I/(nt ∩I) is ﬁnite length, we have that
+0 →(nt ∩I) ⊗B M →I ⊗B M →
+)
+I/(nt ∩I)
+*
+⊗B M →0
+is exact using Exercise 24.6.A. Our goal is thus to show that ker φ maps to 0 in
+(24.6.3.1)
+)
+I/(nt ∩I)
+*
+⊗B M =
+)
+(I + nt)/nt*
+⊗B M.
+Applying (·) ⊗B M to the short exact sequence
+(24.6.3.2)
+0 →(I + nt)/nt →B/nt →B/(I + nt) →0,
+and using Exercise 24.6.A (as B/(I+nt) is ﬁnite length), the top row of the diagram
+(24.6.3.3)
+0
+% ((I + nt)/nt) ⊗B M α
+% (B/nt) ⊗B M
+% (B/(I + nt)) ⊗B M
+% 0
+I ⊗B M
+φ
+%
+7
+B ⊗B M
+7
+is exact, and the square clearly commutes. But then any element of I ⊗B M map-
+ping to 0 in B ⊗B M = M must map to 0 (under the right vertical arrow) in
+(B/nt) ⊗B M, and hence must have mapped to 0 in ((I + nt)/nt) ⊗B M by the
+injectivity of α, as desired.
+□
+This argument basically shows that ﬂatness is an “inﬁnitesimal” property, de-
+pending only on the completion of the scheme at the point in question. This is
+made precise as follows.
+Suppose (B, n) →(A, m) is a (local) homomorphism of Noetherian local rings,
+and M is an A-module. If M is ﬂat over B, then for each t ∈Z≥0, M/(ntM) is
+ﬂat over B/nt (ﬂatness is preserved by base change, 24.2.I). (You should of course
+restate this in your mind in the language of schemes and quasicoherent sheaves.)
+The inﬁnitesimal criterion for ﬂatness states that this necessary criterion for ﬂatness
+is actually sufﬁcient.
+24.6.C. ⋆EXERCISE (THE INFINITESIMAL CRITERION FOR FLATNESS).
+Suppose
+(B, n) →(A, m) is a (local) homomorphism of local rings, and M is a ﬁnitely gen-
+erated A-module. Suppose further that for each t ∈Z≥0, M/(ntM) is ﬂat over
+B/nt. Show that M is ﬂat over B. (In combination with Exercise 24.6.A, this gives
+another proof of the local criterion of ﬂatness, Theorem 24.6.2.) Hint: follow the
+proof of Theorem 24.6.2. Given the hypothesis, then for each t, we wish to show
+that ker φ maps to 0 in (24.6.3.1). We wish to apply (·)⊗BM to (24.6.3.2) and obtain
+
+
+[[page 667]]
+November 18, 2017 draft
+667
+the (exactness of the) top row of (24.6.3.3). To do this, show that applying (·)⊗B M
+to (24.6.3.2) is the same as applying (·) ⊗B/nt (M/ntM). Then proceed as in the
+rest of the proof of Theorem 24.6.2.
+Exercise 24.6.C implies the useful fact that if A is a Noetherian local ring, then
+its completion (at its maximal ideal) is ﬂat over A.
+24.6.4. The slicing criterion for ﬂatness.
+A useful variant of the local criterion is the following. Suppose t is a non-
+zerodivisor of B in m (geometrically: an effective Cartier divisor on the target pass-
+ing through the closed point). If M is ﬂat over B, then t is not a zerodivisor of M
+(Observation 24.2.2). Also, M/tM is a ﬂat B/tB-module (ﬂatness commutes with
+base change, Exercise 24.2.I). The next result says that this is a characterization of
+ﬂatness, at least when M is ﬁnitely generated, or somewhat more generally.
+24.6.5. Theorem (slicing criterion for ﬂatness). — Suppose (B, n) →(A, m) is a
+local morphism of Noetherian local rings, M is a ﬁnitely generated A-module, and t ∈n
+is a non-zerodivisor on B. Then M is B-ﬂat if and only if
+(i) t is not a zerodivisor on M, and
+(ii) M/tM is ﬂat over B/(t).
+(For slicing criteria for other properties, see Exercise 12.2.C and Theorem 26.2.3.)
+Proof. Assume that t is not a zerodivisor on M, and M/tM is ﬂat over B/(t). We
+will show that M is B-ﬂat. (As stated at the start of §24.6.4, the other implication is
+a consequence of what we have already shown.)
+By the local criterion for ﬂatness, Theorem 24.6.2, we know
+TorB/(t)
+1
+(M/tM, (B/(t))/n) = 0,
+and we wish to show that TorB
+1 (M, B/n) = 0. (Note that (B/(t))/n = B/n.) The
+result then follows from the following lemma.
+□
+24.6.6. Lemma. — Suppose M is a B-module, and t ∈n is not a zerodivisor on M. Then
+for any B/(t)-module N, we have
+(24.6.6.1)
+TorB
+i (M, N) = TorB/(t)
+i
+(M/tM, N).
+Proof. We calculate the left side of (24.6.6.1) by taking a free resolution of M:
+(24.6.6.2)
+· · · →F2 →F1 →F0 →M →0.
+By Exercise 24.3.A, TorB
+i (M, B/(t)) = 0 for i > 0 (here we use that t is not a zero-
+divisor on M, to show that TorB
+1 (M, B/(t)) = 0). But this Tor module is computed
+by tensoring the free resolution (24.6.6.2) of M with B/(t). Thus the complex
+(24.6.6.3)
+· · · →F2/tF2 →F1/tF1 →F0/tF0 →M/tM →0
+is exact (exactness except at the last term comes from the vanishing of Tori). This is
+a free resolution of M/tM over the ring B/(t)! The left side of (24.6.6.1) is obtained
+by tensoring (24.6.6.2) by N and truncating and taking homology, and the right
+side is obtained by tensoring (24.6.6.3) by N and truncating and taking homology.
+As (·) ⊗B N = (· ⊗B (B/t)) ⊗B/t N, we have established (24.6.6.1) as desired.
+□
+
+
+[[page 668]]
+668
+The Rising Sea: Foundations of Algebraic Geometry
+24.6.D. EXERCISE. Give a second (admittedly less direct) proof of the criterion for
+ﬂatness over a discrete valuation ring of Exercise 24.4.J, using the slicing criterion
+for ﬂatness (Theorem 24.6.5).
+24.6.E. EXERCISE.
+Use the slicing criterion to give a second solution to Exer-
+cise 24.4.I, on two planes in P4 meeting at a point.
+The following exercise gives a sort of slicing criterion for ﬂatness in the source.
+24.6.F. EXERCISE. Suppose A is a B-algebra, A and B are Noetherian, M is a ﬁnitely
+generated A-module, and f ∈A has the property that for all maximal ideals n ⊂B,
+multiplication by f is injective on M/nM. Show that if M is B-ﬂat, then M/fM is
+also B-ﬂat. (Hint: Use the local criterion for ﬂatness, Theorem 24.6.2. Notice that
+0
+% M
+×f % M
+% M/fM
+% 0
+is a ﬂat resolution of M/fM.)
+Exercise 24.6.F has an immediate geometric interpretation: “Suppose π: X →
+Y is a morphism of Noetherian schemes, F is a coherent sheaf on X, and Z "→X is a
+locally principal subscheme ...” In the special case where F = OX, this leads to the
+notion of a relative effective Cartier divisor: a locally principal subscheme of X
+that is an effective Cartier divisor on all the ﬁbers of π. Exercise 24.6.F implies that
+if π is ﬂat, then any relative effective Cartier divisor is also ﬂat. (See Exercise 28.3.F
+for an important application.)
+24.6.7. Remark: Local slicing criterion for ﬂatness in the source, without Noetherian
+assumptions.
+The Noetherian hypotheses in Exercise 24.6.F can be removed. Suppose (B, n) →
+(A, m) is a ﬂat (local) homomorphism of local rings (not necessarily Noetherian).
+Suppose further that A is the localization of a ﬁnitely presented B-algebra. (This
+means that A is essentially ﬁnitely presented, or essentially of ﬁnite presentation, over
+B, but we won’t need this language.) If f ∈A is a nonzero divisor in B/mB, then
+A/f is ﬂat over B. See [Stacks, tag 046Z] for a proof.
+24.6.8. ⋆⋆Fibral ﬂatness. We conclude by mentioning a criterion for ﬂatness that
+is useful enough to be worth recognizing, but not so useful as to merit proof here.
+24.6.G. EXERCISE. Suppose we have a commuting diagram
+(24.6.8.1)
+X
+π
+%
+τ
+8❄
+❄
+❄
+❄
+❄
+❄
+❄
+❄
+Y
+ρ
+5⑧⑧⑧⑧⑧⑧⑧⑧
+Z
+and a quasicoherent sheaf F on X, and points p ∈X, q = π(p) ∈Y, r = τ(p) ∈Z.
+Suppose ρ is ﬂat at q, and F is π-ﬂat at p. Show that F is τ-ﬂat at p, and F|r is
+πr-ﬂat at p. Here F|r is the restriction of F to the ﬁber above r, and πr : τ−1(r) →
+ρ−1(r) is the restriction of π above r.
+The Fibral Flatness Theorem states that in good circumstances the converse is
+true.
+
+
+[[page 669]]
+November 18, 2017 draft
+669
+24.6.9. The Fibral Flatness Theorem ([Gr-EGA, IV3.11.3.10], see also [Stacks, tag
+039A]). —
+Suppose we have a commuting diagram (24.6.8.1) and a ﬁnitely presented
+quasicoherent sheaf F on X, and points p ∈X, q = π(p) ∈Y, r = τ(p) ∈Z, with
+Fp ̸= 0. Suppose either X and Y are locally Noetherian, or ρ and τ are locally of ﬁnite
+presentation. Then the following are equivalent.
+(a) F is τ-ﬂat at p, and F|r is πr-ﬂat at p.
+(b) ρ is ﬂat at q, and F is π-ﬂat at p.
+This is a useful way of showing that a F is π-ﬂat. The architecture of the argu-
+ment is as follows. First reduce to the case where X, Y, and Z are afﬁne. Cleverly
+reduce to the Noetherian case (see [Gr-EGA, IV.11.2.7]), then solve the resulting
+nontrivial problem in commutative algebra (see [Gr-EGA, IV.11.3.10.1]).
+24.7 Flatness implies constant Euler characteristic
+We come to an important consequence of ﬂatness promised in §24.1. We will
+see that this result implies many answers and examples to questions that we would
+have asked before we even knew about ﬂatness.
+24.7.1. Important Theorem (Euler characteristic is constant in ﬂat families). —
+Suppose π: X →Y is a projective morphism of locally Noetherian schemes, and F is a
+coherent sheaf on X, ﬂat over Y. Then χ(Xq, F|Xq) = ,
+i≥0(−1)ihi(Xq, F|Xq) is a
+locally constant function of q ∈Y (where Xq = π−1(q)).
+This is ﬁrst sign that “cohomology behaves well in ﬂat families.” (We will
+soon see a second: the Semicontinuity Theorem 28.1.1. A different proof of Theo-
+rem 24.7.1, giving an extension to the proper case, will be given in §28.2.5.) The
+Noetherian hypotheses are used to ensure that π∗F(m) is a coherent sheaf.
+Theorem 24.7.1 gives a necessary condition for ﬂatness. Converses (yielding a
+sufﬁcient condition) are given in Exercise 24.7.A(b)–(d).
+Proof. We make three quick reductions. (i) The question is local on the target Y, so
+we may reduce to case Y is afﬁne, say Y = Spec B, so π factors through a closed
+embedding X "→Pn
+B for some n. (ii) We may reduce to the case X = Pn
+B, by
+considering F as a sheaf on Pn
+B. (iii) We may reduce to showing that for m ≫0,
+h0(Xq, F(m)|Xq) is a locally constant function of q ∈Y (by Serre vanishing for
+m ≫0, Theorem 18.1.4(ii), h0 agrees with the Euler characteristic).
+Twist by O(m) for m ≫0, so that all the higher cohomology of F vanishes.
+Now consider the ˇCech complex C • for F(m). Note that all the terms in the
+ˇCech complex C • are ﬂat, because F is ﬂat. (Do you see why?) As all higher
+cohomology groups (higher pushforwards) vanish, C • is exact except at the ﬁrst
+term, where the cohomology is Γ(π∗F(m)). We add the module Γ(π∗F(m)) to the
+front of the complex, so it is once again exact:
+(24.7.1.1)
+0
+% Γ(π∗F(m))
+% C 1
+% C 2
+% · · ·
+% C n+1
+% 0.
+(We have done this trick of tacking on a module before, for example in (18.2.4.1).)
+Thus by Exercise 24.3.G, as we have an exact sequence in which all but the ﬁrst
+
+
+[[page 670]]
+670
+The Rising Sea: Foundations of Algebraic Geometry
+terms are ﬂat, the ﬁrst term is ﬂat as well. Thus π∗F(m) is a ﬂat coherent sheaf on
+Y, and hence locally free (Corollary 24.4.7), and thus has locally constant rank.
+Suppose q ∈Y. We wish to show that the Hilbert function hF|Xq (m) is a
+locally constant function of q. To compute hF|Xq (m), we tensor the ˇCech reso-
+lution with κ(q) and take cohomology. Now the extended ˇCech resolution (with
+Γ(π∗F(m)) tacked on the front), (24.7.1.1), is an exact sequence of ﬂat modules,
+and hence remains exact upon tensoring with κ(q) (Exercise 24.3.F). Thus
+Γ(π∗F(m)) ⊗κ(q) ∼= Γ(π∗F(m)|q),
+so the Hilbert function hF|Xq(m) is the rank at q of a locally free sheaf, which is a
+locally constant function of q ∈Y.
+□
+Before we get to the interesting consequences of Theorem 24.7.1, we mention
+some converses.
+24.7.A. UNIMPORTANT EXERCISE (CONVERSES TO THEOREM 24.7.1).
+(We won’t
+use this exercise for anything.)
+(a) Suppose A is a ring, and S• is a ﬁnitely generated A-algebra that is ﬂat over A.
+Show that Proj S• is ﬂat over A.
+(b) Suppose π: X →Y is a projective morphism of locally Noetherian schemes
+(which as always includes the data of an invertible sheaf OX(1) on X), such that
+π∗OX(m) is locally free for all m ≥m0 for some m0. Show that π is ﬂat. Hint:
+describe X as
+Proj
+$
+OY
+C
+(⊕m≥m0π∗OX(m))
+%
+.
+(c) More generally, suppose π: X →Y is a projective morphism of locally Noether-
+ian schemes, and F is a coherent sheaf on X, such that π∗F(m) is locally free for
+all m ≥m0 for some m0. Show that F is ﬂat over Y.
+(d) Suppose π: X →Y is a projective morphism of locally Noetherian schemes,
+and F is a coherent sheaf on X, such that ,(−1)ihi(Xq, F|q) is a locally constant
+function of q ∈Y. If Y is reduced, show that F must be ﬂat over Y. (Hint: Ex-
+ercise 13.7.K shows that constant rank implies local freeness in particularly nice
+circumstances.)
+We now give some ridiculously useful consequences of Theorem 24.7.1.
+24.7.2. Corollary. — Assume the same hypotheses and notation as in Theorem 24.7.1.
+Then the Hilbert polynomial of F|Xq is locally constant as a function of q ∈Y.
+24.7.B. CRUCIAL EXERCISE. Suppose X →Y is a projective ﬂat morphism, where
+Y is connected. Show that the following functions of q ∈Y are constant: (a) the
+degree of the ﬁber, (b) the dimension of the ﬁber, (c) the arithmetic genus of the
+ﬁber.
+24.7.C. EXERCISE.
+Use §24.4.9 and Exercise 24.7.B(a) to give another solution to
+Exercise 17.4.D(a) (“the degree of a ﬁnite map from a curve to a regular curve is
+constant”).
+Another consequence of Corollary 24.7.2 is something remarkably useful.
+24.7.3. Corollary. — An invertible sheaf on a ﬂat projective family of curves has locally
+constant degree on the ﬁbers.
+
+
+[[page 671]]
+November 18, 2017 draft
+671
+(Recall that the degree of a line bundle on a projective curve requires no hy-
+potheses on the curve such as regularity, see (18.4.4.1).)
+Proof. An invertible sheaf L on a ﬂat family of curves is always ﬂat (as locally it is
+isomorphic to the structure sheaf). Hence χ(Xq, Lq) is a constant function of q. By
+the deﬁnition of degree given in (18.4.4.1), deg(Xq, Lq) = χ(Xq, Lq)−χ(Xq, OXq).
+The result follows from the local constancy of χ(Xq, Lq) and χ(Xq, OXq) (Theo-
+rem 24.7.1).
+□
+The following exercise is a serious generalization of Corollary 24.7.3.
+24.7.D. ⋆EXERCISE FOR THOSE WHO HAVE READ STARRED CHAPTER 20: INTER-
+SECTION NUMBERS ARE LOCALLY CONSTANT IN FLAT FAMILIES.
+Suppose
+π: X →Y is a ﬂat projective morphism to a connected scheme; L1, ..., Ln are
+line bundles on X; and F is a coherent sheaf on X, ﬂat over Y, such that the sup-
+port of F when restricted to any ﬁber of π has dimension at most n. If q is any
+point of Y, deﬁne (the temporary notation) (L1 · L2 · · · Ln · F)q to be the inter-
+section on the ﬁber Xq of L1, ..., Ln with F|Xq (Deﬁnition 20.1.1). Show that
+(L1 · L2 · · · Ln · F)q is independent of q.
+Corollary 24.7.3 motivates the following deﬁnition.
+24.7.4. Deﬁnition.
+Suppose L1 and L2 are line bundles on a k-variety X. We say
+that L1 and L2 are algebraically equivalent if there exists a connected (but not
+necessarily irreducible) k-variety Y with two k-valued points q1 and q2, and a line
+bundle L on X × Y such that the restriction of L to the ﬁbers over q1 and q2 are
+isomorphic to L1 and L2 respectively.
+24.7.E. EXERCISE.
+Show that “algebraic equivalence” really is an equivalence
+relation. Show that the line bundles algebraically equivalent to O form a subgroup
+of Pic X. This subgroup is denoted Pic0 X.
+24.7.5. Identify the group of line bundles Pic X modulo algebraic equivalence with
+Pic X/ Pic0 X. This quotient is called the N´eron-Severi group. (This deﬁnition was
+promised in §18.4.10.) By Proposition 20.1.4, Pic0 X ⊂Picτ X: algebraic equiva-
+lence implies numerical equivalence. (Side Remark: a line bundle on a proper
+k-scheme X is numerically trivial if and only if there exists an integer m ̸= 0 with
+L⊗m algebraically trivial. Thus Picτ X/Pic0X is torsion. See [SGA6, XIII, Thm. 4.6]
+for a proof, or [Laz, Cor. 1.4.38] for the projective case.)
+24.7.6. ⋆Hironaka’s example of a proper nonprojective smooth threefold.
+In §16.4.10, we produced a proper nonprojective variety, but it was singular.
+We can use Corollary 24.7.3 to give a smooth example, due to Hironaka.
+Inside P3
+k, ﬁx two conics C1 and C2, which meet in two (k-valued) points, p1
+and p2. We construct a proper map π: X →P3
+k as follows. Away from pi, we blow
+up Ci and then blow up the proper transform of C3−i (see Figure 24.3). This is
+well-deﬁned, as away from p1 and p2, C1 and C2 are disjoint, blowing up one and
+then the other is the same as blowing up their union, and thus the order doesn’t
+matter.
+Note that π is proper, as it is proper away from p1, and proper away from p2,
+and the notion of properness is local on the base (Proposition 10.3.4(b)). As P3
+k is
+
+
+[[page 672]]
+672
+The Rising Sea: Foundations of Algebraic Geometry
+FIGURE 24.3. Hironaka’s example of a proper nonprojective
+smooth threefold
+proper (over k, Theorem 7.4.7), and compositions of proper morphisms are proper
+(Proposition 10.3.4(c)), X is proper.
+24.7.F. EXERCISE.
+Show that X is smooth. (Hint: Theorem 22.3.10.) Let Ei be the
+preimage of Ci \ {p1, p2}. Show that π|Ei : Ei →Ci \ {p1, p2} is a P1-bundle (and
+ﬂat).
+24.7.G. EXERCISE.
+Let Ei be the closure of Ei in X. Show that Ei →Ci is ﬂat.
+(Hint: Exercise 24.4.J.)
+24.7.H. EXERCISE.
+Show that π∗(pi) is the union of two P1’s, say Yi and Zi,
+meeting at a point, such that Yi, Y3−i, Z3−i ∈Ei but Zi /∈Ei.
+24.7.I. EXERCISE.
+Show that X is not projective as follows. Suppose otherwise
+L is a very ample line bundle on X, so L has positive degree on every curve
+(including the Yi and Zi). Using ﬂatness of Ei →Ci, and constancy of degree in ﬂat
+families (Exercise 24.7.D), show that degYi L = degY3−i L + degZ3−i L . Obtain
+a contradiction. (This argument will remind you of the argument of §16.4.10.)
+24.7.7. The notion of “projective morphism” is not local on the target.
+Note that
+π: X →P3 is not projective, as otherwise X would be projective (as the compo-
+sition of projective morphisms is projective if the ﬁnal target is quasicompact, Ex-
+ercise 17.3.B). But away from each pi, π is projective (as it is a composition of
+blow-ups, which are projective by construction, and the ﬁnal target is quasicom-
+pact, so Exercise 17.3.B applies). Thus the notion of “projective morphism” is not
+local on the target.
