@@ -9,8 +9,8 @@
     "prebuild": "node scripts/sync-mathjax.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit false --emitDeclarationOnly false || tsc -p tsconfig.app.json --noEmit",
-    "lint": "tsc -p tsconfig.app.json --noEmit"
+    "lint": "tsc -p tsconfig.app.json --noEmit",
+    "audit": "node scripts/audit-concepts.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

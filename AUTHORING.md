@@ -38,6 +38,16 @@ Author files import from exactly one place:
 import { M, MD, Section, Theorem, Proof, Exercise, C, Expand, Fig, ... } from '@/ui'
 ```
 
+`verbatimModuleSyntax` is on, so **types must be imported as types**:
+
+```tsx
+import type { ConceptEntry } from '@/lib/concepts'
+```
+
+Typecheck with `npx tsc -p tsconfig.app.json --noEmit`. Do **not** run
+`npm run build` or `npm run dev` — other authors are working in this repo at the
+same time and those commands contend.
+
 ## 3. Chapter files
 
 ```

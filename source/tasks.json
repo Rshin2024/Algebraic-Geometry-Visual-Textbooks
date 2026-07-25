@@ -1,0 +1,1350 @@
+[
+ {
+  "slug": "preface",
+  "title": "Preface",
+  "pages": [
+   11,
+   20
+  ],
+  "sections": [
+   {
+    "num": "0.1",
+    "title": "For the reader",
+    "star": 0
+   },
+   {
+    "num": "0.2",
+    "title": "For the expert",
+    "star": 0
+   },
+   {
+    "num": "0.3",
+    "title": "Background and conventions",
+    "star": 0
+   },
+   {
+    "num": "0.4",
+    "title": "⋆⋆The goals of this book",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "0.1"
+  ],
+  "chars": 32766
+ },
+ {
+  "slug": "ch01",
+  "title": "Some category theory",
+  "pages": [
+   23,
+   70
+  ],
+  "sections": [
+   {
+    "num": "1.1",
+    "title": "Motivation",
+    "star": 0
+   },
+   {
+    "num": "1.2",
+    "title": "Categories and functors",
+    "star": 0
+   },
+   {
+    "num": "1.3",
+    "title": "Universal properties determine an object up to unique isomorphism",
+    "star": 0
+   },
+   {
+    "num": "1.4",
+    "title": "Limits and colimits",
+    "star": 0
+   },
+   {
+    "num": "1.5",
+    "title": "Adjoints",
+    "star": 0
+   },
+   {
+    "num": "1.6",
+    "title": "An introduction to abelian categories",
+    "star": 0
+   },
+   {
+    "num": "1.7",
+    "title": "⋆Spectral sequences",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "1.1"
+  ],
+  "chars": 121724
+ },
+ {
+  "slug": "ch02",
+  "title": "Sheaves",
+  "pages": [
+   71,
+   96
+  ],
+  "sections": [
+   {
+    "num": "2.1",
+    "title": "Motivating example: The sheaf of differentiable functions",
+    "star": 0
+   },
+   {
+    "num": "2.2",
+    "title": "Deﬁnition of sheaf and presheaf",
+    "star": 0
+   },
+   {
+    "num": "2.3",
+    "title": "Morphisms of presheaves and sheaves",
+    "star": 0
+   },
+   {
+    "num": "2.4",
+    "title": "Properties determined at the level of stalks, and sheaﬁﬁcation",
+    "star": 0
+   },
+   {
+    "num": "2.5",
+    "title": "Recovering sheaves from a “sheaf on a base”",
+    "star": 0
+   },
+   {
+    "num": "2.6",
+    "title": "Sheaves of abelian groups, and O-modules, form abelian categories",
+    "star": 0
+   },
+   {
+    "num": "2.7",
+    "title": "The inverse image sheaf",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 69739
+ },
+ {
+  "slug": "ch03",
+  "title": "Toward affine schemes: the underlying set, and topological space",
+  "pages": [
+   99,
+   128
+  ],
+  "sections": [
+   {
+    "num": "3.1",
+    "title": "Toward schemes",
+    "star": 0
+   },
+   {
+    "num": "3.2",
+    "title": "The underlying set of afﬁne schemes",
+    "star": 0
+   },
+   {
+    "num": "3.3",
+    "title": "Visualizing schemes I: generic points",
+    "star": 0
+   },
+   {
+    "num": "3.4",
+    "title": "The underlying topological space of an afﬁne scheme",
+    "star": 0
+   },
+   {
+    "num": "3.5",
+    "title": "A base of the Zariski topology on Spec A: Distinguished open sets",
+    "star": 0
+   },
+   {
+    "num": "3.6",
+    "title": "Topological (and Noetherian) properties",
+    "star": 0
+   },
+   {
+    "num": "3.7",
+    "title": "The function I(·), taking subsets of Spec A to ideals of A",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.4",
+   "3.5",
+   "3.6",
+   "3.7",
+   "3.8",
+   "3.9",
+   "3.10"
+  ],
+  "chars": 85087
+ },
+ {
+  "slug": "ch04",
+  "title": "The structure sheaf, and the definition of schemes in general",
+  "pages": [
+   129,
+   152
+  ],
+  "sections": [
+   {
+    "num": "4.1",
+    "title": "The structure sheaf of an afﬁne scheme",
+    "star": 0
+   },
+   {
+    "num": "4.2",
+    "title": "Visualizing schemes II: nilpotents",
+    "star": 0
+   },
+   {
+    "num": "4.3",
+    "title": "Deﬁnition of schemes",
+    "star": 0
+   },
+   {
+    "num": "4.4",
+    "title": "Three examples",
+    "star": 0
+   },
+   {
+    "num": "4.5",
+    "title": "Projective schemes, and the Proj construction",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.4",
+   "4.5",
+   "4.6",
+   "4.7",
+   "4.8",
+   "4.9"
+  ],
+  "chars": 69055
+ },
+ {
+  "slug": "ch05",
+  "title": "Some properties of schemes",
+  "pages": [
+   153,
+   174
+  ],
+  "sections": [
+   {
+    "num": "5.1",
+    "title": "Topological properties",
+    "star": 0
+   },
+   {
+    "num": "5.2",
+    "title": "Reducedness and integrality",
+    "star": 0
+   },
+   {
+    "num": "5.3",
+    "title": "Properties of schemes that can be checked “afﬁne-locally”",
+    "star": 0
+   },
+   {
+    "num": "5.4",
+    "title": "Normality and factoriality",
+    "star": 0
+   },
+   {
+    "num": "5.5",
+    "title": "The crucial points of a scheme that control everything: Associated points and primes",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "5.1",
+   "5.2"
+  ],
+  "chars": 64128
+ },
+ {
+  "slug": "ch06",
+  "title": "Morphisms of schemes",
+  "pages": [
+   177,
+   200
+  ],
+  "sections": [
+   {
+    "num": "6.1",
+    "title": "Introduction",
+    "star": 0
+   },
+   {
+    "num": "6.2",
+    "title": "Morphisms of ringed spaces",
+    "star": 0
+   },
+   {
+    "num": "6.3",
+    "title": "From locally ringed spaces to morphisms of schemes",
+    "star": 0
+   },
+   {
+    "num": "6.4",
+    "title": "Maps of graded rings and maps of projective schemes",
+    "star": 0
+   },
+   {
+    "num": "6.5",
+    "title": "Rational maps from reduced schemes",
+    "star": 0
+   },
+   {
+    "num": "6.6",
+    "title": "⋆Representable functors and group schemes",
+    "star": 0
+   },
+   {
+    "num": "6.7",
+    "title": "⋆⋆The Grassmannian (initial construction)",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "6.1"
+  ],
+  "chars": 72827
+ },
+ {
+  "slug": "ch07",
+  "title": "Useful classes of morphisms of schemes",
+  "pages": [
+   201,
+   224
+  ],
+  "sections": [
+   {
+    "num": "7.1",
+    "title": "An example of a reasonable class of morphisms: Open embeddings",
+    "star": 0
+   },
+   {
+    "num": "7.2",
+    "title": "Algebraic interlude: Lying Over and Nakayama",
+    "star": 0
+   },
+   {
+    "num": "7.3",
+    "title": "A gazillion ﬁniteness conditions on morphisms",
+    "star": 0
+   },
+   {
+    "num": "7.4",
+    "title": "Images of morphisms: Chevalley’s Theorem and elimination theory",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "7.1",
+   "7.2",
+   "7.3",
+   "7.4",
+   "7.5",
+   "7.6"
+  ],
+  "chars": 62686
+ },
+ {
+  "slug": "ch08",
+  "title": "Closed embeddings and related notions",
+  "pages": [
+   225,
+   246
+  ],
+  "sections": [
+   {
+    "num": "8.1",
+    "title": "Closed embeddings and closed subschemes",
+    "star": 0
+   },
+   {
+    "num": "8.2",
+    "title": "More projective geometry",
+    "star": 0
+   },
+   {
+    "num": "8.3",
+    "title": "The (closed sub)scheme-theoretic image",
+    "star": 0
+   },
+   {
+    "num": "8.4",
+    "title": "Effective Cartier divisors, regular sequences and regular embeddings",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "8.1",
+   "8.2",
+   "8.3",
+   "8.4",
+   "8.5"
+  ],
+  "chars": 58025
+ },
+ {
+  "slug": "ch09",
+  "title": "Fibered products of schemes, and base change",
+  "pages": [
+   247,
+   278
+  ],
+  "sections": [
+   {
+    "num": "9.1",
+    "title": "They exist",
+    "star": 0
+   },
+   {
+    "num": "9.2",
+    "title": "Computing ﬁbered products in practice",
+    "star": 0
+   },
+   {
+    "num": "9.3",
+    "title": "Interpretations: Pulling back families, and ﬁbers of morphisms",
+    "star": 0
+   },
+   {
+    "num": "9.4",
+    "title": "Properties preserved by base change",
+    "star": 0
+   },
+   {
+    "num": "9.5",
+    "title": "⋆Properties not preserved by base change, and how to ﬁx them",
+    "star": 0
+   },
+   {
+    "num": "9.6",
+    "title": "Products of projective schemes: The Segre embedding",
+    "star": 0
+   },
+   {
+    "num": "9.7",
+    "title": "Normalization",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.4"
+  ],
+  "chars": 86622
+ },
+ {
+  "slug": "ch10",
+  "title": "Separated and proper morphisms, and (finally!) varieties",
+  "pages": [
+   279,
+   300
+  ],
+  "sections": [
+   {
+    "num": "10.1",
+    "title": "Separated morphisms (and quasiseparatedness done properly)",
+    "star": 0
+   },
+   {
+    "num": "10.2",
+    "title": "Rational maps to separated schemes",
+    "star": 0
+   },
+   {
+    "num": "10.3",
+    "title": "Proper morphisms",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "10.1",
+   "10.2",
+   "10.3",
+   "10.4"
+  ],
+  "chars": 51426
+ },
+ {
+  "slug": "ch11",
+  "title": "Dimension",
+  "pages": [
+   303,
+   330
+  ],
+  "sections": [
+   {
+    "num": "11.1",
+    "title": "Dimension and codimension",
+    "star": 0
+   },
+   {
+    "num": "11.2",
+    "title": "Dimension, transcendence degree, and Noether normalization",
+    "star": 0
+   },
+   {
+    "num": "11.3",
+    "title": "Codimension one miracles: Krull’s and Hartogs’s Theorems",
+    "star": 0
+   },
+   {
+    "num": "11.4",
+    "title": "Dimensions of ﬁbers of morphisms of varieties",
+    "star": 0
+   },
+   {
+    "num": "11.5",
+    "title": "⋆⋆Proof of Krull’s Principal Ideal and Height Theorems",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "11.1",
+   "11.2",
+   "11.3"
+  ],
+  "chars": 76975
+ },
+ {
+  "slug": "ch12",
+  "title": "Regularity and smoothness",
+  "pages": [
+   331,
+   366
+  ],
+  "sections": [
+   {
+    "num": "12.1",
+    "title": "The Zariski tangent space",
+    "star": 0
+   },
+   {
+    "num": "12.2",
+    "title": "Regularity, and smoothness over a ﬁeld",
+    "star": 0
+   },
+   {
+    "num": "12.3",
+    "title": "Examples",
+    "star": 0
+   },
+   {
+    "num": "12.4",
+    "title": "Bertini’s Theorem",
+    "star": 0
+   },
+   {
+    "num": "12.5",
+    "title": "Another (co)dimension one miracle: Discrete valuation rings",
+    "star": 0
+   },
+   {
+    "num": "12.6",
+    "title": "Smooth (and ´etale) morphisms (ﬁrst deﬁnition)",
+    "star": 0
+   },
+   {
+    "num": "12.7",
+    "title": "⋆Valuative criteria for separatedness and properness",
+    "star": 0
+   },
+   {
+    "num": "12.8",
+    "title": "⋆More sophisticated facts about regular local rings",
+    "star": 0
+   },
+   {
+    "num": "12.9",
+    "title": "⋆Filtered rings and modules, and the Artin-Rees Lemma",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "12.1",
+   "12.2",
+   "12.3",
+   "12.4",
+   "12.5",
+   "12.6"
+  ],
+  "chars": 100653
+ },
+ {
+  "slug": "ch13",
+  "title": "Quasicoherent and coherent sheaves",
+  "pages": [
+   369,
+   396
+  ],
+  "sections": [
+   {
+    "num": "13.1",
+    "title": "Vector bundles and locally free sheaves",
+    "star": 0
+   },
+   {
+    "num": "13.2",
+    "title": "Quasicoherent sheaves",
+    "star": 0
+   },
+   {
+    "num": "13.3",
+    "title": "Characterizing quasicoherence using the distinguished afﬁne base",
+    "star": 0
+   },
+   {
+    "num": "13.4",
+    "title": "Quasicoherent sheaves form an abelian category",
+    "star": 0
+   },
+   {
+    "num": "13.5",
+    "title": "Module-like constructions",
+    "star": 0
+   },
+   {
+    "num": "13.6",
+    "title": "Finite type and coherent sheaves",
+    "star": 0
+   },
+   {
+    "num": "13.7",
+    "title": "Pleasant properties of ﬁnite type and coherent sheaves",
+    "star": 0
+   },
+   {
+    "num": "13.8",
+    "title": "⋆⋆Coherent modules over non-Noetherian rings",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 80098
+ },
+ {
+  "slug": "ch14",
+  "title": "Line bundles: Invertible sheaves and divisors",
+  "pages": [
+   397,
+   410
+  ],
+  "sections": [
+   {
+    "num": "14.1",
+    "title": "Some line bundles on projective space",
+    "star": 0
+   },
+   {
+    "num": "14.2",
+    "title": "Line bundles and Weil divisors",
+    "star": 0
+   },
+   {
+    "num": "14.3",
+    "title": "⋆Effective Cartier divisors “=” invertible ideal sheaves",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 39117
+ },
+ {
+  "slug": "ch15",
+  "title": "Quasicoherent sheaves and projective A-schemes",
+  "pages": [
+   411,
+   420
+  ],
+  "sections": [
+   {
+    "num": "15.1",
+    "title": "The quasicoherent sheaf corresponding to a graded module",
+    "star": 0
+   },
+   {
+    "num": "15.2",
+    "title": "Invertible sheaves (line bundles) on projective A-schemes",
+    "star": 0
+   },
+   {
+    "num": "15.3",
+    "title": "Globally generated and base-point-free line bundles",
+    "star": 0
+   },
+   {
+    "num": "15.4",
+    "title": "Quasicoherent sheaves and graded modules",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 25202
+ },
+ {
+  "slug": "ch16",
+  "title": "Pushforwards and pullbacks of quasicoherent sheaves",
+  "pages": [
+   421,
+   446
+  ],
+  "sections": [
+   {
+    "num": "16.1",
+    "title": "Introduction",
+    "star": 0
+   },
+   {
+    "num": "16.2",
+    "title": "Pushforwards of quasicoherent sheaves",
+    "star": 0
+   },
+   {
+    "num": "16.3",
+    "title": "Pullbacks of quasicoherent sheaves",
+    "star": 0
+   },
+   {
+    "num": "16.4",
+    "title": "Line bundles and maps to projective schemes",
+    "star": 0
+   },
+   {
+    "num": "16.5",
+    "title": "The Curve-to-Projective Extension Theorem",
+    "star": 0
+   },
+   {
+    "num": "16.6",
+    "title": "Ample and very ample line bundles",
+    "star": 0
+   },
+   {
+    "num": "16.7",
+    "title": "⋆The Grassmannian as a moduli space",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "16.1",
+   "16.2"
+  ],
+  "chars": 75983
+ },
+ {
+  "slug": "ch17",
+  "title": "Relative versions of Spec and Proj, and projective morphisms",
+  "pages": [
+   447,
+   464
+  ],
+  "sections": [
+   {
+    "num": "17.1",
+    "title": "Relative Spec of a (quasicoherent) sheaf of algebras",
+    "star": 0
+   },
+   {
+    "num": "17.2",
+    "title": "Relative Proj of a sheaf of graded algebras",
+    "star": 0
+   },
+   {
+    "num": "17.3",
+    "title": "Projective morphisms",
+    "star": 0
+   },
+   {
+    "num": "17.4",
+    "title": "Applications to curves",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "17.1"
+  ],
+  "chars": 52104
+ },
+ {
+  "slug": "ch18",
+  "title": "Cech cohomology of quasicoherent sheaves",
+  "pages": [
+   465,
+   504
+  ],
+  "sections": [
+   {
+    "num": "18.1",
+    "title": "(Desired) properties of cohomology",
+    "star": 0
+   },
+   {
+    "num": "18.2",
+    "title": "Deﬁnitions and proofs of key properties",
+    "star": 0
+   },
+   {
+    "num": "18.3",
+    "title": "Cohomology of line bundles on projective space",
+    "star": 0
+   },
+   {
+    "num": "18.4",
+    "title": "Riemann-Roch, degrees of coherent sheaves, and arithmetic genus",
+    "star": 0
+   },
+   {
+    "num": "18.5",
+    "title": "A ﬁrst glimpse of Serre duality",
+    "star": 0
+   },
+   {
+    "num": "18.6",
+    "title": "Hilbert functions, Hilbert polynomials, and genus",
+    "star": 0
+   },
+   {
+    "num": "18.7",
+    "title": "⋆Serre’s cohomological characterization of ampleness",
+    "star": 0
+   },
+   {
+    "num": "18.8",
+    "title": "Higher pushforward (or direct image) sheaves",
+    "star": 0
+   },
+   {
+    "num": "18.9",
+    "title": "⋆From projective to proper hypotheses: Chow’s Lemma and Grothendieck’s Coherence Theorem",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "18.1"
+  ],
+  "chars": 112759
+ },
+ {
+  "slug": "ch19",
+  "title": "Application: Curves",
+  "pages": [
+   505,
+   542
+  ],
+  "sections": [
+   {
+    "num": "19.1",
+    "title": "A criterion for a morphism to be a closed embedding",
+    "star": 0
+   },
+   {
+    "num": "19.2",
+    "title": "A series of crucial tools",
+    "star": 0
+   },
+   {
+    "num": "19.3",
+    "title": "Curves of genus 0",
+    "star": 0
+   },
+   {
+    "num": "19.4",
+    "title": "Classical geometry arising from curves of positive genus",
+    "star": 0
+   },
+   {
+    "num": "19.5",
+    "title": "Hyperelliptic curves",
+    "star": 0
+   },
+   {
+    "num": "19.6",
+    "title": "Curves of genus 2",
+    "star": 0
+   },
+   {
+    "num": "19.7",
+    "title": "Curves of genus 3",
+    "star": 0
+   },
+   {
+    "num": "19.8",
+    "title": "Curves of genus 4 and 5",
+    "star": 0
+   },
+   {
+    "num": "19.9",
+    "title": "Curves of genus 1",
+    "star": 0
+   },
+   {
+    "num": "19.10",
+    "title": "Elliptic curves are group varieties",
+    "star": 0
+   },
+   {
+    "num": "19.11",
+    "title": "Counterexamples and pathologies using elliptic curves",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "19.1",
+   "19.2",
+   "19.3",
+   "19.4",
+   "19.5",
+   "19.6",
+   "19.7",
+   "19.8",
+   "19.9"
+  ],
+  "chars": 105892
+ },
+ {
+  "slug": "ch20",
+  "title": "Application: A glimpse of intersection theory",
+  "pages": [
+   543,
+   560
+  ],
+  "sections": [
+   {
+    "num": "20.1",
+    "title": "Intersecting n line bundles with an n-dimensional variety",
+    "star": 0
+   },
+   {
+    "num": "20.2",
+    "title": "Intersection theory on a surface",
+    "star": 0
+   },
+   {
+    "num": "20.3",
+    "title": "The Grothendieck group of coherent sheaves, and an algebraic version of homology",
+    "star": 0
+   },
+   {
+    "num": "20.4",
+    "title": "⋆⋆The Nakai-Moishezon and Kleiman criteria for ampleness",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 48607
+ },
+ {
+  "slug": "ch21",
+  "title": "Differentials",
+  "pages": [
+   561,
+   596
+  ],
+  "sections": [
+   {
+    "num": "21.1",
+    "title": "Motivation and game plan",
+    "star": 0
+   },
+   {
+    "num": "21.2",
+    "title": "Deﬁnitions and ﬁrst properties",
+    "star": 0
+   },
+   {
+    "num": "21.3",
+    "title": "Smoothness of varieties revisited",
+    "star": 0
+   },
+   {
+    "num": "21.4",
+    "title": "Examples",
+    "star": 0
+   },
+   {
+    "num": "21.5",
+    "title": "Understanding smooth varieties using their cotangent bundles",
+    "star": 0
+   },
+   {
+    "num": "21.6",
+    "title": "Unramiﬁed morphisms",
+    "star": 0
+   },
+   {
+    "num": "21.7",
+    "title": "The Riemann-Hurwitz Formula",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "21.1",
+   "21.2",
+   "21.3",
+   "21.4"
+  ],
+  "chars": 96337
+ },
+ {
+  "slug": "ch22",
+  "title": "Blowing up",
+  "pages": [
+   597,
+   618
+  ],
+  "sections": [
+   {
+    "num": "22.1",
+    "title": "Motivating example: blowing up the origin in the plane",
+    "star": 0
+   },
+   {
+    "num": "22.2",
+    "title": "Blowing up, by universal property",
+    "star": 0
+   },
+   {
+    "num": "22.3",
+    "title": "The blow-up exists, and is projective",
+    "star": 0
+   },
+   {
+    "num": "22.4",
+    "title": "Examples and computations",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "22.1",
+   "22.2",
+   "22.3"
+  ],
+  "chars": 59422
+ },
+ {
+  "slug": "ch23",
+  "title": "Derived functors",
+  "pages": [
+   621,
+   644
+  ],
+  "sections": [
+   {
+    "num": "23.1",
+    "title": "The Tor functors",
+    "star": 0
+   },
+   {
+    "num": "23.2",
+    "title": "Derived functors in general",
+    "star": 0
+   },
+   {
+    "num": "23.3",
+    "title": "Derived functors and spectral sequences",
+    "star": 0
+   },
+   {
+    "num": "23.4",
+    "title": "Derived functor cohomology of O-modules",
+    "star": 0
+   },
+   {
+    "num": "23.5",
+    "title": "ˇCech cohomology and derived functor cohomology agree",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 52486
+ },
+ {
+  "slug": "ch24",
+  "title": "Flatness",
+  "pages": [
+   645,
+   672
+  ],
+  "sections": [
+   {
+    "num": "24.1",
+    "title": "Introduction",
+    "star": 0
+   },
+   {
+    "num": "24.2",
+    "title": "Easier facts",
+    "star": 0
+   },
+   {
+    "num": "24.3",
+    "title": "Flatness through Tor",
+    "star": 0
+   },
+   {
+    "num": "24.4",
+    "title": "Ideal-theoretic criteria for ﬂatness",
+    "star": 0
+   },
+   {
+    "num": "24.5",
+    "title": "Topological aspects of ﬂatness",
+    "star": 0
+   },
+   {
+    "num": "24.6",
+    "title": "Local criteria for ﬂatness",
+    "star": 0
+   },
+   {
+    "num": "24.7",
+    "title": "Flatness implies constant Euler characteristic",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "24.1",
+   "24.2",
+   "24.3"
+  ],
+  "chars": 79637
+ },
+ {
+  "slug": "ch25",
+  "title": "Smooth and etale morphisms, and flatness",
+  "pages": [
+   673,
+   684
+  ],
+  "sections": [
+   {
+    "num": "25.1",
+    "title": "Some motivation",
+    "star": 0
+   },
+   {
+    "num": "25.2",
+    "title": "Different characterizations of smooth and ´etale morphisms",
+    "star": 0
+   },
+   {
+    "num": "25.3",
+    "title": "Generic smoothness and the Kleiman-Bertini Theorem",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "25.1",
+   "25.2"
+  ],
+  "chars": 30931
+ },
+ {
+  "slug": "ch26",
+  "title": "Depth and Cohen-Macaulayness",
+  "pages": [
+   685,
+   696
+  ],
+  "sections": [
+   {
+    "num": "26.1",
+    "title": "Depth",
+    "star": 0
+   },
+   {
+    "num": "26.2",
+    "title": "Cohen-Macaulay rings and schemes",
+    "star": 0
+   },
+   {
+    "num": "26.3",
+    "title": "⋆Serre’s R1 + S2 criterion for normality",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 29475
+ },
+ {
+  "slug": "ch27",
+  "title": "Twenty-seven lines",
+  "pages": [
+   697,
+   706
+  ],
+  "sections": [
+   {
+    "num": "27.1",
+    "title": "Introduction",
+    "star": 0
+   },
+   {
+    "num": "27.2",
+    "title": "Preliminary facts",
+    "star": 0
+   },
+   {
+    "num": "27.3",
+    "title": "Every smooth cubic surface (over k) has 27 lines",
+    "star": 0
+   },
+   {
+    "num": "27.4",
+    "title": "Every smooth cubic surface (over k) is a blown up plane",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "27.1",
+   "27.2"
+  ],
+  "chars": 25663
+ },
+ {
+  "slug": "ch28",
+  "title": "Cohomology and base change theorems",
+  "pages": [
+   707,
+   724
+  ],
+  "sections": [
+   {
+    "num": "28.1",
+    "title": "Statements and applications",
+    "star": 0
+   },
+   {
+    "num": "28.2",
+    "title": "⋆Proofs of cohomology and base change theorems",
+    "star": 0
+   },
+   {
+    "num": "28.3",
+    "title": "Applying cohomology and base change to moduli problems",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 44298
+ },
+ {
+  "slug": "ch29",
+  "title": "Power series and the Theorem on Formal Functions",
+  "pages": [
+   725,
+   748
+  ],
+  "sections": [
+   {
+    "num": "29.1",
+    "title": "Introduction",
+    "star": 0
+   },
+   {
+    "num": "29.2",
+    "title": "Algebraic preliminaries",
+    "star": 0
+   },
+   {
+    "num": "29.3",
+    "title": "Deﬁning types of singularities",
+    "star": 0
+   },
+   {
+    "num": "29.4",
+    "title": "The Theorem on Formal Functions",
+    "star": 0
+   },
+   {
+    "num": "29.5",
+    "title": "Zariski’s Connectedness Lemma and Stein Factorization",
+    "star": 0
+   },
+   {
+    "num": "29.6",
+    "title": "Zariski’s Main Theorem",
+    "star": 0
+   },
+   {
+    "num": "29.7",
+    "title": "Castelnuovo’s Criterion for contracting (−1)-curves",
+    "star": 0
+   },
+   {
+    "num": "29.8",
+    "title": "⋆⋆Proof of the Theorem on Formal Functions 29.4.2",
+    "star": 0
+   }
+  ],
+  "figures": [
+   "29.1",
+   "29.2",
+   "29.3",
+   "29.4"
+  ],
+  "chars": 60778
+ },
+ {
+  "slug": "ch30",
+  "title": "Proof of Serre duality",
+  "pages": [
+   749,
+   768
+  ],
+  "sections": [
+   {
+    "num": "30.1",
+    "title": "Introduction",
+    "star": 0
+   },
+   {
+    "num": "30.2",
+    "title": "Ext groups and Ext sheaves for O-modules",
+    "star": 0
+   },
+   {
+    "num": "30.3",
+    "title": "Serre duality for projective k-schemes",
+    "star": 0
+   },
+   {
+    "num": "30.4",
+    "title": "The adjunction formula for the dualizing sheaf, and ω = K",
+    "star": 0
+   }
+  ],
+  "figures": [],
+  "chars": 47916
+ },
+ {
+  "slug": "bibliography",
+  "title": "Bibliography",
+  "pages": [
+   769,
+   774
+  ],
+  "sections": [],
+  "figures": [],
+  "chars": 20078
+ }
+]

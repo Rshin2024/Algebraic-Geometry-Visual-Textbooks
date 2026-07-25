@@ -7,7 +7,7 @@
  */
 import { useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { TipLevel, useTooltipApi, type TipNode } from '@/lib/tooltip/TooltipProvider'
+import { TipLevel, useTooltipApi, useTooltipState, type TipNode } from '@/lib/tooltip/TooltipProvider'
 import { place, rectToBox, type Box } from '@/lib/tooltip/geometry'
 import { getConcept } from '@/lib/concepts'
 import { C } from './C'
@@ -15,8 +15,8 @@ import { C } from './C'
 const CARD_W = 420
 
 export function TooltipLayer() {
-  const api = useTooltipApi()
-  const visible = api.nodes.filter((n) => !n.hidden)
+  const { nodes } = useTooltipState()
+  const visible = nodes.filter((n) => !n.hidden)
   if (!visible.length) return null
   return createPortal(
     <div className="pointer-events-none fixed inset-0 z-[9999]">
@@ -30,15 +30,16 @@ export function TooltipLayer() {
 
 function Card({ node }: { node: TipNode }) {
   const api = useTooltipApi()
+  const { nodes, lockProgress } = useTooltipState()
   const ref = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState<{ left: number; top: number; maxWidth: number } | null>(null)
   const entry = getConcept(node.conceptId)
-  const progress = node.locked ? 1 : (api.lockProgress[node.id] ?? 0)
+  const progress = node.locked ? 1 : (lockProgress[node.id] ?? 0)
 
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    const parentNode = node.parentId ? api.nodes.find((x) => x.id === node.parentId) : null
+    const parentNode = node.parentId ? nodes.find((x) => x.id === node.parentId) : null
     const parentBox: Box | null = parentNode
       ? (document.getElementById(`tipcard-${parentNode.id}`)?.getBoundingClientRect() ?? null)
       : null
@@ -52,7 +53,7 @@ function Card({ node }: { node: TipNode }) {
     )
     setPos({ left: p.left, top: p.top, maxWidth: p.maxWidth })
     api.reportRect(node.id, rectToBox(el.getBoundingClientRect()))
-  }, [node.id, node.anchor, node.cursor, node.parentId, api.nodes.length])
+  }, [node.id, node.anchor, node.cursor, node.parentId, nodes.length])
 
   // Keep the measured rect fresh for hit-testing after content settles.
   useLayoutEffect(() => {

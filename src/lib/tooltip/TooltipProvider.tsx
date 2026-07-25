@@ -31,25 +31,37 @@ export type TipNode = {
 
 type OpenArgs = { conceptId: string; parentId: string | null; anchor: Box; cursor: Pt }
 
-type TooltipApi = {
-  nodes: TipNode[]
+/**
+ * Actions are split from state on purpose. A chapter page holds thousands of
+ * `<C>` links; if they subscribed to the chain they would all re-render on every
+ * animation frame of the dwell-to-lock progress bar. This object never changes
+ * identity, so links subscribe to nothing that moves.
+ */
+type TooltipActions = {
   open: (a: OpenArgs) => void
   closeAll: () => void
   reportRect: (id: string, box: Box | null) => void
   setLocked: (id: string) => void
-  lockProgress: Record<string, number>
   /** 3.2.2 -- a concept already present in the current chain must not respawn. */
   chainHas: (conceptId: string) => boolean
 }
 
-const Api = createContext<TooltipApi | null>(null)
+type TooltipState = { nodes: TipNode[]; lockProgress: Record<string, number> }
+
+const Actions = createContext<TooltipActions | null>(null)
+const State = createContext<TooltipState>({ nodes: [], lockProgress: {} })
+
 /** Identifies which tooltip card a concept link is rendered inside (null = body text). */
 export const TipLevel = createContext<{ nodeId: string | null }>({ nodeId: null })
 
 export function useTooltipApi() {
-  const api = useContext(Api)
+  const api = useContext(Actions)
   if (!api) throw new Error('useTooltipApi must be used inside <TooltipProvider>')
   return api
+}
+
+export function useTooltipState() {
+  return useContext(State)
 }
 
 let seq = 0
@@ -226,12 +238,17 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
     return () => cancelAnimationFrame(raf)
   }, [nodes, setLocked])
 
-  const api = useMemo<TooltipApi>(
-    () => ({ nodes, open, closeAll, reportRect, setLocked, lockProgress, chainHas }),
-    [nodes, open, closeAll, reportRect, setLocked, lockProgress, chainHas],
+  const actions = useMemo<TooltipActions>(
+    () => ({ open, closeAll, reportRect, setLocked, chainHas }),
+    [open, closeAll, reportRect, setLocked, chainHas],
   )
+  const state = useMemo<TooltipState>(() => ({ nodes, lockProgress }), [nodes, lockProgress])
 
-  return <Api.Provider value={api}>{children}</Api.Provider>
+  return (
+    <Actions.Provider value={actions}>
+      <State.Provider value={state}>{children}</State.Provider>
+    </Actions.Provider>
+  )
 }
 
 export { rectToBox }

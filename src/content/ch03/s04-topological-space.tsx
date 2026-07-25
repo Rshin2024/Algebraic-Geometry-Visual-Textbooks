@@ -1,0 +1,612 @@
+import { useState } from 'react'
+import {
+  Section, M, MD, C, Expand, Exercise, RunIn, Ref, Cite,
+  WidgetFrame, Row, Choice, Slider, Stepper, Toggle, Readout, Plot, Axes, Curve, ParamCurve,
+  Dot, Seg, Note, NumberLine,
+} from '@/ui'
+
+export default function Section34() {
+  return (
+    <>
+      <div className="my-5 border-l-2 border-stone-200 pl-4 text-[14.5px] italic text-stone-600">
+        <p>
+          “If any one of them can explain it,” said Alice, (she had grown so large in the last few
+          minutes that she wasn’t a bit afraid of interrupting him), “I’ll give him sixpence. I
+          don’t believe there’s an atom of meaning in it.” ...
+        </p>
+        <p>
+          “If there’s no meaning in it,” said the King, “that saves a world of trouble, you know, as
+          we needn’t try to find any.”
+        </p>
+        <p className="mt-1 text-right">
+          — Lewis Carroll <Cite k="Carr" at="Ch. XII" />
+        </p>
+      </div>
+
+      <Section num="3.4" title="The underlying topological space of an affine scheme">
+        <p>
+          We next introduce the <em>Zariski topology</em> on the spectrum of a ring. When you first
+          hear the definition, it seems odd, but with a little experience it becomes reasonable. As
+          motivation, consider <M>{String.raw`\A^2_{\C} = \Spec \C[x, y]`}</M>, the complex plane
+          (with a few extra points). In algebraic geometry, we will only be allowed to consider
+          algebraic functions, i.e., polynomials in <M>{String.raw`x`}</M> and{' '}
+          <M>{String.raw`y`}</M>. The locus where a polynomial vanishes should reasonably be a
+          closed set, and the Zariski topology is defined by saying that the only sets we should
+          consider closed should be these sets, and other sets forced to be closed by these. In
+          other words, it is the coarsest topology where these sets are closed.
+        </p>
+        <p>
+          In particular, although topologies are often described using{' '}
+          <C id="open-set">open subsets</C>, it will be more convenient for us to define this
+          topology in terms of <C id="closed-set">closed subsets</C>. If <M>{String.raw`S`}</M> is a
+          subset of a ring <M>{String.raw`A`}</M>, define the{' '}
+          <C id="vanishing-set"><strong>Vanishing set</strong></C> of <M>{String.raw`S`}</M> by
+        </p>
+        <MD>{String.raw`V(S) := \{[\fp] \in \Spec A : S \subset \fp\}.`}</MD>
+        <p>
+          It is the set of points on which all elements of <M>{String.raw`S`}</M> are zero. (It
+          should now be second nature to equate “vanishing at a point” with “contained in a prime”.)
+          We declare that these — and no others — are the closed subsets.
+        </p>
+        <p>
+          For example, consider{' '}
+          <M>{String.raw`V(xy, yz) \subset \A^3_{\C} = \Spec \C[x, y, z]`}</M>. Which points are
+          contained in this locus? We think of this as solving{' '}
+          <M>{String.raw`xy = yz = 0`}</M>. Of the “traditional” points (interpreted as ordered
+          triples of complex numbers, thanks to the Hilbert’s Nullstellensatz{' '}
+          <Ref to="/ch03#n3.2.4">3.2.4</Ref>), we have the points where{' '}
+          <M>{String.raw`y = 0`}</M> or <M>{String.raw`x = z = 0`}</M>: the{' '}
+          <M>{String.raw`xz`}</M>-plane and the <M>{String.raw`y`}</M>-axis respectively. Of the
+          “new” points, we have the generic point of the <M>{String.raw`xz`}</M>-plane (also known
+          as the point <M>{String.raw`[(y)]`}</M>), and the generic point of the{' '}
+          <M>{String.raw`y`}</M>-axis (also known as the point <M>{String.raw`[(x, z)]`}</M>). You
+          might imagine that we also have a number of “one-dimensional” points contained in the{' '}
+          <M>{String.raw`xz`}</M>-plane.
+        </p>
+
+        <Expand kind="widget" title="Solve xy = yz = 0 by hand">
+          <p>
+            The vanishing set of a pair of polynomials is the intersection of their vanishing sets,
+            and it can easily fall apart into pieces of different dimensions. Toggle the two
+            equations and watch the locus in <M>{String.raw`\C^3`}</M> assemble.
+          </p>
+          <VanishingSetWidget />
+        </Expand>
+
+        <Exercise num="3.4.A" title="easy">
+          <p>
+            Check that the <M>{String.raw`x`}</M>-axis is contained in{' '}
+            <M>{String.raw`V(xy, yz)`}</M>. (The <M>{String.raw`x`}</M>-axis is defined by{' '}
+            <M>{String.raw`y = z = 0`}</M>, and the <M>{String.raw`y`}</M>-axis and{' '}
+            <M>{String.raw`z`}</M>-axis are defined analogously.)
+          </p>
+        </Exercise>
+
+        <p>
+          Let’s return to the general situation. The following exercise lets us restrict attention to
+          vanishing sets of <em>ideals</em>.
+        </p>
+
+        <Exercise num="3.4.B" title="easy">
+          <p>
+            Show that if <M>{String.raw`(S)`}</M> is the ideal generated by <M>{String.raw`S`}</M>,
+            then <M>{String.raw`V(S) = V((S))`}</M>.
+          </p>
+        </Exercise>
+
+        <p>
+          We define the <strong>Zariski topology</strong> by declaring that <M>{String.raw`V(S)`}</M> is closed for all <M>{String.raw`S`}</M>. Let’s
+          check that this is a topology:
+        </p>
+
+        <Exercise num="3.4.C">
+          <p>
+            (a) Show that <M>{String.raw`\emptyset`}</M> and <M>{String.raw`\Spec A`}</M> are both
+            open subsets of <M>{String.raw`\Spec A`}</M>.
+          </p>
+          <p>
+            (b) If <M>{String.raw`I_i`}</M> is a collection of ideals (as <M>{String.raw`i`}</M>{' '}
+            runs over some index set), show that{' '}
+            <M>{String.raw`\cap_i V(I_i) = V(\sum_i I_i)`}</M>. Hence the union of any collection of
+            open sets is open.
+          </p>
+          <p>
+            (c) Show that <M>{String.raw`V(I_1) \cup V(I_2) = V(I_1 I_2)`}</M>. (The{' '}
+            <strong>product of two ideals</strong> <M>{String.raw`I_1`}</M> and{' '}
+            <M>{String.raw`I_2`}</M> of <M>{String.raw`A`}</M> are finite{' '}
+            <M>{String.raw`A`}</M>-linear combinations of products of elements of{' '}
+            <M>{String.raw`I_1`}</M> and <M>{String.raw`I_2`}</M>, i.e., elements of the form{' '}
+            <M>{String.raw`\sum_{j=1}^n i_{1,j} i_{2,j}`}</M>, where{' '}
+            <M>{String.raw`i_{k,j} \in I_k`}</M>. Equivalently, it is the ideal generated by
+            products of elements of <M>{String.raw`I_1`}</M> and <M>{String.raw`I_2`}</M>. You
+            should quickly check that this is an ideal, and that products are associative, i.e.,{' '}
+            <M>{String.raw`(I_1 I_2)I_3 = I_1(I_2 I_3)`}</M>.) Hence the intersection of any finite
+            number of open sets is open.
+          </p>
+        </Exercise>
+
+        <Expand kind="widget" title="Why finitely many closed sets, but arbitrarily many opens">
+          <p>
+            Unions of closed sets correspond to <em>products</em> of ideals, and you can only
+            multiply finitely many ideals at a time; intersections correspond to <em>sums</em>, and
+            you can add as many as you like. Build closed sets out of curves and watch the two
+            operations behave differently.
+          </p>
+          <TopologyAxiomsWidget />
+        </Expand>
+
+        <p id="n3.4.1">
+          <RunIn>3.4.1. Properties of the “vanishing set” function <M>{String.raw`V(\cdot)`}</M>.</RunIn>{' '}
+          The function <M>{String.raw`V(\cdot)`}</M> is obviously inclusion-reversing: If{' '}
+          <M>{String.raw`S_1 \subset S_2`}</M>, then <M>{String.raw`V(S_2) \subset V(S_1)`}</M>.
+          Warning: We could have equality in the second inclusion without equality in the first, as
+          the next exercise shows.
+        </p>
+
+        <Exercise num="3.4.D" title="and definition">
+          <p>
+            If <M>{String.raw`I \subset A`}</M> is an ideal, then define its{' '}
+            <C id="radical-ideal"><strong>radical</strong></C> by
+          </p>
+          <MD>{String.raw`\sqrt{I} := \{r \in A : r^n \in I \text{ for some } n \in \Z_{>0}\}.`}</MD>
+          <p>
+            For example, the nilradical <M>{String.raw`\mathfrak{N}`}</M> (
+            <Ref to="/ch03#n3.2.R">§3.2.R</Ref>) is <M>{String.raw`\sqrt{(0)}`}</M>. Show that{' '}
+            <M>{String.raw`\sqrt{I}`}</M> is an ideal (cf.{' '}
+            <Ref to="/ch03#n3.2.R">Exercise 3.2.R(b)</Ref>). Show that{' '}
+            <M>{String.raw`V(\sqrt{I}) = V(I)`}</M>. We say <em>an ideal is</em>{' '}
+            <strong>radical</strong> if it equals its own radical. Show that{' '}
+            <M>{String.raw`\sqrt{\sqrt{I}} = \sqrt{I}`}</M>, and that prime ideals are radical.
+          </p>
+        </Exercise>
+
+        <Expand kind="widget" title="The radical is what the topology can see">
+          <p>
+            <M>{String.raw`(x)`}</M>, <M>{String.raw`(x^2)`}</M> and <M>{String.raw`(x^5)`}</M> are
+            three different ideals with exactly the same vanishing set. Raising the exponent adds
+            nonreduced structure and changes nothing topological.
+          </p>
+          <RadicalWidget />
+        </Expand>
+
+        <p>
+          Here are two useful consequences. As{' '}
+          <M>{String.raw`(I \cap J)^2 \subset IJ \subset I \cap J`}</M> (products of ideals were
+          defined in <Ref to="/ch03#n3.4.C">Exercise 3.4.C</Ref>), we have that{' '}
+          <M>{String.raw`V(IJ) = V(I \cap J)`}</M> (
+          <M>{String.raw`= V(I) \cup V(J)`}</M> by{' '}
+          <Ref to="/ch03#n3.4.C">Exercise 3.4.C(c)</Ref>). Also, combining this with{' '}
+          <Ref to="/ch03#n3.4.B">Exercise 3.4.B</Ref>, we see{' '}
+          <M>{String.raw`V(S) = V((S)) = V(\sqrt{(S)})`}</M>.
+        </p>
+
+        <Exercise num="3.4.E" title="radicals commute with finite intersections">
+          <p>
+            If <M>{String.raw`I_1, \ldots, I_n`}</M> are ideals of a ring <M>{String.raw`A`}</M>,
+            show that <M>{String.raw`\sqrt{\cap_{i=1}^n I_i} = \cap_{i=1}^n \sqrt{I_i}`}</M>. We
+            will use this property repeatedly without referring back to this exercise.
+          </p>
+        </Exercise>
+
+        <Exercise num="3.4.F" title="for later use">
+          <p>
+            Show that <M>{String.raw`\sqrt{I}`}</M> is the intersection of all the prime ideals
+            containing <M>{String.raw`I`}</M>. (Hint: Use Theorem{' '}
+            <Ref to="/ch03#n3.2.12">3.2.12</Ref> on an appropriate ring.)
+          </p>
+        </Exercise>
+
+        <p id="n3.4.2">
+          <RunIn>3.4.2. Examples.</RunIn> Let’s see how this meshes with our examples from the
+          previous section.
+        </p>
+        <p>
+          Recall that <M>{String.raw`\A^1_{\C}`}</M>, as a set, was just the “traditional” points
+          (corresponding to maximal ideals, in bijection with <M>{String.raw`a \in \C`}</M>), and
+          one “new” point <M>{String.raw`[(0)]`}</M>. The Zariski topology on{' '}
+          <M>{String.raw`\A^1_{\C}`}</M> is not that exciting: the open sets are the empty set, and{' '}
+          <M>{String.raw`\A^1_{\C}`}</M> minus a finite number of maximal ideals. (It “almost” has
+          the cofinite topology. Notice that the open sets are determined by their intersections
+          with the “traditional points”. The “new” point <M>{String.raw`[(0)]`}</M> comes along for
+          the ride, which is a good sign that it is harmless. Ignoring the “new” point, observe that
+          the topology on <M>{String.raw`\A^1_{\C}`}</M> is a coarser topology than the classical
+          topology on <M>{String.raw`\C`}</M>.)
+        </p>
+
+        <Expand kind="widget" title="Every open set is huge">
+          <p>
+            In the classical topology on <M>{String.raw`\C`}</M> a small disc is open. In the
+            Zariski topology the only open sets are complements of finite sets — so any two nonempty
+            opens meet. Remove points one at a time and watch how little you can remove.
+          </p>
+          <CofiniteWidget />
+        </Expand>
+
+        <Exercise num="3.4.G">
+          <p>
+            Describe the topological space <M>{String.raw`\A^1_k`}</M> (cf.{' '}
+            <Ref to="/ch03#n3.2.D">Exercise 3.2.D</Ref>). (Notice that the strange new point{' '}
+            <M>{String.raw`[(0)]`}</M> is “near every other point” — every neighborhood of every
+            point contains <M>{String.raw`[(0)]`}</M>. This is typical of these new points, see Easy{' '}
+            <Ref to="/ch03#n3.6.N">Exercise 3.6.N</Ref>.)
+          </p>
+        </Exercise>
+
+        <p>
+          The case <M>{String.raw`\Spec \Z`}</M> is similar. The topology is “almost” the cofinite
+          topology in the same way. The open sets are the empty set, and{' '}
+          <M>{String.raw`\Spec \Z`}</M> minus a finite number of “ordinary” (
+          <M>{String.raw`(p)`}</M> where <M>{String.raw`p`}</M> is prime) primes.
+        </p>
+
+        <p id="n3.4.3">
+          <RunIn>3.4.3.</RunIn>
+          <em>Closed subsets of <M>{String.raw`\A^2_{\C}`}</M>.</em> The case{' '}
+          <M>{String.raw`\A^2_{\C}`}</M> is more interesting. You should think through where the
+          “one-dimensional prime ideals” fit into the picture. In{' '}
+          <Ref to="/ch03#n3.2.E">Exercise 3.2.E</Ref>, we identified all the prime ideals of{' '}
+          <M>{String.raw`\C[x, y]`}</M> (i.e., the points of <M>{String.raw`\A^2_{\C}`}</M>) as the
+          maximal ideals <M>{String.raw`[(x - a, y - b)]`}</M> (where{' '}
+          <M>{String.raw`a, b \in \C`}</M> — “zero-dimensional points”), the “one-dimensional
+          points” <M>{String.raw`[(f(x, y))]`}</M> (where <M>{String.raw`f(x, y)`}</M> is
+          irreducible), and the “two-dimensional point” <M>{String.raw`[(0)]`}</M>.
+        </p>
+        <p>Then the closed subsets are of the following form:</p>
+        <p>
+          (a) the entire space (the closure of the “two-dimensional point”{' '}
+          <M>{String.raw`[(0)]`}</M>), and
+        </p>
+        <p>
+          (b) a finite number (possibly none) of “curves” (each the closure of a “one-dimensional
+          point” — the “one-dimensional point” along with the “zero-dimensional points” “lying on
+          it”) and a finite number (possibly none) of “zero-dimensional” points (what we will soon
+          call “closed points”, see Definition <Ref to="/ch03#n3.6.8">3.6.8</Ref>).
+        </p>
+        <p>
+          We will soon know enough to verify this using general theory, but you can prove it
+          yourself now, using ideas in <Ref to="/ch03#n3.2.E">Exercise 3.2.E</Ref>. (The key idea:
+          if <M>{String.raw`f(x, y)`}</M> and <M>{String.raw`g(x, y)`}</M> are irreducible
+          polynomials that are not multiples of each other, why do their zero sets intersect in a
+          finite number of points?)
+        </p>
+
+        <Expand kind="widget" title="Build a closed subset of the plane">
+          <p>
+            Every closed subset of <M>{String.raw`\A^2_{\C}`}</M> is a finite union of curves and
+            points (or everything). Add pieces and watch the corresponding ideal — the product of
+            the ideals of the pieces.
+          </p>
+          <ClosedSubsetBuilder />
+        </Expand>
+
+        <p id="n3.4.4">
+          <RunIn>
+            3.4.4. Important fact: Maps of rings induce continuous maps of topological spaces.
+          </RunIn>{' '}
+          We saw in <Ref to="/ch03#n3.2.9">§3.2.9</Ref> that a map of rings{' '}
+          <M>{String.raw`\phi: B \to A`}</M> induces a map of sets{' '}
+          <M>{String.raw`\pi: \Spec A \to \Spec B`}</M>.
+        </p>
+
+        <Exercise num="3.4.H" title="important, easy">
+          <p>
+            By showing that closed sets pull back to closed sets, show that{' '}
+            <M>{String.raw`\pi`}</M> is a <C id="continuous-map"><em>continuous</em></C> map.
+            Interpret <M>{String.raw`\Spec`}</M> as a contravariant functor{' '}
+            <M>{String.raw`\textit{Rings} \to \textit{Top}`}</M>.
+          </p>
+        </Exercise>
+
+        <p>
+          Not all continuous maps arise in this way. Consider for example the continuous map on{' '}
+          <M>{String.raw`\A^1_{\C}`}</M> that is the identity except <M>{String.raw`0`}</M> and{' '}
+          <M>{String.raw`1`}</M> (i.e., <M>{String.raw`[(x)]`}</M> and{' '}
+          <M>{String.raw`[(x - 1)]`}</M>) are swapped; no polynomial can manage this marvellous
+          feat.
+        </p>
+        <p>
+          In <Ref to="/ch03#n3.2.9">§3.2.9</Ref>, we saw that <M>{String.raw`\Spec B/I`}</M> and{' '}
+          <M>{String.raw`\Spec S^{-1}B`}</M> are naturally <em>subsets</em> of{' '}
+          <M>{String.raw`\Spec B`}</M>. It is natural to ask if the Zariski topology behaves well
+          with respect to these inclusions, and indeed it does.
+        </p>
+
+        <Exercise num="3.4.I" title="important; cf. Exercise 3.2.N">
+          <p>
+            Suppose that <M>{String.raw`I, S \subset B`}</M> are an ideal and multiplicative subset
+            respectively.
+          </p>
+          <p>
+            (a) Show that <M>{String.raw`\Spec B/I`}</M> is naturally a <em>closed</em> subset of{' '}
+            <M>{String.raw`\Spec B`}</M>. If <M>{String.raw`S = \{1, f, f^2, \ldots\}`}</M> (
+            <M>{String.raw`f \in B`}</M>), show that <M>{String.raw`\Spec S^{-1}B`}</M> is naturally
+            an <em>open</em> subset of <M>{String.raw`\Spec B`}</M>. Show that for arbitrary{' '}
+            <M>{String.raw`S`}</M>, <M>{String.raw`\Spec S^{-1}B`}</M> need not be open or closed.
+            (Hint: <M>{String.raw`\Spec \Q \subset \Spec \Z`}</M>, or possibly Figure 3.5.)
+          </p>
+          <p>
+            (b) Show that the Zariski topology on <M>{String.raw`\Spec B/I`}</M> (resp.{' '}
+            <M>{String.raw`\Spec S^{-1}B`}</M>) is the{' '}
+            <C id="subspace-topology">subspace topology</C> induced by inclusion in{' '}
+            <M>{String.raw`\Spec B`}</M>. (Hint: compare closed subsets.)
+          </p>
+        </Exercise>
+
+        <p id="n3.4.5">
+          <RunIn>3.4.5.</RunIn> In particular, if{' '}
+          <M>{String.raw`I \subset \mathfrak{N}`}</M> is an ideal of nilpotents, the bijection{' '}
+          <M>{String.raw`\Spec B/I \to \Spec B`}</M> (
+          <Ref to="/ch03#n3.2.R">Exercise 3.2.R</Ref>) is a{' '}
+          <C id="homeomorphism">homeomorphism</C>. Thus nilpotents don’t affect the topological
+          space. (The difference will be in the structure sheaf.)
+        </p>
+
+        <Exercise num="3.4.J" title="useful, for later">
+          <p>
+            Suppose <M>{String.raw`I \subset B`}</M> is an ideal. Show that <M>{String.raw`f`}</M>{' '}
+            vanishes on <M>{String.raw`V(I)`}</M> if and only if{' '}
+            <M>{String.raw`f \in \sqrt{I}`}</M> (i.e., <M>{String.raw`f^n \in I`}</M> for some{' '}
+            <M>{String.raw`n \ge 1`}</M>). (Hint: <Ref to="/ch03#n3.4.F">Exercise 3.4.F</Ref>. If
+            you are stuck, you will get another hint when you see{' '}
+            <Ref to="/ch03#n3.5.E">Exercise 3.5.E</Ref>.)
+          </p>
+        </Exercise>
+
+        <Exercise num="3.4.K" title="easy; cf. Exercise 3.2.A">
+          <p>
+            Describe the topological space <M>{String.raw`\Spec k[x]_{(x)}`}</M>.
+          </p>
+        </Exercise>
+
+        <Expand kind="widget" title="A two-point space that is not discrete">
+          <p>
+            <M>{String.raw`\Spec k[x]_{(x)}`}</M> has one closed point and one generic point, and
+            the only open set containing the closed point is everything. Toggle the candidate
+            subsets and see which ones are actually open.
+          </p>
+          <TwoPointSpaceWidget />
+        </Expand>
+      </Section>
+    </>
+  )
+}
+
+/* ------------------------------------------------------------------ widgets */
+
+function VanishingSetWidget() {
+  const [xy, setXy] = useState(true)
+  const [yz, setYz] = useState(true)
+  const both = xy && yz
+  const desc = both
+    ? 'the xz-plane together with the y-axis'
+    : xy
+      ? 'the yz-plane together with the xz-plane'
+      : yz
+        ? 'the xy-plane together with the xz-plane'
+        : 'all of 𝔸³'
+  return (
+    <WidgetFrame
+      title="V(xy, yz) ⊂ 𝔸³_C"
+      onReset={() => { setXy(true); setYz(true) }}
+      caption={
+        <>
+          Each equation cuts out a union of two coordinate planes; intersecting the two leaves a
+          plane and a line. Every piece also carries its own generic point:{' '}
+          <M>{String.raw`[(y)]`}</M> and <M>{String.raw`[(x,z)]`}</M>.
+        </>
+      }
+    >
+      <Row>
+        <Toggle label="xy = 0" value={xy} onChange={setXy} />
+        <Toggle label="yz = 0" value={yz} onChange={setYz} />
+      </Row>
+      <Row>
+        <Readout label="locus" value={desc} />
+        <Readout label="new points" value={both ? '[(y)], [(x, z)]' : '—'} />
+      </Row>
+      <Plot xDomain={[-2.4, 2.4]} yDomain={[-2, 2]} height={210}>
+        <Seg from={[-2.2, -1.1]} to={[2.2, 1.1]} stroke="#a8a29e" />
+        <Seg from={[0, -1.8]} to={[0, 1.8]} stroke="#a8a29e" />
+        <Seg from={[-1.6, 1.4]} to={[1.6, -1.4]} stroke="#a8a29e" />
+        {both && (
+          <>
+            <Seg from={[-2.2, -1.1]} to={[2.2, 1.1]} stroke="#7c3aed" width={3} />
+            <Seg from={[-1.6, 1.4]} to={[1.6, -1.4]} stroke="#7c3aed" width={3} />
+            <Seg from={[0, -1.8]} to={[0, 1.8]} stroke="#0d9488" width={3} />
+            <Note x={1.1} y={0.8}>xz-plane (edge on)</Note>
+            <Note x={0.15} y={1.6}>y-axis</Note>
+          </>
+        )}
+        <Note x={-2.3} y={-1.75}>x, y, z axes drawn schematically</Note>
+      </Plot>
+    </WidgetFrame>
+  )
+}
+
+function TopologyAxiomsWidget() {
+  const [op, setOp] = useState<'union' | 'inter'>('union')
+  return (
+    <WidgetFrame
+      title="V(I₁) ∪ V(I₂) = V(I₁I₂),  ⋂ V(Iᵢ) = V(∑ Iᵢ)"
+      onReset={() => setOp('union')}
+      caption={
+        <>
+          Unions of finitely many closed sets are closed; intersections of arbitrarily many are.
+          That asymmetry is exactly the asymmetry between multiplying and adding ideals.
+        </>
+      }
+    >
+      <Row>
+        <Choice
+          value={op}
+          onChange={setOp}
+          options={[
+            { value: 'union', label: 'V(y − x²) ∪ V(y)' },
+            { value: 'inter', label: 'V(y − x²) ∩ V(y)' },
+          ]}
+        />
+        <Readout label="ideal" value={op === 'union' ? '(y − x²)·(y) = (y² − x²y)' : '(y − x², y) = (x², y)'} />
+      </Row>
+      <Plot xDomain={[-2.4, 2.4]} yDomain={[-1.4, 3.2]} height={220}>
+        <Axes grid xLabel="x" yLabel="y" />
+        <Curve f={(x) => x * x} stroke={op === 'union' ? '#7c3aed' : '#d6d3d1'} />
+        <Curve f={() => 0} stroke={op === 'union' ? '#7c3aed' : '#d6d3d1'} />
+        {op === 'inter' && (
+          <>
+            <Dot x={0} y={0} r={9} fill="#f59e0b66" />
+            <Dot x={0} y={0} r={3.5} />
+            <Note x={0.2} y={0.5}>one point — with a fat (nonreduced) ideal (x², y)</Note>
+          </>
+        )}
+      </Plot>
+    </WidgetFrame>
+  )
+}
+
+function RadicalWidget() {
+  const [n, setN] = useState(2)
+  return (
+    <WidgetFrame
+      title="V(xⁿ) does not depend on n"
+      onReset={() => setN(2)}
+      caption={<>Radical ideals are precisely the ones the vanishing-set map can distinguish; that is the content of <Ref to="/ch03#n3.7.1">Theorem 3.7.1</Ref>.</>}
+    >
+      <Row>
+        <Slider label={<M>{String.raw`n`}</M>} value={n} onChange={setN} min={1} max={6} />
+        <Readout label="ideal" value={n === 1 ? '(x)' : `(x^${n})`} />
+        <Readout label="radical" value="(x)" />
+        <Readout label="V" value="{ [(x)] }" />
+      </Row>
+      <NumberLine
+        points={[
+          { at: 0.35, label: 'V(xⁿ) = {[(x)]}', kind: n > 1 ? 'fuzzy' : 'closed' },
+          { at: 0.9, label: '[(0)]', kind: 'generic' },
+        ]}
+        label="Spec k[x]"
+      />
+      <p className="text-[12.5px] text-stone-600">
+        The vanishing set never moves. What changes is the ring{' '}
+        <M>{String.raw`k[x]/(x^n)`}</M>, and that difference will only surface in the structure
+        sheaf.
+      </p>
+    </WidgetFrame>
+  )
+}
+
+function CofiniteWidget() {
+  const [removed, setRemoved] = useState<number[]>([])
+  const pts = [-2, -1, 0, 1, 2]
+  const toggle = (p: number) =>
+    setRemoved((r) => (r.includes(p) ? r.filter((q) => q !== p) : [...r, p]))
+  return (
+    <WidgetFrame
+      title="Open sets of 𝔸¹_C"
+      onReset={() => setRemoved([])}
+      caption={
+        <>
+          Whatever finite set you delete, the remaining open set still contains the generic point
+          and all but finitely many closed points. Two nonempty opens can never be disjoint.
+        </>
+      }
+    >
+      <Row>
+        {pts.map((p) => (
+          <Toggle
+            key={p}
+            label={`delete [(x − ${p})]`}
+            value={removed.includes(p)}
+            onChange={() => toggle(p)}
+          />
+        ))}
+      </Row>
+      <Row>
+        <Readout label="open set" value={removed.length ? `𝔸¹ ∖ {${removed.join(', ')}}` : '𝔸¹'} />
+        <Readout label="contains [(0)]?" value="always" />
+      </Row>
+      <NumberLine
+        points={[
+          ...pts
+            .filter((p) => !removed.includes(p))
+            .map((p) => ({ at: 0.12 + (p + 2) * 0.17, label: String(p) })),
+          { at: 0.93, label: '[(0)]', kind: 'generic' as const },
+        ]}
+        label="what is left"
+      />
+    </WidgetFrame>
+  )
+}
+
+function ClosedSubsetBuilder() {
+  const [parab, setParab] = useState(true)
+  const [line, setLine] = useState(false)
+  const [pt, setPt] = useState(false)
+  const factors = [
+    parab ? '(y − x²)' : null,
+    line ? '(y − 1)' : null,
+    pt ? '(x − 2, y + 1)' : null,
+  ].filter(Boolean)
+  return (
+    <WidgetFrame
+      title="Closed subsets of 𝔸²_C"
+      onReset={() => { setParab(true); setLine(false); setPt(false) }}
+      caption={<>Only finite unions occur: an infinite union of curves is not closed, which is why the topology is so coarse.</>}
+    >
+      <Row>
+        <Toggle label="the parabola y = x²" value={parab} onChange={setParab} />
+        <Toggle label="the line y = 1" value={line} onChange={setLine} />
+        <Toggle label="the point (2, −1)" value={pt} onChange={setPt} />
+      </Row>
+      <Row>
+        <Readout label="ideal" value={factors.length ? factors.join(' · ') : '(1)'} />
+        <Readout label="pieces" value={factors.length} />
+      </Row>
+      <Plot xDomain={[-2.6, 2.8]} yDomain={[-1.8, 3.4]} height={230}>
+        <Axes grid xLabel="x" yLabel="y" />
+        {parab && <Curve f={(x) => x * x} />}
+        {line && <Curve f={() => 1} stroke="#0d9488" />}
+        {pt && <Dot x={2} y={-1} r={4.5} fill="#d97706" />}
+        {!factors.length && <Note x={-2.4} y={2.9}>the empty closed subset</Note>}
+      </Plot>
+    </WidgetFrame>
+  )
+}
+
+function TwoPointSpaceWidget() {
+  const [sel, setSel] = useState<'empty' | 'gen' | 'closed' | 'all'>('all')
+  const info = {
+    empty: { set: '∅', open: true },
+    gen: { set: '{ [(0)] }', open: true },
+    closed: { set: '{ [(x)] }', open: false },
+    all: { set: 'Spec k[x]_(x)', open: true },
+  } as const
+  const cur = info[sel]
+  return (
+    <WidgetFrame
+      title="Spec k[x]_(x)"
+      onReset={() => setSel('all')}
+      caption={<>The closed point is “special”; the generic point is “everywhere”. This two-point space is the smallest interesting scheme after a point.</>}
+    >
+      <Row>
+        <Choice
+          value={sel}
+          onChange={setSel}
+          options={[
+            { value: 'empty', label: '∅' },
+            { value: 'gen', label: '{[(0)]}' },
+            { value: 'closed', label: '{[(x)]}' },
+            { value: 'all', label: 'everything' },
+          ]}
+        />
+        <Readout label="subset" value={cur.set} />
+        <Readout label="open?" value={cur.open ? 'yes' : 'no — it is closed'} />
+      </Row>
+      <NumberLine
+        points={[
+          { at: 0.3, label: '[(x)] closed point', kind: 'closed' },
+          { at: 0.75, label: '[(0)] generic point', kind: 'generic' },
+        ]}
+        label="two points, four subsets, three of them open"
+      />
+    </WidgetFrame>
+  )
+}
