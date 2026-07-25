@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/mathjax/
+public/figures/
+src/data/figures.ts
+src/data/toc.ts
+concept-audit.json
+source/contact-*.png
+*.local
+.DS_Store
